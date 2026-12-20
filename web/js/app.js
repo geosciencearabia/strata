@@ -52,7 +52,11 @@
   const AGE_FOLD = ['era', 'per', 'epo', 'stg'];
   let ageOpen = store.get('ageOpen') === true;
   const viewCols = () => phone() && !ageOpen ? Object.assign({}, disp.cols, Object.fromEntries(AGE_FOLD.map(k => [k, false]))) : disp.cols;
-  const spec = () => C.scaled(C.withCols(phone() ? C.SPEC.compact : C.SPEC.screen, viewCols()), SIZE[disp.size] || 1);
+  // the > button: centred over the Ma column at the top of its heading (the strip is mirrored in Arabic)
+  const agexAt = sp => { const w = 24, x = G.xs.ma + (sp.col.ma - w) / 2; return `left:${Math.round(I.ar ? G.axisW - x - w : x)}px`; };
+  // on a phone the headings leave room for the > button above the Ma label
+  const spec = () => { const sp = C.scaled(C.withCols(phone() ? C.SPEC.compact : C.SPEC.screen, viewCols()), SIZE[disp.size] || 1);
+    return phone() ? Object.assign({}, sp, {headMin: Math.ceil(4 + 24 + 5 + C.tw(_('Ma', 'م.س'), sp.fs.s, true) + 3)}) : sp; };
 
   // icons
   const ICON = {countries: 'globe', range: 'hourglass', compare: 'columns-3', all: 'maximize-2', in: 'zoom-in', out: 'zoom-out', map: 'map', export: 'download',
@@ -119,7 +123,7 @@
     $('#grid').style.gridTemplateColumns = I.ar ? `${Math.ceil(G.bodyW)}px ${G.axisW}px` : `${G.axisW}px ${Math.ceil(G.bodyW)}px`;
     $('#grid').style.gridTemplateRows = `${G.headH}px ${Math.ceil(H)}px`;
     $('#corner').innerHTML = svgWrap(G.axisW, G.headH, C.mir(C.axisHead(sp, G), G.axisW)) +
-      (phone() && AGE_FOLD.some(k => disp.cols[k]) ? `<button type="button" class="agex" aria-expanded="${ageOpen}" aria-label="${ageOpen ? _('Hide era, period, epoch and stage', 'إخفاء الحقب والعصر والفترة والطابق') : _('Show era, period, epoch and stage', 'إظهار الحقب والعصر والفترة والطابق')}">${icon(ageOpen !== I.ar ? 'chevron-left' : 'chevron-right', 16)}</button>` : '');
+      (phone() && AGE_FOLD.some(k => disp.cols[k]) ? `<button type="button" class="agex" style="${agexAt(sp)}" aria-expanded="${ageOpen}" aria-label="${ageOpen ? _('Hide era, period, epoch and stage', 'إخفاء الحقب والعصر والفترة والطابق') : _('Show era, period, epoch and stage', 'إظهار الحقب والعصر والفترة والطابق')}">${icon(ageOpen !== I.ar ? 'chevron-left' : 'chevron-right', 16)}</button>` : '');
     $('#heads').innerHTML = svgWrap(Math.ceil(G.bodyW), G.headH, C.mir(C.colHead(D, sp, G, true, opts()), G.bodyW));
     renderAxis();
     const b = C.body(D, sp, G, 'c', opts());
@@ -391,8 +395,6 @@
     saveDisp(); redraw();
   }
   function setLith(mode) { disp.lith = mode; saveDisp(); redraw(); }
-  $('#zfab').addEventListener('click', e => { const b = e.target.closest('button'); if (b) toolAct(b); });
-  $$('#zfab button').forEach(b => { b.innerHTML = icon(ICON[b.dataset.act], 20); });
   $('#corner').addEventListener('click', e => {
     if (!e.target.closest('.agex')) return;
     ageOpen = !ageOpen; store.set('ageOpen', ageOpen);

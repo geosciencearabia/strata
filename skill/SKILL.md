@@ -200,10 +200,11 @@ the version as `base_version`). Keep the `downloads` capability declared, becaus
 - Sources page: after the intro, each section is a folded `<details class="fold">` with a > marker; the Bibliography and
   its three lists fold too, and the Bibliography link opens it. No Editing section while the editor is off.
 - Phones (width 760 px or less, since 2026-12-20): the toolbar shows Countries, Find a formation, MFS lines and a More
-  button (`#more` menu with Age range, Compare, Map, Show all, Share, Export, Settings). Zoom on phones: floating
-  `#zfab` + and − buttons at the chart's bottom corner (left in Arabic), and two-finger pinch, which stretches the drawn
-  chart while the fingers move and draws it again at the new scale when they lift.
-  The age strip shows Ma, AP and MFS; the `.agex` button at its top opens Era, Period, Epoch and Stage, and the
+  button (`#more` menu with Age range, Compare, Map, Show all, Share, Export, Settings). Zoom on phones is two-finger
+  pinch, which stretches the drawn chart while the fingers move and draws it again at the new scale when they lift
+  (no zoom buttons, Abdullah's ask).
+  The age strip shows Ma, AP and MFS; the `.agex` button sits in the Ma heading above "Ma" (`headMin` keeps room
+  for it) and opens Era, Period, Epoch and Stage, and the
   choice is kept in localStorage `ga-strat-ageOpen`. Desktop, tablet and exports keep the full set.
 - Units, members, gaps and flooding surfaces open their popup on click only (since 2026-12-20, Abdullah's ask); the
   mouse over them draws an outline. Time scale, megasequence and header popups still open on the mouse.

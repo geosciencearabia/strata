@@ -21,7 +21,7 @@
     screen: {fs: {h: 12.5, sub: 10.5, l: 11, s: 10}, sw: {thin: 0.6, unit: 0.6, frame: 1.3, heavy: 1.6, mfs: 1.2, unc: 1.5}, dash: '5 3',
       col: {era: 22, per: 22, epo: 22, stg: 84, ma: 36, apm: 30, mfs: 42}, subMin: 72, tick: 30, pat: 1},
     compact: {fs: {h: 11.5, sub: 9.5, l: 10, s: 9}, sw: {thin: 0.6, unit: 0.6, frame: 1.2, heavy: 1.5, mfs: 1.1, unc: 1.4}, dash: '4 3',
-      col: {era: 15, per: 15, epo: 15, stg: 58, ma: 28, apm: 22, mfs: 34}, subMin: 60, tick: 28, pat: 0.9},
+      col: {era: 15, per: 15, epo: 15, stg: 58, ma: 36, apm: 22, mfs: 34}, subMin: 60, tick: 28, pat: 0.9},
     print: {fs: {h: 7, sub: 5.4, l: 5.6, s: 5.4}, sw: {thin: 0.3, unit: 0.3, frame: 0.65, heavy: 0.8, mfs: 0.6, unc: 0.7}, dash: '3 1.6',
       col: {era: 9, per: 9, epo: 9, stg: 42, ma: 19, apm: 13, mfs: 19}, subMin: 0, tick: 14, pat: 0.5}
   };
@@ -181,7 +181,7 @@
     // too narrow for names: a thin row that still marks the sub-columns (names are in the tooltips and the data)
     let h2 = !subNames ? fs.sub * 0.9 : upright ? Math.min(longest + fs.sub * 1.4, fs.sub * 16) : l2 * fs.sub * 1.22 + fs.sub * 0.9;
     // tall enough for the upright time-scale headings
-    const headH = Math.max(h1 + h2, Math.max(tw(_('PERIOD', 'العصر'), fs.s, true), tw(_('PERIOD', 'التتابع'), fs.s, true)) + fs.s * 1.6);
+    const headH = Math.max(spec.headMin || 0, h1 + h2, Math.max(tw(_('PERIOD', 'العصر'), fs.s, true), tw(_('PERIOD', 'التتابع'), fs.s, true)) + fs.s * 1.6);
     h2 = headH - h1;
     const xs = {}; let ax = 0;
     ['era', 'per', 'epo', 'stg', 'ma', 'apm', 'mfs'].forEach(key => { xs[key] = ax; ax += c[key]; });
