@@ -59,11 +59,10 @@
 
 <section class="view page" id="v-data" hidden>
   <h1 data-ar="البيانات">Data</h1>
-  <div class="seg" role="tablist" id="tabs"></div>
+  <div class="dtabs" role="tablist" id="tabs" aria-label="Tables" data-ar-label="الجداول"></div>
   <div class="filters">
     <label class="search"><span class="si" data-icon="search"></span><input id="q" type="search" placeholder="Formation, member, MFS code, lithology" aria-label="Search" data-ar-ph="تكوين، عضو، رمز سطح غمر، صخارية" data-ar-label="بحث"></label>
     <select id="dcountry" aria-label="Country" data-ar-label="الدولة"></select>
-    <button class="btn" id="dcsv" type="button" data-ar="تنزيل CSV">Download CSV</button>
   </div>
   <div class="count" id="dcount" role="status"></div>
   <div class="tablewrap"><table class="stack" id="dtable"></table></div>
@@ -77,9 +76,10 @@
   <p>All units are sedimentary for now. Hard rocks are planned as a second rock type.</p>
   <p class="cite" id="cite" dir="ltr"></p>
   <p class="jump"><a href="#sources" class="tobib">Bibliography</a></p>
-  <h2>Time scale</h2>
+  <details class="fold"><summary><h2>Time scale</h2></summary>
   <p>Ages are in Ma on the Gradstein and Ogg (1996) scale used by the source, with its stage names. Colours follow the international chart scheme. Stage ages of the Red Sea units were moved to this scale by their stage boundaries; radiometric ages of the Jizan Group are as published.</p>
-  <h2>Age basis</h2>
+  </details>
+  <details class="fold"><summary><h2>Age basis</h2></summary>
   <ul>
     <li><b>Bracketed:</b> two or more dated flooding surfaces in the unit.</li>
     <li><b>One MFS:</b> one dated flooding surface; the ends follow its neighbours.</li>
@@ -87,18 +87,20 @@
     <li><b>Uncertain:</b> no firm age; dashed outline and a question mark.</li>
     <li><b>From the cited works:</b> Red Sea units, from the stages or ages in their own references.</li>
   </ul>
-  <h2>Areas, contacts and map</h2>
+  </details>
+  <details class="fold"><summary><h2>Areas, contacts and map</h2></summary>
   <p>Countries are split into areas where the source places units separately. Saudi Arabia adds the NW Red Sea (Midyan to Yanbu) and SW Red Sea (Jizan and the Tihama) areas. Interfingering, gradational, pinch-out and unconformable contacts are drawn where the source describes them. Area outlines and contact shapes are approximate. Country outlines: <span class="geosrc">Natural Earth</span>.</p>
-  <h2>Editing</h2>
-  <p>Edits stay in your browser and export as JSON or CSV. In PostgreSQL each change is logged in an append-only history.</p>
-  <h2>Not covered yet</h2>
+  </details>
+  <details class="fold"><summary><h2>Not covered yet</h2></summary>
   <ul>
     <li>Bahrain: no correlation entries in the source.</li>
     <li>Members are listed but not drawn.</li>
     <li>Informal or unnamed units are not linked.</li>
   </ul>
-  <h2>Software</h2>
+  </details>
+  <details class="fold"><summary><h2>Software</h2></summary>
   <p>Lucide icons (ISC). jsPDF and svg2pdf.js (MIT).</p>
+  </details>
   </div>
   <div data-lang="ar" lang="ar">
   <p>ثلاث عشرة دولة مقسمة إلى مناطق مسماة على مقياس زمني واحد، من البروتيروزوي الحديث إلى النيوجين، مع التتابعات الكبرى الإحدى عشرة وأسطح الغمر الأقصى التي تربط بينها.</p>
@@ -106,9 +108,10 @@
   <p>كل الوحدات رسوبية حاليًا، والصخور الصلبة مخطط لها نوعًا ثانيًا من الصخور.</p>
   <p class="cite" id="cite-ar" dir="ltr"></p>
   <p class="jump"><a href="#sources" class="tobib">قائمة المراجع</a></p>
-  <h2>المقياس الزمني</h2>
+  <details class="fold"><summary><h2>المقياس الزمني</h2></summary>
   <p>الأعمار بملايين السنين (م.س) على مقياس <bdi dir="ltr">Gradstein and Ogg (1996)</bdi> الذي يستخدمه المصدر، بأسماء طوابقه. تتبع الألوان مخطط الألوان الدولي. نُقلت أعمار طوابق وحدات البحر الأحمر إلى هذا المقياس وفق حدود الطوابق، وأعمار مجموعة جازان الإشعاعية كما نُشرت.</p>
-  <h2>أساس العمر</h2>
+  </details>
+  <details class="fold"><summary><h2>أساس العمر</h2></summary>
   <ul>
     <li><b>محصور:</b> سطحا غمر مؤرخان أو أكثر داخل الوحدة.</li>
     <li><b>مربوط بسطح غمر واحد:</b> سطح غمر مؤرخ واحد، وتتبع حدود الوحدة جاراتها.</li>
@@ -116,27 +119,33 @@
     <li><b>غير مؤكد:</b> لا عمر ثابت؛ حد متقطع وعلامة استفهام.</li>
     <li><b>من المراجع المذكورة:</b> وحدات البحر الأحمر، من الطوابق أو الأعمار في مراجعها.</li>
   </ul>
-  <h2>المناطق والتماسات والخريطة</h2>
+  </details>
+  <details class="fold"><summary><h2>المناطق والتماسات والخريطة</h2></summary>
   <p>تُقسم الدول إلى مناطق حيث يضع المصدر الوحدات منفصلة. تضيف السعودية منطقتي شمال غرب البحر الأحمر (من مدين إلى ينبع) وجنوب غرب البحر الأحمر (جازان وتهامة). تُرسم التماسات المتداخلة والمتدرجة والمتلاشية وغير المتوافقة حيث يصفها المصدر. حدود المناطق وأشكال التماسات تقريبية. حدود الدول: <span class="geosrc" dir="ltr">Natural Earth</span> بمقياس 1:50m (ملكية عامة)، عبر حزمة <bdi dir="ltr">world-atlas</bdi>.</p>
-  <h2>التحرير</h2>
-  <p>تبقى التعديلات في متصفحك وتُصدَّر بصيغة JSON أو CSV. وفي PostgreSQL يُسجَّل كل تعديل في سجل لا يُضاف إليه إلا إلحاقًا.</p>
-  <h2>ما لم يُغطَّ بعد</h2>
+  </details>
+  <details class="fold"><summary><h2>ما لم يُغطَّ بعد</h2></summary>
   <ul>
     <li>البحرين: لا مضاهاة لها في المصدر.</li>
     <li>الأعضاء مذكورة لكنها غير مرسومة.</li>
     <li>الوحدات غير الرسمية أو غير المسماة غير مربوطة.</li>
   </ul>
-  <h2>البرمجيات</h2>
+  </details>
+  <details class="fold"><summary><h2>البرمجيات</h2></summary>
   <p>أيقونات Lucide (ISC). jsPDF وsvg2pdf.js (MIT). خط IBM Plex Sans Arabic (SIL Open Font License).</p>
+  </details>
   </div>
-  <h2 id="bibliography" data-ar="قائمة المراجع">Bibliography</h2>
+  <details class="fold" id="bibliography"><summary><h2 data-ar="قائمة المراجع">Bibliography</h2></summary>
   <p class="note" id="bibnote"></p>
-  <h3 data-ar="المراجع المذكورة">Referenced bibliography</h3>
+  <details class="fold sub"><summary><h3 data-ar="المراجع المذكورة">Referenced bibliography</h3></summary>
   <ul class="bib" id="bib-cited" dir="ltr" lang="en"></ul>
-  <h3 data-ar="أضيفت لمناطق البحر الأحمر">Added for the Red Sea areas</h3>
+  </details>
+  <details class="fold sub"><summary><h3 data-ar="أضيفت لمناطق البحر الأحمر">Added for the Red Sea areas</h3></summary>
   <ul class="bib" id="bib-added" dir="ltr" lang="en"></ul>
-  <h3 data-ar="مراجع أخرى ذات صلة">Other relevant bibliography</h3>
+  </details>
+  <details class="fold sub"><summary><h3 data-ar="مراجع أخرى ذات صلة">Other relevant bibliography</h3></summary>
   <ul class="bib" id="bib-other" dir="ltr" lang="en"></ul>
+  </details>
+  </details>
 </section>
 </main>
 <footer class="foot"><span data-ar="© علوم الأرض العربية. جميع الحقوق محفوظة.">© Geoscience Arabia. All rights reserved.</span><span class="links"><a href="mailto:info@geoarabia.com" title="Contact us" data-ar-title="تواصل معنا">info@geoarabia.com</a><a href="https://geoarabia.com" target="_blank" rel="noopener" title="Visit our website" data-ar-title="زر موقعنا">geoarabia.com</a></span></footer>

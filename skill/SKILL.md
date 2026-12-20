@@ -194,6 +194,11 @@ the version as `base_version`). Keep the `downloads` capability declared, becaus
   https://doi.org/ where a DOI is known). MFS and megasequence popups show the same reference with pages.
   There is no separate source line. Units from other works (the Red Sea areas) list only their own references.
   Popups and toolbar labels appear above the pointer, below only where there is no room above.
+- Data page (since 2026-12-20): tables are picked from icon buttons with row counts in three groups (Units, Places,
+  Drawing; `group` and `icon` on each entry of `mkTabs`); age cells carry the stage colour (`ageColour`), headings carry
+  small country, age and source icons, a formation row opens it on the columns, and there is no CSV download.
+- Sources page: after the intro, each section is a folded `<details class="fold">` with a > marker; the Bibliography and
+  its three lists fold too, and the Bibliography link opens it. No Editing section while the editor is off.
 - Phones (width 760 px or less, since 2026-12-20): the toolbar shows Countries, Find a formation, MFS lines and a More
   button (`#more` menu with Age range, Compare, Map, Show all, Share, Export, Settings; no zoom buttons, pinch zooms).
   The age strip shows Ma, AP and MFS; the `.agex` button at its top opens Era, Period, Epoch and Stage, and the

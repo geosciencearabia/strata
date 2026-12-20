@@ -174,8 +174,10 @@
     syncZoom(); readout(); save();
   }
 
+  let drawnAt = [0, 0];
   function draw(keepScroll) {
     if (!D || $('#v-columns').hidden) return;
+    drawnAt = [vp.clientWidth, vp.clientHeight];
     hideTip();
     $('#empty').hidden = state.isos.length > 0;
     $('#grid').hidden = !state.isos.length;
@@ -356,7 +358,8 @@
     if (e.key === '-' || e.key === '_') { e.preventDefault(); zoomTo(state.k / 1.4); }
   });
   let rt = 0;
-  new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(() => draw(true), 120); }).observe(vp);
+  // redraw only when the chart's box really changed size since the last drawing, so an open popup stays
+  new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(() => { if (vp.clientWidth !== drawnAt[0] || vp.clientHeight !== drawnAt[1]) draw(true); }, 120); }).observe(vp);
 
   /* ---------- toolbar and panels ---------- */
   function syncTools() {
@@ -1217,56 +1220,66 @@
   const yesno = v => v ? _('yes', 'نعم') : _('no', 'لا');
   const occName = id => D.unit[id] ? uname(D.unit[id]) : '';
   const mkTabs = () => ({
-    formations: {label: _('Formations', 'التكوينات'), file: 'formations.csv',
-      cols: [[_('Country', 'الدولة'), u => cn(u.country_iso3)], [_('Name', 'الاسم'), u => uname(u)], [_('Rank', 'الرتبة'), u => I.tr('rank', u.rank)], [_('Base Ma', 'القاعدة م.س'), u => u.base_ma, 1], [_('Top Ma', 'القمة م.س'), u => u.top_ma, 1],
+    formations: {label: _('Formations', 'التكوينات'), file: 'formations.csv', group: 'units', icon: 'layers',
+      cols: [[_('Country', 'الدولة'), u => cn(u.country_iso3)], [_('Name', 'الاسم'), u => uname(u)], [_('Rank', 'الرتبة'), u => I.tr('rank', u.rank)], [_('Base Ma', 'القاعدة م.س'), u => u.base_ma, 1, u => ageColour(u.base_ma - 0.001)], [_('Top Ma', 'القمة م.س'), u => u.top_ma, 1, u => ageColour(u.top_ma + 0.001)],
         [_('Lithology', 'الصخارية'), u => lname(u.lith_primary) + (u.lith_secondary ? _(', ', '، ') + lname(u.lith_secondary) : ''), 0, u => D.lith[u.lith_primary].flat_colour || D.lith[u.lith_primary].colour],
         ['MFS', u => u.mfs.join(', ')], [_('Members', 'الأعضاء'), u => I.list(u.members.map(x => I.tr('member', x)))], [_('Age basis', 'أساس العمر'), u => QUAL[u.age_quality]], [_('Region', 'المنطقة'), u => I.tr('region', u.region)],
         [_('Rock type', 'نوع الصخور'), u => (u.rock_type || 'sedimentary') === 'sedimentary' ? _('sedimentary', 'رسوبية') : u.rock_type],
         [_('Source', 'المصدر'), u => srcShort(u.source)], [_('Pages', 'الصفحات'), u => String(u.source_pages || '').split(';').join(', ')]].concat(I.ar ? [['الاسم بالإنجليزية', u => u.name]] : []),
       rows: () => D.formations},
-    mfs: {label: _('Flooding surfaces', 'أسطح الغمر'), file: 'mfs.csv',
-      cols: [[_('Code', 'الرمز'), m => m.code], [_('Age Ma', 'العمر م.س'), m => m.age_ma, 1], [_('Age', 'العمر'), m => I.tr('mfsage', m.age_text)], [_('Megasequence', 'التتابع الكبير'), m => m.tms], [_('Preservation', 'الحفظ'), m => PRES[m.preservation]],
+    mfs: {label: _('Flooding surfaces', 'أسطح الغمر'), file: 'mfs.csv', group: 'units', icon: 'waves',
+      cols: [[_('Code', 'الرمز'), m => m.code], [_('Age Ma', 'العمر م.س'), m => m.age_ma, 1, m => ageColour(m.age_ma)], [_('Age', 'العمر'), m => I.tr('mfsage', m.age_text)], [_('Megasequence', 'التتابع الكبير'), m => m.tms], [_('Preservation', 'الحفظ'), m => PRES[m.preservation]],
         [_('Countries', 'الدول'), m => [...new Set(D.mfs_occurrences.filter(o => o.mfs_code === m.code && o.status !== 'absent').map(o => o.country_iso3))].join(', ')], [_('Page', 'الصفحة'), m => m.source_page]],
       rows: () => D.mfs, country: (m, iso) => D.mfs_occurrences.some(o => o.mfs_code === m.code && o.country_iso3 === iso && o.status !== 'absent')},
-    hiatuses: {label: _('Gaps and unconformities', 'الفجوات وعدم التوافق'), file: 'hiatuses.csv',
+    hiatuses: {label: _('Gaps and unconformities', 'الفجوات وعدم التوافق'), file: 'hiatuses.csv', group: 'units', icon: 'align-vertical-space-between',
       cols: [[_('Country', 'الدولة'), h => cn(h.country_iso3)], [_('Name', 'الاسم'), h => h.kind === 'not-compiled' ? _('Not compiled', 'لم يُجمع') : I.tr('hiatus', h.name)], [_('Type', 'النوع'), h => I.tr('kind', h.kind)],
-        [_('Base Ma', 'القاعدة م.س'), h => h.base_ma, 1], [_('Top Ma', 'القمة م.س'), h => h.top_ma, 1], [_('Megasequence', 'التتابع الكبير'), h => h.tms]],
+        [_('Base Ma', 'القاعدة م.س'), h => h.base_ma, 1, h => ageColour(h.base_ma - 0.001)], [_('Top Ma', 'القمة م.س'), h => h.top_ma, 1, h => ageColour(h.top_ma + 0.001)], [_('Megasequence', 'التتابع الكبير'), h => h.tms]],
       rows: () => D.hiatuses},
-    megasequences: {label: _('Megasequences', 'التتابعات الكبرى'), file: 'megasequences.csv',
-      cols: [[_('Code', 'الرمز'), t => t.code], [_('Setting', 'الوضع التكتوني'), t => I.tr('setting', t.plate_setting)], [_('Base Ma', 'القاعدة م.س'), t => t.base_ma, 1], [_('Top Ma', 'القمة م.س'), t => t.top_ma, 1],
+    megasequences: {label: _('Megasequences', 'التتابعات الكبرى'), file: 'megasequences.csv', group: 'units', icon: 'rows-3',
+      cols: [[_('Code', 'الرمز'), t => t.code], [_('Setting', 'الوضع التكتوني'), t => I.tr('setting', t.plate_setting)], [_('Base Ma', 'القاعدة م.س'), t => t.base_ma, 1, t => ageColour(t.base_ma - 0.001)], [_('Top Ma', 'القمة م.س'), t => t.top_ma, 1, t => ageColour(t.top_ma + 0.001)],
         [_('Starts', 'البداية'), t => I.tr('start', t.start_age_text)], [_('Initiated by', 'بدأ بـ'), t => I.tr('event', t.initiating_event)], [_('Page', 'الصفحة'), t => t.source_page]],
       rows: () => D.tms, country: () => true},
-    columns: {label: _('Column areas', 'مناطق الأعمدة'), file: 'column_locations.csv',
+    columns: {label: _('Column areas', 'مناطق الأعمدة'), file: 'column_locations.csv', group: 'places', icon: 'map-pin',
       cols: [[_('Order', 'الترتيب'), c => c.column_order, 1], [_('Country', 'الدولة'), c => cn(c.iso3)], [_('Area', 'المنطقة'), c => I.tr('area', c.area_name)], [_('Basis', 'الأساس'), c => I.tr('basis', c.basis)],
         [_('Approximate', 'تقريبي'), c => yesno(String(c.approximate) === 'true')], [_('Covered by source', 'يغطيه المصدر'), c => yesno(D.country[c.iso3].covered_by_source !== 'no')]],
       rows: () => D.column_locations.slice().sort((a, b) => a.column_order - b.column_order), country: (c, iso) => c.iso3 === iso},
-    subcols: {label: _('Sub-columns', 'الأعمدة الفرعية'), file: 'sub_columns.csv',
+    subcols: {label: _('Sub-columns', 'الأعمدة الفرعية'), file: 'sub_columns.csv', group: 'places', icon: 'columns-3',
       cols: [[_('Country', 'الدولة'), c => cn(c.iso3)], [_('Order', 'الترتيب'), c => c.sub_order, 1], [_('Code', 'الرمز'), c => c.code], [_('Area', 'المنطقة'), c => I.tr('area', c.name)], [_('Basis', 'الأساس'), c => I.tr('basis', c.basis)],
         [_('Approximate', 'تقريبي'), c => yesno(c.approximate !== false)]],
       rows: () => D.sub_columns, country: (c, iso) => c.iso3 === iso},
-    occurrences: {label: _('Unit placements', 'مواضع الوحدات'), file: 'unit_occurrences.csv',
+    occurrences: {label: _('Unit placements', 'مواضع الوحدات'), file: 'unit_occurrences.csv', group: 'drawing', icon: 'grid-2x2',
       cols: [[_('Country', 'الدولة'), o => cn(o.country_iso3)], [_('Area', 'المنطقة'), o => subName(o)], [_('Unit', 'الوحدة'), o => occName(o.formation_id)], [_('Part', 'الجزء'), o => o.piece, 1],
         [_('x left', 'x يسار'), o => o.x_tl, 1], [_('x right', 'x يمين'), o => o.x_tr, 1], [_('Top left Ma', 'القمة يسار م.س'), o => o.top_left_ma, 1], [_('Top right Ma', 'القمة يمين م.س'), o => o.top_right_ma, 1],
         [_('Base left Ma', 'القاعدة يسار م.س'), o => o.base_left_ma, 1], [_('Base right Ma', 'القاعدة يمين م.س'), o => o.base_right_ma, 1],
         [_('Approximate', 'تقريبي'), o => yesno(o.approximate !== false)], [_('Basis', 'الأساس'), o => I.tr('occ', o.basis)]],
       rows: () => D.unit_occurrences},
-    contacts: {label: _('Contacts', 'التماسات'), file: 'contacts.csv',
+    contacts: {label: _('Contacts', 'التماسات'), file: 'contacts.csv', group: 'drawing', icon: 'spline',
       cols: [[_('Country', 'الدولة'), c => occCountry(c)], [_('Unit', 'الوحدة'), c => occUnit(c)], [_('Side', 'الجانب'), c => I.ar ? ({top: 'القمة', base: 'القاعدة', left: 'يسار', right: 'يمين'}[c.side] || c.side) : c.side],
         [_('Type', 'النوع'), c => I.tr('ctype', c.type)], [_('Teeth', 'الأسنان'), c => c.teeth, 1], [_('Size', 'الحجم'), c => c.amplitude, 1],
         [_('Next to', 'بجوار'), c => c.neighbour_occurrence_id && D.occById[c.neighbour_occurrence_id] ? occName(D.occById[c.neighbour_occurrence_id].formation_id) : ''], [_('Basis', 'الأساس'), c => I.tr('note', c.basis)], [_('Pages', 'الصفحات'), c => c.source_pages]],
       rows: () => D.contacts, country: (c, iso) => D.occById[c.occurrence_id] && D.occById[c.occurrence_id].country_iso3 === iso},
-    links: {label: _('Lateral links', 'العلاقات الجانبية'), file: 'lateral_links.csv',
+    links: {label: _('Lateral links', 'العلاقات الجانبية'), file: 'lateral_links.csv', group: 'drawing', icon: 'arrow-left-right',
       cols: [[_('Country', 'الدولة'), l => cn(l.country_iso3)], [_('From', 'من'), l => occName(l.from_formation_id)], [_('Relation', 'العلاقة'), l => I.ar ? I.tr('relation', l.relation) : l.relation.replace(/-/g, ' ')], [_('To', 'إلى'), l => occName(l.to_formation_id)],
         [_('Contact', 'التماس'), l => I.tr('ctype', l.contact_type)], [_('Note', 'ملاحظة'), l => I.tr('note', l.note)], [_('Pages', 'الصفحات'), l => l.source_pages]],
       rows: () => D.lateral_links},
-    history: {label: _('Change history', 'سجل التعديلات'), file: 'change_history.csv',
+    history: {label: _('Change history', 'سجل التعديلات'), file: 'change_history.csv', group: 'drawing', icon: 'undo-2',
       cols: [[_('When', 'متى'), r => String(r.changed_at || '').replace('T', ' ').slice(0, 16)], [_('Editor', 'المحرر'), r => r.editor], [_('Table', 'الجدول'), r => r.table_name], [_('Row', 'الصف'), r => r.row_id, 1], [_('Column', 'العمود'), r => r.column_name === '*' ? _('whole row', 'الصف كاملًا') : r.column_name],
         [_('Old', 'القديم'), r => r.old_value == null ? '' : JSON.stringify(r.old_value)], [_('New', 'الجديد'), r => r.new_value == null ? '' : JSON.stringify(r.new_value)], [_('Reason', 'السبب'), r => r.reason], [_('Kept', 'محفوظ في'), r => r.source && /Browser/.test(r.source) ? _('this browser', 'هذا المتصفح') : _('database', 'قاعدة البيانات')]],
       rows: () => (D.change_history || []).concat(edits), country: () => true, off: !EDIT_TOOL},
-    lithologies: {label: _('Lithology key', 'مفتاح الصخارية'), file: 'lithologies.csv',
+    lithologies: {label: _('Lithology key', 'مفتاح الصخارية'), file: 'lithologies.csv', group: 'drawing', icon: 'palette',
       cols: [[_('Code', 'الرمز'), l => l.code], [_('Name', 'الاسم'), l => lname(l.code), 0, l => l.flat_colour || l.colour], [_('Flat colour', 'اللون المسطح'), l => l.flat_colour], [_('Pattern colour', 'لون النقش'), l => l.colour], [_('Pattern', 'النقش'), l => I.tr('pattern', l.pattern_description)]],
       rows: () => D.lithologies, country: () => true}
   });
+  // the colour of the age on the time scale: its stage, or its epoch or period where no stage is named
+  const ageColour = a => { if (a == null || !isFinite(a)) return null;
+    for (const r of ['stage', 'epoch', 'period', 'era']) { const t = D.time_scale.find(x => x.rank === r && x.top_ma <= a && a < x.base_ma); if (t && t.colour) return t.colour; }
+    return null; };
+  const TAB_GROUPS = () => [['units', _('Units', 'الوحدات')], ['places', _('Places', 'الأماكن')], ['drawing', _('Drawing', 'الرسم')]];
+  // small icons in the column headings: country, age and source
+  const HEAD_ICON = {};
+  [['globe', ['Country', 'الدولة', 'Countries', 'الدول']],
+   ['hourglass', ['Base Ma', 'القاعدة م.س', 'Top Ma', 'القمة م.س', 'Age Ma', 'العمر م.س', 'Age', 'العمر', 'Starts', 'البداية', 'Top left Ma', 'القمة يسار م.س', 'Top right Ma', 'القمة يمين م.س', 'Base left Ma', 'القاعدة يسار م.س', 'Base right Ma', 'القاعدة يمين م.س']],
+   ['book-open', ['Source', 'المصدر', 'Pages', 'الصفحات', 'Page', 'الصفحة']]].forEach(([ic, L]) => L.forEach(l => { HEAD_ICON[l] = ic; }));
   // tabs switched off with their tool (the change history goes with the contact editor)
   const liveTabs = () => Object.fromEntries(Object.entries(mkTabs()).filter(([, t]) => !t.off));
   let TABS = liveTabs();
@@ -1282,7 +1295,11 @@
   if (!TABS[ds.tab]) ds.tab = 'formations';
   // tab names and the country list, again after a change of language
   function dataLabels() {
-    $('#tabs').innerHTML = Object.entries(TABS).map(([k, t]) => `<button role="tab" type="button" data-t="${k}">${esc(t.label)}</button>`).join('');
+    $('#tabs').innerHTML = TAB_GROUPS().map(([g, gl]) => {
+      const ks = Object.keys(TABS).filter(k => TABS[k].group === g);
+      return ks.length ? `<div class="tg" role="group" aria-label="${esc(gl)}"><span class="tgl">${esc(gl)}</span><div class="tgb">` +
+        ks.map(k => `<button role="tab" type="button" data-t="${k}">${icon(TABS[k].icon, 16)}<span>${esc(TABS[k].label)}</span><b>${TABS[k].rows().length.toLocaleString('en')}</b></button>`).join('') + '</div></div>' : '';
+    }).join('');
     $('#dcountry').innerHTML = `<option value="">${_('All countries', 'كل الدول')}</option>` + D.countries.map(c => `<option value="${c.iso3}">${esc(cn(c.iso3))}</option>`).join('');
   }
   function setupData() {
@@ -1291,23 +1308,13 @@
     $('#q').addEventListener('input', e => { ds.q = e.target.value; renderTable(); });
     $('#dcountry').addEventListener('change', e => { ds.iso = e.target.value; renderTable(); });
     $('#dtable').addEventListener('click', e => {
+      const tr = e.target.closest('tr[data-u]');
+      if (tr && !e.target.closest('a')) { openItem = {u: +tr.dataset.u}; location.hash = '#columns'; return; }
       const th = e.target.closest('th');
       if (!th) return;
       const i = +th.dataset.i;
       ds.dir = ds.sort === i ? -ds.dir : 1; ds.sort = i;
       renderTable();
-    });
-    $('#dcsv').addEventListener('click', async () => {
-      const t = TABS[ds.tab];
-      const rows = currentRows();
-      const csv = (I.ar ? '\uFEFF' : '') + [t.cols.map(c => c[0])].concat(rows.map(r => t.cols.map(c => c[1](r)))).map(r => r.map(v => {
-        const s = v == null ? '' : String(v);
-        return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
-      }).join(',')).join('\n');
-      try {
-        const r = await StratExport.save('geoscience-arabia_' + (I.ar ? t.file.replace('.csv', '_ar.csv') : t.file), new Blob([csv], {type: 'text/csv'}));
-        $('#dcount').textContent = r.status === 'declined' ? _('Saving was cancelled.', 'أُلغي الحفظ.') : _('Saved ' + rows.length + ' rows.', 'حُفظت الصفوف (' + rows.length + ').');
-      } catch (err) { $('#dcount').textContent = err.message; }
     });
   }
   function currentRows() {
@@ -1328,10 +1335,11 @@
     $('#q').value = ds.q; $('#dcountry').value = ds.iso;
     const rows = currentRows();
     $('#dcount').textContent = _(rows.length + ' of ' + t.rows().length + ' rows', rows.length + ' من ' + t.rows().length + ' صفًا');
-    $('#dtable').innerHTML = '<thead><tr>' + t.cols.map((c, i) => `<th data-i="${i}" scope="col">${esc(c[0])}${ds.sort === i ? (ds.dir > 0 ? ' ▲' : ' ▼') : ''}</th>`).join('') + '</tr></thead><tbody>' +
-      rows.map(r => '<tr>' + t.cols.map(c => {
+    const go = ds.tab === 'formations';
+    $('#dtable').innerHTML = '<thead><tr>' + t.cols.map((c, i) => `<th data-i="${i}" scope="col">${HEAD_ICON[c[0]] ? `<span class="hi">${icon(HEAD_ICON[c[0]], 13)}</span>` : ''}${esc(c[0])}${ds.sort === i ? (ds.dir > 0 ? ' ▲' : ' ▼') : ''}</th>`).join('') + '</tr></thead><tbody>' +
+      rows.map(r => (go ? `<tr class="go" data-u="${r.id}" title="${esc(_('Open on the columns', 'افتحه في الأعمدة'))}">` : '<tr>') + t.cols.map(c => {
         const v = c[1](r);
-        const sw = c[3] ? `<span class="sw" style="background:${esc(c[3](r))}"></span>` : '';
+        const sc = c[3] && c[3](r), sw = sc ? `<span class="sw" style="background:${esc(sc)}"></span>` : '';
         // right to left, a cell without Arabic (pages, codes, English names) keeps its own left-to-right order
         const ltr = I.ar && v != null && v !== '' && !I.has(v) ? ' dir="ltr"' : '';
         return `<td${c[2] ? ' class="n"' : ''}${ltr}>${sw}${esc(c[2] ? fmt(v) : v)}</td>`;
@@ -1349,7 +1357,8 @@
     $('#bibnote').textContent = I.ar ? `${B.length.toLocaleString("en")} عملًا: ${(B.length - nAdd).toLocaleString("en")} كما وردت في Sharland et al. (2001)، و${nAdd} أضيفت لمناطق البحر الأحمر. تربط ${D.formation_citations.length.toLocaleString("en")} صلة ${new Set(D.formation_citations.map(c => c.formation_id)).size} وحدة بالأعمال المذكورة لها. ${B.filter(b => b.doi).length} عملًا مرتبطة بمعرّف DOI الخاص بها.` :
       `${B.length.toLocaleString("en")} works: ${(B.length - nAdd).toLocaleString("en")} as listed in Sharland et al. (2001) and ${nAdd} added for the Red Sea areas. ${D.formation_citations.length.toLocaleString("en")} links tie ${new Set(D.formation_citations.map(c => c.formation_id)).size} units to the works cited for them. ${B.filter(b => b.doi).length} works are linked to their DOI.`;
   }
-  $$('.tobib').forEach(a => a.addEventListener('click', e => { e.preventDefault(); $('#bibliography').scrollIntoView({behavior: 'smooth'}); }));
+  // the Bibliography link opens the folded section, then moves to it
+  $$('.tobib').forEach(a => a.addEventListener('click', e => { e.preventDefault(); const b = $('#bibliography'); b.open = true; requestAnimationFrame(() => b.scrollIntoView({behavior: 'smooth'})); }));
 
   /* ---------- language ---------- */
   // the Arabic font must be in place before text is measured for the chart
