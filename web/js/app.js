@@ -70,7 +70,8 @@
     if (v === 'columns') draw(true);
     if (v === 'data') renderTable();
   }
-  window.addEventListener('hashchange', route);
+  // a link pasted into a tab where the site is open: its view, then its item
+  window.addEventListener('hashchange', () => { if (D && location.hash.includes('?')) { readQuery(); G = null; } route(); openPending(); });
 
   /* ---------- the zoomable chart ---------- */
   const vp = $('#vp');
@@ -239,10 +240,60 @@
     disp.size = SIZE[p.get('s')] ? p.get('s') : 'm';
     applySize();
     disp.mfs = [...mfsOn]; store.set('display', disp);
+    // an item to open from a page link: a formation (u=id), a flooding surface (mfs=code) or a megasequence (ap=code)
     const u = parseInt(p.get('u'), 10);
-    openUnit = isFinite(u) ? u : null;
+    openItem = isFinite(u) ? {u} : p.get('mfs') ? {mfs: p.get('mfs')} : p.get('ap') ? {ap: p.get('ap')} : null;
   }
-  let openUnit = null;
+  let openItem = null;
+  // opened once the under review notice is closed, or straight away when it already is
+  function afterNotice(f) {
+    const n = $('#notice');
+    if (!n || n.hidden) return setTimeout(f, 80);
+    document.addEventListener('notice-closed', () => setTimeout(f, 80), {once: true});
+  }
+  function openPending() {
+    const it = openItem;
+    openItem = null;
+    if (!it || !D || $('#v-columns').hidden) return;
+    afterNotice(() => {
+      if ($('#v-columns').hidden) return;
+      if (it.u != null && D.unit[it.u]) return goUnit(it.u);
+      if (it.mfs && D.mfsByCode[it.mfs]) return goMfs(it.mfs);
+      if (it.ap && D.tms.find(x => x.code === it.ap)) return goAp(it.ap);
+    });
+  }
+  // pin a popup on an element of the chart, kept inside the part of the chart that is in view
+  function pinOn(sel, key) {
+    requestAnimationFrame(() => {
+      const el = $(sel);
+      if (!el) return;
+      const r = el.getBoundingClientRect(), v = vp.getBoundingClientRect();
+      const x = Math.max(v.left + 8, Math.min(v.right - 8, key[0] === 'a' ? r.left + r.width / 2 : (v.left + v.right) / 2));
+      const y = Math.max(v.top + G.headH + 4, Math.min(v.bottom - 4, r.top + Math.min(r.height / 2, 40)));
+      backKey = [key, null];
+      show(key, x, y, true);
+    });
+  }
+  function inRange(top, base) { if (top < state.young || base > state.old) { state.young = 0; state.old = D.oldest; G = null; } }
+  function goMfs(code) {
+    const m = D.mfsByCode[code];
+    if (!mfsOn.has(code)) { mfsOn.add(code); saveDisp(); }
+    inRange(m.age_ma, m.age_ma);
+    hl = null;
+    if (phone()) openPanel(null);
+    draw(true);
+    fitInterval(Math.max(state.young, m.age_ma - 8), Math.min(state.old, m.age_ma + 8), false);
+    pinOn(`#body [data-k="m${code}"]`, 'm' + code);
+  }
+  function goAp(code) {
+    const a = D.tms.find(x => x.code === code);
+    inRange(a.top_ma, a.base_ma);
+    hl = null;
+    if (phone()) openPanel(null);
+    draw(true);
+    fitInterval(Math.max(state.young, a.top_ma), Math.min(state.old, a.base_ma), false);
+    pinOn(`#grid [data-k="a${code}"]`, 'a' + code);
+  }
   function visible() {
     if (!G) return null;
     const top = Math.max(state.young, maAt(G.headH + PAD)), base = Math.min(state.old, maAt(vp.clientHeight));
@@ -1022,10 +1073,11 @@
       `<div class="fb"><button type="button" class="btn back">${_('Back', 'رجوع')}</button><button type="submit" class="btn primary">${fb ? _('Send', 'إرسال') : _('Submit', 'إرسال')}</button></div></form></div>`;
     tip.querySelector('textarea').focus();
   }
-  // the page link opens the site on the same view, and on the formation itself where there is one
+  // the page link opens the site on the same view, and on the item itself
   function pageLink(c) {
     const u = shareUrl();
-    return c.kind === 'Formation' ? u + (u.includes('?') ? '&' : '?') + 'u=' + encodeURIComponent(c.id) : u;
+    const q = {Formation: 'u', MFS: 'mfs', Megasequence: 'ap'}[c.kind];
+    return q ? u + (u.includes('?') ? '&' : '?') + q + '=' + encodeURIComponent(c.id) : u;
   }
   // at most one send every 30 seconds and five an hour from one browser
   function sendsLeft() {
@@ -1299,7 +1351,7 @@
     if (state.old == null || state.old <= state.young) { state.young = 0; state.old = d.oldest; state.k = null; state.at = 0; }
     readQuery();
     setupData();
-    fontsReady().then(() => { route(); if (openUnit != null && D.unit[openUnit] && !$('#v-columns').hidden) goUnit(openUnit); openUnit = null; });
+    fontsReady().then(() => { route(); openPending(); });
   }).catch(e => {
     document.querySelector('main').insertAdjacentHTML('afterbegin', `<p class="cite">${_('The data could not be loaded: ', 'تعذر تحميل البيانات: ')}${esc(e.message)}</p>`);
   });

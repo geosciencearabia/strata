@@ -8,7 +8,7 @@
   window.addEventListener('resize', fit);
   if (!box) return;
   document.body.classList.add('noticed');
-  const close = () => { box.hidden = true; document.body.classList.remove('noticed'); document.removeEventListener('keydown', key, true); };
+  const close = () => { box.hidden = true; document.body.classList.remove('noticed'); document.removeEventListener('keydown', key, true); document.dispatchEvent(new Event('notice-closed')); };
   const key = e => {
     if (box.hidden) return;
     if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); }

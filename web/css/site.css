@@ -250,7 +250,7 @@ html[lang="ar"] [data-lang="en"], html[lang="en"] [data-lang="ar"] { display: no
 .lang button[aria-pressed="true"] { background: var(--navy); color: var(--white); }
 .lang button:focus-visible { outline: 2px solid var(--navy); outline-offset: 1px; }
 .tip .th small.en { color: var(--muted); }
-.tip dd bdi { white-space: nowrap; }
+.tip dd bdi { white-space: normal; }
 [dir="rtl"] { --font: 'IBM Plex Sans Arabic', Arial, Helvetica, sans-serif; }
 [dir="rtl"] body { line-height: 1.6; }
 [dir="rtl"] .grid svg, [dir="rtl"] .mapbox svg, [dir="rtl"] .legend svg { font-family: 'IBM Plex Sans Arabic', Arial, Helvetica, sans-serif; direction: ltr; }
@@ -323,3 +323,6 @@ body.noticed { overflow: hidden; }
 
 /* a tool switched off in the code (the contact editor) stays out of the toolbar */
 .tool[hidden] { display: none; }
+
+/* codes such as J10? keep their question mark on the right in Arabic */
+[dir="rtl"] .tip .pill { direction: ltr; unicode-bidi: isolate; }
