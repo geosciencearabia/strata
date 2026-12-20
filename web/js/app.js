@@ -236,7 +236,10 @@
     disp.size = SIZE[p.get('s')] ? p.get('s') : 'm';
     applySize();
     disp.mfs = [...mfsOn]; store.set('display', disp);
+    const u = parseInt(p.get('u'), 10);
+    openUnit = isFinite(u) ? u : null;
   }
+  let openUnit = null;
   function visible() {
     if (!G) return null;
     const top = Math.max(state.young, maAt(G.headH + PAD)), base = Math.min(state.old, maAt(vp.clientHeight));
@@ -990,31 +993,42 @@
     tip.classList.toggle('pinned', pinned);
     place(x, y);
   }
-  /* "+" and feedback in a popup: a short form that opens a prefilled issue in the public repository for review; nothing is stored here */
-  const ISSUES = 'https://github.com/geosciencearabia/strata/issues/new';
+  /* "+" and feedback in a popup: a short form that sends to the Geoscience Arabia sheet through its web app;
+     the visitor gets a confirmation email with the submission ID */
+  const FORM_URL = 'https://script.google.com/macros/s/AKfycbzoNpqDX1Rf6zEY6lAfzvDcGMYoIwXlBIwy6QdGR5zV1xBRCNhbx5OOa8DmX_p98zg4SA/exec';
+  const FORM_MAIL = 'info@geosciencearabia.com';
   const ADD_TYPES = ['Age', 'Lithology', 'Reference', 'Correction'];
+  let formOpened = 0;
   function addForm(fb) {
     const c = addCtx;
     if (!c) return;
     const AT = {Age: 'العمر', Lithology: 'الصخارية', Reference: 'مرجع', Correction: 'تصحيح'};
+    formOpened = Date.now();
     tip.innerHTML = `<button class="x" type="button" aria-label="${_('Close', 'إغلاق')}">${icon('x', 14)}</button>` +
-      `<div class="z"><form class="addf"><div class="th"><div><b>${fb ? _('Send feedback', 'أرسل ملاحظة') : _('Submit new information', 'أضف معلومة جديدة')}</b><small>${esc(c.title)}${c.sub ? ' · ' + esc(c.sub) : ''}</small></div></div>` +
+      `<div class="z"><form class="addf" novalidate><div class="th"><div><b>${fb ? _('Send feedback', 'أرسل ملاحظة') : _('Submit new information', 'أضف معلومة جديدة')}</b><small>${esc(c.title)}${c.sub ? ' · ' + esc(c.sub) : ''}</small></div></div>` +
       (fb ? '<input type="hidden" name="type" value="Feedback">' : `<label>${_('Type', 'النوع')}<select name="type">${ADD_TYPES.map(t => I.ar ? `<option value="${t}">${AT[t]}</option>` : `<option>${t}</option>`).join('')}</select></label>`) +
-      `<label>${fb ? _('Feedback', 'الملاحظة') : _('Note', 'ملاحظة')}<textarea name="note" rows="4" required placeholder="${fb ? _('What works, what is unclear or wrong', 'ما الذي يعمل، وما غير الواضح أو الخاطئ') : _('What should change or be added', 'ما الذي يجب تغييره أو إضافته')}"></textarea></label>` +
-      (fb ? '<input type="hidden" name="ref" value="">' : `<label>${_('DOI or citation', 'DOI أو مرجع')}<input name="ref" type="text"${I.ar ? ' dir="ltr"' : ''} placeholder="${_('10.xxxx/... or Author (year)', '10.xxxx/... أو Author (year)')}"></label>`) +
-      `<p>${_('Opens a GitHub issue for review. A GitHub account is needed.', 'يفتح بلاغًا في GitHub للمراجعة. يلزم حساب في GitHub.')}</p>` +
+      `<label>${fb ? _('Feedback', 'الملاحظة') : _('Note', 'ملاحظة')}<textarea name="note" rows="4" required maxlength="5000" placeholder="${fb ? _('What works, what is unclear or wrong', 'ما الذي يعمل، وما غير الواضح أو الخاطئ') : _('What should change or be added', 'ما الذي يجب تغييره أو إضافته')}"></textarea></label>` +
+      (fb ? '<input type="hidden" name="ref" value="">' : `<label>${_('DOI or citation', 'DOI أو مرجع')}<input name="ref" type="text" maxlength="500"${I.ar ? ' dir="ltr"' : ''} placeholder="${_('10.xxxx/... or Author (year)', '10.xxxx/... أو Author (year)')}"></label>`) +
+      `<label>${_('Name', 'الاسم')}<input name="name" type="text" required maxlength="100" autocomplete="name"></label>` +
+      `<label>${_('Email', 'البريد الإلكتروني')}<input name="email" type="email" required maxlength="200" autocomplete="email" dir="ltr"></label>` +
+      // left empty by people; filled in by bots that fill every box
+      `<div class="hp" aria-hidden="true"><label>Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>` +
+      `<p>${_('We use your name and email only to reply about this submission, and we send you a confirmation with its ID.', 'نستخدم اسمك وبريدك الإلكتروني للرد على هذه المشاركة فقط، ونرسل إليك تأكيدًا برقمها.')}</p>` +
+      `<p class="err" role="alert" hidden></p>` +
       `<div class="fb"><button type="button" class="btn back">${_('Back', 'رجوع')}</button><button type="submit" class="btn primary">${fb ? _('Send', 'إرسال') : _('Submit', 'إرسال')}</button></div></form></div>`;
     tip.querySelector('textarea').focus();
   }
-  function issueUrl(c, type, note, ref) {
-    // the issue is written in English for the maintainers, with the English names
-    const ti = c.en || c.title, su = c.enSub != null ? c.enSub : c.sub;
-    const title = `[${type}] ${ti}${su ? ' (' + su.replace(/ · /g, ', ') + ')' : ''}`;
-    const fb = type === 'Feedback';
-    const body = [`**${c.kind}:** ${ti} (id ${c.id})`, su ? `**Country and area:** ${su}` : '', `**Type:** ${type}`, '',
-      fb ? '**Feedback:**' : '**Note:**', note, '', fb ? '' : `**DOI or citation:** ${ref || 'none given'}`].filter((l, i, a) => l !== '' || (i > 0 && a[i - 1] !== '')).join('\n').trim();
-    return `${ISSUES}?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}&labels=${encodeURIComponent(type.toLowerCase())}`;
+  // the page link opens the site on the same view, and on the formation itself where there is one
+  function pageLink(c) {
+    const u = shareUrl();
+    return c.kind === 'Formation' ? u + (u.includes('?') ? '&' : '?') + 'u=' + encodeURIComponent(c.id) : u;
   }
+  // at most one send every 30 seconds and five an hour from one browser
+  function sendsLeft() {
+    const now = Date.now(), L = (store.get('sends') || []).filter(t => now - t < 3600e3);
+    return !(L.length >= 5 || (L.length && now - L[L.length - 1] < 30e3));
+  }
+  function noteSend() { const now = Date.now(); store.set('sends', (store.get('sends') || []).filter(t => now - t < 3600e3).concat(now)); }
   let backKey = null;
   tip.addEventListener('click', e => {
     if (e.target.closest('.x')) return hideTip();
@@ -1022,12 +1036,47 @@
     if (e.target.closest('.add')) return addForm(false);
     if (e.target.closest('.back') && backKey) { const r = tip.getBoundingClientRect(); show(backKey[0], r.left - 14, r.top - 14, true, backKey[1]); }
   });
-  tip.addEventListener('submit', e => {
+  tip.addEventListener('submit', async e => {
     e.preventDefault();
     const f = e.target, c = addCtx;
-    if (!c) return;
-    window.open(issueUrl(c, f.elements['type'].value, f.elements['note'].value.trim(), f.elements['ref'].value.trim()), '_blank', 'noopener');
-    hideTip();
+    if (!c || f.dataset.busy) return;
+    const v = k => (f.elements[k] ? f.elements[k].value : '').trim();
+    const err = f.querySelector('.err');
+    const fail = (m, el) => { err.textContent = m; err.hidden = false; if (el) el.focus(); };
+    err.hidden = true;
+    if (!v('note')) return fail(_('Please write your note.', 'يُرجى كتابة ملاحظتك.'), f.elements.note);
+    if (!v('name')) return fail(_('Please enter your name.', 'يُرجى إدخال اسمك.'), f.elements.name);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email'))) return fail(_('Please enter a valid email address.', 'يُرجى إدخال بريد إلكتروني صحيح.'), f.elements.email);
+    if (!sendsLeft()) return fail(_('You have sent several messages just now. Please wait a few minutes and try again.', 'أرسلت عدة رسائل للتو. يُرجى الانتظار بضع دقائق ثم المحاولة مرة أخرى.'));
+    const data = {
+      type: v('type') || 'Feedback', kind: c.kind, id: String(c.id), item: c.en || c.title,
+      area: String(c.enSub != null ? c.enSub : c.sub || '').replace(/ · /g, ', '),
+      note: v('note'), ref: v('ref'), lang: I.ar ? 'AR' : 'EN', link: pageLink(c),
+      shown: c.title, shownArea: c.sub || '',
+      name: v('name'), email: v('email'), website: v('website'), elapsed: Date.now() - formOpened
+    };
+    const btn = f.querySelector('[type="submit"]');
+    f.dataset.busy = '1'; btn.disabled = true; btn.textContent = _('Sending…', 'جارٍ الإرسال…');
+    try {
+      // sent as plain text so the browser makes one simple request to the web app
+      const r = await fetch(FORM_URL, {method: 'POST', body: JSON.stringify(data), redirect: 'follow'});
+      const out = await r.json();
+      if (!out || !out.ok) throw new Error(out && out.error || 'failed');
+      noteSend();
+      const z = tip.querySelector('.z');
+      z.innerHTML = `<div class="addf sent"><div class="th"><div><b>${_('Thank you, ', 'شكرًا لك، ') + esc(data.name)}</b><small>${esc(c.title)}${c.sub ? ' · ' + esc(c.sub) : ''}</small></div></div>` +
+        `<p>${_('We received your submission, and our team will review it.', 'استلمنا مشاركتك، وسيراجعها فريقنا.')}</p>` +
+        `<p class="sid">${_('Submission ID', 'رقم المشاركة')} <b dir="ltr">${esc(out.id)}</b></p>` +
+        `<p>${_('A confirmation is on its way to ', 'أرسلنا تأكيدًا إلى ')}<bdi dir="ltr">${esc(data.email)}</bdi>${_('.', '.')}</p>` +
+        `<div class="fb"><button type="button" class="btn primary x2">${_('Close', 'إغلاق')}</button></div></div>`;
+      z.querySelector('.x2').addEventListener('click', hideTip);
+      z.querySelector('.x2').focus();
+    } catch (ex) {
+      delete f.dataset.busy; btn.disabled = false; btn.textContent = c && v('type') === 'Feedback' ? _('Send', 'إرسال') : _('Submit', 'إرسال');
+      if (ex && ex.message === 'rate') return fail(_('You have sent several messages just now. Please wait a few minutes and try again.', 'أرسلت عدة رسائل للتو. يُرجى الانتظار بضع دقائق ثم المحاولة مرة أخرى.'));
+      if (ex && ex.message === 'email') return fail(_('Please enter a valid email address.', 'يُرجى إدخال بريد إلكتروني صحيح.'), f.elements.email);
+      fail(_(`Sorry, your message could not be sent. Please check your connection and try again, or email ${FORM_MAIL}.`, `عذرًا، تعذر إرسال رسالتك. يُرجى التحقق من الاتصال والمحاولة مرة أخرى، أو مراسلتنا على ${FORM_MAIL}.`));
+    }
   });
   const grid = $('#grid');
   grid.addEventListener('pointermove', e => {
@@ -1230,7 +1279,7 @@
     if (state.old == null || state.old <= state.young) { state.young = 0; state.old = d.oldest; state.k = null; state.at = 0; }
     readQuery();
     setupData();
-    fontsReady().then(route);
+    fontsReady().then(() => { route(); if (openUnit != null && D.unit[openUnit] && !$('#v-columns').hidden) goUnit(openUnit); openUnit = null; });
   }).catch(e => {
     document.querySelector('main').insertAdjacentHTML('afterbegin', `<p class="cite">${_('The data could not be loaded: ', 'تعذر تحميل البيانات: ')}${esc(e.message)}</p>`);
   });

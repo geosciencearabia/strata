@@ -195,11 +195,9 @@ the version as `base_version`). Keep the `downloads` capability declared, becaus
   There is no separate source line. Units from other works (the Red Sea areas) list only their own references.
   Popups and toolbar labels appear above the pointer, below only where there is no room above.
 - Formation, MFS and megasequence popups end in a footer with a feedback button and a round "+" (pin the popup by
-  clicking first). Feedback opens a one-field form and a prefilled issue labelled `feedback`.
-  It opens a short form: type (Age, Lithology, Reference, Correction), note, and DOI or citation. Submit opens a
-  prefilled issue at https://github.com/geosciencearabia/strata/issues/new with the unit, its id, country and
-  area, and the type as label (`age`, `lithology`, `reference`, `correction`). Nothing is stored by the site;
-  issues are reviewed and then entered through the update rules above.
+  clicking first). Feedback opens a short form (feedback, name, email); "+" adds type (Age, Lithology, Reference,
+  Correction) and DOI or citation. Both send to the Google Sheet as described under "Feedback form" below;
+  submissions are reviewed and then entered through the update rules above.
 - The Sources page is short and to the point and ends with the full Bibliography (Referenced and Other
   relevant, alphabetical), each with its DOI link where known. Credit is Sharland et al. (2001) and the works it cites.
 - A slim footer shows on every page: "© Geoscience Arabia" on the left; on the right info@geoarabia.com (mailto link)
@@ -294,6 +292,10 @@ Since 2026-12-20 the site says it is under review, in both languages, until Abdu
 Also since 2026-12-20, right-clicking anywhere but a form field shows a short copyright note (`#cnote`, set up at the end of `js/notice.js`) in place of the browser menu, and the footer reads "© Geoscience Arabia. All rights reserved." / "© علوم الأرض العربية. جميع الحقوق محفوظة.". These stay after the review unless he says otherwise.
 
 To take the under review parts away later, remove `#review`, `#notice` and the `js/notice.js` script tag from `index.html` and the `underReview()` call in `exportFigure()`, and only when he asks.
+
+## Feedback form
+
+Since 2026-12-20 the feedback and "+" forms in the popups post to Abdullah's Google Apps Script web app (`FORM_URL` in `js/app.js`), which writes one row to the "Submissions" tab of his sheet GA_stratigraphy and emails a confirmation to the visitor and an alert to info@geosciencearabia.com. The script is `apps-script/Code.gs` (private repo only); it finds every column by its header text. Name and Email are required, a hidden box and a 3-second minimum catch bots, and the page allows one send every 30 seconds and five an hour per browser; the script allows five per email address in 10 minutes and 40 an hour in all. A page link with `u=<formation id>` opens the site on that formation. After changing the script he redeploys with Deploy > Manage deployments > Edit > Version: New version > Deploy, which keeps the same link.
 
 ## Moving the front end to PostgreSQL
 
