@@ -333,8 +333,11 @@ last tenth; Wuchiapingian and Changhsingian in the Tatarian, Induan and Olenekia
 the formation range, appends new works to `bibliography` (`list = added`) and `sources`, and writes the review sheet.
 
 On the site: with Show members on (off by default), dated members are drawn as slices inside every piece of their formation (`body()` in `js/chart.js`, only when `opts.members`,
-clipped to the piece outline, dotted boundaries, overlapping members side by side, names where they fit and clear of
-the formation name; legend "Member boundary, draft age"); a slice opens a member popup on click (key `e<member id>`)
+clipped to the piece outline, drawn as a light band with solid edges at least 2 units tall so they show in the full
+view, overlapping members side by side, names where they fit and clear of the formation name; legend "Member, draft
+age"); when Show members is switched on, or the notice closes with it on, and no member name fits in view, a note
+(`#mhint`) reads "Members shown. Zoom in to read their names." for 4 seconds. A link changes Show members only when
+it holds `mem=1` or `mem=0`; a slice opens a member popup on click (key `e<member id>`)
 with the age, Draft mark, source and pages, confidence, first- or second-hand and note; formation popups list each
 member with its age or "Age not known"; the Data page has a Members tab in the Units group. Every member age shows the
 Draft mark (`.draft`) until the team checks it; then set `age_status` to `checked` and drop the mark.

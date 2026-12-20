@@ -258,7 +258,7 @@
     if (p.get('m') === 'all') D.mfs.forEach(m => mfsOn.add(m.code));
     else if (p.has('m')) p.get('m').split('.').forEach(c => { if (D.mfsByCode[c]) mfsOn.add(c); });
     disp.lith = p.get('l') === 'p' ? 'pattern' : 'flat';
-    disp.members = p.get('mem') === '1';
+    if (p.has('mem')) disp.members = p.get('mem') === '1';   // a link without mem keeps this browser's choice
     disp.size = SIZE[p.get('s')] ? p.get('s') : 'm';
     applySize();
     disp.mfs = [...mfsOn]; store.set('display', disp);
@@ -401,7 +401,18 @@
     if (mb) mb.setAttribute('aria-pressed', String(!!disp.members));
   }
   // Show members: draws the members with a draft age as slices inside their formations (off until switched on)
-  function toggleMembers() { disp.members = !disp.members; saveDisp(); redraw(); }
+  function toggleMembers() { disp.members = !disp.members; saveDisp(); redraw(); if (disp.members) memHint(); }
+  // with members on but no member name fitting in the view, a short note says to zoom in
+  let mhT = 0;
+  document.addEventListener('notice-closed', () => setTimeout(memHint, 400));
+  function memHint() {
+    const h = $('#mhint');
+    if (!h || !disp.members || $('#v-columns').hidden || $('#body text.ml')) return;
+    if (!$('#body [data-k^="e"]')) return;
+    h.textContent = _('Members shown. Zoom in to read their names.', 'الأعضاء معروضة. كبّر لقراءة أسمائها.');
+    h.hidden = false;
+    clearTimeout(mhT); mhT = setTimeout(() => { h.hidden = true; }, 4000);
+  }
   function toggleAllMfs() {
     if (mfsOn.size) mfsOn.clear(); else D.mfs.forEach(m => mfsOn.add(m.code));
     saveDisp(); redraw();

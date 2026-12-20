@@ -539,11 +539,11 @@
         const cid = `${idp}m${o.id}`;
         defs.push(`<clipPath id="${cid}"><path d="${shapes[o.id].path}"/></clipPath>`);
         rs.forEach(r => {
-          const lx = x0 + r.lane * lw, y0 = g.yu(r.t), y1 = g.yu(r.b), dl = ` stroke="${NAVY}" stroke-width="${f(sw.thin)}" stroke-dasharray="${spec.mdash}" stroke-opacity="0.85"`;
+          // a light band with solid edges, at least 2 units tall, so a member shows even in the full view
+          const lx = x0 + r.lane * lw, ym = (g.yu(r.t) + g.yu(r.b)) / 2, hh = Math.max(2, g.yu(r.b) - g.yu(r.t)), y0 = ym - hh / 2, y1 = ym + hh / 2;
           seen.mem = true;
-          mem.push(`<g data-k="e${r.m.id}" data-o="${o.id}" style="cursor:pointer" clip-path="url(#${cid})">${R(lx, y0, lw, y1 - y0, ' fill="#FFFFFF" fill-opacity="0.22" class="ms"')}` +
-            (r.t > ot + 1e-6 ? Ln(lx, y0, lx + lw, y0, dl) : '') + (r.b < ob - 1e-6 ? Ln(lx, y1, lx + lw, y1, dl) : '') +
-            (r.lane ? Ln(lx, y0, lx, y1, dl) : '') + '</g>');
+          mem.push(`<g data-k="e${r.m.id}" data-o="${o.id}" style="cursor:pointer" clip-path="url(#${cid})">` +
+            R(lx, y0, lw, y1 - y0, ` fill="#FFFFFF" fill-opacity="0.5" stroke="${NAVY}" stroke-width="${f(sw.thin * 1.3)}" class="ms"`) + '</g>');
           slices.push({lx, lw, y0, y1, name: I.ar ? I.tr('member', r.m.name).replace(/^عضو /, '') : r.m.name.replace(/ Member\b/, ' Mbr').replace(/ Formation\b/, '')});
         });
       });
@@ -648,7 +648,7 @@
     }
     if (seen.pinch) it.push({sw: R(0, 0, w, h, ' fill="#E3E4EA"') + `<path d="M0 ${f(h * 0.15)}L${f(w * 0.45)} ${f(h * 0.15)}L${f(w * 0.9)} ${f(h * 0.5)}L${f(w * 0.45)} ${f(h * 0.85)}L0 ${f(h * 0.85)}Z" fill="#9FA3B3" stroke="${LINE}" stroke-width="${sw.unit}"/>`, t: _('Pinch-out', 'تلاشٍ')});
     if (seen.curve) it.push({sw: R(0, 0, w, h, ' fill="#E3E4EA"') + `<path d="M0 ${f(h)}L0 ${f(h * 0.6)}Q${f(w / 2)} ${f(-h * 0.1)} ${f(w)} ${f(h * 0.6)}L${f(w)} ${f(h)}Z" fill="#9FA3B3" stroke="${LINE}" stroke-width="${sw.unit}"/>`, t: _('Gradational contact', 'تماس متدرج')});
-    if (seen.mem) it.push({sw: R(0, 0, w, h, ' fill="#E3E4EA"') + Ln(0, h / 2, w, h / 2, ` stroke="${NAVY}" stroke-width="${sw.thin * 1.4}" stroke-dasharray="${spec.mdash}"`), t: _('Member boundary, draft age', 'حد عضو، عمر مبدئي')});
+    if (seen.mem) it.push({sw: R(0, 0, w, h, ' fill="#9FA3B3"') + R(0, h * 0.25, w, h * 0.5, ` fill="#FFFFFF" fill-opacity="0.5" stroke="${NAVY}" stroke-width="${sw.thin * 1.3}"`), t: _('Member, draft age', 'عضو، عمر مبدئي')});
     if (seen.uq) it.push({sw: R(0.3, 0.3, w - 0.6, h - 0.6, ` fill="none" stroke="${LINE}" stroke-width="${sw.unit}" stroke-dasharray="${spec.dash}"`), t: _('Age uncertain (?)', 'عمر غير مؤكد (؟)')});
     if (seen.nocov) it.push({sw: R(0, 0, w, h, ` fill="#F4F4F6" stroke="${LINE}" stroke-width="${sw.thin}"`), t: _('Not covered by the source', 'لا يغطيه المصدر')});
     return it;
