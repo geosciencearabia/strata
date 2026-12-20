@@ -154,6 +154,9 @@
   function zoomTo(k, py) {
     if (!G || !state.isos.length) return;
     py = py == null ? vp.clientHeight / 2 : py;
+    // zoomed all the way out: draw afresh, as on opening, so the whole age range fits under the headings
+    // (their height changes with the column width, which would otherwise leave the oldest ages below the screen)
+    if (k <= kFit() * 1.001) { state.k = null; state.at = state.young; G = null; draw(false); syncZoom(); readout(); save(); return; }
     const ma = maAt(py);
     state.k = clampK(k);
     keepX(render);
@@ -337,18 +340,34 @@
   // two-finger pinch on touch screens
   let pinch = null;
   const dist = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+  // the second finger takes the gesture away from the browser's own scrolling, so Android Chrome passes every move here
+  // While the fingers move, the drawn chart is only stretched (cheap, so no move is lost on a slow phone);
+  // it is drawn again at the new scale when the fingers lift.
+  const stretched = () => [$('#body'), $('#axis')];
   vp.addEventListener('touchstart', e => {
     if (e.touches.length === 2 && G) {
-      const r = vp.getBoundingClientRect();
-      pinch = {d: dist(e.touches), k: state.k, y: (e.touches[0].clientY + e.touches[1].clientY) / 2 - r.top};
+      e.preventDefault();
+      const r = vp.getBoundingClientRect(), y = (e.touches[0].clientY + e.touches[1].clientY) / 2 - r.top;
+      pinch = {d: Math.max(10, dist(e.touches)), k0: state.k, k: state.k, y, oy: vp.scrollTop + y - G.headH};
+      hideTip();
     }
-  }, {passive: true});
+  }, {passive: false});
   vp.addEventListener('touchmove', e => {
     if (!pinch || e.touches.length !== 2) return;
-    e.preventDefault();
-    zoomSoon(clampK(pinch.k * dist(e.touches) / pinch.d), pinch.y);
+    if (e.cancelable) e.preventDefault();
+    pinch.k = clampK(pinch.k0 * dist(e.touches) / pinch.d);
+    const sc = pinch.k / pinch.k0;
+    stretched().forEach(el => { el.style.transformOrigin = `50% ${pinch.oy}px`; el.style.transform = `scaleY(${sc})`; });
   }, {passive: false});
-  vp.addEventListener('touchend', e => { if (e.touches.length < 2) pinch = null; });
+  const endPinch = e => {
+    if (e.touches.length >= 2 || !pinch) return;
+    const pz = pinch;
+    pinch = null;
+    stretched().forEach(el => { el.style.transform = ''; el.style.transformOrigin = ''; });
+    if (Math.abs(pz.k - pz.k0) > 1e-6) zoomTo(pz.k, pz.y);
+  };
+  vp.addEventListener('touchend', endPinch);
+  vp.addEventListener('touchcancel', endPinch);
   // Safari trackpad gestures
   let g0 = null;
   vp.addEventListener('gesturestart', e => { e.preventDefault(); g0 = state.k; });
@@ -372,6 +391,8 @@
     saveDisp(); redraw();
   }
   function setLith(mode) { disp.lith = mode; saveDisp(); redraw(); }
+  $('#zfab').addEventListener('click', e => { const b = e.target.closest('button'); if (b) toolAct(b); });
+  $$('#zfab button').forEach(b => { b.innerHTML = icon(ICON[b.dataset.act], 20); });
   $('#corner').addEventListener('click', e => {
     if (!e.target.closest('.agex')) return;
     ageOpen = !ageOpen; store.set('ageOpen', ageOpen);

@@ -382,3 +382,14 @@ tr.go:hover td { background: #F1EFE8; }
 .fold > :not(summary) { margin-inline-start: 18px; }
 .fold.sub > ul { margin-inline-start: 18px; }
 [dir="rtl"] td[dir="ltr"] .sw { margin-left: 0; margin-right: 6px; }
+
+/* phones: small zoom buttons float at the bottom corner of the chart (left in Arabic) */
+.zfab { display: none; }
+@media (max-width: 760px) {
+  .zfab { display: flex; position: absolute; right: 12px; bottom: 12px; z-index: 6; flex-direction: column; gap: 1px; border-radius: 10px; overflow: hidden;
+    border: 1px solid #CFCCC4; box-shadow: 0 4px 14px rgba(27, 31, 60, .16); background: #CFCCC4; }
+  [dir="rtl"] .zfab { right: auto; left: 12px; }
+  .zfab button { width: 40px; height: 40px; display: grid; place-items: center; padding: 0; border: 0; background: var(--paper); color: var(--navy); cursor: pointer; }
+  .zfab button:active { background: var(--soft); }
+  .zfab button[data-act="in"] { order: -1; }
+}
