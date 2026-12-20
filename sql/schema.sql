@@ -130,9 +130,18 @@ CREATE TABLE members (
   id            int PRIMARY KEY,
   formation_id  int NOT NULL REFERENCES formations(id) ON DELETE CASCADE,
   name          text NOT NULL,
-  base_ma       numeric(7,3),
+  base_ma       numeric(7,3),                          -- age as the source gives it, on the GO1996 scale
   top_ma        numeric(7,3),
-  CHECK (top_ma IS NULL OR base_ma IS NULL OR top_ma < base_ma)
+  age_status    text CHECK (age_status IN ('draft', 'checked')),   -- draft until the team reviews it
+  age_text      text,                                  -- the source's words for the age
+  age_confidence text CHECK (age_confidence IN ('high', 'medium', 'low')),
+  age_hand      text CHECK (age_hand IN ('first', 'second')),      -- second: repeated from another work
+  bibliography_id int REFERENCES bibliography(id),
+  age_pages     text,
+  age_via       text,                                  -- for second-hand ages, the work the age was taken from
+  age_note      text,
+  CHECK (top_ma IS NULL OR base_ma IS NULL OR top_ma < base_ma),
+  CHECK ((base_ma IS NULL) = (age_status IS NULL))
 );
 
 CREATE TABLE mfs_occurrences (                         -- link table: where each MFS is identified

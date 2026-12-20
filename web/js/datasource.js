@@ -47,6 +47,10 @@
       return u;
     });
     raw.members.forEach(m => d.unit[m.formation_id] && d.unit[m.formation_id].members.push(m.name));
+    // members as rows, with their draft ages where one was found
+    d.memById = Object.fromEntries(raw.members.map(m => [m.id, m]));
+    d.memOf = {};
+    raw.members.forEach(m => (d.memOf[m.formation_id] = d.memOf[m.formation_id] || []).push(m));
     raw.mfs_occurrences.forEach(o => {
       if (o.formation_id && d.unit[o.formation_id] && o.status !== 'absent')
         d.unit[o.formation_id].mfs.push(o.mfs_code + (o.status === 'uncertain' ? '?' : ''));

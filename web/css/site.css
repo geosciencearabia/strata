@@ -381,3 +381,9 @@ tr.go:hover td { background: #F1EFE8; }
 .fold > :not(summary) { margin-inline-start: 18px; }
 .fold.sub > ul { margin-inline-start: 18px; }
 [dir="rtl"] td[dir="ltr"] .sw { margin-left: 0; margin-right: 6px; }
+/* draft member ages: the Draft mark, and the member slices drawn inside their formation */
+.draft { display: inline-block; padding: 0 6px; border: 1px solid #C77A0A; border-radius: 9px; color: #8A5200; background: #FFF4E0; font-size: 11px; font-weight: 600; line-height: 16px; white-space: nowrap; }
+.tip .age span.draft { margin: 0; color: #8A5200; font-size: 11px; }
+#body [data-k^="e"] rect.ms { transition: fill-opacity .1s; }
+#body [data-k^="e"].hov rect.ms { fill: #1B1F3C; fill-opacity: .10; stroke: #1B1F3C; stroke-opacity: .75; stroke-width: 1.6px; vector-effect: non-scaling-stroke; }
+#dtable .nk { color: var(--muted); white-space: nowrap; }

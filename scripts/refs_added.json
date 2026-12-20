@@ -1,26 +1,267 @@
 {
- "_note": "Works added for units beyond Sharland et al. (2001): the Saudi Red Sea coast. DOIs checked in Crossref. 'key' is the source code used in sources.csv and in formations_added.txt. A key that matches a work already in the book's bibliography (by short citation) reuses that row.",
+ "_note": "Works added for units beyond Sharland et al. (2001): the Saudi Red Sea coast. DOIs checked in Crossref. 'key' is the source code used in sources.csv and in formations_added.txt. A key that matches a work already in the book's bibliography (by short citation) reuses that row. Works with notes 'Draft member ages.' back the draft member ages in member_ages.jsonl.",
  "works": [
-  {"key": "HughesJohnson2005", "short": "Hughes and Johnson (2005)", "authors": "Hughes, G.W. and R.S. Johnson", "year": "2005",
+  {
+   "key": "HughesJohnson2005",
+   "short": "Hughes and Johnson (2005)",
+   "authors": "Hughes, G.W. and R.S. Johnson",
+   "year": "2005",
    "reference": "Hughes, G.W. and R.S. Johnson (2005). Lithostratigraphy of the Red Sea Region. GeoArabia, v. 10, no. 3, p. 49-126.",
-   "doi": "10.2113/geoarabia100349", "publisher": "Gulf PetroLink, Bahrain",
-   "notes": "Red Sea lithostratigraphy. Stage ages placed as in the Middle East Geologic Lexicon and moved to the Gradstein and Ogg (1996) scale."},
-  {"key": "Hughes1999", "short": "Hughes et al. (1999)", "authors": "Hughes, G.W., D.J. Grainger, A.-J. Abu-Bshait and M.J. Abdul-Rahman", "year": "1999",
+   "doi": "10.2113/geoarabia100349",
+   "publisher": "Gulf PetroLink, Bahrain",
+   "notes": "Red Sea lithostratigraphy. Stage ages placed as in the Middle East Geologic Lexicon and moved to the Gradstein and Ogg (1996) scale."
+  },
+  {
+   "key": "Hughes1999",
+   "short": "Hughes et al. (1999)",
+   "authors": "Hughes, G.W., D.J. Grainger, A.-J. Abu-Bshait and M.J. Abdul-Rahman",
+   "year": "1999",
    "reference": "Hughes, G.W., D.J. Grainger, A.-J. Abu-Bshait and M.J. Abdul-Rahman (1999). Lithostratigraphy and Depositional History of Part of the Midyan Region, Northwestern Saudi Arabia. GeoArabia, v. 4, no. 4, p. 503-542.",
-   "doi": "10.2113/geoarabia0404503", "publisher": "Gulf PetroLink, Bahrain", "notes": "Midyan region, northwest Saudi Red Sea coast."},
-  {"key": "Fedorik2023", "short": "Fedorik et al. (2023)", "authors": "Fedorik, J., A. Delaunay, G. Losi, Y. Panara, N. Menegoni, A.M. Afifi, S. Arkadakskiy, M. Al Malallah, E. Oelkers, S.R. Gislason, Z. Ahmed and N. Kunnummal", "year": "2023",
+   "doi": "10.2113/geoarabia0404503",
+   "publisher": "Gulf PetroLink, Bahrain",
+   "notes": "Midyan region, northwest Saudi Red Sea coast."
+  },
+  {
+   "key": "Fedorik2023",
+   "short": "Fedorik et al. (2023)",
+   "authors": "Fedorik, J., A. Delaunay, G. Losi, Y. Panara, N. Menegoni, A.M. Afifi, S. Arkadakskiy, M. Al Malallah, E. Oelkers, S.R. Gislason, Z. Ahmed and N. Kunnummal",
+   "year": "2023",
    "reference": "Fedorik, J., A. Delaunay, G. Losi, Y. Panara, N. Menegoni, A.M. Afifi, S. Arkadakskiy, M. Al Malallah, E. Oelkers, S.R. Gislason, Z. Ahmed and N. Kunnummal (2023). Structure and fracture characterization of the Jizan group: Implications for subsurface CO2 basalt mineralization. Frontiers in Earth Science, v. 10, 946532.",
-   "doi": "10.3389/feart.2022.946532", "publisher": "Frontiers Media", "notes": "Jizan Group, southwest Saudi Red Sea coast; radiometric ages."},
-  {"key": "Coleman1983", "short": "Coleman et al. (1983)", "authors": "Coleman, R.G., R.T. Gregory and G.F. Brown", "year": "1983",
+   "doi": "10.3389/feart.2022.946532",
+   "publisher": "Frontiers Media",
+   "notes": "Jizan Group, southwest Saudi Red Sea coast; radiometric ages."
+  },
+  {
+   "key": "Coleman1983",
+   "short": "Coleman et al. (1983)",
+   "authors": "Coleman, R.G., R.T. Gregory and G.F. Brown",
+   "year": "1983",
    "reference": "Coleman, R.G., R.T. Gregory and G.F. Brown (1983). Cenozoic Volcanic Rocks of Saudi Arabia. U.S. Geological Survey Open-File Report 83-788.",
-   "doi": "10.3133/ofr83788", "publisher": "U.S. Geological Survey", "notes": "Jizan Group and Baid formation."},
-  {"key": "HughesFilatoff1995", "short": "Hughes and Filatoff (1995)", "existing": true}
+   "doi": "10.3133/ofr83788",
+   "publisher": "U.S. Geological Survey",
+   "notes": "Jizan Group and Baid formation."
+  },
+  {
+   "key": "HughesFilatoff1995",
+   "short": "Hughes and Filatoff (1995)",
+   "existing": true
+  },
+  {
+   "key": "Vaslet2005",
+   "short": "Vaslet et al. (2005)",
+   "authors": "Vaslet, D., Y.-M. Le Nindre, D. Vachard, J. Broutin, S. Crasquin-Soleau, M. Berthelin, J. Gaillot, M. Halawani and M.I. Al-Husseini",
+   "year": "2005",
+   "reference": "Vaslet, D., Y.-M. Le Nindre, D. Vachard, J. Broutin, S. Crasquin-Soleau, M. Berthelin, J. Gaillot, M. Halawani and M.I. Al-Husseini (2005). The Permian-Triassic Khuff Formation of central Saudi Arabia. GeoArabia, v. 10, no. 4, p. 77-134.",
+   "doi": "10.2113/geoarabia100477",
+   "publisher": "Gulf PetroLink, Bahrain",
+   "notes": "Draft member ages."
+  },
+  {
+   "key": "Laboun2010",
+   "short": "Laboun (2010)",
+   "authors": "Laboun, A.A.",
+   "year": "2010",
+   "reference": "Laboun, A.A. (2010). Paleozoic tectono-stratigraphic framework of the Arabian Peninsula. Journal of King Saud University - Science, v. 22, no. 1, p. 41-50.",
+   "doi": "10.1016/j.jksus.2009.12.007",
+   "publisher": "Elsevier",
+   "notes": "Draft member ages."
+  },
+  {
+   "key": "Hughes2008VJ",
+   "short": "Hughes (2008)",
+   "authors": "Hughes, G.W.",
+   "year": "2008",
+   "reference": "Hughes, G.W. (2008). Biofacies and palaeoenvironments of the Jurassic Shaqra Group of Saudi Arabia. Volumina Jurassica, v. 6, p. 33-46.",
+   "doi": "",
+   "publisher": "Polish Geological Institute",
+   "notes": "Draft member ages."
+  },
+  {
+   "key": "HughesNaji2008",
+   "short": "Hughes and Naji (2008)",
+   "authors": "Hughes, G.W. and N. Naji",
+   "year": "2008",
+   "reference": "Hughes, G.W. and N. Naji (2008). Sedimentological and micropalaeontological evidence to elucidate post-evaporitic carbonate palaeoenvironments of the Saudi Arabian latest Jurassic. Volumina Jurassica, v. 6, p. 61-74.",
+   "doi": "",
+   "publisher": "Polish Geological Institute",
+   "notes": "Draft member ages."
+  },
+  {
+   "key": "Hughes1996",
+   "short": "Hughes (1996)",
+   "authors": "Hughes, G.W.",
+   "year": "1996",
+   "reference": "Hughes, G.W. (1996). A New Bioevent Stratigraphy of Late Jurassic Arab-D Carbonates of Saudi Arabia. GeoArabia, v. 1, no. 3, p. 417-434.",
+   "doi": "",
+   "publisher": "Gulf PetroLink, Bahrain",
+   "notes": "Draft member ages."
+  },
+  {
+   "key": "Breuer2015",
+   "short": "Breuer et al. (2015)",
+   "authors": "Breuer, P., M.A. Miller, S. Leszczynski and P. Steemans",
+   "year": "2015",
+   "reference": "Breuer, P., M.A. Miller, S. Leszczynski and P. Steemans (2015). Climate-controlled palynofacies and miospore stratigraphy of the Jauf Formation, Lower Devonian, northern Saudi Arabia. Review of Palaeobotany and Palynology, v. 212, p. 187-213.",
+   "doi": "10.1016/j.revpalbo.2014.09.005",
+   "publisher": "Elsevier",
+   "notes": "Draft member ages."
+  },
+  {
+   "key": "Williams2016",
+   "short": "Williams et al. (2016)",
+   "authors": "Williams, M., J. Zalasiewicz, H. Boukhamsin and C. Cesari",
+   "year": "2016",
+   "reference": "Williams, M., J. Zalasiewicz, H. Boukhamsin and C. Cesari (2016). Early Silurian (Llandovery) graptolite assemblages of Saudi Arabia: biozonation, palaeoenvironmental significance and biogeography. Geological Quarterly, v. 60, no. 1, p. 3-25.",
+   "doi": "10.7306/gq.1270",
+   "publisher": "Polish Geological Institute",
+   "notes": "Draft member ages."
+  },
+  {
+   "key": "AlHajriParis1998",
+   "short": "Al-Hajri and Paris (1998)",
+   "authors": "Al-Hajri, S. and F. Paris",
+   "year": "1998",
+   "reference": "Al-Hajri, S. and F. Paris (1998). Age and palaeoenvironment of the Sharawra Member (Silurian of north-western Saudi Arabia). Geobios, v. 31, no. 1, p. 3-12.",
+   "doi": "",
+   "publisher": "Elsevier",
+   "notes": "Draft member ages."
+  },
+  {
+   "key": "Price2008",
+   "short": "Price et al. (2008)",
+   "authors": "Price, R.J., A.K. Norton, J. Melvin, C.J. Heine, J. Filatoff, R.A. Sprague and S. Al-Hajri",
+   "year": "2008",
+   "reference": "Price, R.J., A.K. Norton, J. Melvin, C.J. Heine, J. Filatoff, R.A. Sprague and S. Al-Hajri (2008). Saudi Aramco Permian-Carboniferous (Unayzah) Stratigraphic Nomenclature of Saudi Arabia. GEO 2008 Middle East Conference and Exhibition, Bahrain. AAPG Search and Discovery Article 90077.",
+   "doi": "",
+   "publisher": "AAPG Search and Discovery",
+   "notes": "Draft member ages."
+  },
+  {
+   "key": "ElSorogyNour2017",
+   "short": "El-Sorogy and Nour (2017)",
+   "authors": "El-Sorogy, A. and H. Nour",
+   "year": "2017",
+   "reference": "El-Sorogy, A. and H. Nour (2017). On the occurrence of Campanian rudist biostrome, Aruma Formation, Central Saudi Arabia. Indian Journal of Geo Marine Sciences, v. 46, no. 4, p. 780-784.",
+   "doi": "",
+   "publisher": "CSIR-NIScPR",
+   "notes": "Draft member ages."
+  },
+  {
+   "key": "Hughes2020",
+   "short": "Hughes et al. (2020)",
+   "authors": "Hughes, G.W., K. Ramadan, M. Nazgah and A. Al-Hussaini",
+   "year": "2020",
+   "reference": "Hughes, G.W., K. Ramadan, M. Nazgah and A. Al-Hussaini (2020). Foraminifera from the Aruma Formation of Central Saudi Arabia. Micropaleontology, v. 66, no. 2, p. 157-164.",
+   "doi": "",
+   "publisher": "Micropaleontology Press",
+   "notes": "Draft member ages."
+  },
+  {
+   "key": "MEGL",
+   "short": "Middle East Geologic Lexicon (2026)",
+   "authors": "Geolex",
+   "year": "2026",
+   "reference": "Middle East Geologic Lexicon. Online lexicon of formations at mideastlex.geolex.org; entries compiled mainly from Al-Husseini (2008, Middle East Geological Timescale), Forbes et al. (2010, Lexicon of Oman) and Jassim and Goff (2006, Geology of Iraq). Accessed December 2026.",
+   "doi": "",
+   "publisher": "Geolex (mideastlex.geolex.org)",
+   "notes": "Draft member ages."
+  },
+  {
+   "key": "LeBlanc2021",
+   "short": "LeBlanc (2021)",
+   "authors": "LeBlanc, J.",
+   "year": "2021",
+   "reference": "LeBlanc, J. (2021). Stratigraphic Lexicon: A revised guide to the Cenozoic Surface Formations of Qatar, Middle East (excluding the islands).",
+   "doi": "10.37819/biosis.001.04.0134",
+   "publisher": "Qatar Geologic Lexicon (qatarlex.geolex.org)",
+   "notes": "Draft member ages."
+  },
+  {
+   "key": "RafieiRahmani2017",
+   "short": "Rafiei and Rahmani (2017)",
+   "authors": "Rafiei, B. and S. Rahmani",
+   "year": "2017",
+   "reference": "Rafiei, B. and S. Rahmani (2017). Textural pattern of secondary gypsum in the Basal Anhydrite of the Asmari Formation, SW Iran. Geopersia, v. 7, no. 2, p. 267-278.",
+   "doi": "10.22059/geope.2017.229055.648305",
+   "publisher": "University of Tehran",
+   "notes": "Draft member ages."
+  },
+  {
+   "key": "AlHelal2023",
+   "short": "Al-Helal et al. (2023)",
+   "authors": "Al-Helal, A., Y. AlRefai, A. AlKandari, M. Abdullah and others",
+   "year": "2023",
+   "reference": "Al-Helal, A., Y. AlRefai, A. AlKandari, M. Abdullah and others (2023). Subsurface Stratigraphy of Kuwait. In A.K.A. Abd el-aal, J.M. Al-Awadhi and A. Al-Dousari (Eds.), The Geology of Kuwait. Regional Geology Reviews, Springer, Cham, p. 27-50.",
+   "doi": "10.1007/978-3-031-16727-0_2",
+   "publisher": "Springer",
+   "notes": "Draft member ages."
+  },
+  {
+   "key": "AlDukhayyil2009",
+   "short": "Al-Dukhayyil et al. (2009)",
+   "authors": "Al-Dukhayyil, R.K., A. Al-Tawil and J.F. Read",
+   "year": "2009",
+   "reference": "Al-Dukhayyil, R.K., A. Al-Tawil and J.F. Read (2009). Upper Khuff Formation Carbonate Evaporite Sequences across the Permian-Triassic Unconformity in Ghawar Field, Saudi Arabia. AAPG Annual Convention and Exhibition, Denver. AAPG Search and Discovery Article 90090.",
+   "doi": "",
+   "publisher": "AAPG Search and Discovery",
+   "notes": "Draft member ages."
+  },
+  {
+   "key": "Loydell2009",
+   "short": "Loydell et al. (2009)",
+   "authors": "Loydell, D.K., A. Butcher, J. Fryda, S. Luning and M. Fowler",
+   "year": "2009",
+   "reference": "Loydell, D.K., A. Butcher, J. Fryda, S. Luning and M. Fowler (2009). Lower Silurian 'hot shales' in Jordan: a new depositional model. Journal of Petroleum Geology.",
+   "doi": "10.1111/j.1747-5457.2009.00447.x",
+   "publisher": "Wiley",
+   "notes": "Draft member ages."
+  },
+  {
+   "key": "Khrewesh2014",
+   "short": "Khrewesh et al. (2014)",
+   "authors": "Khrewesh, A.M., A. Abu Hamad and A.M. Abed",
+   "year": "2014",
+   "reference": "Khrewesh, A.M., A. Abu Hamad and A.M. Abed (2014). Late Cretaceous Muwaqqar Formation ammonites in southeastern Jordan. Jordan Journal of Earth and Environmental Sciences, v. 6, no. 2, p. 77-83.",
+   "doi": "",
+   "publisher": "Hashemite University",
+   "notes": "Draft member ages."
+  },
+  {
+   "key": "MoutyGout2010",
+   "short": "Mouty and Gout (2010)",
+   "authors": "Mouty, M. and C. Gout",
+   "year": "2010",
+   "reference": "Mouty, M. and C. Gout (2010). Overview of the Triassic System in Syria: Lithostratigraphic and biostratigraphic correlations with neighboring areas. GeoArabia, v. 15, no. 1, p. 95-114.",
+   "doi": "",
+   "publisher": "Gulf PetroLink, Bahrain",
+   "notes": "Draft member ages."
+  }
  ],
  "unconformities": [
-  {"unit": "Tayran Group", "key": "HughesJohnson2005", "note": "Rests on basement and unconformably on older units"},
-  {"unit": "Burqan Formation", "key": "HughesJohnson2005", "note": "Probably unconformable on the Tayran Group; nonconformable on the Jizan Group in the south"},
-  {"unit": "Jabal Kibrit Formation", "key": "HughesJohnson2005", "note": "Unconformable on the Burqan Formation"},
-  {"unit": "Lisan Group", "key": "HughesJohnson2005", "note": "Unconformable on the Ghawwas Formation"},
-  {"unit": "Jizan Group", "key": "Fedorik2023", "note": "On the pre-rift succession (Wajid, Khums and Amran remnants)"}
+  {
+   "unit": "Tayran Group",
+   "key": "HughesJohnson2005",
+   "note": "Rests on basement and unconformably on older units"
+  },
+  {
+   "unit": "Burqan Formation",
+   "key": "HughesJohnson2005",
+   "note": "Probably unconformable on the Tayran Group; nonconformable on the Jizan Group in the south"
+  },
+  {
+   "unit": "Jabal Kibrit Formation",
+   "key": "HughesJohnson2005",
+   "note": "Unconformable on the Burqan Formation"
+  },
+  {
+   "unit": "Lisan Group",
+   "key": "HughesJohnson2005",
+   "note": "Unconformable on the Ghawwas Formation"
+  },
+  {
+   "unit": "Jizan Group",
+   "key": "Fedorik2023",
+   "note": "On the pre-rift succession (Wajid, Khums and Amran remnants)"
+  }
  ]
 }

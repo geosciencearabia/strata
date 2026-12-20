@@ -66,7 +66,7 @@ A top age is the younger age and is always smaller than the base age. Every row 
 | megasequences | code | AP1 to AP11 with setting, ages, initiating event, page. |
 | mfs | code | 63 MFS codes (Pc10 to Ng40): TMS, age, preservation 1 to 3, page. |
 | formations | id | Unit per country: name, rank, region text, base/top Ma, lithologies, `age_quality`, TMS, pages, source, `rock_type` (sedimentary today; hard rocks planned). |
-| members | id | Members listed under a formation (no ages yet). |
+| members | id | Members listed under a formation. Draft ages where found (since 2026-12-20): `base_ma`, `top_ma` (the source's age on GO1996, not clipped), `age_status` (`draft` until reviewed), `age_text`, `age_confidence` (high, medium, low), `age_hand` (first, second), `bibliography_id`, `age_pages`, `age_via`, `age_note`. |
 | unit_occurrences | id | Where a formation is drawn: `country_iso3`, `sub_column_id`, `piece`, the four corners as x (0 to 1 across the sub-column: `x_tl x_tr x_bl x_br`) and age (`top_left_ma top_right_ma base_left_ma base_right_ma`), lithologies, `draw_order`, `approximate`, `basis`, `is_preferred`. A unit across several sub-columns has one row per sub-column. Only one preferred row per formation and sub-column (unique index). |
 | contacts | id | Edge shape of an occurrence: `side` (top, base, left, right), `type` (straight, zigzag, curved, pinch-out, unconformity), `points` as JSON [[x, age], …], `teeth`, `amplitude`, `neighbour_occurrence_id`, `approximate`, `basis`; `geom` LineString built by trigger in a chart space (x = sub-column position, y = Ma). |
 | lateral_links | id | Book relations between units: `relation` (equivalent-to, passes-laterally-into, pinches-out-into, progrades-over, diachronous-contact), `contact_type`, pages, note. |
@@ -121,7 +121,9 @@ Run from the project folder:
 3. `node scripts/make_geo.js <countries-50m.json> <topojson-client.js> scripts/column_areas.json data web/data scripts/subcolumns.json`
    when outlines or areas change (world-atlas 2.0.2 and topojson-client 3.1.0, fetched with `npm pack`).
 4. `python3 -I scripts/build_refs.py <book text> data` (bibliography and unit citations).
-5. `python3 -I scripts/make_bundle.py data web/data/strat.js`, then `cp data/*.csv web/data/`.
+5. `python3 -I scripts/build_member_ages.py data` (draft member ages, their works in `bibliography` and `sources`,
+   and the review sheet `i18n/Member_ages_review.xlsx`). Run it after steps 1 and 4, which rewrite those tables.
+6. `python3 -I scripts/make_bundle.py data web/data/strat.js`, then `cp data/*.csv web/data/`.
 
 ## Test the database
 
@@ -311,6 +313,26 @@ To take the under review parts away later, remove `#review`, `#notice` and the `
 ## Feedback form
 
 Since 2026-12-20 the feedback and "+" forms in the popups post to Abdullah's Google Apps Script web app (`FORM_URL` in `js/app.js`), which writes one row to the "Submissions" tab of his sheet GA_stratigraphy and emails a confirmation to the visitor and an alert to info@geosciencearabia.com. The script is `apps-script/Code.gs` (private repo only); it finds every column by its header text. Name and Email are required, a hidden box and a 3-second minimum catch bots, and the page allows one send every 30 seconds and five an hour per browser; the script allows five per email address in 10 minutes and 40 an hour in all. A page link with `u=<formation id>`, `mfs=<code>` or `ap=<code>` opens the site on that item, with its popup pinned, once the under review notice is closed; pasting such a link into an open tab does the same. After changing the script he redeploys with Deploy > Manage deployments > Edit > Version: New version > Deploy, which keeps the same link.
+
+## Member ages (draft)
+
+Since 2026-12-20 (Abdullah: "We will review all by the end, we need to have draft for now") members carry draft ages
+researched from open published works. `scripts/member_ages.jsonl` is the master list, one member per line: `id`, `age`
+(the source's words), `stages` ("late Caradoc", "Wuchiapingian-Changhsingian") or `frac` ("Aptian:0.8-Albian:0.7",
+fractions up from the stage base as the Middle East Geologic Lexicon gives them), `src` (a key in `refs_added.json`),
+`pages`, `conf`, `hand`, `via` (for second-hand ages), `url` (the page read), `note`. Rules: facts only; no guessing; a
+member with nothing reliable stays out of the file and shows "Age not known". Confidence: high where the work dates the
+member itself; medium where the age is broad or second-hand; low for the age of the same unit in another country or of
+the whole formation. `build_member_ages.py` places stages on GO1996 (early, middle, late = thirds; earliest, latest =
+last tenth; Wuchiapingian and Changhsingian in the Tatarian, Induan and Olenekian in the Scythian), notes ages outside
+the formation range, appends new works to `bibliography` (`list = added`) and `sources`, and writes the review sheet.
+
+On the site: dated members are drawn as slices inside every piece of their formation (`body()` in `js/chart.js`,
+clipped to the piece outline, dotted boundaries, overlapping members side by side, names where they fit and clear of
+the formation name; legend "Member boundary, draft age"); a slice opens a member popup on click (key `e<member id>`)
+with the age, Draft mark, source and pages, confidence, first- or second-hand and note; formation popups list each
+member with its age or "Age not known"; the Data page has a Members tab in the Units group. Every member age shows the
+Draft mark (`.draft`) until the team checks it; then set `age_status` to `checked` and drop the mark.
 
 ## Moving the front end to PostgreSQL
 

@@ -18,11 +18,11 @@
     3: {colour: '#009E73', label: 'MFS, local', ar: 'سطح غمر أقصى محلي'}
   };
   const SPEC = {
-    screen: {fs: {h: 12.5, sub: 10.5, l: 11, s: 10}, sw: {thin: 0.6, unit: 0.6, frame: 1.3, heavy: 1.6, mfs: 1.2, unc: 1.5}, dash: '5 3',
+    screen: {fs: {h: 12.5, sub: 10.5, l: 11, s: 10}, sw: {thin: 0.6, unit: 0.6, frame: 1.3, heavy: 1.6, mfs: 1.2, unc: 1.5}, dash: '5 3', mdash: '2 2',
       col: {era: 22, per: 22, epo: 22, stg: 84, ma: 36, apm: 30, mfs: 42}, subMin: 72, tick: 30, pat: 1},
-    compact: {fs: {h: 11.5, sub: 9.5, l: 10, s: 9}, sw: {thin: 0.6, unit: 0.6, frame: 1.2, heavy: 1.5, mfs: 1.1, unc: 1.4}, dash: '4 3',
+    compact: {fs: {h: 11.5, sub: 9.5, l: 10, s: 9}, sw: {thin: 0.6, unit: 0.6, frame: 1.2, heavy: 1.5, mfs: 1.1, unc: 1.4}, dash: '4 3', mdash: '2 2',
       col: {era: 15, per: 15, epo: 15, stg: 58, ma: 36, apm: 22, mfs: 34}, subMin: 60, tick: 28, pat: 0.9},
-    print: {fs: {h: 7, sub: 5.4, l: 5.6, s: 5.4}, sw: {thin: 0.3, unit: 0.3, frame: 0.65, heavy: 0.8, mfs: 0.6, unc: 0.7}, dash: '3 1.6',
+    print: {fs: {h: 7, sub: 5.4, l: 5.6, s: 5.4}, sw: {thin: 0.3, unit: 0.3, frame: 0.65, heavy: 0.8, mfs: 0.6, unc: 0.7}, dash: '3 1.6', mdash: '1 1',
       col: {era: 9, per: 9, epo: 9, stg: 42, ma: 19, apm: 13, mfs: 19}, subMin: 0, tick: 14, pat: 0.5}
   };
   const LOGO = `<g fill="none" stroke="${NAVY}" stroke-width="27" stroke-linecap="round">` +
@@ -448,8 +448,8 @@
   function body(d, spec, g, idp, opts) {
     opts = opts || {};
     const lith = opts.lith === 'pattern' ? 'pattern' : 'flat', on = opts.mfsOn || new Set();
-    const fs = spec.fs, sw = spec.sw, back = [], fills = [], strokes = [], deco = [], over = [], labels = [];
-    const seen = {lith: new Set(), mfs: new Set(), unc: false, uq: false, occ: false, occq: false, nocov: false, zig: false, pinch: false, curve: false, nc: false};
+    const fs = spec.fs, sw = spec.sw, back = [], fills = [], strokes = [], deco = [], over = [], labels = [], mem = [], mlabels = [], defs = [], ubox = [];
+    const seen = {lith: new Set(), mfs: new Set(), unc: false, uq: false, occ: false, occq: false, nocov: false, zig: false, pinch: false, curve: false, nc: false, mem: false};
     const fillOf = code => lith === 'pattern' ? `url(#${idp}p-${code})` : (d.lith[code].flat_colour || d.lith[code].colour);
     back.push(R(0, 0, g.bodyW, g.plotH, ' fill="#FFFFFF"'));
     g.isos.forEach(iso => {
@@ -523,6 +523,30 @@
         });
         if (sp) strokes.push({z: o.draw_order, s: `<path d="${sp}" fill="none" stroke="${LINE}" stroke-width="${sw.unit}" stroke-linejoin="round"${dash}/>`});
       });
+      // members with a draft age: named slices inside each piece of their formation, clipped to its outline;
+      // members whose ages overlap share the width of the piece side by side
+      const slices = [];
+      if (opts.members !== false) order.forEach(o => {
+        const ms = (d.memOf[o.formation_id] || []).filter(m => m.base_ma != null);
+        if (!ms.length) return;
+        const ob = Math.max(o.base_left_ma, o.base_right_ma), ot = Math.min(o.top_left_ma, o.top_right_ma);
+        const rs = ms.map(m => ({m, b: Math.min(m.base_ma, ob), t: Math.max(m.top_ma, ot)})).filter(r => r.b - r.t > 1e-6 && g.inView(r.b, r.t))
+          .sort((p, q) => (q.b - p.b) || (q.t - p.t));
+        if (!rs.length) return;
+        const lanes = [];
+        rs.forEach(r => { let i = lanes.findIndex(top => r.b <= top + 1e-6); if (i < 0) { i = lanes.length; lanes.push(0); } lanes[i] = r.t; r.lane = i; });
+        const x0 = g.X(iso, o.sub_order, Math.min(o.x_tl, o.x_bl)), x1 = g.X(iso, o.sub_order, Math.max(o.x_tr, o.x_br)), lw = (x1 - x0) / lanes.length;
+        const cid = `${idp}m${o.id}`;
+        defs.push(`<clipPath id="${cid}"><path d="${shapes[o.id].path}"/></clipPath>`);
+        rs.forEach(r => {
+          const lx = x0 + r.lane * lw, y0 = g.yu(r.t), y1 = g.yu(r.b), dl = ` stroke="${NAVY}" stroke-width="${f(sw.thin)}" stroke-dasharray="${spec.mdash}" stroke-opacity="0.85"`;
+          seen.mem = true;
+          mem.push(`<g data-k="e${r.m.id}" data-o="${o.id}" style="cursor:pointer" clip-path="url(#${cid})">${R(lx, y0, lw, y1 - y0, ' fill="#FFFFFF" fill-opacity="0.22" class="ms"')}` +
+            (r.t > ot + 1e-6 ? Ln(lx, y0, lx + lw, y0, dl) : '') + (r.b < ob - 1e-6 ? Ln(lx, y1, lx + lw, y1, dl) : '') +
+            (r.lane ? Ln(lx, y0, lx, y1, dl) : '') + '</g>');
+          slices.push({lx, lw, y0, y1, name: I.ar ? I.tr('member', r.m.name).replace(/^عضو /, '') : r.m.name.replace(/ Member\b/, ' Mbr').replace(/ Formation\b/, '')});
+        });
+      });
       // labels: one per connected group of pieces of a unit, in its largest open rectangle
       const groups = {};
       order.forEach(o => (groups[o.formation_id] = groups[o.formation_id] || []).push(o));
@@ -560,12 +584,25 @@
         const w = best.x1 - best.x0, h = best.y1 - best.y0, mx = (best.x0 + best.x1) / 2, my = (best.y0 + best.y1) / 2;
         if (h >= fs.l * 1.15 && nw <= w - 4) {
           labels.push(T(mx, my + fs.l * 0.36, fs.l, name, ` text-anchor="middle" fill="${TEXT}" pointer-events="none"`));
+          ubox.push([mx - nw / 2, my - fs.l * 0.6, mx + nw / 2, my + fs.l * 0.6]);
         } else if (w >= fs.l * 1.15 && nw <= h - 4) {
           labels.push(`<text transform="translate(${f(mx + fs.l * 0.36)} ${f(my)}) rotate(-90)" text-anchor="middle" font-size="${fs.l}" fill="${TEXT}" pointer-events="none">${tx(name)}</text>`);
+          ubox.push([mx - fs.l * 0.6, my - nw / 2, mx + fs.l * 0.6, my + nw / 2]);
         } else if (h >= fs.l * 1.15 && w > fs.l * 2.5) {
           const t = fit(name, fs.l, w - 4);
-          if (t) labels.push(T(mx, my + fs.l * 0.36, fs.l, t, ` text-anchor="middle" fill="${TEXT}" pointer-events="none"`));
+          if (t) { labels.push(T(mx, my + fs.l * 0.36, fs.l, t, ` text-anchor="middle" fill="${TEXT}" pointer-events="none"`)); ubox.push([mx - (w - 4) / 2, my - fs.l * 0.6, mx + (w - 4) / 2, my + fs.l * 0.6]); }
         }
+      });
+      // member names at the left of their slice, where they fit and keep clear of the formation names
+      const ms0 = fs.s * 0.92;
+      slices.forEach(sl => {
+        const top = Math.max(0, sl.y0), bot = Math.min(g.plotH, sl.y1);
+        if (bot - top < ms0 * 1.3 || sl.lw < ms0 * 3) return;
+        const t = fit(sl.name, ms0, sl.lw - 6);
+        if (!t) return;
+        const ly = (top + bot) / 2, bx = [sl.lx + 2, ly - ms0 * 0.6, sl.lx + 4 + tw(t, ms0), ly + ms0 * 0.6];
+        if (ubox.some(u => u[0] < bx[2] && u[2] > bx[0] && u[1] < bx[3] && u[3] > bx[1])) return;
+        mlabels.push(T(sl.lx + 3, ly + ms0 * 0.35, ms0, t, ` fill="#2E3C6E" class="ml" pointer-events="none"`));
       });
       // MFS identified in this country, at the right edge of its column, for the lines that are on
       const occ = {};
@@ -591,7 +628,7 @@
     const zs = [...new Set(fills.map(x => x.z))].sort((a, b) => a - b);
     const layered = zs.map(z => fills.filter(x => x.z === z).map(x => x.s).join('') + strokes.filter(x => x.z === z).map(x => x.s).join('')).join('');
     const clip = `<clipPath id="${idp}clip"><rect width="${f(g.bodyW)}" height="${f(g.plotH)}"/></clipPath>`;
-    return {svg: `<defs>${clip}</defs>` + back.join('') + `<g clip-path="url(#${idp}clip)">${layered}${deco.join('')}</g>` + over.join('') + frame + labels.join(''), seen};
+    return {svg: `<defs>${clip}${defs.join('')}</defs>` + back.join('') + `<g clip-path="url(#${idp}clip)">${layered}${deco.join('')}${mem.join('')}</g>` + over.join('') + frame + labels.join('') + mlabels.join(''), seen};
   }
 
   /* Legend entries for what is in view; each swatch is drawn in a w x h box */
@@ -611,6 +648,7 @@
     }
     if (seen.pinch) it.push({sw: R(0, 0, w, h, ' fill="#E3E4EA"') + `<path d="M0 ${f(h * 0.15)}L${f(w * 0.45)} ${f(h * 0.15)}L${f(w * 0.9)} ${f(h * 0.5)}L${f(w * 0.45)} ${f(h * 0.85)}L0 ${f(h * 0.85)}Z" fill="#9FA3B3" stroke="${LINE}" stroke-width="${sw.unit}"/>`, t: _('Pinch-out', 'تلاشٍ')});
     if (seen.curve) it.push({sw: R(0, 0, w, h, ' fill="#E3E4EA"') + `<path d="M0 ${f(h)}L0 ${f(h * 0.6)}Q${f(w / 2)} ${f(-h * 0.1)} ${f(w)} ${f(h * 0.6)}L${f(w)} ${f(h)}Z" fill="#9FA3B3" stroke="${LINE}" stroke-width="${sw.unit}"/>`, t: _('Gradational contact', 'تماس متدرج')});
+    if (seen.mem) it.push({sw: R(0, 0, w, h, ' fill="#E3E4EA"') + Ln(0, h / 2, w, h / 2, ` stroke="${NAVY}" stroke-width="${sw.thin * 1.4}" stroke-dasharray="${spec.mdash}"`), t: _('Member boundary, draft age', 'حد عضو، عمر مبدئي')});
     if (seen.uq) it.push({sw: R(0.3, 0.3, w - 0.6, h - 0.6, ` fill="none" stroke="${LINE}" stroke-width="${sw.unit}" stroke-dasharray="${spec.dash}"`), t: _('Age uncertain (?)', 'عمر غير مؤكد (؟)')});
     if (seen.nocov) it.push({sw: R(0, 0, w, h, ` fill="#F4F4F6" stroke="${LINE}" stroke-width="${sw.thin}"`), t: _('Not covered by the source', 'لا يغطيه المصدر')});
     return it;
