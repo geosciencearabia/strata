@@ -152,9 +152,24 @@
     return raster.output('blob');
   }
 
+  /* Under review: the two lines printed large and diagonal across the whole figure, over everything else */
+  function underReview(svg, w, h) {
+    const f = v => Math.round(v * 100) / 100;
+    const ang = -Math.atan2(h, w) * 180 / Math.PI;
+    const diag = Math.hypot(w, h);
+    const fs = Math.min(diag * 0.085, h * 0.2);
+    const mark = `<g transform="translate(${f(w / 2)} ${f(h / 2)}) rotate(${f(ang)})" fill="#C0392B" fill-opacity="0.3" text-anchor="middle" font-weight="bold">` +
+      `<text x="0" y="${f(-fs * 0.12)}" font-size="${f(fs)}" font-family="${I.FONT_EN || 'Arial, Helvetica, sans-serif'}" letter-spacing="${f(fs * 0.04)}">UNDER REVIEW</text>` +
+      `<text x="0" y="${f(fs * 1.02)}" font-size="${f(fs * 0.95)}" font-family="'${AR_FAMILY}'" direction="rtl">قيد المراجعة</text></g>`;
+    const i = svg.lastIndexOf('</svg>');
+    return svg.slice(0, i) + mark + svg.slice(i);
+  }
+
   async function exportFigure(kind, d, view, size, base, opts) {
-    const ttf = I.ar ? await loadArFont() : null;
-    const fig = compose(d, view, size, Object.assign({}, opts, ttf && kind !== 'pdf' ? {head: fontFace(ttf)} : {}));
+    // the Arabic font is needed in both languages, for the under review mark
+    const ttf = await loadArFont();
+    const fig = compose(d, view, size, Object.assign({}, opts, kind !== 'pdf' ? {head: fontFace(ttf)} : {}));
+    fig.svg = underReview(fig.svg, fig.width, fig.height);
     const name = base + '_' + size + (I.ar ? '_ar' : '');
     if (kind === 'svg') return save(name + '.svg', new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n' + fig.svg], {type: 'image/svg+xml'}));
     if (kind === 'png') return save(name + '.png', await png(fig.svg, fig.width, fig.height));

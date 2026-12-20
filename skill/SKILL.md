@@ -284,6 +284,15 @@ share links (`lang=ar` after `#columns?`; a view link without it opens in Englis
   under the Arabic one; the Data page adds an English-name column.
 - Test both languages at 1440 × 900 and 390 × 844, and compare the English pages with the previous version.
 
+## Under review notice
+
+Since 2026-12-20 the site says it is under review, in both languages, until Abdullah says the review is done:
+- an orange strip (`#review` in `web/index.html`) fixed above the top bar on every page; `js/notice.js` measures it into `--warnH`, which moves the top bar and the chart down;
+- a notice box (`#notice`) that covers the site on every visit until it is closed with its button or Escape;
+- "UNDER REVIEW" and "قيد المراجعة" printed large and diagonal across every SVG, PNG and PDF export (`underReview()` in `js/export.js`), so the Arabic font loads for exports in English too.
+
+To take it away later, remove `#review`, `#notice` and the `js/notice.js` script tag from `index.html` and the `underReview()` call in `exportFigure()`, and only when he asks.
+
 ## Moving the front end to PostgreSQL
 
 `js/datasource.js` reads `window.STRAT_DATA` today, and `js/map.js` reads `window.STRAT_GEO`. To switch, serve one

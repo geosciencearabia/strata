@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
+<div class="review" id="review" role="note"><b data-ar="قيد المراجعة.">Under review.</b> <span data-ar="لم تُراجع هذه المنصة وبياناتها بعد. يُرجى عدم استخدامها أو الاستشهاد بها أو مشاركتها.">This platform and its data are not yet checked. Please don't use, cite or share them.</span></div>
 <header class="top">
   <a class="brand" href="#columns" aria-label="Geoscience Arabia, stratigraphic columns" data-ar-label="علوم الأرض العربية، الأعمدة الطبقية"><img src="assets/logo.svg" alt="" width="28" height="25"><span data-ar="علوم الأرض العربية">Geoscience Arabia</span></a>
   <nav class="tabs" aria-label="Pages" data-ar-label="الصفحات">
@@ -142,9 +143,17 @@
 <div class="rmenu" id="rmenu" hidden role="dialog" aria-label="Areas to show" data-ar-label="المناطق المعروضة"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" id="legdefs"></svg>
 
+<div class="notice" id="notice" role="alertdialog" aria-modal="true" aria-labelledby="notice-t" aria-describedby="notice-d">
+  <div class="notice-box">
+    <h2 id="notice-t" data-ar="قيد المراجعة">Under review</h2>
+    <p id="notice-d" data-ar="لم تُراجع هذه المنصة وبياناتها بعد. يُرجى عدم استخدامها أو الاستشهاد بها أو مشاركتها.">This platform and its data are not yet checked. Please don't use, cite or share them.</p>
+    <button type="button" id="notice-ok" data-ar="فهمت">I understand</button>
+  </div>
+</div>
 <script src="data/strat.js"></script>
 <script src="data/ar.js"></script>
 <script src="js/i18n.js"></script>
+<script src="js/notice.js"></script>
 <script src="data/geo.js"></script>
 <script src="vendor/jspdf.umd.min.js" defer></script>
 <script src="vendor/svg2pdf.umd.min.js" defer></script>
