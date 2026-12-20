@@ -303,3 +303,8 @@ body { padding-top: var(--warnH); }
 .notice-box button:focus-visible { outline: 3px solid #1B1E3C; outline-offset: 2px; }
 body.noticed { overflow: hidden; }
 @media (max-width: 760px) { .review { padding: 6px 10px; font-size: 12px; } }
+
+/* the note shown in place of the browser's right-click menu */
+.cnote { position: fixed; z-index: 90; max-width: min(300px, calc(100vw - 16px)); padding: 10px 12px; background: var(--paper); color: var(--ink);
+  border: 1px solid #DADCE4; border-top: 4px solid var(--orange); border-radius: 8px; box-shadow: 0 10px 28px rgba(27, 31, 60, .2); font-size: 13px; line-height: 1.45; }
+.cnote[hidden] { display: none; }

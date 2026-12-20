@@ -291,7 +291,9 @@ Since 2026-12-20 the site says it is under review, in both languages, until Abdu
 - a notice box (`#notice`) that covers the site on every visit until it is closed with its button or Escape;
 - "UNDER REVIEW" and "قيد المراجعة" printed large and diagonal across every SVG, PNG and PDF export (`underReview()` in `js/export.js`), so the Arabic font loads for exports in English too.
 
-To take it away later, remove `#review`, `#notice` and the `js/notice.js` script tag from `index.html` and the `underReview()` call in `exportFigure()`, and only when he asks.
+Also since 2026-12-20, right-clicking anywhere but a form field shows a short copyright note (`#cnote`, set up at the end of `js/notice.js`) in place of the browser menu, and the footer reads "© Geoscience Arabia. All rights reserved." / "© علوم الأرض العربية. جميع الحقوق محفوظة.". These stay after the review unless he says otherwise.
+
+To take the under review parts away later, remove `#review`, `#notice` and the `js/notice.js` script tag from `index.html` and the `underReview()` call in `exportFigure()`, and only when he asks.
 
 ## Moving the front end to PostgreSQL
 
