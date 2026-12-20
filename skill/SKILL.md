@@ -18,7 +18,7 @@ All project files are under `/mnt/project-files/geoscience-arabia-strat/`:
 - `web/` the static site (plain HTML, CSS and JavaScript, no build step):
   `index.html` (Columns, Data and Sources, routed by `#columns`, `#data`, `#sources`; no hash or an unknown one opens Columns; there is no Home page),
   `css/site.css`, `js/icons.js` (Lucide icons, inlined), `js/datasource.js`, `js/patterns.js`, `js/chart.js`,
-  `js/map.js`, `js/export.js`, `js/app.js`, `data/strat.js` and `data/geo.js` (generated), `assets/logo.svg`,
+  `js/map.js`, `js/export.js`, `js/app.js`, `js/i18n.js`, `data/strat.js`, `data/geo.js` and `data/ar.js` (generated), `assets/logo.svg`,
   `vendor/` (jsPDF 2.5.1 and svg2pdf.js 2.2.3, MIT; licence files for Lucide (ISC) and the Natural Earth outlines).
 - `scripts/`:
   - `build_data.py` extracts and validates units, MFS, megasequences and hiatuses from the source text,
@@ -43,6 +43,7 @@ All project files are under `/mnt/project-files/geoscience-arabia-strat/`:
   - `dois.csv` holds DOIs found in Crossref, accepted only where journal, volume, first page, year and first
     author all match. Works with no DOI stay unlinked; never guess a DOI.
   - `make_bundle.py` packs the CSVs into `web/data/strat.js`.
+  - `build_ar.py` and `make_terms_sheet.py` build the Arabic names (`web/data/ar.js`) and the terms sheet (see Arabic version).
 - The published prototype is a private claude.ai artifact, slug `36ac110a-c460-4875-b60c-05e056bc500f`.
   Always republish to this slug so the link stays the same.
 
@@ -251,6 +252,37 @@ the version as `base_version`). Keep the `downloads` capability declared, becaus
 - Credit only the sources in the `sources` table and Natural Earth for outlines. The column order and general
   chart conventions are the only things taken from the user's reference chart: never open that chart's file,
   copy its unit shapes, colours or artwork, or name or credit its publisher anywhere.
+
+## Arabic version
+
+The site has an EN / عربي switch in the top bar. The choice is kept in this browser (`localStorage` `ga-strat-lang`) and in
+share links (`lang=ar` after `#columns?`; a view link without it opens in English).
+
+- `web/js/i18n.js` (`window.StratI18n`, loaded before the other scripts): `lang`, `ar`, `_(english, arabic)` for page text,
+  `tr(group, english)` for data names (falls back to English), `svg()` wraps Arabic SVG text as one right-to-left run,
+  `fold()` for Arabic search, `set()` and `on()` for the switch. Static HTML carries `data-ar`, `data-ar-tip`,
+  `data-ar-label`, `data-ar-ph` and `data-ar-title`; the Sources page has an English and an Arabic block (`data-lang`).
+- Names and terms: curated lists in `i18n/` (`names_core.txt` unit names without the rank word, `members.txt`,
+  `terms.txt` countries, time scale, lithologies, megasequence text, MFS ages, general terms, `places.txt` regions, areas
+  and area descriptions, `notes.txt` unconformity names and notes). `python3 -I scripts/build_ar.py .` builds every unit's
+  full name (تكوين / مجموعة / سلسلة / حجر … الجيري …), composes the placement notes, stops if any shown value has no Arabic,
+  and writes `i18n/ar_terms.csv` and `web/data/ar.js`. `python3 -I scripts/make_terms_sheet.py . i18n/Arabic_terms_sheet.xlsx`
+  writes the review sheet (rows to check shaded). Adding a unit, member, region or note means adding its Arabic here first.
+- Font: IBM Plex Sans Arabic (OFL) in `web/vendor/fonts/` (woff2 for the screen; `plex-arabic-ttf.js` holds TrueType,
+  loaded only for an Arabic export: embedded in SVG and PNG, registered with jsPDF for PDF).
+- Right to left: the page uses `dir="rtl"`; the chart is mirrored, not redrawn: `StratChart.mir(svg, W)` flips each part
+  within its width and turns every text back (level text swaps start and end anchors; upright text keeps its side). The
+  time scale stands on the right (era outermost), Jordan's column next to it. The scroll box stays left to right; the axis
+  and corner are sticky on the right. Data left and right are shown mirrored, so the Arabic edit panel and popups name the
+  data's left side "اليمين". Exports mirror the whole figure except the logo (top right).
+- PDF: jsPDF lays out Arabic itself; `export.js` passes text holding Arabic with right-to-left options so brackets turn
+  the right way.
+- Brand: in Arabic, Geoscience Arabia is علوم الأرض العربية (Abdullah's wording): header, footer, figure subtitle, source line
+  and PDF creator. The logo is the same in both languages.
+- Kept in English or Latin: references and DOIs, Ma numbers (unit م.س), MFS and megasequence codes, letters in names
+  (عرب D), GitHub issue text from the "+" and feedback forms (with English names). Formation popups show the English name
+  under the Arabic one; the Data page adds an English-name column.
+- Test both languages at 1440 × 900 and 390 × 844, and compare the English pages with the previous version.
 
 ## Moving the front end to PostgreSQL
 

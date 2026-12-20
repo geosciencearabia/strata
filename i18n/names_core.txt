@@ -1,0 +1,286 @@
+# Core unit names (without Formation, Group, Series, Limestone, Sandstone, Shale, Beds).
+# en | ar | basis | check | note
+# basis: P = Arabic place name, B = in University of Basrah lecture list, O = in Oman Daily article, T = transliterated, R = translated
+Adaffa|الدفة|P|yes|Midyan coast; place spelling not confirmed
+Arab|عرب|P|no|
+Aruma|العرمة|P|no|Named after the Aruma (Al Aramah) escarpment
+Berwath|برواث|T|yes|
+Biyadh|البياض|P|no|
+Burqan|برقان|P|yes|Midyan; same spelling as Kuwait's Burgan
+Buwaib|البويب|P|no|
+Dam|الدام|P|yes|
+Dammam|الدمام|B|no|
+Dhruma|ضرما|P|no|
+Fatima|فاطمة|P|no|Wadi Fatimah
+Ghawwas|الغواص|T|yes|
+Hadrukh|هدروك|T|yes|
+Hanifa|حنيفة|P|no|Wadi Hanifah
+Hith|هيت|P|no|Dahl Hit
+Jabal Kibrit|جبل كبريت|P|no|
+Jauf|الجوف|P|no|
+Jilh|جلة|P|yes|Jilh al Ishar escarpment
+Jizan|جازان|P|no|
+Jubah|جبة|P|yes|
+Jubaila|الجبيلة|P|no|
+Jubaylah|جبيلة|P|yes|Written without "al" to keep it apart from the Jubaila Formation
+Khuff|الخف|P|no|
+Kial|كيال|T|yes|
+Lisan|اللسان|P|yes|
+Mansiyah|المنصية|T|yes|
+Marrat|مرات|P|no|
+Minjur|منجور|P|no|
+Qalibah|القليبة|P|no|
+Qasim|القصيم|P|no|
+Rus|الرس|B|no|
+Saq|الساق|P|no|
+Sarah|سارة|P|no|
+Shilaif|شليف|T|yes|
+Shu’aiba|الشعيبة|B|no|
+Sudair|سدير|P|no|
+Sulaiy|السلي|P|no|
+Tawil|الطويل|P|no|
+Tayran|تيران|T|yes|
+Tuwaiq Mountain|جبل طويق|P|no|
+Umm Er Radhuma|أم الرضمة|B|no|The Basrah list writes أم رضمة
+Unayzah|عنيزة|P|no|
+Wasia|الواسع|P|no|
+Yamama|اليمامة|B|no|The Basrah list writes يمامة
+Ahmadi|الأحمدي|B|no|
+Burgan|برقان|P|no|
+Dibdibba|الدبدبة|B|no|
+Fars|فارس|B|no|
+Ghar|الغار|B|no|
+Gotnia|قوطنية|T|yes|
+Gudair|قدير|P|yes|Umm Gudair
+Hartha|الهارثة|B|no|
+Khasib|الخصيب|B|no|
+Makhul|مكحول|P|no|Jabal Makhul
+Mauddud|مودود|B|no|
+Minagish|المناقيش|P|no|
+Mishrif|المشرف|B|no|
+Najmah|النجمة|P|no|
+Ratawi|رطاوي|B|no|
+Rumaila|الرميلة|B|no|
+Sargelu|ساركلو|T|yes|
+Tanuma|التنومة|B|no|
+Tayarat|طيارات|B|no|
+Wara|وارة|P|no|
+Zubair|الزبير|B|no|
+Araej|العريج|T|yes|
+Fiqa|فيقا|T|yes|
+Gulailah|القليلة|T|yes|
+Halul|حالول|P|no|Halul island
+Hawar|حوار|P|no|Hawar islands
+Izhara|ازهارة|T|yes|
+Kharaib|الخرايب|T|yes|
+Laffan|لفان|P|no|Ras Laffan
+Nahr Umr|نهر عمر|B|no|
+Simsima|سمسمة|T|yes|
+Suwei|صويع|T|yes|
+Asmari|آسماري|T|no|Persian name
+Diyab|دياب|T|yes|
+Gharif|غريف|T|yes|
+Habshan|حبشان|P|no|
+Hormuz|هرمز|P|no|
+Ilam|إيلام|P|no|
+Lekhwair|لخوير|P|no|
+Mishan|ميشان|T|yes|
+Musandam|مسندم|P|no|
+Nasr|نصر|P|no|
+Rayda|ريدة|T|yes|
+Ruwaydha|رويضة|T|yes|
+Tuwayil|الطويّل|T|yes|Kept apart from Tawil (الطويل) by the shadda
+Zakum|زاكوم|P|no|
+Abu Mahara|أبو مهارة|T|yes|
+Al Khlata|الخلطة|T|yes|
+Amdeh|أمدة|T|yes|
+Amin|أمين|T|yes|
+Andam|عندام|P|yes|Wadi Andam
+Ara|آرا|T|yes|
+Buah|بوه|O|no|Oman Daily writes the dome name as بُوَّه
+Ghudun|غدون|T|yes|
+Hasirah|حصيرة|T|yes|
+Khufai|خفي|O|no|Oman Daily writes the dome name as خُفَي
+Mafraq|المفرق|T|yes|
+Misfar|مسفر|T|yes|
+Mistal|مستال|P|yes|Wadi Mistal
+Mughsayl|المغسيل|P|no|Mughsail, Dhofar
+Muti|موتي|T|yes|
+Natih|ناطح|P|no|Natih field
+Sahmah|سحمة|T|yes|
+Sahtan|سحتن|P|no|Wadi Sahtan
+Saih Nihayda|سيح نهيدة|T|yes|
+Saiq|سيق|P|no|Saiq plateau
+Salil|صليل|T|yes|
+Seeb|السيب|P|no|
+Shuram|شرم|T|yes|
+Taqa|طاقة|P|no|Taqah, Dhofar
+Fartaq|فرتك|P|no|Ras Fartak
+Furt|فرت|T|yes|
+Habshiyah|حبشية|T|yes|
+Hami|الحامي|P|no|Al Hami, Hadramawt
+Harshiyat|حرشيات|T|yes|
+Jeza|الجيزع|T|yes|
+Khablah|خبلة|T|yes|
+Madbi|مدبي|T|yes|
+Mukalla|المكلا|P|no|
+Naifa|نايفة|T|yes|
+Qishn|قشن|P|no|
+Sab’atayn|السبعتين|P|no|Sab'atayn basin
+Sarar|صرار|T|yes|
+Sa’ar|سعر|T|yes|
+Shabb|شب|T|yes|
+Sharwayn|شروين|P|no|Ras Sharwayn
+Shuqra|شقرة|P|no|
+Aaliji|عاليجي|T|yes|
+Akkas|عكاز|P|no|Akkas field
+Balambo|بالامبو|T|no|
+Barsarin|برسرين|T|yes|
+Butmah|بطمة|T|yes|
+Chia Gara|جيا كارا|T|yes|
+Chia Zairi|جيا زيري|T|yes|
+Euphrates|الفرات|P|no|
+Garagu|كراكو|T|yes|
+Ga’ara|الكعرة|P|no|Ga'ara depression
+Geli Khana|كلي خانة|T|yes|
+Gulneri|كولنيري|T|yes|
+Injana|إنجانة|T|yes|
+Jaddala|جدالة|T|yes|
+Jeribe|جريبي|T|yes|
+Khabour|الخابور|P|no|
+Kirkuk|كركوك|P|no|
+Kometan|كوميتان|T|yes|
+Kurra Chine|كوراشين|T|yes|
+Mirga Mir|ميركا مير|T|yes|
+Muhaiwir|المحيوير|T|yes|
+Mus|موس|T|yes|
+Naokelekan|ناوكليكان|T|yes|
+Ora|أورا|T|yes|
+Qamchuqa|قمجوقة|T|yes|
+Sadi|السعدي|B|no|
+Sarki|سركي|T|yes|
+Sarmord|سارمورد|T|yes|
+Sehkaniyan|سيكانيان|T|yes|
+Serikagni|سريكاكني|T|yes|
+Shiranish|شيرانش|B|no|
+Zangura|زنكورا|T|yes|
+Badamu|بادامو|T|yes|Persian name
+Dalan|دالان|T|yes|Persian name
+Dariyan|داريان|T|yes|Persian name
+Dashtak|دشتك|T|yes|Persian name
+Fahliyan|فهليان|T|yes|Persian name
+Faraghan|فراغان|T|yes|Persian name
+Gachsaran|كجساران|T|yes|Persian name
+Gadvan|كدوان|T|yes|Persian name
+Garau|كرو|T|yes|Persian name
+Geirud|كيرود|T|yes|Persian name
+Gurpi|كوربي|T|yes|Persian name
+Ilebeyk|إيلبيك|T|yes|Persian name
+Jahrum|جهرم|P|no|Jahrom, Fars
+Kangan|كنكان|T|yes|Persian name
+Kazhdumi|كزدمي|T|yes|Persian name
+Khush-Yeilagh|خوش ييلاق|T|yes|Persian name
+Lashkarak|لشكرك|T|yes|Persian name
+Mila|ميلا|T|yes|Persian name
+Neyriz|نيريز|P|no|Neyriz, Fars
+Pabdeh|بابده|T|yes|Persian name
+Sarchahan|سرجاهان|T|yes|Persian name
+Sarvak|سروك|T|yes|Persian name
+Soltanieh|سلطانية|T|yes|Persian name
+Surgah|سورغاه|T|yes|Persian name
+Surmeh|سورمه|T|yes|Persian name
+Tarbur|تاربور|T|yes|Persian name
+Zard Kuh|زردكوه|T|yes|Persian name
+Abba|عبا|T|yes|
+Abtar|أبتر|T|yes|
+Afendi|أفندي|T|yes|
+Amanus|أمانوس|P|no|Amanus mountains
+Athar|أثر|T|yes|
+Cherrife|الشريفة|T|yes|
+Chilou|شيلو|T|yes|
+Dolaa|الدلعة|T|yes|
+Doubayat|الدبيات|P|yes|Dubayat field
+Erek|عيرك|T|yes|
+Hayyan|حيان|P|no|Hayan field
+Judea|جوديا|T|yes|Transliterated from the English name
+Khanaser|خناصر|P|no|Khanasir
+Kurrachine|كوراشين|T|yes|
+Mughanniyya|المغنية|T|yes|
+Mulussa|ملوسة|T|yes|
+Rutbah|الرطبة|P|no|
+R’mah|الرماح|T|yes|
+Sosink|سوسينك|T|yes|Turkish name
+Soukhne|السخنة|P|no|Al Sukhnah
+Swab|صواب|T|yes|
+Abu Ruweis|أبو رويس|T|yes|
+Ain Musa|عين موسى|P|no|
+Al Hisa|الحسا|P|no|
+Amman|عمّان|P|no|
+Burj|برج|T|yes|
+Dahahkie|دهاكية|T|yes|
+Dana|ضانا|P|no|
+Dardur|دردور|T|yes|
+Dhahab|ذهب|T|yes|
+Disi|الديسي|P|no|
+Dubaydib|الدبيدب|T|yes|
+Fuheis|الفحيص|P|no|
+Hamam|حمام|T|yes|
+Hisban|حسبان|P|no|
+Hiswah|الحسوة|T|yes|
+Hummar|الحمّر|T|yes|
+Iraq Al Amir|عراق الأمير|P|no|
+Khushsha|الخشة|T|yes|
+Kurnub|الكرنب|T|yes|
+Ma’in|ماعين|P|no|
+Muaddi|المعدي|T|yes|
+Mudawwara|المدورة|P|no|
+Muwaqqar|الموقر|P|no|
+Naur|ناعور|P|no|
+Nimr|النمر|T|yes|
+Salit|سليت|T|yes|
+Saramuj|سرموج|T|yes|
+Shuayb|شعيب|P|no|Wadi Shuayb
+Subeihi|صبيحي|T|yes|
+Suwayma|السويمة|P|no|
+Tubeiliyat|الطبيليات|T|yes|
+Umm Irna|أم إرنا|T|yes|
+Umm Ishrin|أم عشرين|P|no|
+Umm Rijam|أم رجام|P|no|
+Umm Sahm|أم سهم|T|yes|
+Wadi As Sir|وادي السير|P|no|
+Wadi Shallala|وادي الشلالة|P|no|
+Wadi Umm Ghudran|وادي أم غدران|P|no|
+Bhannes|بحنس|P|no|
+Cardium|الكارديوم|R|no|Fossil name
+Chekka|شكا|P|no|
+Hippurites|الهيبوريتس|R|no|Fossil name
+Jezzine|جزين|P|no|
+Kesrouane|كسروان|P|no|
+Knemiceras|الكنيميسيراس|R|no|Fossil name
+Orbitolina|الأوربيتولينا|R|no|Fossil name
+Salima|صليما|P|no|
+Sannine|صنين|P|no|
+Bakuk|باكوك|T|yes|Turkish name
+Bedinan|بدينان|T|yes|Turkish name
+Besni|بسني|T|yes|Turkish name
+Dadas|دداش|T|yes|Turkish name (Dadaş)
+Derdere|درديره|T|yes|Turkish name
+Derik|ديريك|P|no|Derik, Mardin
+Gercus|كركوش|T|yes|Turkish name (Gercüş)
+Germav|كرماف|T|yes|Turkish name
+Gimeli|كيملي|T|yes|Turkish name
+Gomaniibrik|كومانيبريك|T|yes|Turkish name
+Goyan|كويان|T|yes|Turkish name
+Hazro|حزرو|T|yes|Turkish name
+Inbirik|إنبيريك|T|yes|Turkish name
+Karababa|قره بابا|T|yes|Turkish name
+Koprulu|كوبرولو|T|yes|Turkish name
+Koruk|كوروك|T|yes|Turkish name
+Kozluca|كوزلوجة|T|yes|Turkish name
+Midyat|مديات|P|no|Midyat, Mardin
+Sabunsuyu|صابون صويو|T|yes|Turkish name
+Sadan|سادان|T|yes|Turkish name
+Sayindere|صايندره|T|yes|Turkish name
+Seydisehir|سيدي شهير|T|yes|Turkish name
+Sort Dere|سورت دره|T|yes|Turkish name
+Uludere|أولودره|P|yes|Uludere, Hakkari

@@ -1,0 +1,153 @@
+# Members and other sub-units listed under a formation. en | ar | basis | check | note
+Abu Zounnar Member|عضو أبو زنار|T|yes|
+Aghar Shale|طَفل أغار|T|yes|
+Ahmadi Member|عضو الأحمدي|B|no|
+Al Hisa Phosphorite|فوسفوريت الحسا|P|no|
+Al Wajh Formation|تكوين الوجه|P|no|
+Al-Bashair Member|عضو البشائر|T|yes|
+Amman Silicified Limestone|حجر عمّان الجيري المتسلكت|P|no|
+Arab A|عرب A|P|no|
+Arab B|عرب B|P|no|
+Arab C|عرب C|P|no|
+Arab D|عرب D|P|no|
+Arus Member|عضو عروس|T|yes|
+Atj Member|عضو عتج|T|yes|
+Bab Member|عضو باب|P|no|
+Badr Formation|تكوين بدر|P|no|
+Baid Formation|تكوين البيض|T|yes|
+Barakat Member|عضو بركات|T|yes|
+Batra Mudstone Member|عضو حجر بطرا الطيني|T|yes|
+Belek facies|سحنة بيلك|T|yes|
+C Member|العضو C|R|no|
+Carbonate Member|عضو الكربونات|R|no|
+Chapoghlu Member|عضو جابوغلو|T|yes|
+Dair Limestone Member|عضو حجر دير الجيري|T|yes|
+Dair limestone|حجر دير الجيري|T|yes|
+Dair limestone member|عضو حجر دير الجيري|T|yes|
+Dense Zone|النطاق الكثيف|R|no|
+Derdere Limestone|حجر درديره الجيري|T|yes|
+Duhaysan Member|عضو دهيسان|T|yes|
+Emam Hasan Limestone Member|عضو حجر إمام حسن الجيري|T|yes|
+Erek Marl|مارل عيرك|T|yes|
+Evaporite B Member|عضو المتبخرات B|R|no|
+Evaporites A Member|عضو المتبخرات A|R|no|
+Falaise de Blanche|فاليز دو بلانش|T|yes|French name
+Ghareb|غارب|T|yes|
+Ghazir marls|مارل غزير|P|no|
+Ghouna Limestone|حجر غونا الجيري|T|yes|
+Gulailah-B|القليلة B|T|yes|
+Gulailah-D|القليلة D|T|yes|
+Guri Member|عضو كوري|T|yes|
+Habshan I|حبشان I|P|no|
+Habshan II|حبشان II|P|no|
+Habshan III|حبشان III|P|no|
+Hadriya reservoir|مكمن الحدرية|P|no|
+Hajajah Member|عضو حجاجة|T|yes|
+Hamarina Marl Member|عضو مارل حمارينا|T|yes|
+Hammamiyat Member|عضو الحماميات|T|yes|
+Hanadir Member|عضو حنادر|T|yes|
+Haushi Limestone|حجر حوشي الجيري|P|no|
+Hawtah Member|عضو الحوطة|P|no|
+Hisyan Member|عضو حصيان|T|yes|
+Huqayl Member|عضو الحقيل|T|yes|
+Ifal Formation|تكوين عفال|P|no|Wadi Ifal
+Intra-Carboniferous Dolomite|دولوميت داخل الكربوني|R|no|
+Juwayl Member|عضو جويل|T|yes|
+Kahfah Member|عضو كهفة|P|no|
+Kalhur Member|عضو كلهر|T|yes|
+Karababa A|قره بابا A|T|yes|
+Karimia Mudstone|حجر الكريمية الطيني|T|yes|
+Khafji Member|عضو الخفجي|P|no|
+Khalij Member|عضو الخليج|R|no|
+Khanasir Member|عضو خناصر|P|no|
+Khartam Member|عضو خرتم|T|yes|
+Khatiyah Member|عضو الخاطية|T|yes|
+Khuff A|الخف A|P|no|
+Khuff B|الخف B|P|no|
+Khuff C|الخف C|P|no|
+Khuff D|الخف D|P|no|
+Lam Member|عضو لام|T|yes|
+Lina Member|عضو لينا|P|no|
+Lithiotis Limestone|حجر الليثيوتس الجيري|R|no|Fossil name
+Lower Carbonate Member|عضو الكربونات السفلي|R|no|
+Lower Dolomite|الدولوميت السفلي|R|no|
+Lower Fadhili|الفاضلي السفلي|P|no|
+Lower Fars|فارس الأسفل|B|no|
+Lower Fatima|فاطمة السفلي|P|no|
+Lower Madbi|مدبي السفلي|T|yes|
+Lower Member|العضو السفلي|R|no|
+Lower Sandstone Member|عضو الحجر الرملي السفلي|R|no|
+Lower Shale Member|عضو الطَّفل السفلي|R|no|
+Lower Siltstone Member|عضو الحجر الغريني السفلي|R|no|
+Lusb Member|عضو لصب|T|yes|
+Mabrouk Member|عضو مبروك|T|yes|
+Manifa|منيفة|P|no|
+Manifa reservoir|مكمن منيفة|P|no|
+Maqrat Member|عضو مقرات|T|yes|
+Mardin Group|مجموعة ماردين|P|no|
+Marker Limestone|الحجر الجيري الدليلي|R|no|
+Marker Limestone I|الحجر الجيري الدليلي I|R|no|
+Marker Limestone II|الحجر الجيري الدليلي II|R|no|
+Marrat A|مرات A|P|no|
+Marrat B|مرات B|P|no|
+Marrat C|مرات C|P|no|
+Massive Limestone|الحجر الجيري الكتلي|R|no|
+Mauddud Member|عضو مودود|B|no|
+Meem Member|عضو ميم|T|yes|
+Member 1|العضو 1|R|no|
+Member 2|العضو 2|R|no|
+Member 3|العضو 3|R|no|
+Member 4|العضو 4|R|no|
+Member A|العضو A|R|no|
+Member E|العضو E|R|no|
+Middle Fatima|فاطمة الأوسط|P|no|
+Middle Minagish Member|عضو المناقيش الأوسط|P|no|
+Middle Shale Member|عضو الطَّفل الأوسط|R|no|
+Midhnab Member|عضو المذنب|P|no|
+Midra Shale Member|عضو طَفل مدرا|T|yes|
+Mishrif Member|عضو المشرف|B|no|
+Mulussa B|ملوسة B|T|yes|
+Mulussa C|ملوسة C|T|yes|
+Muraykah Formation|تكوين مريكة|T|yes|
+Musayr Formation|تكوين مسير|T|yes|
+Nar Member|عضو نار|T|yes|
+Natih A|ناطح A|P|no|
+Natih B|ناطح B|P|no|
+Natih C|ناطح C|P|no|
+Natih D|ناطح D|P|no|
+Natih E|ناطح E|P|no|
+Natih F|ناطح F|P|no|
+Natih G|ناطح G|P|no|
+Nutaysh Member|عضو نتيش|T|yes|
+Palani Formation|تكوين بالاني|T|yes|
+Phacoid bed|طبقة الفاكويد|R|yes|
+Purple Shale Member|عضو الطَّفل الأرجواني|R|no|
+Qasr Limestone Member|عضو حجر قصر الجيري|T|yes|
+Qusaiba Member|عضو القصيباء|P|no|
+Quwarah Member|عضو قوارة|P|no|
+Ra’an Member|عضو رعان|T|yes|
+Rumaila Member|عضو الرميلة|B|no|
+R’mah Chert|صوان الرماح|T|yes|
+Sabya Member|عضو صبيا|P|no|
+Safaniya Member|عضو السفانية|P|no|
+Satina Evaporite Member|عضو متبخرات ساتينا|T|yes|
+Sefidar Dolomite Member|عضو دولوميت سفيدار|T|yes|
+Shammar Member|عضو شمر|P|no|
+Sharawra Member|عضو شرورة|P|no|
+Shargi Member|عضو الشرقي|T|yes|
+Subayti Member|عضو صبيطي|T|yes|
+Ulayyah Member|عضو العلية|T|yes|
+Upper Carbonate Member|عضو الكربونات العلوي|R|no|
+Upper Fadhili|الفاضلي العلوي|P|no|
+Upper Fars|فارس الأعلى|B|no|
+Upper Madbi|مدبي العلوي|T|yes|
+Upper Member|العضو العلوي|R|no|
+Upper Sandstone Member|عضو الحجر الرملي العلوي|R|no|
+Upper Shale|الطَّفل العلوي|R|no|
+Upper Siltstone Member|عضو الحجر الغريني العلوي|R|no|
+Wadi Waqb Member|عضو وادي وقب|T|yes|
+Wara Member|عضو وارة|P|no|
+Wetzelella Limestone|حجر الويتزيليلا الجيري|R|no|Fossil name
+YR-A|YR-A|R|no|Code kept
+YR-B|YR-B|R|no|Code kept
+Yanbu Formation|تكوين ينبع|P|no|

@@ -9,11 +9,13 @@
 (function () {
   const NAVY = '#1B1F3C', ORANGE = '#F1A93B', LINE = '#2F3448', SOFT = '#9EA2B0', TEXT = '#14182B';
   const FONT = 'Arial, Helvetica, sans-serif';
+  const I = window.StratI18n || {ar: false, font: FONT, _: e => e, tr: (g, e) => e, svg: x => x, list: a => a.join(', ')};
+  const _ = I._;
   // Okabe-Ito colours, safe for colour-blind readers
   const MFS_STYLE = {
-    1: {colour: '#D55E00', label: 'MFS, plate-wide'},
-    2: {colour: '#0072B2', label: 'MFS, sub-regional'},
-    3: {colour: '#009E73', label: 'MFS, local'}
+    1: {colour: '#D55E00', label: 'MFS, plate-wide', ar: 'سطح غمر أقصى على امتداد الصفيحة'},
+    2: {colour: '#0072B2', label: 'MFS, sub-regional', ar: 'سطح غمر أقصى شبه إقليمي'},
+    3: {colour: '#009E73', label: 'MFS, local', ar: 'سطح غمر أقصى محلي'}
   };
   const SPEC = {
     screen: {fs: {h: 12.5, sub: 10.5, l: 11, s: 10}, sw: {thin: 0.6, unit: 0.6, frame: 1.3, heavy: 1.6, mfs: 1.2, unc: 1.5}, dash: '5 3',
@@ -37,7 +39,7 @@
       try { ctx = document.createElement('canvas').getContext('2d') || false; } catch (e) { ctx = false; }
     }
     if (!ctx) return String(text).length * size * 0.54;
-    ctx.font = (bold ? 'bold ' : '') + '100px ' + FONT;
+    ctx.font = (bold ? 'bold ' : '') + '100px ' + I.font;
     return ctx.measureText(text).width * size / 100;
   }
   function fit(text, size, maxW, bold) {
@@ -47,7 +49,8 @@
     return t.length > 1 ? t + '…' : '';
   }
   function wrap(text, size, maxW, maxLines, bold) {
-    const words = String(text || '').split(/\s+/).filter(Boolean), lines = [];
+    // break at ordinary spaces only, so a no-break space keeps a citation on one line
+    const words = String(text || '').split(/[ \t\n\r]+/).filter(Boolean), lines = [];
     let cur = '';
     words.forEach(w => {
       const t = cur ? cur + ' ' + w : w;
@@ -58,9 +61,26 @@
     return lines.map(l => fit(l, size, maxW, bold));
   }
   const SHORT = {ARE: 'UAE', SAU: 'Saudi Arabia', LBN: 'Lebanon'};
+  const SHORT_AR = {ARE: 'الإمارات', SAU: 'السعودية', LBN: 'لبنان'};
   // plain unit names: drop "Formation", shorten "Group"
-  const unitName = n => n.replace(/ Formation\b/, '').replace(/ Group\b/, ' Gp').replace(/ Member\b/, ' Mbr');
-  const T = (x, y, s, txt, a) => `<text x="${f(x)}" y="${f(y)}" font-size="${s}"${a || ''}>${esc(txt)}</text>`;
+  const unitName = n => I.ar ? I.tr('unit', n).replace(/^تكوين /, '')
+    : n.replace(/ Formation\b/, '').replace(/ Group\b/, ' Gp').replace(/ Member\b/, ' Mbr');
+  const tx = t => esc(I.svg(t));   // text content: Arabic set as one right-to-left run
+  const T = (x, y, s, txt, a) => `<text x="${f(x)}" y="${f(y)}" font-size="${s}"${a || ''}>${tx(txt)}</text>`;
+  /* Right-to-left drawing: the whole part is mirrored within its width W and every text is turned back, so each
+     column, unit and contact sits as in a mirror while the text reads normally. Level text set from its start then
+     runs to the left of its point (start and end swap); upright text is unchanged. */
+  function mir(svg, W) {
+    if (!I.ar) return svg;
+    const flip = svg.replace(/<text x="([-\d.]+)" y="([-\d.]+)"([^>]*)>/g, (m, x, y, rest) => {
+      const a = /text-anchor="middle"/.test(rest) ? rest : /text-anchor="end"/.test(rest) ? rest.replace('text-anchor="end"', 'text-anchor="start"') : rest + ' text-anchor="end"';
+      return `<text transform="translate(${x} ${y}) scale(-1 1)" x="0" y="0"${a}>`;
+    }).replace(/<text transform="translate\(([-\d.]+) ([-\d.]+)\) rotate\(-90\)"([^>]*?)font-size="([\d.]+)"/g,
+      // upright text sits about 0.35 of its size right of the line it is centred on; keep that offset on the same side
+      (m, x, y, rest, fz) => `<text transform="translate(${f(+x - 0.7 * fz)} ${y}) scale(-1 1) rotate(-90)"${rest}font-size="${fz}"`);
+    return `<g transform="translate(${f(W)} 0) scale(-1 1)">${flip}</g>`;
+  }
+  const cname = (d, iso) => I.tr('country', d.country[iso].name);
   const R = (x, y, w, h, a) => `<rect x="${f(x)}" y="${f(y)}" width="${f(Math.max(0, w))}" height="${f(Math.max(0, h))}"${a || ''}/>`;
   const Ln = (x1, y1, x2, y2, a) => `<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}"${a || ''}/>`;
   const P = pts => pts.map((p, i) => (i ? 'L' : 'M') + f(p[0]) + ' ' + f(p[1])).join('');
@@ -83,14 +103,14 @@
     const subs = subsOf(d, iso);
     if (subs.length === 1) {
       const loc = d.colLoc && d.colLoc[iso];
-      return loc ? loc.area_name : s.name;
+      return I.tr('area', loc ? loc.area_name : s.name);
     }
-    return s.name;
+    return I.tr('area', s.name);
   }
 
   // a country name in its header: full name, then the short name, then a smaller size, then two lines
   function countryLines(d, iso, w, fs) {
-    const room = w - 4, nm = d.country[iso].name, alt = SHORT[iso] || nm;
+    const room = w - 4, nm = cname(d, iso), alt = (I.ar ? SHORT_AR[iso] : SHORT[iso]) || nm;
     for (const t of [nm, alt]) if (tw(t, fs.h, true) <= room) return {lines: [t], size: fs.h};
     for (const t of [nm, alt]) { const sz = fs.h * room / tw(t, fs.h, true); if (sz >= fs.h * 0.72) return {lines: [t], size: sz}; }
     const sz = fs.h * 0.8, two = wrap(alt, sz, room, 2, true);
@@ -161,7 +181,7 @@
     // too narrow for names: a thin row that still marks the sub-columns (names are in the tooltips and the data)
     let h2 = !subNames ? fs.sub * 0.9 : upright ? Math.min(longest + fs.sub * 1.4, fs.sub * 16) : l2 * fs.sub * 1.22 + fs.sub * 0.9;
     // tall enough for the upright time-scale headings
-    const headH = Math.max(h1 + h2, tw('PERIOD', fs.s, true) + fs.s * 1.6);
+    const headH = Math.max(h1 + h2, Math.max(tw(_('PERIOD', 'العصر'), fs.s, true), tw(_('PERIOD', 'التتابع'), fs.s, true)) + fs.s * 1.6);
     h2 = headH - h1;
     const xs = {}; let ax = 0;
     ['era', 'per', 'epo', 'stg', 'ma', 'apm', 'mfs'].forEach(key => { xs[key] = ax; ax += c[key]; });
@@ -233,9 +253,9 @@
   /* ---------- axis ---------- */
   function axisHead(spec, g) {
     const c = spec.col, fs = spec.fs.s, base = g.headH - 3;
-    const rot = (key, label) => !c[key] ? '' : `<text transform="translate(${f(g.xs[key] + c[key] / 2 + fs * 0.35)} ${f(base)}) rotate(-90)" font-size="${fs}" font-weight="bold">${label}</text>`;
-    return `<g fill="${NAVY}">${rot('era', 'ERA')}${rot('per', 'PERIOD')}${rot('epo', 'EPOCH')}` +
-      (c.stg ? T(g.xs.stg + 3, base, fs, 'AGE (STAGE)', ' font-weight="bold"') : '') + rot('ma', 'Ma') + rot('apm', 'APM') + rot('mfs', 'MFS') + '</g>' +
+    const rot = (key, label) => !c[key] ? '' : `<text transform="translate(${f(g.xs[key] + c[key] / 2 + fs * 0.35)} ${f(base)}) rotate(-90)" font-size="${fs}" font-weight="bold">${tx(label)}</text>`;
+    return `<g fill="${NAVY}">${rot('era', _('ERA', 'الحقب'))}${rot('per', _('PERIOD', 'العصر'))}${rot('epo', _('EPOCH', 'العهد'))}` +
+      (c.stg ? T(g.xs.stg + 3, base, fs, _('AGE (STAGE)', 'العمر (الطابق)'), ' font-weight="bold"') : '') + rot('ma', _('Ma', 'م.س')) + rot('apm', _('APM', 'التتابع')) + rot('mfs', 'MFS') + '</g>' +
       ['per', 'epo', 'stg', 'ma', 'apm', 'mfs'].filter(key => g.xs[key] > 0 && (c[key] || key === 'ma')).map(key => Ln(g.xs[key], 0, g.xs[key], g.headH, ` stroke="${LINE}" stroke-width="${spec.sw.thin}"`)).join('') +
       Ln(0, g.headH - 0.5, g.axisW, g.headH - 0.5, ` stroke="${NAVY}" stroke-width="${spec.sw.frame}"`);
   }
@@ -255,7 +275,7 @@
     out.push(R(0, 0, g.axisW, g.plotH, ' fill="#FFFFFF"'));
     const cells = (rank, key) => !c[key] ? null : d.time_scale.filter(t => t.rank === rank && g.inView(t.base_ma, t.top_ma)).forEach(t => {
       const x = g.xs[key], w = c[key], ry1 = g.y(t.top_ma), ry2 = g.y(t.base_ma), [y1, h] = part(ry1, ry2);
-      const name = t.name.toUpperCase();
+      const name = I.tr('ts', t.name).toUpperCase();
       let lab = '';
       if (rank === 'stage') {
         if (h >= fs.s + 1.5) {
@@ -264,9 +284,15 @@
         }
       } else {
         let nm = name;
-        if (tw(nm, fs.s) > h - 4) nm = nm.replace(/^(EARLY|MIDDLE|LATE) .*/, '$1');
-        if (tw(nm, fs.s) > h - 4) nm = nm.length > 3 && h > tw(nm.slice(0, 3) + '.', fs.s) + 4 ? nm.slice(0, 3) + '.' : '';
-        if (nm) lab = `<text transform="translate(${f(x + w / 2 + fs.s * 0.35)} ${f(y1 + h / 2)}) rotate(-90)" text-anchor="middle" font-size="${fs.s}" fill="${TEXT}">${esc(nm)}</text>`;
+        if (I.ar) {
+          // Arabic: keep the word for early, middle or late when the whole name does not fit; no shortened forms
+          if (tw(nm, fs.s) > h - 4) nm = nm.replace(/^.* (المبكر|الأوسط|المتأخر)$/, '$1');
+          if (tw(nm, fs.s) > h - 4) nm = '';
+        } else {
+          if (tw(nm, fs.s) > h - 4) nm = nm.replace(/^(EARLY|MIDDLE|LATE) .*/, '$1');
+          if (tw(nm, fs.s) > h - 4) nm = nm.length > 3 && h > tw(nm.slice(0, 3) + '.', fs.s) + 4 ? nm.slice(0, 3) + '.' : '';
+        }
+        if (nm) lab = `<text transform="translate(${f(x + w / 2 + fs.s * 0.35)} ${f(y1 + h / 2)}) rotate(-90)" text-anchor="middle" font-size="${fs.s}" fill="${TEXT}">${tx(nm)}</text>`;
       }
       out.push(`<g data-k="t${t.id}" style="cursor:pointer">${R(x, ry1, w, ry2 - ry1, ` fill="#FFFFFF" stroke="${LINE}" stroke-width="${sw.thin}"`)}${lab}</g>`);
     });
@@ -300,7 +326,7 @@
     const xa = g.xs.apm;
     if (c.apm) d.tms.filter(t => g.inView(t.base_ma, t.top_ma)).forEach(t => {
       const ry1 = g.y(t.top_ma), ry2 = g.y(t.base_ma), [y1, h] = part(ry1, ry2);
-      const lab = h > tw(t.code, fs.s) + 4 ? `<text transform="translate(${f(xa + c.apm / 2 + fs.s * 0.35)} ${f(y1 + h / 2)}) rotate(-90)" text-anchor="middle" font-size="${fs.s}" font-weight="bold" fill="${NAVY}">${esc(t.code)}</text>` : '';
+      const lab = h > tw(t.code, fs.s) + 4 ? `<text transform="translate(${f(xa + c.apm / 2 + fs.s * 0.35)} ${f(y1 + h / 2)}) rotate(-90)" text-anchor="middle" font-size="${fs.s}" font-weight="bold" fill="${NAVY}">${tx(t.code)}</text>` : '';
       out.push(`<g data-k="a${t.code}" style="cursor:pointer">${R(xa, ry1, c.apm, ry2 - ry1, ' fill="#FFFFFF"')}${lab}</g>`);
     });
     if (c.apm) d.tms.forEach(t => { if (t.top_ma > g.young && t.top_ma < g.old) out.push(Ln(xa, g.y(t.top_ma), xa + c.apm, g.y(t.top_ma), ` stroke="${NAVY}" stroke-width="${sw.heavy}"`)); });
@@ -335,11 +361,11 @@
       let s = '';
       const y0 = g.h1 / 2 - (lines.length - 1) * size * 0.55 + size * 0.36;
       lines.forEach((l, i) => { s += T(menu ? ncx : cx, y0 + i * size * 1.1, f(size), l, ` text-anchor="middle" font-weight="bold" fill="${NAVY}"`); });
-      out.push(`<g data-k="c${iso}"${clickable ? ' style="cursor:pointer"' : ''}><title>${esc(c.name)}</title>${R(x, 0, nw, g.h1, ' fill="#FFFFFF" class="hc"')}${s}</g>`);
+      out.push(`<g data-k="c${iso}"${clickable ? ' style="cursor:pointer"' : ''}><title>${esc(cname(d, iso))}</title>${R(x, 0, nw, g.h1, ' fill="#FFFFFF" class="hc"')}${s}</g>`);
       if (menu) {
         // a small menu button: which areas of the country to show (filled when only some are shown)
         const some = g.subs(iso).length < subsOf(d, iso).length, bx = x + w - g.menuW, a = fs.h * 0.3, my = g.h1 / 2;
-        out.push(`<g data-k="r${iso}" style="cursor:pointer"><title>Areas of ${esc(c.name)} to show</title>${R(bx, 0, g.menuW, g.h1, ' fill="#FFFFFF" class="hr"')}` +
+        out.push(`<g data-k="r${iso}" style="cursor:pointer"><title>${esc(_('Areas of ' + c.name + ' to show', 'مناطق ' + cname(d, iso) + ' المعروضة'))}</title>${R(bx, 0, g.menuW, g.h1, ' fill="#FFFFFF" class="hr"')}` +
           (some ? `<circle cx="${f(bx + g.menuW / 2)}" cy="${f(my)}" r="${f(fs.h * 0.62)}" fill="${ORANGE}"/>` : '') +
           `<path d="M${f(bx + g.menuW / 2 - a)} ${f(my - a * 0.45)}l${f(a)} ${f(a)}l${f(a)} ${f(-a)}" fill="none" stroke="${NAVY}" stroke-width="${f(sw.frame)}" stroke-linecap="round" stroke-linejoin="round"/></g>`);
       }
@@ -348,13 +374,13 @@
         let t = '';
         if (!g.subNames) t = '';
         else if (g.upright) {
-          t = `<text transform="translate(${f(sx + g.subW / 2 + fs.sub * 0.35)} ${f(g.headH - 4)}) rotate(-90)" font-size="${fs.sub}" fill="${TEXT}">${esc(fit(lab, fs.sub, g.h2 - 7))}</text>`;
+          t = `<text transform="translate(${f(sx + g.subW / 2 + fs.sub * 0.35)} ${f(g.headH - 4)}) rotate(-90)" font-size="${fs.sub}" fill="${TEXT}">${tx(fit(lab, fs.sub, g.h2 - 7))}</text>`;
         } else {
           const ls = wrap(lab, fs.sub, g.subW - 6, 3);
           const yt = g.h1 + g.h2 / 2 - (ls.length - 1) * fs.sub * 0.61 + fs.sub * 0.36;
           ls.forEach((l, i) => { t += T(sx + g.subW / 2, yt + i * fs.sub * 1.22, fs.sub, l, ` text-anchor="middle" fill="${TEXT}"`); });
         }
-        out.push(`<g data-k="s${iso}|${sb.sub_order}"${clickable ? ' style="cursor:pointer"' : ''}><title>${esc(c.name + ': ' + lab)}</title>` +
+        out.push(`<g data-k="s${iso}|${sb.sub_order}"${clickable ? ' style="cursor:pointer"' : ''}><title>${esc(cname(d, iso) + _(': ', ': ') + lab)}</title>` +
           R(sx, g.h1, g.subW, g.h2, ` fill="${sel ? '#FCE9C8' : '#FFFFFF'}" class="hs"`) + t + '</g>');
         if (si > 0) out.push(Ln(sx, g.h1, sx, g.headH, ` stroke="${LINE}" stroke-width="${sw.thin}"`));
       });
@@ -431,9 +457,9 @@
       if (d.country[iso].covered_by_source === 'no') {
         seen.nocov = true;
         back.push(`<g data-k="n${iso}">${R(cx, 0, cw, g.plotH, ' fill="#F4F4F6"')}</g>`);
-        const stepY = Math.max(260, tw('Not covered by the source', fs.s) + 120);
+        const nocov = _('Not covered by the source', 'لا يغطيه المصدر'), stepY = Math.max(260, tw(nocov, fs.s) + 120);
         for (let yy = Math.min(g.plotH / 2, 140); yy < g.plotH; yy += stepY)
-          labels.push(`<text transform="translate(${f(cx + cw / 2 + fs.s * 0.35)} ${f(yy)}) rotate(-90)" text-anchor="middle" font-size="${fs.s}" fill="#7A7E8C">Not covered by the source</text>`);
+          labels.push(`<text transform="translate(${f(cx + cw / 2 + fs.s * 0.35)} ${f(yy)}) rotate(-90)" text-anchor="middle" font-size="${fs.s}" fill="#7A7E8C">${tx(nocov)}</text>`);
         return;
       }
       // gaps stay white; a transparent target keeps their tooltip
@@ -448,7 +474,7 @@
           if (free.length) {
             seen.nc = true;
             const fx0 = g.X(iso, free[0].sub_order, 0), fx1 = g.X(iso, free[free.length - 1].sub_order, 1);
-            labels.push(T((fx0 + fx1) / 2, ly, fs.s, fit('Not compiled', fs.s, fx1 - fx0 - 4), ' text-anchor="middle" fill="#9A9DAA"'));
+            labels.push(T((fx0 + fx1) / 2, ly, fs.s, fit(_('Not compiled', 'لم يُجمع'), fs.s, fx1 - fx0 - 4), ' text-anchor="middle" fill="#9A9DAA"'));
           }
         }
       });
@@ -530,12 +556,12 @@
         if (!cands.length) return;
         const best = cands.sort((a, b) => (b.x1 - b.x0) * (b.y1 - b.y0) - (a.x1 - a.x0) * (a.y1 - a.y0))[0];
         const q = ps.some(o => o.age_quality === 'uncertain');
-        const name = unitName(u.name) + (q ? ' ?' : ''), nw = tw(name, fs.l);
+        const name = unitName(u.name) + (q ? _(' ?', ' ؟') : ''), nw = tw(name, fs.l);
         const w = best.x1 - best.x0, h = best.y1 - best.y0, mx = (best.x0 + best.x1) / 2, my = (best.y0 + best.y1) / 2;
         if (h >= fs.l * 1.15 && nw <= w - 4) {
           labels.push(T(mx, my + fs.l * 0.36, fs.l, name, ` text-anchor="middle" fill="${TEXT}" pointer-events="none"`));
         } else if (w >= fs.l * 1.15 && nw <= h - 4) {
-          labels.push(`<text transform="translate(${f(mx + fs.l * 0.36)} ${f(my)}) rotate(-90)" text-anchor="middle" font-size="${fs.l}" fill="${TEXT}" pointer-events="none">${esc(name)}</text>`);
+          labels.push(`<text transform="translate(${f(mx + fs.l * 0.36)} ${f(my)}) rotate(-90)" text-anchor="middle" font-size="${fs.l}" fill="${TEXT}" pointer-events="none">${tx(name)}</text>`);
         } else if (h >= fs.l * 1.15 && w > fs.l * 2.5) {
           const t = fit(name, fs.l, w - 4);
           if (t) labels.push(T(mx, my + fs.l * 0.36, fs.l, t, ` text-anchor="middle" fill="${TEXT}" pointer-events="none"`));
@@ -572,21 +598,21 @@
   function legendItems(d, seen, spec, idp, w, h, opts) {
     opts = opts || {};
     const it = [], sw = spec.sw, pat = opts.lith === 'pattern';
-    d.lithologies.filter(l => seen.lith.has(l.code)).forEach(l => it.push({sw: R(0, 0, w, h, ` fill="${pat ? `url(#${idp}p-${l.code})` : (l.flat_colour || l.colour)}" stroke="${LINE}" stroke-width="${sw.thin}"`), t: l.name}));
-    [1, 2, 3].filter(p => seen.mfs.has(p)).forEach(p => it.push({sw: Ln(0, h / 2, w, h / 2, ` stroke="${MFS_STYLE[p].colour}" stroke-width="${sw.mfs * 1.3}" stroke-dasharray="${spec.dash}"`), t: MFS_STYLE[p].label}));
+    d.lithologies.filter(l => seen.lith.has(l.code)).forEach(l => it.push({sw: R(0, 0, w, h, ` fill="${pat ? `url(#${idp}p-${l.code})` : (l.flat_colour || l.colour)}" stroke="${LINE}" stroke-width="${sw.thin}"`), t: I.tr('lithology', l.name)}));
+    [1, 2, 3].filter(p => seen.mfs.has(p)).forEach(p => it.push({sw: Ln(0, h / 2, w, h / 2, ` stroke="${MFS_STYLE[p].colour}" stroke-width="${sw.mfs * 1.3}" stroke-dasharray="${spec.dash}"`), t: _(MFS_STYLE[p].label, MFS_STYLE[p].ar)}));
     const a = h * 0.32;
-    if (seen.occ) it.push({sw: `<path d="M${f(w * 0.7)} ${f(h / 2)} l${f(-a * 1.7)} ${f(-a)} l0 ${f(2 * a)} Z" fill="${NAVY}"/>`, t: 'MFS found in the country'});
-    if (seen.occq) it.push({sw: `<path d="M${f(w * 0.7)} ${f(h / 2)} l${f(-a * 1.7)} ${f(-a)} l0 ${f(2 * a)} Z" fill="#FFFFFF" stroke="${NAVY}" stroke-width="${sw.thin * 1.5}"/>`, t: 'MFS uncertain in the country'});
-    if (seen.unc) it.push({sw: `<path d="${P(wavyPts([0, h * 0.55], [w, h * 0.55], h * 0.08, h * 0.55))}" fill="none" stroke="${NAVY}" stroke-width="${sw.unc}"/>`, t: 'Unconformity (gap left blank)'});
+    if (seen.occ) it.push({sw: `<path d="M${f(w * 0.7)} ${f(h / 2)} l${f(-a * 1.7)} ${f(-a)} l0 ${f(2 * a)} Z" fill="${NAVY}"/>`, t: _('MFS found in the country', 'سطح غمر أقصى موجود في الدولة')});
+    if (seen.occq) it.push({sw: `<path d="M${f(w * 0.7)} ${f(h / 2)} l${f(-a * 1.7)} ${f(-a)} l0 ${f(2 * a)} Z" fill="#FFFFFF" stroke="${NAVY}" stroke-width="${sw.thin * 1.5}"/>`, t: _('MFS uncertain in the country', 'سطح غمر أقصى غير مؤكد في الدولة')});
+    if (seen.unc) it.push({sw: `<path d="${P(wavyPts([0, h * 0.55], [w, h * 0.55], h * 0.08, h * 0.55))}" fill="none" stroke="${NAVY}" stroke-width="${sw.unc}"/>`, t: _('Unconformity (gap left blank)', 'عدم توافق (الفجوة متروكة بيضاء)')});
     if (seen.zig) {
       const z = [[0, 0], [w * 0.5, 0]];
       for (let i = 0; i < 3; i++) z.push([w * 0.62, h * (i / 3 + 1 / 6)], [w * 0.5, h * (i + 1) / 3]);
-      it.push({sw: R(0, 0, w, h, ' fill="#E3E4EA"') + `<path d="${P(z.concat([[0, h]]))}Z" fill="#9FA3B3"/><path d="${P(z.slice(1))}" fill="none" stroke="${LINE}" stroke-width="${sw.unit}"/>`, t: 'Interfingering contact'});
+      it.push({sw: R(0, 0, w, h, ' fill="#E3E4EA"') + `<path d="${P(z.concat([[0, h]]))}Z" fill="#9FA3B3"/><path d="${P(z.slice(1))}" fill="none" stroke="${LINE}" stroke-width="${sw.unit}"/>`, t: _('Interfingering contact', 'تماس متداخل')});
     }
-    if (seen.pinch) it.push({sw: R(0, 0, w, h, ' fill="#E3E4EA"') + `<path d="M0 ${f(h * 0.15)}L${f(w * 0.45)} ${f(h * 0.15)}L${f(w * 0.9)} ${f(h * 0.5)}L${f(w * 0.45)} ${f(h * 0.85)}L0 ${f(h * 0.85)}Z" fill="#9FA3B3" stroke="${LINE}" stroke-width="${sw.unit}"/>`, t: 'Pinch-out'});
-    if (seen.curve) it.push({sw: R(0, 0, w, h, ' fill="#E3E4EA"') + `<path d="M0 ${f(h)}L0 ${f(h * 0.6)}Q${f(w / 2)} ${f(-h * 0.1)} ${f(w)} ${f(h * 0.6)}L${f(w)} ${f(h)}Z" fill="#9FA3B3" stroke="${LINE}" stroke-width="${sw.unit}"/>`, t: 'Gradational contact'});
-    if (seen.uq) it.push({sw: R(0.3, 0.3, w - 0.6, h - 0.6, ` fill="none" stroke="${LINE}" stroke-width="${sw.unit}" stroke-dasharray="${spec.dash}"`), t: 'Age uncertain (?)'});
-    if (seen.nocov) it.push({sw: R(0, 0, w, h, ` fill="#F4F4F6" stroke="${LINE}" stroke-width="${sw.thin}"`), t: 'Not covered by the source'});
+    if (seen.pinch) it.push({sw: R(0, 0, w, h, ' fill="#E3E4EA"') + `<path d="M0 ${f(h * 0.15)}L${f(w * 0.45)} ${f(h * 0.15)}L${f(w * 0.9)} ${f(h * 0.5)}L${f(w * 0.45)} ${f(h * 0.85)}L0 ${f(h * 0.85)}Z" fill="#9FA3B3" stroke="${LINE}" stroke-width="${sw.unit}"/>`, t: _('Pinch-out', 'تلاشٍ')});
+    if (seen.curve) it.push({sw: R(0, 0, w, h, ' fill="#E3E4EA"') + `<path d="M0 ${f(h)}L0 ${f(h * 0.6)}Q${f(w / 2)} ${f(-h * 0.1)} ${f(w)} ${f(h * 0.6)}L${f(w)} ${f(h)}Z" fill="#9FA3B3" stroke="${LINE}" stroke-width="${sw.unit}"/>`, t: _('Gradational contact', 'تماس متدرج')});
+    if (seen.uq) it.push({sw: R(0.3, 0.3, w - 0.6, h - 0.6, ` fill="none" stroke="${LINE}" stroke-width="${sw.unit}" stroke-dasharray="${spec.dash}"`), t: _('Age uncertain (?)', 'عمر غير مؤكد (؟)')});
+    if (seen.nocov) it.push({sw: R(0, 0, w, h, ` fill="#F4F4F6" stroke="${LINE}" stroke-width="${sw.thin}"`), t: _('Not covered by the source', 'لا يغطيه المصدر')});
     return it;
   }
 
@@ -597,10 +623,11 @@
     const fs = spec.fs, m = fs.h * 1.2, idp = opts.idp || 'x';
     const g = geom(d, Object.assign({}, o, {width: W - 2 * m, plotH}), Object.assign({}, spec, {subMin: 0}));
     const logoH = fs.h * 2.6;
-    const names = g.isos.length === d.countries.length ? 'all countries' : g.isos.map(i => d.country[i].name).join(', ');
-    const sub = wrap('Geoscience Arabia. ' + names, fs.s, W - 2 * m - logoH * 1.3, 3);
+    const names = g.isos.length === d.countries.length ? _('all countries', 'جميع الدول') : I.list(g.isos.map(i => cname(d, i)));
+    const sub = wrap(_('Geoscience Arabia. ', 'علوم الأرض العربية. ') + names, fs.s, W - 2 * m - logoH * 1.3, 3);
     const titleH = Math.max(logoH, fs.h * 1.05 + sub.length * fs.s * 1.3) + fs.h * 0.8;
-    const range = `${+g.young.toFixed(2)}–${+g.old.toFixed(2)} Ma`;
+    const range = `${+g.young.toFixed(2)}–${+g.old.toFixed(2)} ${_('Ma', 'م.س')}`;
+    const title = _('Arabian Plate stratigraphy, ', 'طباقية الصفيحة العربية، ') + range;
     const top = m + titleH + g.headH;
     const b = body(d, spec, g, idp, opts);
     // legend below, in equal columns
@@ -613,26 +640,30 @@
     const legH = Math.ceil(items.length / ncol) * rowH;
     const srcY = legTop + legH + fs.s * 1.6;
     const red = g.isos.some(iso => g.subs(iso).some(s => s.source && s.source !== 'Sharland2001'));
-    const src = wrap('Source: Sharland et al. (2001), Arabian Plate Sequence Stratigraphy, GeoArabia Special Publication 2' +
+    const src = wrap(I.ar ? 'المصدر: \u2066Sharland\u00A0et\u00A0al.\u00A0(2001)\u2069، \u2066Arabian\u00A0Plate\u00A0Sequence\u00A0Stratigraphy\u2069، \u2066GeoArabia\u00A0Special\u00A0Publication\u00A02\u2069' +
+      (red ? '؛ ومناطق البحر الأحمر من \u2066Hughes\u00A0et\u00A0al.\u00A0(1999)\u2069 و\u2066Hughes\u00A0and\u00A0Johnson\u00A0(2005)\u2069 و\u2066Fedorik\u00A0et\u00A0al.\u00A0(2023)\u2069 و\u2066Coleman\u00A0et\u00A0al.\u00A0(1983)\u2069' : '') +
+      '. الأعمار بملايين السنين (م.س) على المقياس الزمني لـ \u2066Gradstein\u00A0and\u00A0Ogg\u00A0(1996)\u2069. مناطق الأعمدة الفرعية والتماسات الجانبية تقريبية. إعداد علوم الأرض العربية.'
+      : 'Source: Sharland et al. (2001), Arabian Plate Sequence Stratigraphy, GeoArabia Special Publication 2' +
       (red ? '; Red Sea areas from Hughes et al. (1999), Hughes and Johnson (2005), Fedorik et al. (2023) and Coleman et al. (1983)' : '') +
       '. Ages in Ma on the Gradstein and Ogg (1996) time scale. Sub-column areas and lateral contacts are approximate. Compiled by Geoscience Arabia.', fs.s, W - 2 * m, 6);
     const H = Math.max(opts.minH || 0, srcY + src.length * fs.s * 1.3 + m * 0.6);
     const ls = logoH / 547;
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${opts.mm ? f(W / 2.834646) + 'mm' : f(W)}" height="${opts.mm ? f(H / 2.834646) + 'mm' : f(H)}" viewBox="0 0 ${f(W)} ${f(H)}" font-family="${FONT}">` +
-      `<title>Arabian Plate stratigraphy, ${esc(range)}</title>` + (opts.lith === 'pattern' ? StratPatterns.defs(idp, d.lithologies, spec.pat) : '') +
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${opts.mm ? f(W / 2.834646) + 'mm' : f(W)}" height="${opts.mm ? f(H / 2.834646) + 'mm' : f(H)}" viewBox="0 0 ${f(W)} ${f(H)}" font-family="${I.font}"${I.ar ? ' direction="ltr"' : ''}>` +
+      `<title>${esc(title)}</title>` + (opts.lith === 'pattern' ? StratPatterns.defs(idp, d.lithologies, spec.pat) : '') + (opts.head || '') +
       R(0, 0, W, H, ' fill="#FFFFFF"') +
-      `<g transform="translate(${f(m)} ${f(m)}) scale(${ls.toFixed(5)})">${LOGO}</g>` +
-      T(m + logoH * 1.2, m + fs.h * 1.05, fs.h, 'Arabian Plate stratigraphy, ' + range, ` font-weight="bold" fill="${NAVY}"`) +
+      // the logo is never mirrored: top left in English, top right in Arabic
+      `<g transform="translate(${f(I.ar ? W - m - 604 * ls : m)} ${f(m)}) scale(${ls.toFixed(5)})">${LOGO}</g>` + mir(
+      T(m + logoH * 1.2, m + fs.h * 1.05, fs.h, title, ` font-weight="bold" fill="${NAVY}"`) +
       sub.map((l, i) => T(m + logoH * 1.2, m + fs.h * 1.05 + fs.s * (1.45 + i * 1.3), fs.s, l, ' fill="#5A5F74"')).join('') +
       `<g transform="translate(${f(m)} ${f(m + titleH)})">${axisHead(spec, g)}</g>` +
       `<g transform="translate(${f(m + g.axisW)} ${f(m + titleH)})">${colHead(d, spec, g, false)}</g>` +
       `<g transform="translate(${f(m)} ${f(top)})">${axisBody(d, spec, g, null, opts)}</g>` +
       `<g transform="translate(${f(m + g.axisW)} ${f(top)})">${b.svg}</g>` +
       R(m, m + titleH, g.axisW + g.bodyW, g.headH + g.plotH, ` fill="none" stroke="${NAVY}" stroke-width="${spec.sw.frame}"`) +
-      leg + src.map((s, i) => T(m, srcY + i * fs.s * 1.3, fs.s, s, ' fill="#5A5F74"')).join('') + '</svg>';
+      leg + src.map((s, i) => T(m, srcY + i * fs.s * 1.3, fs.s, s, ' fill="#5A5F74"')).join(''), W) + '</svg>';
     return {svg, width: W, height: H, g};
   }
 
-  window.StratChart = {SPEC, MFS_STYLE, LOGO, NAVY, ORANGE, esc, geom, axisHead, axisBody, colHead, body, legendItems, figure, tw,
+  window.StratChart = {SPEC, MFS_STYLE, LOGO, NAVY, ORANGE, esc, mir, cname, tx, geom, axisHead, axisBody, colHead, body, legendItems, figure, tw,
     corners, outline, unitName, subsOf, subLabel, shownSubs, withCols, scaled};
 })();

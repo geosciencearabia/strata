@@ -1,0 +1,51 @@
+# group | en | ar | basis | check | note   (notes shown in popups and on the Data page; unit names inside follow the names sheet)
+hiatus|Gap in compiled record|فجوة في السجل المجموع|R|no|
+hiatus|Younger units not compiled|لم تُجمع الوحدات الأحدث|R|no|
+hiatus|'Hercynian' unconformity (AP4/AP5)|عدم التوافق «الهرسيني» (AP4/AP5)|R|no|
+hiatus|Onset of 'Hercynian' uplift (AP3/AP4)|بداية الرفع «الهرسيني» (AP3/AP4)|R|no|
+hiatus|Late Ordovician glacial unconformity|عدم التوافق الجليدي في الأوردوفيشي المتأخر|R|no|
+hiatus|Base Khuff unconformity (AP5/AP6)|عدم التوافق عند قاعدة الخف (AP5/AP6)|R|no|
+hiatus|Base Palaeogene unconformity (AP9/AP10 boundary)|عدم التوافق عند قاعدة الباليوجين (حد AP9/AP10)|R|no|
+hiatus|Early Jurassic unconformity (AP6/AP7)|عدم التوافق في الجوراسي المبكر (AP6/AP7)|R|no|
+hiatus|Late Aptian unconformity|عدم التوافق في أواخر الأبتي|R|no|
+hiatus|Late Eocene to Oligocene unconformity (AP10/AP11 boundary)|عدم التوافق من الإيوسين المتأخر إلى الأوليغوسين (حد AP10/AP11)|R|no|
+hiatus|Latest Jurassic unconformity (AP7/AP8)|عدم التوافق في نهاية الجوراسي (AP7/AP8)|R|no|
+hiatus|Middle Turonian unconformity (AP8/AP9 boundary)|عدم التوافق في منتصف التوروني (حد AP8/AP9)|R|no|
+note|No younger unit compiled from the source|لم تُجمع من المصدر وحدة أحدث|R|no|
+note|Interval with no unit in this data set|فترة لا تضم أي وحدة في هذه البيانات|R|no|
+note|Arab D is equivalent to the upper Diyab and upper Jubaila|عرب D مكافئ للجزء العلوي من دياب والجزء العلوي من الجبيلة|R|no|
+note|Asmari progrades over the Pabdeh, so their contact is younger towards the foredeep of southern Iran; slope drawn approximately|يتقدم الآسماري فوق البابده، فيصبح التماس بينهما أحدث نحو الحوض الأمامي العميق في جنوب إيران؛ الميل مرسوم تقريبيًا|R|no|
+note|Asmari progrades into the Pabdeh basin and is laterally equivalent to it in places|يتقدم الآسماري داخل حوض البابده ويكافئه جانبيًا في بعض المواضع|R|no|
+note|Basal Aaliji is a lateral, deep water equivalent|قاعدة العاليجي مكافئ جانبي من المياه العميقة|R|no|
+note|Basal Hayyan in Palmyra and upper Rutbah marine shales hold the same flooding surface|قاعدة حيان في تدمر والطَّفل البحري في الجزء العلوي من الرطبة يحملان سطح الغمر نفسه|R|no|
+note|Basal Naokelekan basinal facies correlate with the basal Najmah|سحنات الحوض في قاعدة ناوكليكان تضاهي قاعدة النجمة|R|no|
+note|Base Erek Marl and basal Soukhne hold the same flooding surface|قاعدة مارل عيرك وقاعدة السخنة تحملان سطح الغمر نفسه|R|no|
+note|Base Salit in the northern subsurface and intra-Iraq Al Amir in the western outcrops|قاعدة سليت تحت سطح الشمال، وداخل عراق الأمير في المنكشفات الغربية|R|no|
+note|Base Seeb is age-equivalent to the base Dammam|قاعدة السيب مكافئة في العمر لقاعدة الدمام|R|no|
+note|Basinal Shilaif facies beside the Mishrif carbonates of the Wasia|سحنات الحوض لشليف بجوار كربونات المشرف ضمن الواسع|R|no|
+note|Basinal mudstones outboard of the Hanifa shelf break|أحجار طينية حوضية خارج حافة رف حنيفة|R|no|
+note|Deep water Ruwaydha limestones or uppermost Mishrif|أحجار جيرية من المياه العميقة لرويضة أو أعلى المشرف|R|no|
+note|Deltaic Harshiyat clastics in the west pass eastwards into Fartaq carbonates|فتاتيات حرشيات الدلتاوية في الغرب تتحول شرقًا إلى كربونات فرتك|R|no|
+note|Hawar shale thins and pinches out away from the Abu Dhabi intra-shelf basin; position of the tip is approximate|يرق طَفل حوار ويتلاشى بعيدًا عن الحوض داخل الرف في أبوظبي؛ موضع الطرف تقريبي|R|no|
+note|Limestones near the base Taqa pass into shales at the base Mughsayl|الأحجار الجيرية قرب قاعدة طاقة تتحول إلى طَفل عند قاعدة المغسيل|R|no|
+note|Mishan is diachronous and transgresses the Gachsaran|ميشان متباين العمر ويطغى على الكجساران|R|no|
+note|On the pre-rift succession (Wajid, Khums and Amran remnants)|فوق التتابع السابق للتصدع (بقايا الوجيد والخمس وعمران)|R|yes|
+note|Probably unconformable on the Tayran Group; nonconformable on the Jizan Group in the south|غالبًا غير متوافق فوق مجموعة تيران، وغير متوافق فوق صخور مجموعة جازان في الجنوب|R|no|
+note|Qamchuqa reefal facies pass into Sarmord slope and Balambo basinal sediments|سحنات قمجوقة الشعابية تتحول إلى رواسب منحدر سارمورد وحوض بالامبو|R|no|
+note|Rests on basement and unconformably on older units|يرتكز على صخور القاعدة وبعدم توافق فوق وحدات أقدم|R|no|
+note|Shelf carbonates pass eastwards into basinal Jaddala marls of central Iraq|كربونات الرف تتحول شرقًا إلى مارل جدالة الحوضي في وسط العراق|R|no|
+note|Slope to basin|من المنحدر إلى الحوض|R|no|
+note|The Laffan Formation, also called the Muti Formation, and the Fiqa|تكوين لفان، ويسمى أيضًا تكوين موتي، والفيقا|R|no|
+note|The same flooding surface lies within the Kurnub or the Subeihi|سطح الغمر نفسه يقع داخل الكرنب أو الصبيحي|R|no|
+note|The same flooding surface lies within the Pabdeh or at the base of the Jahrum|سطح الغمر نفسه يقع داخل البابده أو عند قاعدة جهرم|R|no|
+note|The same flooding surface lies within the upper Gurpi and within Tarbur carbonates|سطح الغمر نفسه يقع داخل الجزء العلوي من الكوربي وداخل كربونات تاربور|R|no|
+note|Unconformable on the Burqan Formation|غير متوافق فوق تكوين برقان|R|no|
+note|Unconformable on the Ghawwas Formation|غير متوافق فوق تكوين الغواص|R|no|
+note|Zangura shelf carbonates are equivalent to the Yamama, showing lateral facies change|كربونات رف زنكورا مكافئة لليمامة، وتظهر تغيرًا جانبيًا في السحنات|R|no|
+note|To the northeast the Zangura passes into Lower Sarmord slope facies|نحو الشمال الشرقي يتحول الزنكورا إلى سحنات منحدر سارمورد السفلي|R|no|
+note|Slope facies pass into basinal Chia Gara further north and east|سحنات المنحدر تتحول إلى جيا كارا الحوضي أبعد شمالًا وشرقًا|R|no|
+note|Inner ramp facies pass laterally into basinal Balambo in northeast Iraq|سحنات المنحدر الداخلي تتحول جانبيًا إلى بالامبو الحوضي في شمال شرق العراق|R|no|
+note|Zubair deltaics pass laterally into Sarmord marls, then Balambo basinal facies|رواسب الزبير الدلتاوية تتحول جانبيًا إلى مارل سارمورد ثم سحنات بالامبو الحوضية|R|no|
+note|Basinal Kometan deposited in front of the Mishrif shelf|ترسب كوميتان الحوضي أمام رف المشرف|R|no|
+note|Kometan passes northeast into the top of the Balambo|يتحول كوميتان نحو الشمال الشرقي إلى أعلى بالامبو|R|no|
+note|K70 lies in Hawar shales in Abu Dhabi; the base Shu'aiba is diachronous|يقع K70 في طَفل حوار في أبوظبي؛ وقاعدة الشعيبة متباينة العمر|R|no|

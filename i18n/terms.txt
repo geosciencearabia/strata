@@ -1,0 +1,342 @@
+# group | en | ar | basis | check | note
+# basis: E = established Arabic name, P = Arabic place name, R = translated, T = transliterated
+country|Jordan|الأردن|E|no|
+country|Syria|سوريا|E|no|
+country|Iraq|العراق|E|no|
+country|Iran|إيران|E|no|
+country|Oman|عُمان|E|no|
+country|Yemen|اليمن|E|no|
+country|United Arab Emirates|الإمارات العربية المتحدة|E|no|Shortened to الإمارات where a column is narrow
+country|Qatar|قطر|E|no|
+country|Bahrain|البحرين|E|no|
+country|Saudi Arabia|السعودية|E|no|Full name المملكة العربية السعودية
+country|Kuwait|الكويت|E|no|
+country|Lebanon|لبنان|E|no|
+country|Turkey|تركيا|E|no|
+country|Turkmenistan|تركمانستان|E|no|Map only
+country|S. Sudan|جنوب السودان|E|no|Map only
+country|Sudan|السودان|E|no|Map only
+country|Somalia|الصومال|E|no|Map only
+country|Pakistan|باكستان|E|no|Map only
+country|Libya|ليبيا|E|no|Map only
+country|Israel|إسرائيل|E|no|Map only
+country|Palestine|فلسطين|E|no|Map only
+country|Georgia|جورجيا|E|no|Map only
+country|Ethiopia|إثيوبيا|E|no|Map only
+country|Eritrea|إريتريا|E|no|Map only
+country|Egypt|مصر|E|no|Map only
+country|Djibouti|جيبوتي|E|no|Map only
+country|Cyprus|قبرص|E|no|Map only
+country|Azerbaijan|أذربيجان|E|no|Map only
+country|Armenia|أرمينيا|E|no|Map only
+country|Afghanistan|أفغانستان|E|no|Map only
+era|Cenozoic|السينوزوي|T|yes|Also حقب الحياة الحديثة
+era|Mesozoic|الميزوزوي|T|yes|Also حقب الحياة الوسطى
+era|Palaeozoic|الباليوزوي|T|yes|Also حقب الحياة القديمة
+era|Neoproterozoic|البروتيروزوي الحديث|T|yes|
+period|Quaternary|الرباعي|E|no|
+period|Neogene|النيوجين|E|no|
+period|Palaeogene|الباليوجين|E|no|
+period|Cretaceous|الطباشيري|E|no|
+period|Jurassic|الجوراسي|E|no|
+period|Triassic|الترياسي|E|no|
+period|Permian|البرمي|E|no|
+period|Carboniferous|الكربوني|E|no|
+period|Devonian|الديفوني|E|no|
+period|Silurian|السيلوري|E|no|
+period|Ordovician|الأوردوفيشي|E|no|
+period|Cambrian|الكمبري|E|no|
+period|Neoproterozoic|البروتيروزوي الحديث|T|yes|
+epoch|Holocene|الهولوسين|E|no|
+epoch|Pleistocene|البلايستوسين|E|no|
+epoch|Pliocene|البليوسين|E|no|
+epoch|Miocene|الميوسين|E|no|
+epoch|Oligocene|الأوليغوسين|E|no|
+epoch|Eocene|الإيوسين|E|no|
+epoch|Palaeocene|الباليوسين|E|no|
+epoch|Late Cretaceous|الطباشيري المتأخر|R|no|
+epoch|Early Cretaceous|الطباشيري المبكر|R|no|
+epoch|Late Jurassic|الجوراسي المتأخر|R|no|
+epoch|Middle Jurassic|الجوراسي الأوسط|R|no|
+epoch|Early Jurassic|الجوراسي المبكر|R|no|
+epoch|Late Triassic|الترياسي المتأخر|R|no|
+epoch|Middle Triassic|الترياسي الأوسط|R|no|
+epoch|Early Triassic|الترياسي المبكر|R|no|
+epoch|Late Permian|البرمي المتأخر|R|no|
+epoch|Early Permian|البرمي المبكر|R|no|
+epoch|Late Carboniferous|الكربوني المتأخر|R|no|
+epoch|Early Carboniferous|الكربوني المبكر|R|no|
+epoch|Late Devonian|الديفوني المتأخر|R|no|
+epoch|Middle Devonian|الديفوني الأوسط|R|no|
+epoch|Early Devonian|الديفوني المبكر|R|no|
+epoch|Late Silurian|السيلوري المتأخر|R|no|
+epoch|Early Silurian|السيلوري المبكر|R|no|
+epoch|Late Ordovician|الأوردوفيشي المتأخر|R|no|
+epoch|Middle Ordovician|الأوردوفيشي الأوسط|R|no|
+epoch|Early Ordovician|الأوردوفيشي المبكر|R|no|
+epoch|Late Cambrian|الكمبري المتأخر|R|no|
+epoch|Middle Cambrian|الكمبري الأوسط|R|no|
+epoch|Early Cambrian|الكمبري المبكر|R|no|
+epoch|Vendian|الفندي|T|yes|
+epoch|Pre-Vendian|ما قبل الفندي|T|yes|
+stage|Piacenzian|البياتشنزي|T|yes|
+stage|Zanclean|الزانكلي|T|yes|
+stage|Messinian|المسيني|T|yes|
+stage|Tortonian|التورتوني|T|yes|
+stage|Serravallian|السيرافالي|T|yes|
+stage|Langhian|اللانغي|T|yes|
+stage|Burdigalian|البورديغالي|T|yes|
+stage|Aquitanian|الأكيتاني|T|yes|
+stage|Chattian|الشاتي|T|yes|
+stage|Rupelian|الروبيلي|T|yes|
+stage|Priabonian|البريابوني|T|yes|
+stage|Bartonian|البارتوني|T|yes|
+stage|Lutetian|اللوتيتي|T|yes|
+stage|Ypresian|الإيبريسي|T|yes|
+stage|Thanetian|الثانيتي|T|yes|
+stage|Selandian|السيلاندي|T|yes|
+stage|Danian|الداني|T|yes|
+stage|Maastrichtian|الماستريختي|T|no|
+stage|Campanian|الكمباني|T|no|
+stage|Santonian|السانتوني|T|no|
+stage|Coniacian|الكونياسي|T|yes|
+stage|Turonian|التوروني|T|no|
+stage|Cenomanian|السينوماني|T|no|
+stage|Albian|الألبي|T|no|
+stage|Aptian|الأبتي|T|no|
+stage|Barremian|الباريمي|T|no|
+stage|Hauterivian|الهوتريفي|T|yes|
+stage|Valanginian|الفالانجيني|T|yes|
+stage|Berriasian|البرياسي|T|yes|
+stage|Tithonian|التيثوني|T|no|
+stage|Kimmeridgian|الكيمريدجي|T|no|
+stage|Oxfordian|الأكسفوردي|T|no|
+stage|Callovian|الكالوفي|T|yes|
+stage|Bathonian|الباثوني|T|yes|
+stage|Bajocian|الباجوسي|T|yes|
+stage|Aalenian|الآليني|T|yes|
+stage|Toarcian|التوارسي|T|yes|
+stage|Pliensbachian|البلينزباخي|T|yes|
+stage|Sinemurian|السينموري|T|yes|
+stage|Hettangian|الهيتانجي|T|yes|
+stage|Rhaetian|الريتي|T|yes|
+stage|Norian|النوري|T|yes|
+stage|Carnian|الكارني|T|yes|
+stage|Ladinian|اللاديني|T|yes|
+stage|Anisian|الأنيسي|T|yes|
+stage|Scythian|السكيثي|T|yes|
+stage|Tatarian|التتاري|T|yes|
+stage|Kazanian|القازاني|T|yes|
+stage|Ufimian|الأوفيمي|T|yes|
+stage|Kungurian|الكونغوري|T|yes|
+stage|Artinskian|الأرتينسكي|T|yes|
+stage|Sakmarian|الساكماري|T|yes|
+stage|Asselian|الأسيلي|T|yes|
+stage|Stephanian|الستيفاني|T|yes|
+stage|Westphalian|الويستفالي|T|yes|
+stage|Namurian|النامووري|T|yes|
+stage|Visean|الفيزي|T|yes|
+stage|Tournaisian|التورنيزي|T|yes|
+stage|Famennian|الفاميني|T|yes|
+stage|Frasnian|الفراسني|T|yes|
+stage|Givetian|الجيفيتي|T|yes|
+stage|Eifelian|الأيفيلي|T|yes|
+stage|Emsian|الإمسي|T|yes|
+stage|Pragian|البراغي|T|yes|
+stage|Lochkovian|اللوخكوفي|T|yes|
+stage|Pridoli|البريدولي|T|yes|
+stage|Ludlow|اللودلوي|T|yes|
+stage|Wenlock|الوينلوكي|T|yes|
+stage|Telychian|التيليكي|T|yes|
+stage|Aeronian|الأيروني|T|yes|
+stage|Rhuddanian|الروداني|T|yes|
+stage|Ashgill|الأشغيلي|T|yes|
+stage|Caradoc|الكارادوكي|T|yes|
+stage|Llanvirn|اللانفيرني|T|yes|
+stage|Arenig|الأرينيغي|T|yes|
+stage|Tremadoc|التريمادوكي|T|yes|
+stage|Merioneth|الميريونيثي|T|yes|
+stage|St David's|السانت ديفيدي|T|yes|
+stage|Caerfai|الكيرفاي|T|yes|
+stage|Late Vendian|الفندي المتأخر|T|yes|
+stage|Early Vendian|الفندي المبكر|T|yes|
+stage|Pre-Vendian|ما قبل الفندي|T|yes|
+lithology|Limestone|حجر جيري|E|no|
+lithology|Dolomite|دولوميت|E|no|
+lithology|Sandstone|حجر رملي|E|no|
+lithology|Siltstone|حجر غريني|E|no|
+lithology|Shale / mudstone|طَفل / حجر طيني|E|no|
+lithology|Marl|مارل|E|no|
+lithology|Chalk|طباشير|E|no|
+lithology|Anhydrite / gypsum|أنهيدريت / جبس|E|no|
+lithology|Halite / salt|هاليت / ملح صخري|E|no|
+lithology|Conglomerate|مدملكات|E|no|
+lithology|Chert|صوان|E|no|
+lithology|Diamictite (glacial)|دياميكتيت (جليدي)|T|no|
+lithology|Phosphorite|فوسفوريت|E|no|
+lithology|Volcanic rocks|صخور بركانية|E|no|
+lithology|Metamorphic rocks|صخور متحولة|E|no|
+pattern|Brick pattern|نمط الطوب|R|no|
+pattern|Offset slanted bricks|طوب مائل متخالف|R|no|
+pattern|Dots|نقاط|R|no|
+pattern|Dots and short dashes|نقاط وشرطات قصيرة|R|no|
+pattern|Horizontal dashes|شرطات أفقية|R|no|
+pattern|Dashes between bricks|شرطات بين الطوب|R|no|
+pattern|Open bricks|طوب مفتوح|R|no|
+pattern|Diagonal cross-hatch|تظليل متقاطع مائل|R|no|
+pattern|Crosses|علامات متصالبة|R|no|
+pattern|Small circles|دوائر صغيرة|R|no|
+pattern|Triangles|مثلثات|R|no|
+pattern|Circles and dashes|دوائر وشرطات|R|no|
+pattern|Filled pellets|حبيبات مصمتة|R|no|
+pattern|V marks|علامات V|R|no|
+pattern|Wavy lines|خطوط متموجة|R|no|
+term|Geoscience Arabia|علوم الأرض العربية|U|no|Brand name in Arabic, as Abdullah gave it (header, footer, exports)
+term|Formation|تكوين|E|no|Used before each formation name, as in تكوين الدمام
+term|Group|مجموعة|E|no|
+term|Series|سلسلة|E|no|
+term|Member|عضو|E|no|
+term|Beds|طبقات|E|no|
+term|Megasequence|تتابع كبير|R|yes|Plural التتابعات الكبرى
+term|AP megasequences|التتابعات الكبرى AP|R|yes|
+term|Maximum flooding surface (MFS)|سطح الغمر الأقصى (MFS)|R|yes|The code letters MFS are kept
+term|MFS, plate-wide|سطح غمر أقصى على امتداد الصفيحة|R|yes|
+term|MFS, sub-regional|سطح غمر أقصى شبه إقليمي|R|yes|
+term|MFS, local|سطح غمر أقصى محلي|R|yes|
+term|Plate-wide|على امتداد الصفيحة|R|no|
+term|Sub-regional|شبه إقليمي|R|no|
+term|Local|محلي|R|no|
+term|Era|الحقب|E|no|
+term|Period|العصر|E|no|
+term|Epoch|العهد|E|yes|Also الفترة
+term|Age (stage)|العمر (الطابق)|E|yes|
+term|Ma (million years ago)|م.س (مليون سنة)|R|yes|Numbers stay as they are, for example 65 م.س
+term|Unconformity|عدم توافق|E|no|
+term|Unconformity with hiatus|عدم توافق مع فجوة ترسيبية|R|no|
+term|Gap in the record|فجوة في السجل|R|no|
+term|Not compiled|لم يُجمع|R|no|
+term|Interfingering contact|تماس متداخل|R|yes|
+term|Gradational contact|تماس متدرج|R|no|
+term|Pinch-out|تلاشٍ|R|yes|
+term|Straight contact|تماس مستقيم|R|no|
+term|Lithology|الصخارية|E|no|
+term|Sedimentary rocks|صخور رسوبية|E|no|
+term|Hard rocks|صخور صلبة|R|yes|The planned second rock type
+term|Arabian Plate|الصفيحة العربية|E|no|
+term|Arabian Shield|الدرع العربي|E|no|
+term|Outcrop|منكشف|E|no|
+term|Subsurface|تحت السطح|E|no|
+term|Shelf|رف|E|no|
+term|Basin|حوض|E|no|
+term|Foredeep|حوض أمامي عميق|R|yes|
+term|Foreland|الأرض الأمامية|R|yes|
+term|Platform|منصة|E|no|
+term|Embayment|خليج|R|yes|As in خليج كركوك
+term|Facies|سحنة|E|no|
+term|Stratigraphic columns|الأعمدة الطبقية|E|no|
+term|Lateral link|علاقة جانبية|R|no|
+term|Bracketed by two or more MFS|محصور بين سطحي غمر أقصى أو أكثر|R|no|Age basis
+term|Tied to one MFS|مربوط بسطح غمر أقصى واحد|R|no|Age basis
+term|Estimated from stages|مقدّر من الطوابق|R|no|Age basis
+term|Uncertain|غير مؤكد|R|no|Age basis
+term|From the cited works|من المراجع المذكورة|R|no|Age basis
+rank|Formation|تكوين|E|no|
+rank|Group|مجموعة|E|no|
+rank|Series|سلسلة|E|no|
+kind|gap|فجوة|R|no|
+kind|unconformity|عدم توافق|R|no|
+kind|not-compiled|لم يُجمع|R|no|
+ctype|straight|مستقيم|R|no|
+ctype|zigzag|متداخل|R|no|
+ctype|curved|متدرج|R|no|
+ctype|pinch-out|تلاشٍ|R|no|
+ctype|unconformity|عدم توافق|R|no|
+relation|equivalent-to|مكافئ لـ|R|no|
+relation|passes-laterally-into|يتحول جانبيًا إلى|R|no|
+relation|pinches-out-into|يتلاشى في|R|no|
+relation|progrades-over|يتقدم فوق|R|no|
+relation|diachronous-contact|تماس متباين العمر|R|yes|
+setting|Intra-cratonic|داخل الكراتون|R|yes|
+setting|Back-arc|خلف القوس|R|no|
+setting|Passive margin|حافة خاملة|R|yes|Also حافة غير نشطة
+setting|Active margin|حافة نشطة|R|no|
+start|late Precambrian|أواخر ما قبل الكمبري|R|no|
+start|Early Cambrian|الكمبري المبكر|R|no|
+start|late Ashgill|أواخر الأشغيلي|R|no|
+start|early Famennian|أوائل الفاميني|R|no|
+start|late Stephanian|أواخر الستيفاني|R|no|
+start|near base Kazanian|قرب قاعدة القازاني|R|no|
+start|late Toarcian|أواخر التوارسي|R|no|
+start|early Tithonian|أوائل التيثوني|R|no|
+start|middle Turonian|منتصف التوروني|R|no|
+start|early Palaeocene|أوائل الباليوسين|R|no|
+start|latest Eocene|نهاية الإيوسين|R|no|
+event|onset of Najd shearing and rifting|بداية القص والتصدع الخسفي على نظام صدوع نجد|R|no|
+event|onset of subsidence following peneplanation|بداية الهبوط بعد التسوية التحاتية|R|no|
+event|gentle hinterland uplift (base Zarqa-Sarah Formation)|رفع لطيف للمناطق الداخلية (قاعدة تكوين زرقاء–سارة)|R|yes|
+event|onset of ‘Hercynian Orogeny’, rifting, volcanism|بداية «التجبّل الهرسيني» والتصدع الخسفي والنشاط البركاني|R|yes|
+event|end of ‘Hercynian Orogeny’, rifting, subsidence|نهاية «التجبّل الهرسيني» والتصدع الخسفي والهبوط|R|yes|
+event|opening of Neo-Tethys, passive margin subsidence|انفتاح التيثس الحديث وهبوط الحافة الخاملة|R|no|
+event|onset of rifting in the eastern Mediterranean|بداية التصدع الخسفي في شرق البحر المتوسط|R|no|
+event|spreading of India from southeast Oman|ابتعاد الهند عن جنوب شرق عُمان بانتشار قاع البحر|R|no|
+event|onset of ophiolite obduction and inversion|بداية دفع الأوفيوليت فوق الحافة وانقلاب الأحواض|R|yes|Obduction and inversion
+event|cessation of ophiolite obduction|توقف دفع الأوفيوليت فوق الحافة|R|yes|
+event|final closure of Neo-Tethys and Red Sea rifting|الانغلاق النهائي للتيثس الحديث وتصدع البحر الأحمر الخسفي|R|no|
+mfsage|Early Cambrian|الكمبري المبكر|R|no|
+mfsage|Early Carboniferous (late Visean)|الكربوني المبكر (أواخر الفيزي)|R|no|
+mfsage|Early Cretaceous (early Albian)|الطباشيري المبكر (أوائل الألبي)|R|no|
+mfsage|Early Cretaceous (early Aptian)|الطباشيري المبكر (أوائل الأبتي)|R|no|
+mfsage|Early Cretaceous (early Barremian)|الطباشيري المبكر (أوائل الباريمي)|R|no|
+mfsage|Early Cretaceous (early Berriasian)|الطباشيري المبكر (أوائل البرياسي)|R|no|
+mfsage|Early Cretaceous (early Valanginian)|الطباشيري المبكر (أوائل الفالانجيني)|R|no|
+mfsage|Early Cretaceous (late Albian)|الطباشيري المبكر (أواخر الألبي)|R|no|
+mfsage|Early Cretaceous (late Barremian)|الطباشيري المبكر (أواخر الباريمي)|R|no|
+mfsage|Early Cretaceous (late Berriasian)|الطباشيري المبكر (أواخر البرياسي)|R|no|
+mfsage|Early Cretaceous (late? Hauterivian)|الطباشيري المبكر (أواخر؟ الهوتريفي)|R|no|
+mfsage|Early Cretaceous (mid-Aptian)|الطباشيري المبكر (منتصف الأبتي)|R|no|
+mfsage|Early Cretaceous (middle Albian)|الطباشيري المبكر (منتصف الألبي)|R|no|
+mfsage|Early Devonian (late Praghian)|الديفوني المبكر (أواخر البراغي)|R|no|
+mfsage|Early Devonian (late? Emsian)|الديفوني المبكر (أواخر؟ الإمسي)|R|no|
+mfsage|Early Jurassic (middle Toarcian)|الجوراسي المبكر (منتصف التوارسي)|R|no|
+mfsage|Early Ordovician (early Tremadoc)|الأوردوفيشي المبكر (أوائل التريمادوكي)|R|no|
+mfsage|Early Ordovician (late Tremadoc)|الأوردوفيشي المبكر (أواخر التريمادوكي)|R|no|
+mfsage|Early Permian (late Sakmarian)|البرمي المبكر (أواخر الساكماري)|R|no|
+mfsage|Early Silurian (mid-Aeronian)|السيلوري المبكر (منتصف الأيروني)|R|no|
+mfsage|Early Triassic (Scythian)|الترياسي المبكر (السكيثي)|R|no|
+mfsage|Early Triassic (mid-Scythian)|الترياسي المبكر (منتصف السكيثي)|R|no|
+mfsage|Late Cambrian (early Dolgellian)|الكمبري المتأخر (أوائل الدولجيلي)|T|yes|
+mfsage|Late Cretaceous (Santonian)|الطباشيري المتأخر (السانتوني)|R|no|
+mfsage|Late Cretaceous (early Cenomanian)|الطباشيري المتأخر (أوائل السينوماني)|R|no|
+mfsage|Late Cretaceous (early Coniacian)|الطباشيري المتأخر (أوائل الكونياسي)|R|no|
+mfsage|Late Cretaceous (early Turonian)|الطباشيري المتأخر (أوائل التوروني)|R|no|
+mfsage|Late Cretaceous (mid-Maastrichtian)|الطباشيري المتأخر (منتصف الماستريختي)|R|no|
+mfsage|Late Cretaceous (middle Campanian)|الطباشيري المتأخر (منتصف الكمباني)|R|no|
+mfsage|Late Cretaceous (middle Cenomanian)|الطباشيري المتأخر (منتصف السينوماني)|R|no|
+mfsage|Late Devonian (late Famennian)|الديفوني المتأخر (أواخر الفاميني)|R|no|
+mfsage|Late Jurassic (early Kimmeridgian)|الجوراسي المتأخر (أوائل الكيمريدجي)|R|no|
+mfsage|Late Jurassic (late Kimmeridgian)|الجوراسي المتأخر (أواخر الكيمريدجي)|R|no|
+mfsage|Late Jurassic (middle Oxfordian)|الجوراسي المتأخر (منتصف الأكسفوردي)|R|no|
+mfsage|Late Jurassic (middle Tithonian)|الجوراسي المتأخر (منتصف التيثوني)|R|no|
+mfsage|Late Ordovician (late Caradoc)|الأوردوفيشي المتأخر (أواخر الكارادوكي)|R|no|
+mfsage|Late Permian (late Kazanian)|البرمي المتأخر (أواخر القازاني)|R|no|
+mfsage|Late Permian (late Tatarian)|البرمي المتأخر (أواخر التتاري)|R|no|
+mfsage|Late Permian (latest Tatarian)|البرمي المتأخر (نهاية التتاري)|R|no|
+mfsage|Late Silurian (late Pridoli)|السيلوري المتأخر (أواخر البريدولي)|R|no|
+mfsage|Late Triassic (Carnian)|الترياسي المتأخر (الكارني)|R|no|
+mfsage|Late Triassic (Norian)|الترياسي المتأخر (النوري)|R|no|
+mfsage|Middle Cambrian (middle Menevian)|الكمبري الأوسط (منتصف المينيفي)|T|yes|
+mfsage|Middle Jurassic (early Bajocian)|الجوراسي الأوسط (أوائل الباجوسي)|R|no|
+mfsage|Middle Jurassic (early Bathonian)|الجوراسي الأوسط (أوائل الباثوني)|R|no|
+mfsage|Middle Jurassic (middle Callovian)|الجوراسي الأوسط (منتصف الكالوفي)|R|no|
+mfsage|Middle Ordovician (late Llanvirn)|الأوردوفيشي الأوسط (أواخر اللانفيرني)|R|no|
+mfsage|Middle Triassic (Anisian)|الترياسي الأوسط (الأنيسي)|R|no|
+mfsage|Middle Triassic (Ladinian)|الترياسي الأوسط (اللاديني)|R|no|
+mfsage|Neogene (early Miocene, Aquitanian)|النيوجين (الميوسين المبكر، الأكيتاني)|R|no|
+mfsage|Neogene (early Miocene, mid-Burdigalian)|النيوجين (الميوسين المبكر، منتصف البورديغالي)|R|no|
+mfsage|Neogene (middle Miocene, late Langhian)|النيوجين (الميوسين الأوسط، أواخر اللانغي)|R|no|
+mfsage|Neogene (middle Miocene, late Serravallian)|النيوجين (الميوسين الأوسط، أواخر السيرافالي)|R|no|
+mfsage|Palaeogene (early Eocene, latest Ypresian)|الباليوجين (الإيوسين المبكر، نهاية الإيبريسي)|R|no|
+mfsage|Palaeogene (early Oligocene, early Rupelian)|الباليوجين (الأوليغوسين المبكر، أوائل الروبيلي)|R|no|
+mfsage|Palaeogene (late Palaeocene)|الباليوجين (الباليوسين المتأخر)|R|no|
+mfsage|Precambrian, Late Vendian|ما قبل الكمبري، الفندي المتأخر|R|no|
+mfsage|Precambrian, Vendian|ما قبل الكمبري، الفندي|R|no|

@@ -5,23 +5,40 @@
 (function () {
   const PT_PER_MM = 72 / 25.4;
   const SIZES = {
-    single: {label: 'Single column, 89 mm', w: 89},
-    double: {label: 'Double column, 183 mm', w: 183},
-    page: {label: 'Full page, 183 × 247 mm', w: 183, h: 247}
+    single: {label: 'Single column, 89 mm', ar: 'عمود واحد، 89 مم', w: 89},
+    double: {label: 'Double column, 183 mm', ar: 'عمودان، 183 مم', w: 183},
+    page: {label: 'Full page, 183 × 247 mm', ar: 'صفحة كاملة، 183 × 247 مم', w: 183, h: 247}
   };
   let dl = null;
   if (window.claude && typeof window.claude.use === 'function') {
     window.claude.use('downloads').then(n => { dl = n; }).catch(() => {});
   }
   const hosted = () => !!(window.claude && typeof window.claude.use === 'function');
+  const I = window.StratI18n || {ar: false};
+  // Arabic figures carry their font: embedded in SVG and PNG, registered with the PDF maker for PDF
+  const AR_FAMILY = 'IBM Plex Sans Arabic';
+  let arFont = null;
+  function loadArFont() {
+    if (window.PLEX_AR_TTF) return Promise.resolve(window.PLEX_AR_TTF);
+    if (!arFont) arFont = new Promise((res, rej) => {
+      const s = document.createElement('script');
+      s.src = 'vendor/fonts/plex-arabic-ttf.js';
+      s.onload = () => window.PLEX_AR_TTF ? res(window.PLEX_AR_TTF) : rej(new Error('The Arabic font did not load.'));
+      s.onerror = () => { arFont = null; rej(new Error('The Arabic font did not load.')); };
+      document.head.appendChild(s);
+    });
+    return arFont;
+  }
+  const fontFace = t => `<style>@font-face{font-family:'${AR_FAMILY}';font-weight:400;src:url(data:font/ttf;base64,${t.regular}) format('truetype')}` +
+    `@font-face{font-family:'${AR_FAMILY}';font-weight:700;src:url(data:font/ttf;base64,${t.bold}) format('truetype')}</style>`;
 
   async function save(filename, blob) {
     if (hosted()) {
       if (!dl) dl = await window.claude.use('downloads').catch(() => null);
-      if (!dl) throw new Error('Saving files is not available in this view.');
+      if (!dl) throw new Error(I.ar ? 'حفظ الملفات غير متاح في هذا العرض.' : 'Saving files is not available in this view.');
       try { return await dl.save({filename, data: blob}); } catch (e) {
         if (e && e.code === 'declined') return {status: 'declined'};
-        throw new Error(e && e.message ? e.message : 'The file could not be saved.');
+        throw new Error(e && e.message ? e.message : (I.ar ? 'تعذر حفظ الملف.' : 'The file could not be saved.'));
       }
     }
     const url = URL.createObjectURL(blob);
@@ -58,7 +75,7 @@
         g.drawImage(img, 0, 0, c.width, c.height);
         res(c);
       };
-      img.onerror = () => rej(new Error('The chart could not be drawn as an image.'));
+      img.onerror = () => rej(new Error(I.ar ? 'تعذر رسم المخطط صورةً.' : 'The chart could not be drawn as an image.'));
       // the image is drawn at its viewBox size, so give it plain width and height in user units
       const flat = svg.replace(/width="[\d.]+mm" height="[\d.]+mm"/, `width="${wPt}" height="${hPt}"`);
       img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(flat);
@@ -93,11 +110,27 @@
     return (c ^ 0xFFFFFFFF) >>> 0;
   }
 
-  async function pdf(svg, w, h) {
+  async function pdf(svg, w, h, ttf) {
     const {jsPDF} = window.jspdf;
     const mk = () => new jsPDF({orientation: w > h ? 'landscape' : 'portrait', unit: 'pt', format: [w, h], compress: true});
     const doc = mk();
-    doc.setProperties({title: 'Arabian Plate stratigraphy', creator: 'Geoscience Arabia'});
+    if (ttf) {
+      doc.addFileToVFS('IBMPlexSansArabic-Regular.ttf', ttf.regular); doc.addFont('IBMPlexSansArabic-Regular.ttf', AR_FAMILY, 'normal');
+      doc.addFileToVFS('IBMPlexSansArabic-Bold.ttf', ttf.bold); doc.addFont('IBMPlexSansArabic-Bold.ttf', AR_FAMILY, 'bold');
+      // text holding Arabic is laid out right to left, with brackets turned the right way; the direction marks used
+      // for the screen are dropped here
+      const text0 = doc.text, AR_RE = /[\u0600-\u06FF]/, RTL = {isInputVisual: false, isInputRtl: true, isOutputVisual: true, isSymmetricSwapping: true};
+      doc.text = function (t, x, y, o, ...rest) {
+        const clean = v => typeof v === 'string' ? v.replace(/[\u202A-\u202E\u2066-\u2069]/g, '') : v;
+        t = Array.isArray(t) ? t.map(clean) : clean(t);
+        const ar = [].concat(t).some(v => AR_RE.test(String(v)));
+        // a citation's year in brackets after Latin text, as in Sharland et al. (2001), stays with its name
+        const lrm = v => typeof v === 'string' ? v.replace(/([A-Za-z.])(\s*)\(([^()]*)\)/g, '$1$2\u200E($3)\u200E') : v;
+        if (ar) t = Array.isArray(t) ? t.map(lrm) : lrm(t);
+        return text0.call(this, t, x, y, ar ? Object.assign({}, o, RTL) : o, ...rest);
+      };
+    }
+    doc.setProperties({title: I.ar ? 'طباقية الصفيحة العربية' : 'Arabian Plate stratigraphy', creator: I.ar ? 'علوم الأرض العربية' : 'Geoscience Arabia'});
     const fn = window.svg2pdf && (window.svg2pdf.svg2pdf || window.svg2pdf);
     if (typeof fn === 'function') {
       const holder = document.createElement('div');
@@ -120,15 +153,16 @@
   }
 
   async function exportFigure(kind, d, view, size, base, opts) {
-    const fig = compose(d, view, size, opts);
-    const name = base + '_' + size;
+    const ttf = I.ar ? await loadArFont() : null;
+    const fig = compose(d, view, size, Object.assign({}, opts, ttf && kind !== 'pdf' ? {head: fontFace(ttf)} : {}));
+    const name = base + '_' + size + (I.ar ? '_ar' : '');
     if (kind === 'svg') return save(name + '.svg', new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n' + fig.svg], {type: 'image/svg+xml'}));
     if (kind === 'png') return save(name + '.png', await png(fig.svg, fig.width, fig.height));
     if (kind === 'pdf') {
-      if (!window.jspdf) throw new Error('The PDF tool has not loaded yet. Try again in a moment.');
-      return save(name + '.pdf', await pdf(fig.svg, fig.width, fig.height));
+      if (!window.jspdf) throw new Error(I.ar ? 'أداة PDF لم تُحمَّل بعد. حاول مرة أخرى بعد لحظة.' : 'The PDF tool has not loaded yet. Try again in a moment.');
+      return save(name + '.pdf', await pdf(fig.svg, fig.width, fig.height, ttf));
     }
   }
 
-  window.StratExport = {SIZES, compose, exportFigure, save, toCanvas, png, pdf};
+  window.StratExport = {SIZES, compose, exportFigure, save, toCanvas, png, pdf, loadArFont, fontFace};
 })();

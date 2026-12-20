@@ -1,0 +1,205 @@
+# group | en | ar | basis | check | note
+region|Abu Dhabi|أبوظبي|E|no|
+region|Ajlun Group|مجموعة عجلون|P|no|
+region|Alborz|البرز|E|no|
+region|Alborz and Zagros|البرز وزاغروس|E|no|
+region|Alborz and central Iran|البرز ووسط إيران|E|no|
+region|Bab basin|حوض باب|P|no|
+region|Basin|الحوض|R|no|
+region|Belqa Group|مجموعة البلقاء|P|no|
+region|Central Arabian Shield|وسط الدرع العربي|R|no|
+region|Central Iran|وسط إيران|R|no|
+region|Central Iraq|وسط العراق|R|no|
+region|Central and north Iraq|وسط العراق وشماله|R|no|
+region|Coastal Fars|فارس الساحلية|R|no|
+region|Dead Sea outcrop|منكشفات البحر الميت|R|no|
+region|Derik-Mardin|ديريك–ماردين|P|no|
+region|Dhofar|ظفار|E|no|
+region|Dhofar (basinal)|ظفار (سحنات الحوض)|R|no|
+region|Dubai and north|دبي والشمال|R|no|
+region|East Syria|شرق سوريا|R|no|
+region|East Syria (Tanf Group)|شرق سوريا (مجموعة التنف)|P|no|
+region|East UAE|شرق الإمارات|R|no|
+region|Eastern Province|المنطقة الشرقية|E|no|
+region|Eastern Yemen|شرق اليمن|R|no|
+region|Fars|فارس|E|no|
+region|Fars and Khuzestan|فارس وخوزستان|E|no|
+region|Foredeep|الحوض الأمامي العميق|R|yes|
+region|Foreland|الأرض الأمامية|R|yes|
+region|Hakkari|هكاري|E|no|
+region|Hazro area|منطقة حزرو|T|yes|
+region|Interior|الداخل|R|no|
+region|Interior and Eastern Province|الداخل والمنطقة الشرقية|R|no|
+region|Interior and foredeep|الداخل والحوض الأمامي العميق|R|no|
+region|Khuzestan|خوزستان|E|no|
+region|Kirkuk embayment|خليج كركوك|R|yes|
+region|Lurestan (Garau basin)|لرستان (حوض كرو)|T|yes|
+region|Mardin high|مرتفع ماردين|R|no|
+region|Masila basin|حوض المسيلة|E|no|
+region|Mount Lebanon|جبل لبنان|E|no|
+region|Musandam outcrop|منكشفات مسندم|R|no|
+region|NW Arabian Shield|شمال غرب الدرع العربي|R|no|
+region|NW Red Sea|شمال غرب البحر الأحمر|R|no|
+region|North Arabia|شمال الجزيرة العربية|R|no|
+region|North Iraq|شمال العراق|R|no|
+region|North Iraq outcrop|منكشفات شمال العراق|R|no|
+region|North Oman|شمال عُمان|R|no|
+region|North Oman outcrop|منكشفات شمال عُمان|R|no|
+region|North UAE|شمال الإمارات|R|no|
+region|North and central Iraq|شمال العراق ووسطه|R|no|
+region|Northeast Syria|شمال شرق سوريا|R|no|
+region|Northeast basin|الحوض الشمالي الشرقي|R|no|
+region|Northeast highlands|المرتفعات الشمالية الشرقية|R|no|
+region|Northern highlands subsurface|تحت سطح المرتفعات الشمالية|R|no|
+region|Oman Mountains|جبال عُمان|E|no|
+region|Oman Mountains foredeep|الحوض الأمامي العميق لجبال عُمان|R|yes|
+region|Onshore and outcrop|اليابسة والمنكشفات|R|no|
+region|Outcrop and subsurface|المنكشفات وتحت السطح|R|no|
+region|Palmyra|تدمر|E|no|
+region|Palmyra and Euphrates|تدمر والفرات|E|no|
+region|Palmyra-Sinjar|تدمر–سنجار|E|no|
+region|Palmyra-Sinjar basins|حوضا تدمر وسنجار|R|no|
+region|Platform|المنصة|R|no|
+region|Red Sea coast|ساحل البحر الأحمر|E|no|
+region|SW Red Sea|جنوب غرب البحر الأحمر|R|no|
+region|Sab’atayn and Marib basins|حوضا السبعتين ومأرب|E|no|
+region|Sab’atayn and Masila basins|حوضا السبعتين والمسيلة|E|no|
+region|Sab’atayn basin|حوض السبعتين|E|no|
+region|Shelf|الرف|R|no|
+region|Shihr Group|مجموعة الشحر|P|no|
+region|Sinjar and Palmyra|سنجار وتدمر|E|no|
+region|South Iraq|جنوب العراق|R|no|
+region|South Jordan|جنوب الأردن|R|no|
+region|South Oman Salt Basin|حوض الملح في جنوب عُمان|R|no|
+region|South Yemen|جنوب اليمن|R|no|
+region|Southeast (Shaybah)|الجنوب الشرقي (الشيبة)|P|no|
+region|Southeast Turkey|جنوب شرق تركيا|R|no|
+region|Southeast and west|الجنوب الشرقي والغرب|R|no|
+region|Southeast subsurface|تحت سطح الجنوب الشرقي|R|no|
+region|Southeast subsurface and Palmyra|تحت سطح الجنوب الشرقي وتدمر|R|no|
+region|Southwest|الجنوب الغربي|R|no|
+region|Southwest outcrop|منكشفات الجنوب الغربي|R|no|
+region|Subsurface|تحت السطح|R|no|
+region|Subsurface (west)|تحت السطح (الغرب)|R|no|
+region|West Syria|غرب سوريا|R|no|
+region|West and Euphrates graben|الغرب وأخدود الفرات|R|no|
+region|Western Desert|الصحراء الغربية|E|no|
+region|Western Desert and north|الصحراء الغربية والشمال|R|no|
+region|Western Iraq|غرب العراق|R|no|
+region|Western Jordan|غرب الأردن|R|no|
+region|Western outcrop|المنكشفات الغربية|R|no|
+region|Western outcrop and subsurface|المنكشفات الغربية وتحت السطح|R|no|
+region|Western shelf|الرف الغربي|R|no|
+region|Widespread|واسع الانتشار|R|no|
+region|Zagros|زاغروس|E|no|
+region|Zagros foredeep|الحوض الأمامي العميق لزاغروس|R|yes|
+area|West and south|الغرب والجنوب|R|no|
+area|Northeast|الشمال الشرقي|R|no|
+area|West|الغرب|R|no|
+area|Palmyra|تدمر|E|no|
+area|East|الشرق|R|no|
+area|South|الجنوب|R|no|
+area|Central|الوسط|R|no|
+area|North|الشمال|R|no|
+area|Lurestan|لرستان|E|no|
+area|Khuzestan|خوزستان|E|no|
+area|Fars|فارس|E|no|
+area|Alborz and central Iran|البرز ووسط إيران|E|no|
+area|Dhofar|ظفار|E|no|
+area|Interior|الداخل|R|no|
+area|North Oman|شمال عُمان|R|no|
+area|Oman Mountains|جبال عُمان|E|no|
+area|Marib and Sab'atayn|مأرب والسبعتين|E|no|
+area|Masila and east|المسيلة والشرق|R|no|
+area|Abu Dhabi|أبوظبي|E|no|
+area|Dubai and north|دبي والشمال|R|no|
+area|East and Musandam|الشرق ومسندم|R|no|
+area|Qatar|قطر|E|no|
+area|Bahrain|البحرين|E|no|
+area|Eastern Province|المنطقة الشرقية|E|no|
+area|Kuwait|الكويت|E|no|
+area|Mount Lebanon|جبل لبنان|E|no|
+area|Mardin and Derik|ماردين وديريك|P|no|
+area|Hakkari|هكاري|E|no|
+area|NW Red Sea|شمال غرب البحر الأحمر|R|no|
+area|SW Red Sea|جنوب غرب البحر الأحمر|R|no|
+area|Western and southern Jordan|غرب الأردن وجنوبه|R|no|
+area|East Syria and Palmyra|شرق سوريا وتدمر|R|no|
+area|Northern and southern Iraq|شمال العراق وجنوبه|R|no|
+area|Zagros, southwest Iran|زاغروس، جنوب غرب إيران|R|no|
+area|Interior and north Oman|داخل عُمان وشمالها|R|no|
+area|Sab'atayn and Masila basins|حوضا السبعتين والمسيلة|E|no|
+area|Abu Dhabi subsurface|تحت سطح أبوظبي|R|no|
+area|Qatar subsurface|تحت سطح قطر|R|no|
+area|Not covered by the source|لا يغطيه المصدر|R|no|
+area|Central Arabia|وسط الجزيرة العربية|R|no|
+area|Kuwait subsurface|تحت سطح الكويت|R|no|
+area|Mount Lebanon outcrop|منكشفات جبل لبنان|R|no|
+area|Southeast Turkey|جنوب شرق تركيا|R|no|
+basis|Outcrops along the Dead Sea rift and in south Jordan|منكشفات على امتداد أخدود البحر الميت وفي جنوب الأردن|R|no|
+basis|Subsurface of the northern and northeastern highlands|تحت سطح المرتفعات الشمالية والشمالية الشرقية|R|no|
+basis|Western outcrops and the Levant margin|المنكشفات الغربية وحافة المشرق|R|no|
+basis|Palmyra fold belt and Sinjar trend|حزام طيات تدمر واتجاه سنجار|R|no|
+basis|Eastern subsurface, Euphrates graben and northeast Syria|تحت السطح في الشرق وأخدود الفرات وشمال شرق سوريا|R|no|
+basis|Western Desert and the western shelf|الصحراء الغربية والرف الغربي|R|no|
+basis|South Iraq subsurface|تحت سطح جنوب العراق|R|no|
+basis|Central Iraq and the Kirkuk embayment|وسط العراق وخليج كركوك|R|no|
+basis|North and northeast Iraq outcrop and basin|منكشفات شمال العراق وشماله الشرقي وحوضهما|R|no|
+basis|Lurestan, northwest Zagros|لرستان، شمال غرب زاغروس|R|no|
+basis|Khuzestan and the Dezful embayment|خوزستان وخليج دزفول|R|no|
+basis|Interior and coastal Fars|فارس الداخلية والساحلية|R|no|
+basis|Alborz range and central Iran|سلسلة البرز ووسط إيران|R|no|
+basis|Dhofar, south Oman|ظفار، جنوب عُمان|R|no|
+basis|Interior Oman subsurface and the South Oman Salt Basin|تحت سطح داخل عُمان وحوض الملح في جنوب عُمان|R|no|
+basis|North Oman subsurface and foreland|تحت سطح شمال عُمان والأرض الأمامية|R|no|
+basis|Oman Mountains outcrop and foredeep|منكشفات جبال عُمان والحوض الأمامي العميق|R|no|
+basis|Marib and Sab'atayn basins|حوضا مأرب والسبعتين|R|no|
+basis|Masila basin and eastern Yemen|حوض المسيلة وشرق اليمن|R|no|
+basis|Abu Dhabi subsurface|تحت سطح أبوظبي|R|no|
+basis|Dubai and the northern Emirates|دبي والإمارات الشمالية|R|no|
+basis|Eastern UAE and Musandam outcrops|منكشفات شرق الإمارات ومسندم|R|no|
+basis|Qatar peninsula subsurface|تحت سطح شبه جزيرة قطر|R|no|
+basis|Not covered by the source|لا يغطيه المصدر|R|no|
+basis|North Arabia and the northwest Arabian Shield|شمال الجزيرة العربية وشمال غرب الدرع العربي|R|no|
+basis|Central Arabia outcrop belt and interior subsurface|حزام منكشفات وسط الجزيرة العربية وتحت سطح الداخل|R|no|
+basis|Eastern Province subsurface|تحت سطح المنطقة الشرقية|R|no|
+basis|Kuwait subsurface|تحت سطح الكويت|R|no|
+basis|Mount Lebanon outcrop|منكشفات جبل لبنان|R|no|
+basis|Mardin high, Derik and Hazro areas|مرتفع ماردين ومنطقتا ديريك وحزرو|R|no|
+basis|Hakkari province|ولاية هكاري|R|no|
+basis|Midyan, Al Wajh and Yanbu coast and offshore basins (Hughes et al., 1999; Hughes and Johnson, 2005)|ساحل مدين والوجه وينبع وأحواضه البحرية (Hughes et al., 1999; Hughes and Johnson, 2005)|R|no|References kept as they are
+basis|Jizan coastal plain and the Tihama (Hughes and Johnson, 2005; Fedorik et al., 2023)|سهل جازان الساحلي وتهامة (Hughes and Johnson, 2005; Fedorik et al., 2023)|R|no|References kept as they are
+basis|Outcrop belt along the Dead Sea rift and south Jordan, with subsurface units|حزام منكشفات على امتداد أخدود البحر الميت وجنوب الأردن، مع وحدات تحت السطح|R|no|
+basis|Eastern subsurface, Palmyra and Euphrates areas|تحت السطح في الشرق ومنطقتا تدمر والفرات|R|no|
+basis|North Iraq outcrop and subsurface, and the South Iraq subsurface|منكشفات شمال العراق وما تحت سطحه، وتحت سطح جنوب العراق|R|no|
+basis|Lurestan, Khuzestan and Fars in the Zagros|لرستان وخوزستان وفارس في زاغروس|R|no|
+basis|Interior Oman subsurface and the Oman Mountains|تحت سطح داخل عُمان وجبال عُمان|R|no|
+basis|Marib-Sab'atayn and Masila basins of central and eastern Yemen|حوضا مأرب–السبعتين والمسيلة في وسط اليمن وشرقه|R|no|
+basis|Mainly the Abu Dhabi subsurface, with notes on Dubai and the north|تحت سطح أبوظبي أساسًا، مع ملاحظات عن دبي والشمال|R|no|
+basis|The source gives no correlation entries for Bahrain|لا يورد المصدر مضاهاة للبحرين|R|no|
+basis|Interior outcrop belt and subsurface of central Saudi Arabia|حزام المنكشفات الداخلية وتحت سطح وسط السعودية|R|no|
+basis|Mardin, Derik, Hazro and Hakkari areas|مناطق ماردين وديريك وحزرو وهكاري|R|no|
+mfsarea|Levant|المشرق|R|no|
+mfsarea|S. Yemen|جنوب اليمن|R|no|
+mfsarea|E.Syria|شرق سوريا|R|no|
+mfsarea|E Syria|شرق سوريا|R|no|
+mfsarea|Red Sea|البحر الأحمر|R|no|
+mfsarea|N. Iraq|شمال العراق|R|no|
+mfsarea|N.Iraq|شمال العراق|R|no|
+mfsarea|S.Iraq|جنوب العراق|R|no|
+mfsarea|C.Iraq|وسط العراق|R|no|
+mfsarea|SE Turkey|جنوب شرق تركيا|R|no|
+mfsarea|SE.Turkey|جنوب شرق تركيا|R|no|
+mfsarea|SE.Syria|جنوب شرق سوريا|R|no|
+mfsarea|SE Syria|جنوب شرق سوريا|R|no|
+mfsarea|N.Iran|شمال إيران|R|no|
+mfsarea|W Syria|غرب سوريا|R|no|
+mfsarea|W.Syria|غرب سوريا|R|no|
+mfsarea|NE Syria|شمال شرق سوريا|R|no|
+mfsarea|Oman Mtns|جبال عُمان|R|no|
+mfspos|base|القاعدة|R|no|
+mfspos|within|داخل الوحدة|R|no|
+mfspos|middle|الوسط|R|no|
+mfspos|top|القمة|R|no|
+mfspos|lower|الجزء السفلي|R|no|
+mfspos|upper|الجزء العلوي|R|no|

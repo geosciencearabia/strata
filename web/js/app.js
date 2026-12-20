@@ -3,6 +3,14 @@
   const $ = s => document.querySelector(s);
   const $$ = s => [...document.querySelectorAll(s)];
   const C = StratChart, esc = C.esc;
+  const I = StratI18n, _ = I._;
+  // names in the language in use
+  const cn = iso => I.tr('country', D.country[iso].name);
+  const lname = code => I.tr('lithology', D.lith[code].name);
+  const uname = u => I.tr('unit', u.name);
+  // Arabic counts: 1 دولة واحدة, 2 دولتان, 3 to 10 دول, 11 and more دولة
+  const arN = (n, one, two, few, many) => n === 1 ? one : n === 2 ? two : n % 100 >= 3 && n % 100 <= 10 ? n + ' ' + few : n + ' ' + many;
+  const nCountries = n => _(`${n} ${n === 1 ? 'country' : 'countries'}`, arN(n, 'دولة واحدة', 'دولتان', 'دول', 'دولة'));
   const VIEWS = ['columns', 'data', 'sources'];
   const PAD = 14;   // space above and below the time axis, px
   const store = {
@@ -31,10 +39,12 @@
   const fmt = n => n == null ? '' : (+n).toFixed(n < 10 ? 2 : 1).replace(/\.?0+$/, '');
   const stageAt = ma => {
     const s = D.stages.find(t => ma <= t.base_ma && ma >= t.top_ma) || D.epochs.find(t => ma <= t.base_ma && ma >= t.top_ma);
-    return s ? s.name : '';
+    return s ? I.tr('ts', s.name) : '';
   };
-  const QUAL = {bracketed: 'Bracketed by two or more MFS', 'one-mfs': 'Tied to one MFS', estimated: 'Estimated from stages', uncertain: 'Uncertain', published: 'From the cited works'};
-  const PRES = {1: 'Plate-wide', 2: 'Sub-regional', 3: 'Local'};
+  const QUAL0 = {bracketed: 'Bracketed by two or more MFS', 'one-mfs': 'Tied to one MFS', estimated: 'Estimated from stages', uncertain: 'Uncertain', published: 'From the cited works'};
+  const QUAL = new Proxy(QUAL0, {get: (o, k) => I.tr('term', o[k])});
+  const PRES0 = {1: 'Plate-wide', 2: 'Sub-regional', 3: 'Local'};
+  const PRES = new Proxy(PRES0, {get: (o, k) => I.tr('term', o[k])});
   const phone = () => matchMedia('(max-width: 760px)').matches;
   const spec = () => C.scaled(C.withCols(phone() ? C.SPEC.compact : C.SPEC.screen, disp.cols), SIZE[disp.size] || 1);
 
@@ -68,7 +78,7 @@
   const maAt = py => state.young + (vp.scrollTop + py - G.headH - PAD) / state.k;  // py: px from the top of the viewport
 
   function svgWrap(w, h, inner, defs) {
-    return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" font-family="Arial, Helvetica, sans-serif">${defs || ''}${inner}</svg>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" font-family="${I.font}"${I.ar ? ' direction="ltr"' : ''}>${defs || ''}${inner}</svg>`;
   }
 
   // columns fit the screen width when the whole age range is in view and widen as you zoom in, up to their normal width
@@ -82,24 +92,30 @@
   }
   // keep the same columns in the middle of the screen when the column width changes
   function keepX(fn) {
-    const w0 = G ? G.bodyW : 0, mid = vp.scrollLeft + (vp.clientWidth - (G ? G.axisW : 0)) / 2;
+    const off = I.ar ? gridOff() : 0;   // right to left: room left of the columns while a side panel is open
+    const w0 = G ? G.bodyW : 0, mid = vp.scrollLeft - off + (vp.clientWidth - (G ? G.axisW : 0)) / 2;
     fn();
-    if (w0 && G && G.bodyW !== w0) vp.scrollLeft = Math.max(0, mid * G.bodyW / w0 - (vp.clientWidth - G.axisW) / 2);
+    if (w0 && G && G.bodyW !== w0) vp.scrollLeft = Math.max(0, mid * G.bodyW / w0 - (vp.clientWidth - G.axisW) / 2 + off);
   }
+  // where the chart grid starts inside the scroll box (right to left, a side panel adds room on its left)
+  const gridOff = () => $('#grid').getBoundingClientRect().left - vp.getBoundingClientRect().left + vp.scrollLeft;
+  // right to left: open at the right-hand end, where the first columns sit beside the time scale
+  const toStart = () => { if (I.ar) vp.scrollLeft = vp.scrollWidth; };
 
   function render() {
     const sp = fitSpec();
     const view = {young: state.young, old: state.old, isos: state.isos, subs: state.subs, menus: true, k: state.k, width: vp.clientWidth - 1};
     G = C.geom(D, view, sp);
     const H = G.plotH + 2 * PAD;
-    $('#grid').style.gridTemplateColumns = `${G.axisW}px ${Math.ceil(G.bodyW)}px`;
+    // right to left: the columns come first and the time scale sits on the right; each part is drawn mirrored
+    $('#grid').style.gridTemplateColumns = I.ar ? `${Math.ceil(G.bodyW)}px ${G.axisW}px` : `${G.axisW}px ${Math.ceil(G.bodyW)}px`;
     $('#grid').style.gridTemplateRows = `${G.headH}px ${Math.ceil(H)}px`;
-    $('#corner').innerHTML = svgWrap(G.axisW, G.headH, C.axisHead(sp, G));
-    $('#heads').innerHTML = svgWrap(Math.ceil(G.bodyW), G.headH, C.colHead(D, sp, G, true, opts()));
+    $('#corner').innerHTML = svgWrap(G.axisW, G.headH, C.mir(C.axisHead(sp, G), G.axisW));
+    $('#heads').innerHTML = svgWrap(Math.ceil(G.bodyW), G.headH, C.mir(C.colHead(D, sp, G, true, opts()), G.bodyW));
     renderAxis();
     const b = C.body(D, sp, G, 'c', opts());
     lastSeen = b.seen;
-    $('#body').innerHTML = svgWrap(Math.ceil(G.bodyW), Math.ceil(H), `<g transform="translate(0 ${PAD})">${b.svg}</g><g id="edl" transform="translate(0 ${PAD})"></g>`,
+    $('#body').innerHTML = svgWrap(Math.ceil(G.bodyW), Math.ceil(H), C.mir(`<g transform="translate(0 ${PAD})">${b.svg}</g><g id="edl" transform="translate(0 ${PAD})"></g>`, G.bodyW),
       disp.lith === 'pattern' ? StratPatterns.defs('c', D.lithologies, sp.pat) : '');
     drawHandles(); markHl();
   }
@@ -121,7 +137,7 @@
     if (!G) return;
     const H = Math.ceil(G.plotH + 2 * PAD);
     const win = {y0: vp.scrollTop - PAD, y1: vp.scrollTop + vp.clientHeight - G.headH - PAD};
-    $('#axis').innerHTML = svgWrap(G.axisW, H, `<rect width="${G.axisW}" height="${H}" fill="#FFFFFF"/><g transform="translate(0 ${PAD})">${C.axisBody(D, spec(), G, win, opts())}</g>`);
+    $('#axis').innerHTML = svgWrap(G.axisW, H, C.mir(`<rect width="${G.axisW}" height="${H}" fill="#FFFFFF"/><g transform="translate(0 ${PAD})">${C.axisBody(D, spec(), G, win, opts())}</g>`, G.axisW));
   }
   let araf = 0;
   const axisSoon = () => { if (!araf) araf = requestAnimationFrame(() => { araf = 0; renderAxis(); }); };
@@ -156,12 +172,13 @@
     $('#grid').hidden = !state.isos.length;
     syncTools();
     if (!state.isos.length) { G = null; readout(); refreshPanel(); return; }
-    const at = keepScroll && G ? maAt(G.headH + PAD) : state.at;
+    const at = keepScroll && G ? maAt(G.headH + PAD) : state.at, fresh = !G;
     if (!G) { G = C.geom(D, {young: state.young, old: state.old, isos: state.isos, subs: state.subs, menus: true, k: 1, width: vp.clientWidth - 1}, fitSpec()); }
-    if (state.fitTo) { const f = state.fitTo; state.fitTo = null; fitInterval(f[0], f[1], false); refreshPanel(); return; }
+    if (state.fitTo) { const f = state.fitTo; state.fitTo = null; fitInterval(f[0], f[1], false); if (fresh) toStart(); refreshPanel(); return; }
     if (state.zf) { state.k = kFit() * state.zf; state.zf = null; }
     state.k = clampK(state.k || kFit());
     render();
+    if (fresh) toStart();
     if (at != null) vp.scrollTop = (at - state.young) * state.k;
     renderAxis(); syncZoom(); readout(); save(); refreshPanel();
   }
@@ -186,6 +203,7 @@
     if (mfsOn.size) q.push('m=' + (mfsOn.size === D.mfs.length ? 'all' : [...mfsOn].join('.')));
     if (disp.lith === 'pattern') q.push('l=p');
     if (disp.size !== 'm') q.push('s=' + disp.size);
+    if (I.ar) q.push('lang=ar');
     return q.join('&');
   }
   function shareUrl() {
@@ -226,7 +244,7 @@
   }
   function readout() {
     const v = visible();
-    $('#readout').textContent = v ? `${fmt(v.young)}–${fmt(v.old)} Ma in view · ${state.isos.length} ${state.isos.length === 1 ? 'country' : 'countries'}` : '';
+    $('#readout').textContent = v ? _(`${fmt(v.young)}–${fmt(v.old)} Ma in view · `, `${fmt(v.young)}–${fmt(v.old)} م.س معروضة · `) + nCountries(state.isos.length) : '';
   }
   // zoom slider on a log scale between the fitted view and the closest zoom
   function syncZoom() {
@@ -282,7 +300,7 @@
   function syncTools() {
     $$('#toolbar [data-tool]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tool === panel)));
     const m = $('#toolbar [data-act="mfs"]');
-    if (m) { m.setAttribute('aria-pressed', String(mfsOn.size > 0)); m.dataset.tip = mfsOn.size ? 'Hide all MFS lines' : 'Show all MFS lines'; }
+    if (m) { m.setAttribute('aria-pressed', String(mfsOn.size > 0)); m.dataset.tip = mfsOn.size ? _('Hide all MFS lines', 'إخفاء كل خطوط أسطح الغمر') : _('Show all MFS lines', 'إظهار كل خطوط أسطح الغمر'); }
   }
   function toggleAllMfs() {
     if (mfsOn.size) mfsOn.clear(); else D.mfs.forEach(m => mfsOn.add(m.code));
@@ -301,8 +319,9 @@
   $('#pclose').addEventListener('click', () => openPanel(null));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!rmenu.hidden) closeAreas(); else if (pinned) hideTip(); else if (panel) openPanel(null); } });
 
-  const TITLES = {countries: 'Countries and areas', range: 'Age range', compare: 'Compare countries', map: 'Map', export: 'Export a figure', edit: 'Edit contacts',
-    search: 'Find a formation', share: 'Share this view', settings: 'Settings'};
+  const TITLES0 = {countries: ['Countries and areas', 'الدول والمناطق'], range: ['Age range', 'المدى العمري'], compare: ['Compare countries', 'مقارنة الدول'], map: ['Map', 'الخريطة'],
+    export: ['Export a figure', 'تصدير شكل'], edit: ['Edit contacts', 'تحرير التماسات'], search: ['Find a formation', 'البحث عن تكوين'], share: ['Share this view', 'مشاركة هذا العرض'], settings: ['Settings', 'الإعدادات']};
+  const TITLES = new Proxy(TITLES0, {get: (o, k) => o[k] && _(o[k][0], o[k][1])});
   function openPanel(name) {
     const wasEdit = ed.on;
     panel = name;
@@ -310,7 +329,9 @@
     if (!ed.on) ed.sel = null;
     if (wasEdit !== ed.on && G) redraw();
     $('#panel').hidden = !name;
+    const off0 = I.ar ? gridOff() : 0;
     $('.stage').classList.toggle('pan', !!name);   // room to scroll the last columns out from under the side panel
+    if (I.ar) vp.scrollLeft += gridOff() - off0;   // right to left that room is on the left: keep the same columns in view
     syncTools();
     if (name) { $('#ptitle').textContent = TITLES[name]; refreshPanel(); }
     if (name === 'search') { const i = $('#sq'); if (i) i.focus(); }
@@ -322,19 +343,19 @@
     $('#pbody').innerHTML = P();
     if (panel === 'settings') legendList();
   }
-  const area = iso => (D.colLoc[iso] || {}).area_name || '';
+  const area = iso => I.tr('area', (D.colLoc[iso] || {}).area_name || '');
 
   function pCountries() {
     const multi = state.isos.filter(iso => C.subsOf(D, iso).length > 1);
-    const areas = multi.length ? '<div class="grp" style="margin-top:16px"><h3>Areas shown</h3><p class="note" style="margin-top:0">Also from the arrow beside each country name in the chart.</p>' +
+    const areas = multi.length ? '<div class="grp" style="margin-top:16px"><h3>' + _('Areas shown', 'المناطق المعروضة') + '</h3><p class="note" style="margin-top:0">' + _('Also from the arrow beside each country name in the chart.', 'أو من السهم بجوار اسم كل دولة في المخطط.') + '</p>' +
       multi.map(iso => {
         const on = C.shownSubs(D, iso, state.subs).map(s => s.sub_order);
-        return `<div class="area"><b>${esc(D.country[iso].name)}</b><div class="pills">` + C.subsOf(D, iso).map(s =>
-          `<button type="button" class="pill" data-area="${iso}|${s.sub_order}" aria-pressed="${on.includes(s.sub_order)}">${esc(s.name)}</button>`).join('') +
-          `<button type="button" class="pill" data-areaall="${iso}">All</button></div></div>`;
+        return `<div class="area"><b>${esc(cn(iso))}</b><div class="pills">` + C.subsOf(D, iso).map(s =>
+          `<button type="button" class="pill" data-area="${iso}|${s.sub_order}" aria-pressed="${on.includes(s.sub_order)}">${esc(I.tr('area', s.name))}</button>`).join('') +
+          `<button type="button" class="pill" data-areaall="${iso}">${_('All', 'الكل')}</button></div></div>`;
       }).join('') + '</div>' : '';
-    return '<p class="note">Pick a country to show its column alone.</p><ul class="list">' + D.countries.map(c =>
-      `<li><button type="button" data-one="${c.iso3}"${state.isos.length === 1 && state.isos[0] === c.iso3 ? ' class="on"' : ''}><b>${esc(c.name)}</b><small>${esc(area(c.iso3))}</small></button></li>`).join('') + '</ul>' + areas;
+    return '<p class="note">' + _('Pick a country to show its column alone.', 'اختر دولة لعرض عمودها وحده.') + '</p><ul class="list">' + D.countries.map(c =>
+      `<li><button type="button" data-one="${c.iso3}"${state.isos.length === 1 && state.isos[0] === c.iso3 ? ' class="on"' : ''}><b>${esc(cn(c.iso3))}</b><small>${esc(area(c.iso3))}</small></button></li>`).join('') + '</ul>' + areas;
   }
   /* areas of a country to show: none listed means all; at least one stays on */
   function setAreas(iso, list) {
@@ -355,12 +376,12 @@
   function openAreas(iso, el) {
     rIso = iso;
     const on = C.shownSubs(D, iso, state.subs).map(s => s.sub_order), subs = C.subsOf(D, iso);
-    rmenu.innerHTML = `<div class="z"><div class="rh"><b>${esc(D.country[iso].name)}</b><small>Areas to show</small></div><ul>` + subs.map(s =>
-      `<li><label><input type="checkbox" data-ra="${s.sub_order}"${on.includes(s.sub_order) ? ' checked' : ''}${on.length === 1 && on.includes(s.sub_order) ? ' disabled' : ''}>${esc(s.name)}</label></li>`).join('') +
-      `</ul><div class="rf"><button type="button" class="btn" data-raall="1"${on.length === subs.length ? ' disabled' : ''}>${icon('check', 14)}All areas</button></div></div>`;
+    rmenu.innerHTML = `<div class="z"><div class="rh"><b>${esc(cn(iso))}</b><small>${_('Areas to show', 'المناطق المعروضة')}</small></div><ul>` + subs.map(s =>
+      `<li><label><input type="checkbox" data-ra="${s.sub_order}"${on.includes(s.sub_order) ? ' checked' : ''}${on.length === 1 && on.includes(s.sub_order) ? ' disabled' : ''}>${esc(I.tr('area', s.name))}</label></li>`).join('') +
+      `</ul><div class="rf"><button type="button" class="btn" data-raall="1"${on.length === subs.length ? ' disabled' : ''}>${icon('check', 14)}${_('All areas', 'كل المناطق')}</button></div></div>`;
     rmenu.hidden = false;
     const r = el.getBoundingClientRect(), m = rmenu.getBoundingClientRect();
-    rmenu.style.left = Math.max(8, Math.min(innerWidth - m.width - 8, r.right - m.width)) + 'px';
+    rmenu.style.left = Math.max(8, Math.min(innerWidth - m.width - 8, I.ar ? r.left : r.right - m.width)) + 'px';
     rmenu.style.top = Math.min(innerHeight - m.height - 8, r.bottom + 4) + 'px';
   }
   function closeAreas() { rmenu.hidden = true; rIso = null; }
@@ -381,26 +402,26 @@
   });
   document.addEventListener('pointerdown', e => { if (!rmenu.hidden && !e.target.closest('#rmenu') && !e.target.closest('[data-k^="r"]')) closeAreas(); });
   function presets() {
-    const o = [['Whole record', 0, D.oldest]];
-    D.eras.filter(e => e.top_ma < D.oldest).forEach(e => o.push([e.name, e.top_ma, Math.min(e.base_ma, D.oldest)]));
-    const per = D.periods.filter(p => p.top_ma < D.oldest).map(p => [p.name, p.top_ma, Math.min(p.base_ma, D.oldest)]);
-    const ms = D.tms.map(t => [t.code, t.top_ma, t.base_ma, t.plate_setting]);
+    const o = [[_('Whole record', 'السجل كاملًا'), 0, D.oldest]];
+    D.eras.filter(e => e.top_ma < D.oldest).forEach(e => o.push([I.tr('ts', e.name), e.top_ma, Math.min(e.base_ma, D.oldest)]));
+    const per = D.periods.filter(p => p.top_ma < D.oldest).map(p => [I.tr('ts', p.name), p.top_ma, Math.min(p.base_ma, D.oldest)]);
+    const ms = D.tms.map(t => [t.code, t.top_ma, t.base_ma, I.tr('setting', t.plate_setting)]);
     return {o, per, ms};
   }
   function pRange() {
     const {o, per, ms} = presets();
     const pill = p => `<button type="button" class="pill" data-rng="${p[1]},${p[2]}" aria-pressed="${Math.abs(p[1] - state.young) < 1e-6 && Math.abs(p[2] - state.old) < 1e-6}"${p[3] ? ` title="${esc(p[3])}"` : ''}>${esc(p[0])}</button>`;
-    return `<div class="grp"><h3>Eras</h3><div class="pills">${o.map(pill).join('')}</div></div>` +
-      `<div class="grp"><h3>Periods</h3><div class="pills">${per.map(pill).join('')}</div></div>` +
-      `<div class="grp"><h3>Megasequences</h3><div class="pills">${ms.map(pill).join('')}</div></div>` +
-      `<div class="grp"><h3>Your own ages (Ma)</h3><div class="fields"><label>Youngest<input id="ry" type="number" min="0" max="1000" step="0.1" inputmode="decimal" value="${fmt(state.young)}"></label>` +
-      `<label>Oldest<input id="ro" type="number" min="0" max="1000" step="0.1" inputmode="decimal" value="${fmt(state.old)}"></label></div>` +
-      '<div class="row" style="margin-top:10px"><button type="button" class="btn primary" id="rapply">Apply</button></div></div>';
+    return `<div class="grp"><h3>${_('Eras', 'الأحقاب')}</h3><div class="pills">${o.map(pill).join('')}</div></div>` +
+      `<div class="grp"><h3>${_('Periods', 'العصور')}</h3><div class="pills">${per.map(pill).join('')}</div></div>` +
+      `<div class="grp"><h3>${_('Megasequences', 'التتابعات الكبرى')}</h3><div class="pills">${ms.map(pill).join('')}</div></div>` +
+      `<div class="grp"><h3>${_('Your own ages (Ma)', 'أعمار تختارها (م.س)')}</h3><div class="fields"><label>${_('Youngest', 'الأحدث')}<input id="ry" type="number" min="0" max="1000" step="0.1" inputmode="decimal" value="${fmt(state.young)}"></label>` +
+      `<label>${_('Oldest', 'الأقدم')}<input id="ro" type="number" min="0" max="1000" step="0.1" inputmode="decimal" value="${fmt(state.old)}"></label></div>` +
+      `<div class="row" style="margin-top:10px"><button type="button" class="btn primary" id="rapply">${_('Apply', 'تطبيق')}</button></div></div>`;
   }
   function pCompare() {
-    return '<p class="note">Tick two or more countries to compare them side by side.</p><ul class="list">' + D.countries.map(c =>
-      `<li><label><input type="checkbox" value="${c.iso3}"${state.isos.includes(c.iso3) ? ' checked' : ''}><b>${esc(c.name)}</b><small>${esc(area(c.iso3))}</small></label></li>`).join('') +
-      '</ul><div class="row"><button type="button" class="btn primary" id="capply">Compare</button><button type="button" class="btn" id="cnone">Clear</button></div><p class="msg" id="cmsg"></p>';
+    return '<p class="note">' + _('Tick two or more countries to compare them side by side.', 'حدد دولتين أو أكثر لمقارنتهما جنبًا إلى جنب.') + '</p><ul class="list">' + D.countries.map(c =>
+      `<li><label><input type="checkbox" value="${c.iso3}"${state.isos.includes(c.iso3) ? ' checked' : ''}><b>${esc(cn(c.iso3))}</b><small>${esc(area(c.iso3))}</small></label></li>`).join('') +
+      `</ul><div class="row"><button type="button" class="btn primary" id="capply">${_('Compare', 'قارن')}</button><button type="button" class="btn" id="cnone">${_('Clear', 'مسح')}</button></div><p class="msg" id="cmsg"></p>`;
   }
   function pMap() {
     const iso = mapIso || state.isos[0] || 'SAU';
@@ -409,43 +430,47 @@
     const subs = D.subs[iso] || [];
     const pick = subs.length > 1 ? subs.find(x => x.sub_order === mapSub) : null;
     let cap;
-    if (!covered) cap = '<br>The source gives no column for this country.';
-    else if (pick) cap = ` <span class="badge">approximate area</span><br><b>${esc(pick.name)}</b>. ${esc(pick.basis || '')}.`;
-    else if (subs.length > 1) cap = `<br>The column is split into ${subs.length} areas. Pick one on the map, below or in the chart heading.`;
-    else cap = loc ? ` <span class="badge">approximate area</span><br>${esc(loc.area_name)}. ${esc(loc.basis || '')}.` : '';
+    const badge = `<span class="badge">${_('approximate area', 'منطقة تقريبية')}</span>`, dot = _('.', '.');
+    if (!covered) cap = '<br>' + _('The source gives no column for this country.', 'لا يورد المصدر عمودًا لهذه الدولة.');
+    else if (pick) cap = ` ${badge}<br><b>${esc(I.tr('area', pick.name))}</b>${dot} ${esc(I.tr('basis', pick.basis || ''))}${dot}`;
+    else if (subs.length > 1) cap = '<br>' + _(`The column is split into ${subs.length} areas. Pick one on the map, below or in the chart heading.`,
+      `العمود مقسوم إلى ${arN(subs.length, 'منطقة واحدة', 'منطقتين', 'مناطق', 'منطقة')}. اختر واحدة على الخريطة أو في الأسفل أو في رأس المخطط.`);
+    else cap = loc ? ` ${badge}<br>${esc(I.tr('area', loc.area_name))}${dot} ${esc(I.tr('basis', loc.basis || ''))}${dot}` : '';
     const pills = subs.length > 1 ? '<div class="pills" style="margin-top:10px">' + subs.map(x =>
-      `<button type="button" class="pill" data-msub="${x.sub_order}" aria-pressed="${pick ? pick.sub_order === x.sub_order : false}">${esc(x.name)}</button>`).join('') + '</div>' : '';
-    return `<div class="mapbox">${StratMap.render(iso, pick ? pick.sub_order : null)}</div><div class="mapcap"><b>${esc(c.name)}</b>${cap}</div>${pills}` +
-      '<p class="note">Click a country on the map or a column heading to switch. Outlines from Natural Earth (public domain).</p>';
+      `<button type="button" class="pill" data-msub="${x.sub_order}" aria-pressed="${pick ? pick.sub_order === x.sub_order : false}">${esc(I.tr('area', x.name))}</button>`).join('') + '</div>' : '';
+    return `<div class="mapbox">${StratMap.render(iso, pick ? pick.sub_order : null)}</div><div class="mapcap"><b>${esc(cn(iso))}</b>${cap}</div>${pills}` +
+      '<p class="note">' + _('Click a country on the map or a column heading to switch. Outlines from Natural Earth (public domain).', 'انقر دولة على الخريطة أو رأس عمود للتبديل. الحدود من <bdi>Natural Earth</bdi> (ملكية عامة).') + '</p>';
   }
   function pickSub(iso, order) {
     mapIso = iso; mapSub = order; selSub = order ? iso + '|' + order : null;
-    if (G) $('#heads').innerHTML = svgWrap(Math.ceil(G.bodyW), G.headH, C.colHead(D, spec(), G, true, opts()));
+    if (G) $('#heads').innerHTML = svgWrap(Math.ceil(G.bodyW), G.headH, C.mir(C.colHead(D, spec(), G, true, opts()), G.bodyW));
   }
   /* settings: fixed choices, kept in this browser */
-  const SCALE = [['era', 'Era'], ['per', 'Period'], ['epo', 'Epoch'], ['stg', 'Age']];
+  const SCALE0 = [['era', 'Era', 'الحقب'], ['per', 'Period', 'العصر'], ['epo', 'Epoch', 'العهد'], ['stg', 'Age', 'العمر']];
+  const SCALE = SCALE0.map(x => x.slice(0, 2));
+  const scaleL = () => SCALE0.map(([k, e, a]) => [k, _(e, a)]);
   function pSettings() {
     const seg = (key, list, cur, label) => `<div class="seg sm" role="radiogroup" aria-label="${label}">` + list.map(([k, l, off]) =>
-      `<button type="button" role="radio" data-${key}="${k}" aria-checked="${cur === k}"${off ? ' disabled title="Coming later"' : ''}>${l}</button>`).join('') + '</div>';
+      `<button type="button" role="radio" data-${key}="${k}" aria-checked="${cur === k}"${off ? ` disabled title="${_('Coming later', 'قريبًا')}"` : ''}>${l}</button>`).join('') + '</div>';
     const pill = ([k, l]) => `<button type="button" class="pill" data-col="${k}" aria-pressed="${!!disp.cols[k]}">${l}</button>`;
     const allScale = SCALE.every(([k]) => disp.cols[k]);
-    return `<div class="grp"><h3>Rock type</h3>${seg('rock', [['sedimentary', 'Sedimentary'], ['hard', 'Hard rocks', 1]], disp.rock, 'Rock type')}<p class="note">Hard rocks are coming later.</p></div>` +
-      `<div class="grp"><h3>Time scale</h3><div class="pills">${SCALE.map(pill).join('')}<button type="button" class="pill" data-colall="1" aria-pressed="${allScale}">All</button></div></div>` +
-      `<div class="grp"><h3>Columns</h3><div class="pills">${pill(['apm', 'AP megasequences'])}${pill(['mfs', 'MFS'])}</div></div>` +
-      `<div class="grp"><h3>Text size</h3>${seg('fz', [['s', 'Small'], ['m', 'Medium'], ['l', 'Large']], disp.size, 'Text size')}</div>` +
-      `<div class="grp"><h3>Legend</h3>${seg('lith', [['flat', 'Flat colour'], ['pattern', 'Pattern']], disp.lith, 'Lithology display')}<div id="slegend"></div></div>` +
-      '<div class="row"><button type="button" class="btn" data-reset="1">' + icon('rotate-ccw', 16) + 'Reset</button></div>' +
-      '<p class="note">Reset returns to the whole chart with the first settings. Edits to contacts are kept.</p>';
+    return `<div class="grp"><h3>${_('Rock type', 'نوع الصخور')}</h3>${seg('rock', [['sedimentary', _('Sedimentary', 'رسوبية')], ['hard', _('Hard rocks', 'صخور صلبة'), 1]], disp.rock, _('Rock type', 'نوع الصخور'))}<p class="note">${_('Hard rocks are coming later.', 'الصخور الصلبة قادمة لاحقًا.')}</p></div>` +
+      `<div class="grp"><h3>${_('Time scale', 'المقياس الزمني')}</h3><div class="pills">${scaleL().map(pill).join('')}<button type="button" class="pill" data-colall="1" aria-pressed="${allScale}">${_('All', 'الكل')}</button></div></div>` +
+      `<div class="grp"><h3>${_('Columns', 'الأعمدة')}</h3><div class="pills">${pill(['apm', _('AP megasequences', 'التتابعات الكبرى AP')])}${pill(['mfs', 'MFS'])}</div></div>` +
+      `<div class="grp"><h3>${_('Text size', 'حجم النص')}</h3>${seg('fz', [['s', _('Small', 'صغير')], ['m', _('Medium', 'متوسط')], ['l', _('Large', 'كبير')]], disp.size, _('Text size', 'حجم النص'))}</div>` +
+      `<div class="grp"><h3>${_('Legend', 'المفتاح')}</h3>${seg('lith', [['flat', _('Flat colour', 'لون مسطح')], ['pattern', _('Pattern', 'نقش')]], disp.lith, _('Lithology display', 'عرض الصخارية'))}<div id="slegend"></div></div>` +
+      '<div class="row"><button type="button" class="btn" data-reset="1">' + icon('rotate-ccw', 16) + _('Reset', 'إعادة الضبط') + '</button></div>' +
+      '<p class="note">' + _('Reset returns to the whole chart with the first settings. Edits to contacts are kept.', 'تعيد إعادة الضبط المخطط كاملًا بالإعدادات الأولى. تبقى تعديلات التماسات محفوظة.') + '</p>';
   }
   function legendList() {
     const box = $('#slegend');
     if (!box) return;
-    if (!lastSeen) { box.innerHTML = '<p class="note">Nothing in view.</p>'; return; }
+    if (!lastSeen) { box.innerHTML = '<p class="note">' + _('Nothing in view.', 'لا شيء معروض.') + '</p>'; return; }
     const sp = C.SPEC.screen, w = 26, h = 14;
     $('#legdefs').innerHTML = disp.lith === 'pattern' ? StratPatterns.defs('L', D.lithologies, 1) : '';
     const items = C.legendItems(D, lastSeen, sp, 'L', w, h, opts());
-    box.innerHTML = '<ul class="legend">' + items.map(it => `<li><svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true">${it.sw}</svg>${esc(it.t)}</li>`).join('') + '</ul>' +
-      '<p class="note">What the countries and ages in view hold. Exports use the same choices.</p>';
+    box.innerHTML = '<ul class="legend">' + items.map(it => `<li><svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true">${C.mir(it.sw, w)}</svg>${esc(it.t)}</li>`).join('') + '</ul>' +
+      '<p class="note">' + _('What the countries and ages in view hold. Exports use the same choices.', 'ما تضمه الدول والأعمار المعروضة. تستخدم الملفات المصدّرة الاختيارات نفسها.') + '</p>';
   }
   function setCols(k, on) {
     if (k === 'all') SCALE.forEach(([c]) => { disp.cols[c] = true; }); else disp.cols[k] = on;
@@ -458,24 +483,33 @@
   }
   /* search: formations and their members by name */
   const norm = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, ' ');
+  // Arabic names are searched too (with their English names) when Arabic is on
+  const normA = t => I.fold(t).replace(/[^\u0621-\u064Aa-z0-9 ]/gi, ' ');
   function pSearch() {
-    return '<label class="search"><span class="si">' + icon('search', 16) + '</span><input id="sq" type="search" placeholder="Formation or member name" aria-label="Formation or member name" autocomplete="off"></label>' +
-      '<ul class="list res" id="sres"></ul><p class="note" id="snote">Type at least two letters.</p>';
+    const ph = _('Formation or member name', 'اسم التكوين أو العضو');
+    return '<label class="search"><span class="si">' + icon('search', 16) + `</span><input id="sq" type="search" placeholder="${ph}" aria-label="${ph}" autocomplete="off"></label>` +
+      '<ul class="list res" id="sres"></ul><p class="note" id="snote">' + _('Type at least two letters.', 'اكتب حرفين على الأقل.') + '</p>';
   }
   function searchList(q) {
+    const ar = I.ar, raw = q;
     q = norm(q).trim();
+    const qa = ar ? normA(raw).trim() : '';
     const res = $('#sres'), note = $('#snote');
     if (!res) return;
-    if (q.length < 2) { res.innerHTML = ''; note.textContent = 'Type at least two letters.'; return; }
+    if ((ar ? Math.max(q.length, qa.length) : q.length) < 2) { res.innerHTML = ''; note.textContent = _('Type at least two letters.', 'اكتب حرفين على الأقل.'); return; }
     const drawn = new Set(D.unit_occurrences.map(o => o.formation_id)), hits = [];
+    // a name matches by its English form, and when Arabic is on by its Arabic form as well
+    const hit = (en, grp) => (q.length >= 2 && norm(en).includes(q)) || (ar && qa.length >= 2 && normA(I.tr(grp, en)).includes(qa));
+    const first = (en, grp) => (q.length >= 2 && norm(en).startsWith(q)) || (ar && qa.length >= 2 && normA(I.tr(grp, en).replace(/^(تكوين|مجموعة|سلسلة) /, '')).startsWith(qa));
     D.formations.forEach(u => {
-      const m = norm(u.name).includes(q) ? null : (u.members || []).find(x => norm(x).includes(q));
-      if (norm(u.name).includes(q) || m) hits.push({u, m, s: norm(u.name).startsWith(q) ? 0 : m ? 2 : 1});
+      const m = hit(u.name, 'unit') ? null : (u.members || []).find(x => hit(x, 'member'));
+      if (hit(u.name, 'unit') || m) hits.push({u, m, s: first(u.name, 'unit') ? 0 : m ? 2 : 1});
     });
-    hits.sort((a, b) => a.s - b.s || a.u.name.localeCompare(b.u.name));
-    res.innerHTML = hits.slice(0, 60).map(({u, m}) => `<li><button type="button" data-find="${u.id}"${drawn.has(u.id) ? '' : ' disabled'}><b>${esc(u.name)}${m ? `<small class="mem">${esc(m)}</small>` : ''}</b>` +
-      `<small>${esc(D.country[u.country_iso3].name)} · ${ages(u.base_ma, u.top_ma)}</small></button></li>`).join('');
-    note.textContent = hits.length ? (hits.length > 60 ? `First 60 of ${hits.length} matches.` : `${hits.length} match${hits.length === 1 ? '' : 'es'}.`) : 'No formation or member has that name.';
+    hits.sort((a, b) => a.s - b.s || (ar ? uname(a.u).localeCompare(uname(b.u), 'ar') : a.u.name.localeCompare(b.u.name)));
+    res.innerHTML = hits.slice(0, 60).map(({u, m}) => `<li><button type="button" data-find="${u.id}"${drawn.has(u.id) ? '' : ' disabled'}><b>${esc(uname(u))}${m ? `<small class="mem">${esc(I.tr('member', m))}</small>` : ''}</b>` +
+      `<small>${esc(cn(u.country_iso3))} · ${ages(u.base_ma, u.top_ma)}</small></button></li>`).join('');
+    note.textContent = hits.length ? (hits.length > 60 ? _(`First 60 of ${hits.length} matches.`, `أول 60 من ${hits.length} نتيجة.`) : _(`${hits.length} match${hits.length === 1 ? '' : 'es'}.`, arN(hits.length, 'نتيجة واحدة.', 'نتيجتان.', 'نتائج.', 'نتيجة.')))
+      : _('No formation or member has that name.', 'لا يوجد تكوين أو عضو بهذا الاسم.');
   }
   function goUnit(fid) {
     const u = D.unit[fid], occs = D.unit_occurrences.filter(o => o.formation_id === fid);
@@ -493,12 +527,17 @@
     fitInterval(Math.max(state.young, top - pad), Math.min(state.old, base + pad), false);
     // centre it in the part of the chart that the side panel leaves open
     const pw = !phone() && panel ? $('#panel').offsetWidth : 0;
-    vp.scrollLeft = Math.max(0, G.X(iso, o.sub_order, 0.5) - (vp.clientWidth - G.axisW - pw) / 2);
+    if (I.ar) {
+      // right to left: the panel is on the left and the columns are drawn mirrored
+      const xs = gridOff() + G.bodyW - G.X(iso, o.sub_order, 0.5);
+      vp.scrollLeft = Math.max(0, xs - pw - (vp.clientWidth - G.axisW - pw) / 2);
+    } else vp.scrollLeft = Math.max(0, G.X(iso, o.sub_order, 0.5) - (vp.clientWidth - G.axisW - pw) / 2);
     requestAnimationFrame(() => {
       const el = $(`#body [data-o="${o.id}"]`);
       if (!el) return;
       const r = el.getBoundingClientRect(), v = vp.getBoundingClientRect();
-      const x = Math.max(v.left + G.axisW + 4, Math.min(v.right - pw - 4, r.left + r.width / 2)), y = Math.max(v.top + G.headH + 4, Math.min(v.bottom - 4, r.top + Math.min(r.height / 2, 40)));
+      const x = I.ar ? Math.max(v.left + pw + 4, Math.min(v.right - G.axisW - 4, r.left + r.width / 2))
+        : Math.max(v.left + G.axisW + 4, Math.min(v.right - pw - 4, r.left + r.width / 2)), y = Math.max(v.top + G.headH + 4, Math.min(v.bottom - 4, r.top + Math.min(r.height / 2, 40)));
       backKey = ['u' + fid, o.id];
       show('u' + fid, x, y, true, o.id);
     });
@@ -506,24 +545,28 @@
   $('#pbody').addEventListener('input', e => { if (e.target.id === 'sq') searchList(e.target.value); });
   /* share */
   function pShare() {
-    return '<p class="note" style="margin-top:0">This link opens the chart with the same countries, areas, ages, zoom and settings.</p>' +
-      `<div class="share"><input id="surl" type="text" readonly value="${esc(shareUrl())}" aria-label="Link to this view"><button type="button" class="btn primary" id="scopy">${icon('copy', 16)}Copy</button></div>` +
+    return '<p class="note" style="margin-top:0">' + _('This link opens the chart with the same countries, areas, ages, zoom and settings.', 'يفتح هذا الرابط المخطط بالدول والمناطق والأعمار والتكبير والإعدادات نفسها، وباللغة العربية.') + '</p>' +
+      `<div class="share"><input id="surl" type="text"${I.ar ? ' dir="ltr"' : ''} readonly value="${esc(shareUrl())}" aria-label="${_('Link to this view', 'رابط هذا العرض')}"><button type="button" class="btn primary" id="scopy">${icon('copy', 16)}${_('Copy', 'نسخ')}</button></div>` +
       '<p class="msg" id="smsg" role="status"></p>';
   }
   async function copyLink() {
     const i = $('#surl'), m = $('#smsg');
     i.value = shareUrl();
-    try { await navigator.clipboard.writeText(i.value); m.textContent = 'Link copied.'; }
-    catch (e) { i.select(); try { m.textContent = document.execCommand('copy') ? 'Link copied.' : 'Select the link and copy it.'; } catch (e2) { m.textContent = 'Select the link and copy it.'; } }
+    const ok = _('Link copied.', 'نُسخ الرابط.'), sel = _('Select the link and copy it.', 'حدد الرابط وانسخه.');
+    try { await navigator.clipboard.writeText(i.value); m.textContent = ok; }
+    catch (e) { i.select(); try { m.textContent = document.execCommand('copy') ? ok : sel; } catch (e2) { m.textContent = sel; } }
   }
   const ex = {kind: 'pdf', size: 'double'};
   function pExport() {
     const v = visible();
     const pills = (key, opts) => opts.map(([k, l]) => `<button type="button" class="pill" data-${key}="${k}" aria-pressed="${ex[key] === k}">${esc(l)}</button>`).join('');
-    return `<p class="note">The figure shows what is in view now: ${v ? fmt(v.young) + '–' + fmt(v.old) + ' Ma' : 'nothing'}, ${state.isos.length} ${state.isos.length === 1 ? 'country' : 'countries'}, on white with the legend and source line. Areas, columns, lithology (${disp.lith === 'pattern' ? 'patterns' : 'flat colour'}) and ${mfsOn.size ? mfsOn.size + ' MFS line' + (mfsOn.size === 1 ? '' : 's') : 'no MFS lines'} follow the screen. Text keeps print sizes.</p>` +
-      `<div class="grp"><h3>Format</h3><div class="pills">${pills('kind', [['svg', 'SVG'], ['png', 'PNG, 300 dpi'], ['pdf', 'PDF']])}</div></div>` +
-      `<div class="grp"><h3>Size</h3><div class="pills">${pills('size', Object.entries(StratExport.SIZES).map(([k, s]) => [k, s.label]))}</div></div>` +
-      `<div class="row"><button type="button" class="btn primary" id="xgo"${v ? '' : ' disabled'}>${icon('download', 16)}Export</button></div><p class="msg" id="xmsg" role="status"></p>`;
+    const note = I.ar
+      ? `يعرض الشكل ما هو معروض الآن: ${v ? fmt(v.young) + '–' + fmt(v.old) + ' م.س' : 'لا شيء'}، ${nCountries(state.isos.length)}، على خلفية بيضاء مع المفتاح وسطر المصدر. تتبع المناطق والأعمدة والصخارية (${disp.lith === 'pattern' ? 'النقوش' : 'اللون المسطح'}) و${mfsOn.size ? arN(mfsOn.size, 'خط سطح غمر واحد', 'خطا سطح غمر', 'خطوط أسطح غمر', 'خط سطح غمر') : 'بلا خطوط أسطح غمر'} ما على الشاشة، والنص بالعربية. يحافظ النص على مقاسات الطباعة.`
+      : `The figure shows what is in view now: ${v ? fmt(v.young) + '–' + fmt(v.old) + ' Ma' : 'nothing'}, ${state.isos.length} ${state.isos.length === 1 ? 'country' : 'countries'}, on white with the legend and source line. Areas, columns, lithology (${disp.lith === 'pattern' ? 'patterns' : 'flat colour'}) and ${mfsOn.size ? mfsOn.size + ' MFS line' + (mfsOn.size === 1 ? '' : 's') : 'no MFS lines'} follow the screen. Text keeps print sizes.`;
+    return `<p class="note">${note}</p>` +
+      `<div class="grp"><h3>${_('Format', 'الصيغة')}</h3><div class="pills">${pills('kind', [['svg', 'SVG'], ['png', _('PNG, 300 dpi', 'PNG، 300 نقطة في البوصة')], ['pdf', 'PDF']])}</div></div>` +
+      `<div class="grp"><h3>${_('Size', 'المقاس')}</h3><div class="pills">${pills('size', Object.entries(StratExport.SIZES).map(([k, s]) => [k, _(s.label, s.ar)]))}</div></div>` +
+      `<div class="row"><button type="button" class="btn primary" id="xgo"${v ? '' : ' disabled'}>${icon('download', 16)}${_('Export', 'تصدير')}</button></div><p class="msg" id="xmsg" role="status"></p>`;
   }
 
   $('#pbody').addEventListener('click', async e => {
@@ -539,7 +582,7 @@
     }
     if (t.closest('#capply')) {
       const pick = $$('#pbody input[type=checkbox]:checked').map(i => i.value);
-      if (pick.length < 2) { $('#cmsg').textContent = 'Tick at least two countries.'; return; }
+      if (pick.length < 2) { $('#cmsg').textContent = _('Tick at least two countries.', 'حدد دولتين على الأقل.'); return; }
       state.isos = D.countries.map(c => c.iso3).filter(i => pick.includes(i)); draw(true); return;
     }
     if (t.closest('#cnone')) { $$('#pbody input[type=checkbox]').forEach(i => { i.checked = false; }); return; }
@@ -580,12 +623,12 @@
     if (!v) return;
     const base = 'arabian-plate-columns_' + fmt(v.young) + '-' + fmt(v.old) + 'Ma_' + (state.isos.length === D.countries.length ? 'all' : state.isos.join('-'));
     btn.disabled = true;
-    $('#xmsg').textContent = 'Preparing the ' + ex.kind.toUpperCase() + ' file…';
+    $('#xmsg').textContent = _('Preparing the ' + ex.kind.toUpperCase() + ' file…', 'جارٍ تجهيز ملف ' + ex.kind.toUpperCase() + '…');
     try {
       const r = await StratExport.exportFigure(ex.kind, D, Object.assign({isos: state.isos, subs: state.subs}, v), ex.size, base, {lith: disp.lith, mfsOn, cols: disp.cols, rock: disp.rock});
-      $('#xmsg').textContent = r && r.status === 'declined' ? 'Saving was cancelled.' : 'Saved ' + base + '_' + ex.size + '.' + ex.kind;
+      $('#xmsg').textContent = r && r.status === 'declined' ? _('Saving was cancelled.', 'أُلغي الحفظ.') : _('Saved ', 'حُفظ ') + base + '_' + ex.size + (I.ar ? '_ar' : '') + '.' + ex.kind;
     } catch (err) {
-      $('#xmsg').textContent = err.message || 'The file could not be made.';
+      $('#xmsg').textContent = err.message || _('The file could not be made.', 'تعذر إنشاء الملف.');
     }
     btn.disabled = false;
   }
@@ -617,7 +660,7 @@
   function record(list) {
     const at = new Date().toISOString();
     const recs = list.filter(x => JSON.stringify(x.old_value) !== JSON.stringify(x.new_value)).map(x => Object.assign({changed_at: at, editor: ed.editor.trim() || 'anonymous'}, x,
-      {reason: ed.reason.trim() || 'Edited in the browser', source: 'Browser edit, approximate'}));
+      {reason: ed.reason.trim() || _('Edited in the browser', 'عُدّل في المتصفح'), source: 'Browser edit, approximate'}));
     if (!recs.length) { drawHandles(); return; }
     recs.forEach(applyOne);
     edits = edits.concat(recs); store.set('edits', edits);
@@ -646,7 +689,7 @@
     const o = drag ? drag.tmp : base, cons = drag ? drag.cons : (D.contactOf[o.id] || {});
     const ol = C.outline(G, o, cons), r = phone() ? 9 : 6.5;
     let h = `<path d="${ol.path}" fill="none" stroke="#F1A93B" stroke-width="2.6" stroke-linejoin="round" pointer-events="none"/>`;
-    const dot = (k, p, tip) => `<circle data-h="${k}" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${r}" fill="${tip ? '#F1A93B' : '#FFFFFF'}" stroke="#1B1F3C" stroke-width="1.6" style="cursor:move;touch-action:none"><title>Drag to move</title></circle>`;
+    const dot = (k, p, tip) => `<circle data-h="${k}" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${r}" fill="${tip ? '#F1A93B' : '#FFFFFF'}" stroke="#1B1F3C" stroke-width="1.6" style="cursor:move;touch-action:none"><title>${_('Drag to move', 'اسحب للتحريك')}</title></circle>`;
     ['TL', 'TR', 'BR', 'BL'].forEach(k => { h += dot(k, ol.k[k]); });
     Object.values(cons).filter(c => c.type === 'pinch-out' && c.points && c.points.length === 3).forEach(c =>
       { h += dot('P' + c.side, [ol.k.X(c.points[1][0]), G.yu(c.points[1][1])], true); });
@@ -664,7 +707,8 @@
     if (!drag) return;
     e.preventDefault();
     const r = $('#body svg').getBoundingClientRect(), o = drag.tmp;
-    const x = +Math.max(0, Math.min(1, (e.clientX - r.left - G.X(o.country_iso3, o.sub_order, 0)) / G.subW)).toFixed(3);
+    const px = I.ar ? G.bodyW - (e.clientX - r.left) : e.clientX - r.left;   // right to left: the columns are drawn mirrored
+    const x = +Math.max(0, Math.min(1, (px - G.X(o.country_iso3, o.sub_order, 0)) / G.subW)).toFixed(3);
     const age = +Math.max(0, Math.min(D.oldest, state.young + (e.clientY - r.top - PAD) / state.k)).toFixed(2);
     if (drag.h[0] === 'P') drag.cons[drag.h.slice(1)].points[1] = [x, age];
     else moveCorner(o, drag.cons, drag.h, x, age);
@@ -677,32 +721,42 @@
     if (d0.moved) commit(d0.o, d0.tmp, d0.c0, d0.cons); else drawHandles();
   });
 
-  const TYPES = [['straight', 'Straight'], ['zigzag', 'Interfingering'], ['curved', 'Gradational'], ['pinch-out', 'Pinch-out'], ['unconformity', 'Unconformity']];
-  const SIDE_LABEL = {top: 'Top', right: 'Right', base: 'Base', left: 'Left'};
+  const TYPES0 = [['straight', 'Straight', 'مستقيم'], ['zigzag', 'Interfingering', 'متداخل'], ['curved', 'Gradational', 'متدرج'], ['pinch-out', 'Pinch-out', 'تلاشٍ'], ['unconformity', 'Unconformity', 'عدم توافق']];
+  const TYPES = TYPES0.map(x => x.slice(0, 2));
+  const typesL = () => TYPES0.map(([k, e, a]) => [k, _(e, a)]);
+  // right to left the chart is drawn mirrored, so the data's left side shows on the right
+  const SIDE0 = {top: ['Top', 'القمة'], right: ['Right', 'اليسار'], base: ['Base', 'القاعدة'], left: ['Left', 'اليمين']};
+  const SIDE_LABEL = new Proxy(SIDE0, {get: (o, k) => o[k] && _(o[k][0], o[k][1])});
   function pEdit() {
-    const who = `<div class="fields"><label>Your name<input id="ename" type="text" value="${esc(ed.editor)}" autocomplete="name"></label>` +
-      `<label>Reason<input id="ereason" type="text" value="${esc(ed.reason)}" placeholder="Why this change"></label></div>`;
+    const who = `<div class="fields"><label>${_('Your name', 'اسمك')}<input id="ename" type="text" value="${esc(ed.editor)}" autocomplete="name"></label>` +
+      `<label>${_('Reason', 'السبب')}<input id="ereason" type="text" value="${esc(ed.reason)}" placeholder="${_('Why this change', 'سبب هذا التعديل')}"></label></div>`;
     const n = edits.length;
-    const tools = `<div class="grp" style="margin-top:16px"><h3>Change history in this browser</h3><p class="note" style="margin-top:0">${n ? n + ' change' + (n === 1 ? '' : 's') + ' kept here. They are applied each time the page opens.' : 'No changes yet.'}</p>` +
-      `<div class="row" style="margin-top:6px"><button type="button" class="btn" data-ed="undo"${n ? '' : ' disabled'}>${icon('undo-2', 16)}Undo last</button>` +
+    const kept = n ? _(n + ' change' + (n === 1 ? '' : 's') + ' kept here. They are applied each time the page opens.', arN(n, 'تعديل واحد', 'تعديلان', 'تعديلات', 'تعديلًا') + ' محفوظة هنا، وتُطبَّق كلما فُتحت الصفحة.') : _('No changes yet.', 'لا تعديلات بعد.');
+    const tools = `<div class="grp" style="margin-top:16px"><h3>${_('Change history in this browser', 'سجل التعديلات في هذا المتصفح')}</h3><p class="note" style="margin-top:0">${kept}</p>` +
+      `<div class="row" style="margin-top:6px"><button type="button" class="btn" data-ed="undo"${n ? '' : ' disabled'}>${icon('undo-2', 16)}${_('Undo last', 'تراجع عن الأخير')}</button>` +
       `<button type="button" class="btn" data-ed="json"${n ? '' : ' disabled'}>JSON</button><button type="button" class="btn" data-ed="csv"${n ? '' : ' disabled'}>CSV</button>` +
-      `<button type="button" class="btn" data-ed="clear"${n ? '' : ' disabled'}>${icon('trash-2', 16)}${ed.clear ? 'Click again to clear' : 'Clear'}</button></div><p class="msg" id="emsg" role="status"></p></div>`;
+      `<button type="button" class="btn" data-ed="clear"${n ? '' : ' disabled'}>${icon('trash-2', 16)}${ed.clear ? _('Click again to clear', 'انقر مرة أخرى للمسح') : _('Clear', 'مسح')}</button></div><p class="msg" id="emsg" role="status"></p></div>`;
     const o = ed.sel != null ? D.occById[ed.sel] : null;
-    if (!o) return '<p class="note">Click a unit in the chart to select it. Drag its round handles to move a corner: sideways to change how far it reaches across its column area, up or down to change the age.</p>' + who + tools;
+    if (!o) return '<p class="note">' + _('Click a unit in the chart to select it. Drag its round handles to move a corner: sideways to change how far it reaches across its column area, up or down to change the age.',
+      'انقر وحدة في المخطط لتحديدها. اسحب مقابضها المستديرة لتحريك ركن: جانبيًا لتغيير امتدادها عبر منطقة العمود، وإلى الأعلى أو الأسفل لتغيير العمر.') + '</p>' + who + tools;
     const u = D.unit[o.formation_id], sb = (D.subs[o.country_iso3] || []).find(x => x.sub_order === o.sub_order);
     const cons = D.contactOf[o.id] || {};
     const age = (f, l) => `<label>${l}<input type="number" step="0.1" min="0" inputmode="decimal" data-ef="${f}" value="${fmt(o[f])}"></label>`;
     let sides = '';
     ['top', 'right', 'base', 'left'].forEach(sd => {
       const c = cons[sd], t = c ? c.type : 'straight';
-      sides += `<div class="erow"><span>${SIDE_LABEL[sd]}</span><select data-es="${sd}" aria-label="${SIDE_LABEL[sd]} contact">${TYPES.map(([k, l]) => `<option value="${k}"${k === t ? ' selected' : ''}>${l}</option>`).join('')}</select>` +
-        (t === 'zigzag' ? `<label>Teeth<input type="number" min="1" max="40" step="1" data-et="${sd}" value="${c.teeth || ''}" placeholder="auto"></label>` : '<span></span>') +
-        (t === 'zigzag' || t === 'curved' || t === 'unconformity' ? `<label>Size<input type="number" min="0.01" max="0.3" step="0.01" data-ea="${sd}" value="${c.amplitude != null ? c.amplitude : ''}"></label>` : '<span></span>') + '</div>';
+      sides += `<div class="erow"><span>${SIDE_LABEL[sd]}</span><select data-es="${sd}" aria-label="${_(SIDE_LABEL[sd] + ' contact', 'تماس ' + SIDE_LABEL[sd])}">${typesL().map(([k, l]) => `<option value="${k}"${k === t ? ' selected' : ''}>${l}</option>`).join('')}</select>` +
+        (t === 'zigzag' ? `<label>${_('Teeth', 'الأسنان')}<input type="number" min="1" max="40" step="1" data-et="${sd}" value="${c.teeth || ''}" placeholder="${_('auto', 'تلقائي')}"></label>` : '<span></span>') +
+        (t === 'zigzag' || t === 'curved' || t === 'unconformity' ? `<label>${_('Size', 'الحجم')}<input type="number" min="0.01" max="0.3" step="0.01" data-ea="${sd}" value="${c.amplitude != null ? c.amplitude : ''}"></label>` : '<span></span>') + '</div>';
     });
-    return `<p class="sel"><b>${esc(u ? u.name : 'Unit')}</b><br><small>${esc(D.country[o.country_iso3].name + (sb && (D.subs[o.country_iso3] || []).length > 1 ? ', ' + sb.name : ''))}${o.piece > 1 ? ', part ' + o.piece : ''}</small></p>` +
-      `<div class="grp"><h3>Ages here (Ma)</h3><div class="fields f2">${age('top_left_ma', 'Top, left')}${age('top_right_ma', 'Top, right')}${age('base_left_ma', 'Base, left')}${age('base_right_ma', 'Base, right')}</div></div>` +
-      `<div class="grp"><h3>Contacts</h3>${sides}</div>` + who +
-      '<div class="row" style="margin-top:10px"><button type="button" class="btn" data-ed="done">Done with this unit</button></div>' + tools;
+    const cm = _(', ', '، ');
+    // right to left the data's left corners show on the right, so the right-hand fields come first
+    const ages4 = I.ar ? age('top_right_ma', 'القمة، اليسار') + age('top_left_ma', 'القمة، اليمين') + age('base_right_ma', 'القاعدة، اليسار') + age('base_left_ma', 'القاعدة، اليمين')
+      : age('top_left_ma', 'Top, left') + age('top_right_ma', 'Top, right') + age('base_left_ma', 'Base, left') + age('base_right_ma', 'Base, right');
+    return `<p class="sel"><b>${esc(u ? uname(u) : _('Unit', 'وحدة'))}</b><br><small>${esc(cn(o.country_iso3) + (sb && (D.subs[o.country_iso3] || []).length > 1 ? cm + I.tr('area', sb.name) : ''))}${o.piece > 1 ? cm + _('part ', 'الجزء ') + o.piece : ''}</small></p>` +
+      `<div class="grp"><h3>${_('Ages here (Ma)', 'الأعمار هنا (م.س)')}</h3><div class="fields f2">${ages4}</div></div>` +
+      `<div class="grp"><h3>${_('Contacts', 'التماسات')}</h3>${sides}</div>` + who +
+      `<div class="row" style="margin-top:10px"><button type="button" class="btn" data-ed="done">${_('Done with this unit', 'انتهيت من هذه الوحدة')}</button></div>` + tools;
   }
   function editChange(t) {
     if (!ed.on) return;
@@ -775,34 +829,38 @@
         const csv = [cols.join(',')].concat(edits.map(e => cols.map(c => cell(c === 'old_value' || c === 'new_value' ? (e[c] == null ? null : JSON.stringify(e[c])) : e[c])).join(','))).join('\n');
         r = await StratExport.save('geoscience-arabia_edits_' + stamp + '.csv', new Blob([csv], {type: 'text/csv'}));
       }
-      msg(r && r.status === 'declined' ? 'Saving was cancelled.' : 'Saved ' + edits.length + ' changes.');
-    } catch (err) { msg(err.message || 'The file could not be saved.'); }
+      msg(r && r.status === 'declined' ? _('Saving was cancelled.', 'أُلغي الحفظ.') : _('Saved ' + edits.length + ' changes.', 'حُفظت التعديلات (' + edits.length + ').'));
+    } catch (err) { msg(err.message || _('The file could not be saved.', 'تعذر حفظ الملف.')); }
   }
 
   /* ---------- tooltips ---------- */
   const tip = $('#tip');
   let pinned = false;
   function hideTip() { tip.hidden = true; pinned = false; tip.classList.remove('pinned'); }
-  const TIP_ACT = `<button class="add fbk" type="button" title="Send feedback" aria-label="Send feedback">${icon('message-square-text', 16)}</button>` +
-    `<button class="add" type="button" title="Submit new information" aria-label="Submit new information">${icon('plus', 16)}</button>`;
+  const TIP_ACT = () => `<button class="add fbk" type="button" title="${_('Send feedback', 'أرسل ملاحظة')}" aria-label="${_('Send feedback', 'أرسل ملاحظة')}">${icon('message-square-text', 16)}</button>` +
+    `<button class="add" type="button" title="${_('Submit new information', 'أضف معلومة جديدة')}" aria-label="${_('Submit new information', 'أضف معلومة جديدة')}">${icon('plus', 16)}</button>`;
   function row(k, v) { return v ? `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>` : ''; }
   function rowH(k, html) { return html ? `<dt>${esc(k)}</dt><dd>${html}</dd>` : ''; }
   const pills = a => a.length ? `<span class="pills">${a.map(x => `<span class="pill">${esc(x)}</span>`).join('')}</span>` : '';
   const sw = c => `<span class="sw" style="background:${esc(c)}"></span>`;
   // one popup layout: header (chip, title, subtitle), optional age band, labelled rows, optional footer to send feedback or submit new information
   let addCtx = null;
-  function card({title, sub, chip, age, ageNote, rows, add}) {
-    if (add) addCtx = {title, sub: sub || '', ...add};
-    return `<div class="th">${chip ? `<span class="chip" style="background:${esc(chip)}"></span>` : ''}<div><b>${esc(title)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</div></div>` +
+  // en: the English name, shown under an Arabic title (kept for the GitHub issue as well)
+  function card({title, sub, chip, age, ageNote, rows, add, en, enSub}) {
+    if (add) addCtx = {title, sub: sub || '', en: en || title, enSub: enSub != null ? enSub : (sub || ''), ...add};
+    const enLine = I.ar && en && en !== title ? `<small class="en" dir="ltr" lang="en">${esc(en)}</small>` : '';
+    return `<div class="th">${chip ? `<span class="chip" style="background:${esc(chip)}"></span>` : ''}<div><b>${esc(title)}</b>${enLine}${sub ? `<small>${esc(sub)}</small>` : ''}</div></div>` +
       (age ? `<div class="age"><strong>${esc(age)}</strong>${ageNote ? `<span>${esc(ageNote)}</span>` : ''}</div>` : '') +
       (rows ? `<dl>${rows}</dl>` : '') +
-      (add ? `<div class="tf">${TIP_ACT}</div>` : '');
+      (add ? `<div class="tf">${TIP_ACT()}</div>` : '');
   }
   // references as Author (year) or Author et al. (year), each linked to its DOI where one is known;
   // the book comes first, with its pages, as Sharland et al. (2001, p. 103, 295)
   const doiUrl = d => 'https://doi.org/' + encodeURI(d);
+  // references stay in English; right to left each one is kept as a left-to-right piece
   const ref1 = (b, label) => { label = label || b.short_citation;
-    return b.doi ? `<a href="${esc(doiUrl(b.doi))}" target="_blank" rel="noopener">${esc(label)}</a>` : esc(label); };
+    const h = b.doi ? `<a href="${esc(doiUrl(b.doi))}" target="_blank" rel="noopener">${esc(label)}</a>` : esc(label);
+    return I.ar ? `<bdi dir="ltr">${h}</bdi>` : h; };
   const srcRef = pg => {
     const b = D.bibliography.find(x => x.list === 'source');
     if (!b) return '';
@@ -813,12 +871,15 @@
   const cites = (r, pg, own) => {
     const rest = r || [], head = own ? '' : srcRef(pg);
     const shown = rest.slice(0, 8).map(b => ref1(b));
-    return [head].concat(shown).filter(Boolean).join('; ') + (rest.length > 8 ? `; and ${rest.length - 8} more` : '');
+    return [head].concat(shown).filter(Boolean).join(_('; ', '؛ ')) + (rest.length > 8 ? _(`; and ${rest.length - 8} more`, `؛ و${rest.length - 8} أخرى`) : '');
   };
-  const ages = (b, t) => `${fmt(b)}–${fmt(t)} Ma`;
-  const CT = {zigzag: 'interfingering', curved: 'gradational', 'pinch-out': 'pinch-out', unconformity: 'unconformity'};
+  const ages = (b, t) => `${fmt(b)}–${fmt(t)} ${_('Ma', 'م.س')}`;
+  const CT0 = {zigzag: ['interfingering', 'متداخل'], curved: ['gradational', 'متدرج'], 'pinch-out': ['pinch-out', 'تلاشٍ'], unconformity: ['unconformity', 'عدم توافق']};
+  const CT = new Proxy(CT0, {get: (o, k) => o[k] && _(o[k][0], o[k][1])});
+  const SIDE_AR = {top: 'القمة', base: 'القاعدة', left: 'الجانب الأيمن', right: 'الجانب الأيسر'};   // shown mirrored
   function describe(key, occId) {
     const t = key[0], id = key.slice(1);
+    const dot = ' · ', cm = _(', ', '، '), apx = _(' (approximate)', ' (تقريبي)');
     if (t === 'u') {
       const u = D.unit[id];
       if (!u) return '';
@@ -826,28 +887,33 @@
       const o = occId != null ? D.occById[occId] : null;
       const subs = o ? (D.subs[o.country_iso3] || []) : [];
       const sb = o ? subs.find(x => x.sub_order === o.sub_order) : null;
-      const sub = [D.country[u.country_iso3].name, sb && subs.length > 1 ? sb.name : u.region].filter(Boolean).join(' · ');
+      const sub = [cn(u.country_iso3), sb && subs.length > 1 ? I.tr('area', sb.name) : I.tr('region', u.region)].filter(Boolean).join(dot);
+      const enSub = [D.country[u.country_iso3].name, sb && subs.length > 1 ? sb.name : u.region].filter(Boolean).join(dot);
       let here = '', cons = [];
       if (o) {
-        cons = Object.values(D.contactOf[o.id] || {}).filter(c => c.type !== 'straight').map(c => c.side + ' ' + (CT[c.type] || c.type));
+        cons = Object.values(D.contactOf[o.id] || {}).filter(c => c.type !== 'straight').map(c => I.ar ? (SIDE_AR[c.side] || c.side) + ': ' + (CT[c.type] || c.type) : c.side + ' ' + (CT[c.type] || c.type));
+        // right to left the data's left side is drawn on the right, so the Arabic reads from right to left
         if (o.top_left_ma !== o.top_right_ma || o.base_left_ma !== o.base_right_ma)
-          here = `Base ${fmt(o.base_left_ma)} to ${fmt(o.base_right_ma)}, top ${fmt(o.top_left_ma)} to ${fmt(o.top_right_ma)} Ma, left to right`;
+          here = _(`Base ${fmt(o.base_left_ma)} to ${fmt(o.base_right_ma)}, top ${fmt(o.top_left_ma)} to ${fmt(o.top_right_ma)} Ma, left to right`,
+            `القاعدة من ${fmt(o.base_left_ma)} إلى ${fmt(o.base_right_ma)}، والقمة من ${fmt(o.top_left_ma)} إلى ${fmt(o.top_right_ma)} م.س، من اليمين إلى اليسار`);
       }
-      const lith = `<div>${sw(lp.flat_colour || lp.colour)}${esc(lp.name)}</div>` + (ls ? `<div>${sw(ls.flat_colour || ls.colour)}${esc(ls.name)} <span style="color:var(--muted)">(secondary)</span></div>` : '');
-      return card({title: u.name, sub, chip: lp.flat_colour || lp.colour,
-        age: ages(u.base_ma, u.top_ma), ageNote: stageAt(u.base_ma - 0.001) === stageAt(u.top_ma + 0.001) ? stageAt(u.top_ma + 0.001) : `${stageAt(u.base_ma - 0.001)} to ${stageAt(u.top_ma + 0.001)}`,
-        rows: rowH('Lithology', lith) + row('In this area', here) + rowH('Megasequence', u.tms ? pills([u.tms]) : '') +
-          rowH('MFS', pills(u.mfs)) + row('Members', u.members.join(', ')) +
-          row('Contacts', cons.length ? cons.join(', ') + ' (approximate)' : '') + row('Age basis', QUAL[u.age_quality]) + rowH('References', cites(u.refs, u.source_pages, u.source && u.source !== D.meta.source)),
+      const lith = `<div>${sw(lp.flat_colour || lp.colour)}${esc(lname(lp.code))}</div>` + (ls ? `<div>${sw(ls.flat_colour || ls.colour)}${esc(lname(ls.code))} <span style="color:var(--muted)">${_('(secondary)', '(ثانوي)')}</span></div>` : '');
+      const s0 = stageAt(u.base_ma - 0.001), s1 = stageAt(u.top_ma + 0.001);
+      return card({title: uname(u), en: u.name, sub, enSub, chip: lp.flat_colour || lp.colour,
+        age: ages(u.base_ma, u.top_ma), ageNote: s0 === s1 ? s1 : _(`${s0} to ${s1}`, `من ${s0} إلى ${s1}`),
+        rows: rowH(_('Lithology', 'الصخارية'), lith) + row(_('In this area', 'في هذه المنطقة'), here) + rowH(_('Megasequence', 'التتابع الكبير'), u.tms ? pills([u.tms]) : '') +
+          rowH('MFS', pills(u.mfs)) + row(_('Members', 'الأعضاء'), I.list(u.members.map(x => I.tr('member', x)))) +
+          row(_('Contacts', 'التماسات'), cons.length ? cons.join(cm) + apx : '') + row(_('Age basis', 'أساس العمر'), QUAL[u.age_quality]) +
+          rowH(_('References', 'المراجع'), cites(u.refs, u.source_pages, u.source && u.source !== D.meta.source)),
         add: {kind: 'Formation', id: u.id}});
     }
     if (t === 'h') {
       const h = D.hiatuses.find(x => String(x.id) === id);
       if (!h) return '';
-      return card({title: h.kind === 'not-compiled' ? 'Not compiled' : h.name, sub: D.country[h.country_iso3].name,
-        age: ages(h.base_ma, h.top_ma), ageNote: 'missing interval',
-        rows: row('Type', h.kind === 'unconformity' ? 'Unconformity with hiatus' : h.kind === 'gap' ? 'No unit compiled for this interval' : 'Younger record not compiled yet') +
-          rowH('Megasequence', h.tms ? pills([h.tms]) : '') + row('Note', h.note)});
+      return card({title: h.kind === 'not-compiled' ? _('Not compiled', 'لم يُجمع') : I.tr('hiatus', h.name), sub: cn(h.country_iso3),
+        age: ages(h.base_ma, h.top_ma), ageNote: _('missing interval', 'فترة مفقودة'),
+        rows: row(_('Type', 'النوع'), h.kind === 'unconformity' ? _('Unconformity with hiatus', 'عدم توافق مع فجوة ترسيبية') : h.kind === 'gap' ? _('No unit compiled for this interval', 'لم تُجمع وحدة لهذه الفترة') : _('Younger record not compiled yet', 'لم يُجمع السجل الأحدث بعد')) +
+          rowH(_('Megasequence', 'التتابع الكبير'), h.tms ? pills([h.tms]) : '') + row(_('Note', 'ملاحظة'), I.tr('note', h.note))});
     }
     if (t === 'm' || t === 'o' || t === 'M') {
       const [code, iso] = id.split('|');
@@ -857,49 +923,52 @@
       let extra;
       if (iso) {
         const here = occ.filter(o => o.country_iso3 === iso);
-        extra = row('Found in', here.map(o => (o.formation_id && D.unit[o.formation_id] ? D.unit[o.formation_id].name : o.area_label || 'unnamed unit') + (o.position ? ' (' + o.position + ')' : '') + (o.status === 'uncertain' ? ', uncertain' : '')).join('; '));
+        extra = row(_('Found in', 'موجود في'), here.map(o => (o.formation_id && D.unit[o.formation_id] ? uname(D.unit[o.formation_id]) : I.tr('mfsarea', o.area_label) || _('unnamed unit', 'وحدة غير مسماة')) +
+          (o.position ? ' (' + I.tr('mfspos', o.position) + ')' : '') + (o.status === 'uncertain' ? _(', uncertain', '، غير مؤكد') : '')).join(_('; ', '؛ ')));
       } else {
-        extra = row('Identified in', [...new Set(occ.map(o => D.country[o.country_iso3].name))].join(', '));
+        extra = row(_('Identified in', 'حُدد في'), I.list([...new Set(occ.map(o => o.country_iso3))].map(cn)));
       }
-      if (t === 'M') extra += row('Line', mfsOn.has(code) ? 'Shown. Click the code to hide it' : 'Hidden. Click the code to show it');
-      return card({title: 'MFS ' + m.code, sub: iso ? D.country[iso].name : PRES[m.preservation], chip: StratChart.MFS_STYLE[m.preservation].colour,
-        age: fmt(m.age_ma) + ' Ma', ageNote: m.age_text,
-        rows: rowH('Megasequence', m.tms ? pills([m.tms]) : '') + (iso ? row('Preservation', PRES[m.preservation]) : '') + extra + rowH('Reference', srcRef(m.source_page)),
+      if (t === 'M') extra += row(_('Line', 'الخط'), mfsOn.has(code) ? _('Shown. Click the code to hide it', 'ظاهر. انقر الرمز لإخفائه') : _('Hidden. Click the code to show it', 'مخفي. انقر الرمز لإظهاره'));
+      return card({title: 'MFS ' + m.code, sub: iso ? cn(iso) : PRES[m.preservation], enSub: iso ? D.country[iso].name : PRES0[m.preservation], chip: StratChart.MFS_STYLE[m.preservation].colour,
+        age: fmt(m.age_ma) + _(' Ma', ' م.س'), ageNote: I.tr('mfsage', m.age_text),
+        rows: rowH(_('Megasequence', 'التتابع الكبير'), m.tms ? pills([m.tms]) : '') + (iso ? row(_('Preservation', 'الحفظ'), PRES[m.preservation]) : '') + extra + rowH(_('Reference', 'المرجع'), srcRef(m.source_page)),
         add: {kind: 'MFS', id: m.code}});
     }
     if (t === 'a') {
       const a = D.tms.find(x => x.code === id);
       if (!a) return '';
-      return card({title: 'Megasequence ' + a.code, sub: a.plate_setting, age: ages(a.base_ma, a.top_ma), ageNote: a.start_age_text,
-        rows: row('Initiated by', a.initiating_event) + rowH('Reference', srcRef(a.source_page)),
+      return card({title: _('Megasequence ', 'التتابع الكبير ') + a.code, en: 'Megasequence ' + a.code, sub: I.tr('setting', a.plate_setting), enSub: a.plate_setting, age: ages(a.base_ma, a.top_ma), ageNote: I.tr('start', a.start_age_text),
+        rows: row(_('Initiated by', 'بدأ بـ'), I.tr('event', a.initiating_event)) + rowH(_('Reference', 'المرجع'), srcRef(a.source_page)),
         add: {kind: 'Megasequence', id: a.code}});
     }
     if (t === 'c' || t === 'n') {
       const c = D.country[id], loc = D.colLoc[id];
       if (!c) return '';
-      return card({title: c.name, sub: c.covered_by_source === 'no' ? 'Not covered by the source' : (loc ? loc.area_name : '') + ' (approximate)',
-        rows: row('Map', 'Click the heading to see it on the map')});
+      return card({title: cn(id), sub: c.covered_by_source === 'no' ? _('Not covered by the source', 'لا يغطيه المصدر') : (loc ? I.tr('area', loc.area_name) : '') + apx,
+        rows: row(_('Map', 'الخريطة'), _('Click the heading to see it on the map', 'انقر الرأس لرؤيتها على الخريطة'))});
     }
     if (t === 'r') {
       const c = D.country[id];
       if (!c) return '';
       const n = C.subsOf(D, id).length, on = C.shownSubs(D, id, state.subs).length;
-      return card({title: c.name, sub: on < n ? `${on} of ${n} areas shown` : `All ${n} areas shown`, rows: row('Areas', 'Click to choose which areas to show')});
+      return card({title: cn(id), sub: on < n ? _(`${on} of ${n} areas shown`, `المعروض ${on} من ${n}`) : _(`All ${n} areas shown`, `كل المناطق معروضة (${n})`),
+        rows: row(_('Areas', 'المناطق'), _('Click to choose which areas to show', 'انقر لاختيار المناطق المعروضة'))});
     }
     if (t === 's') {
       const [iso, ord] = id.split('|');
       const sb = (D.subs[iso] || []).find(x => x.sub_order === +ord);
       if (!sb) return '';
       const many = (D.subs[iso] || []).length > 1;
-      return card({title: D.country[iso].name + (many ? ': ' + sb.name : ''),
-        sub: D.country[iso].covered_by_source === 'no' ? 'Not covered by the source' : (many ? sb.basis : (D.colLoc[iso] || {}).area_name) + ' (approximate)',
-        rows: row('Map', 'Click to see it on the map')});
+      return card({title: cn(iso) + (many ? ': ' + I.tr('area', sb.name) : ''),
+        sub: D.country[iso].covered_by_source === 'no' ? _('Not covered by the source', 'لا يغطيه المصدر') : (many ? I.tr('basis', sb.basis) : I.tr('area', (D.colLoc[iso] || {}).area_name)) + apx,
+        rows: row(_('Map', 'الخريطة'), _('Click to see it on the map', 'انقر لرؤيتها على الخريطة'))});
     }
     if (t === 't') {
       const s = D.time_scale.find(x => String(x.id) === id);
       if (!s) return '';
-      return card({title: s.name, sub: s.rank.charAt(0).toUpperCase() + s.rank.slice(1), chip: s.colour, age: ages(s.base_ma, s.top_ma),
-        rows: row('Zoom', 'Click to fit it in view')});
+      const RANK = {era: 'حقب', period: 'عصر', epoch: 'عهد', stage: 'طابق'};
+      return card({title: I.tr('ts', s.name), en: s.name, sub: _(s.rank.charAt(0).toUpperCase() + s.rank.slice(1), RANK[s.rank] || s.rank), chip: s.colour, age: ages(s.base_ma, s.top_ma),
+        rows: row(_('Zoom', 'التكبير'), _('Click to fit it in view', 'انقر لملاءمتها مع العرض'))});
     }
     return '';
   }
@@ -915,7 +984,7 @@
     addCtx = null;
     const html = describe(key, occId);
     if (!html) return hideTip();
-    tip.innerHTML = (pin ? `<button class="x" type="button" aria-label="Close">${icon('x', 14)}</button>` : '') + `<div class="z">${html}</div>`;
+    tip.innerHTML = (pin ? `<button class="x" type="button" aria-label="${_('Close', 'إغلاق')}">${icon('x', 14)}</button>` : '') + `<div class="z">${html}</div>`;
     tip.hidden = false;
     pinned = !!pin;
     tip.classList.toggle('pinned', pinned);
@@ -927,19 +996,22 @@
   function addForm(fb) {
     const c = addCtx;
     if (!c) return;
-    tip.innerHTML = `<button class="x" type="button" aria-label="Close">${icon('x', 14)}</button>` +
-      `<div class="z"><form class="addf"><div class="th"><div><b>${fb ? 'Send feedback' : 'Submit new information'}</b><small>${esc(c.title)}${c.sub ? ' · ' + esc(c.sub) : ''}</small></div></div>` +
-      (fb ? '<input type="hidden" name="type" value="Feedback">' : `<label>Type<select name="type">${ADD_TYPES.map(t => `<option>${t}</option>`).join('')}</select></label>`) +
-      `<label>${fb ? 'Feedback' : 'Note'}<textarea name="note" rows="4" required placeholder="${fb ? 'What works, what is unclear or wrong' : 'What should change or be added'}"></textarea></label>` +
-      (fb ? '<input type="hidden" name="ref" value="">' : `<label>DOI or citation<input name="ref" type="text" placeholder="10.xxxx/... or Author (year)"></label>`) +
-      `<p>Opens a GitHub issue for review. A GitHub account is needed.</p>` +
-      `<div class="fb"><button type="button" class="btn back">Back</button><button type="submit" class="btn primary">${fb ? 'Send' : 'Submit'}</button></div></form></div>`;
+    const AT = {Age: 'العمر', Lithology: 'الصخارية', Reference: 'مرجع', Correction: 'تصحيح'};
+    tip.innerHTML = `<button class="x" type="button" aria-label="${_('Close', 'إغلاق')}">${icon('x', 14)}</button>` +
+      `<div class="z"><form class="addf"><div class="th"><div><b>${fb ? _('Send feedback', 'أرسل ملاحظة') : _('Submit new information', 'أضف معلومة جديدة')}</b><small>${esc(c.title)}${c.sub ? ' · ' + esc(c.sub) : ''}</small></div></div>` +
+      (fb ? '<input type="hidden" name="type" value="Feedback">' : `<label>${_('Type', 'النوع')}<select name="type">${ADD_TYPES.map(t => I.ar ? `<option value="${t}">${AT[t]}</option>` : `<option>${t}</option>`).join('')}</select></label>`) +
+      `<label>${fb ? _('Feedback', 'الملاحظة') : _('Note', 'ملاحظة')}<textarea name="note" rows="4" required placeholder="${fb ? _('What works, what is unclear or wrong', 'ما الذي يعمل، وما غير الواضح أو الخاطئ') : _('What should change or be added', 'ما الذي يجب تغييره أو إضافته')}"></textarea></label>` +
+      (fb ? '<input type="hidden" name="ref" value="">' : `<label>${_('DOI or citation', 'DOI أو مرجع')}<input name="ref" type="text"${I.ar ? ' dir="ltr"' : ''} placeholder="${_('10.xxxx/... or Author (year)', '10.xxxx/... أو Author (year)')}"></label>`) +
+      `<p>${_('Opens a GitHub issue for review. A GitHub account is needed.', 'يفتح بلاغًا في GitHub للمراجعة. يلزم حساب في GitHub.')}</p>` +
+      `<div class="fb"><button type="button" class="btn back">${_('Back', 'رجوع')}</button><button type="submit" class="btn primary">${fb ? _('Send', 'إرسال') : _('Submit', 'إرسال')}</button></div></form></div>`;
     tip.querySelector('textarea').focus();
   }
   function issueUrl(c, type, note, ref) {
-    const title = `[${type}] ${c.title}${c.sub ? ' (' + c.sub.replace(/ · /g, ', ') + ')' : ''}`;
+    // the issue is written in English for the maintainers, with the English names
+    const ti = c.en || c.title, su = c.enSub != null ? c.enSub : c.sub;
+    const title = `[${type}] ${ti}${su ? ' (' + su.replace(/ · /g, ', ') + ')' : ''}`;
     const fb = type === 'Feedback';
-    const body = [`**${c.kind}:** ${c.title} (id ${c.id})`, c.sub ? `**Country and area:** ${c.sub}` : '', `**Type:** ${type}`, '',
+    const body = [`**${c.kind}:** ${ti} (id ${c.id})`, su ? `**Country and area:** ${su}` : '', `**Type:** ${type}`, '',
       fb ? '**Feedback:**' : '**Note:**', note, '', fb ? '' : `**DOI or citation:** ${ref || 'none given'}`].filter((l, i, a) => l !== '' || (i > 0 && a[i - 1] !== '')).join('\n').trim();
     return `${ISSUES}?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}&labels=${encodeURIComponent(type.toLowerCase())}`;
   }
@@ -990,64 +1062,78 @@
   });
 
   /* ---------- data table ---------- */
-  const TABS = {
-    formations: {label: 'Formations', file: 'formations.csv',
-      cols: [['Country', u => D.country[u.country_iso3].name], ['Name', u => u.name], ['Rank', u => u.rank], ['Base Ma', u => u.base_ma, 1], ['Top Ma', u => u.top_ma, 1],
-        ['Lithology', u => D.lith[u.lith_primary].name + (u.lith_secondary ? ', ' + D.lith[u.lith_secondary].name : ''), 0, u => D.lith[u.lith_primary].flat_colour || D.lith[u.lith_primary].colour],
-        ['MFS', u => u.mfs.join(', ')], ['Members', u => u.members.join(', ')], ['Age basis', u => QUAL[u.age_quality]], ['Region', u => u.region], ['Rock type', u => u.rock_type || 'sedimentary'],
-        ['Source', u => srcShort(u.source)], ['Pages', u => String(u.source_pages || '').split(';').join(', ')]],
+  const yesno = v => v ? _('yes', 'نعم') : _('no', 'لا');
+  const occName = id => D.unit[id] ? uname(D.unit[id]) : '';
+  const mkTabs = () => ({
+    formations: {label: _('Formations', 'التكوينات'), file: 'formations.csv',
+      cols: [[_('Country', 'الدولة'), u => cn(u.country_iso3)], [_('Name', 'الاسم'), u => uname(u)], [_('Rank', 'الرتبة'), u => I.tr('rank', u.rank)], [_('Base Ma', 'القاعدة م.س'), u => u.base_ma, 1], [_('Top Ma', 'القمة م.س'), u => u.top_ma, 1],
+        [_('Lithology', 'الصخارية'), u => lname(u.lith_primary) + (u.lith_secondary ? _(', ', '، ') + lname(u.lith_secondary) : ''), 0, u => D.lith[u.lith_primary].flat_colour || D.lith[u.lith_primary].colour],
+        ['MFS', u => u.mfs.join(', ')], [_('Members', 'الأعضاء'), u => I.list(u.members.map(x => I.tr('member', x)))], [_('Age basis', 'أساس العمر'), u => QUAL[u.age_quality]], [_('Region', 'المنطقة'), u => I.tr('region', u.region)],
+        [_('Rock type', 'نوع الصخور'), u => (u.rock_type || 'sedimentary') === 'sedimentary' ? _('sedimentary', 'رسوبية') : u.rock_type],
+        [_('Source', 'المصدر'), u => srcShort(u.source)], [_('Pages', 'الصفحات'), u => String(u.source_pages || '').split(';').join(', ')]].concat(I.ar ? [['الاسم بالإنجليزية', u => u.name]] : []),
       rows: () => D.formations},
-    mfs: {label: 'Flooding surfaces', file: 'mfs.csv',
-      cols: [['Code', m => m.code], ['Age Ma', m => m.age_ma, 1], ['Age', m => m.age_text], ['Megasequence', m => m.tms], ['Preservation', m => PRES[m.preservation]],
-        ['Countries', m => [...new Set(D.mfs_occurrences.filter(o => o.mfs_code === m.code && o.status !== 'absent').map(o => o.country_iso3))].join(', ')], ['Page', m => m.source_page]],
+    mfs: {label: _('Flooding surfaces', 'أسطح الغمر'), file: 'mfs.csv',
+      cols: [[_('Code', 'الرمز'), m => m.code], [_('Age Ma', 'العمر م.س'), m => m.age_ma, 1], [_('Age', 'العمر'), m => I.tr('mfsage', m.age_text)], [_('Megasequence', 'التتابع الكبير'), m => m.tms], [_('Preservation', 'الحفظ'), m => PRES[m.preservation]],
+        [_('Countries', 'الدول'), m => [...new Set(D.mfs_occurrences.filter(o => o.mfs_code === m.code && o.status !== 'absent').map(o => o.country_iso3))].join(', ')], [_('Page', 'الصفحة'), m => m.source_page]],
       rows: () => D.mfs, country: (m, iso) => D.mfs_occurrences.some(o => o.mfs_code === m.code && o.country_iso3 === iso && o.status !== 'absent')},
-    hiatuses: {label: 'Gaps and unconformities', file: 'hiatuses.csv',
-      cols: [['Country', h => D.country[h.country_iso3].name], ['Name', h => h.kind === 'not-compiled' ? 'Not compiled' : h.name], ['Type', h => h.kind], ['Base Ma', h => h.base_ma, 1], ['Top Ma', h => h.top_ma, 1], ['Megasequence', h => h.tms]],
+    hiatuses: {label: _('Gaps and unconformities', 'الفجوات وعدم التوافق'), file: 'hiatuses.csv',
+      cols: [[_('Country', 'الدولة'), h => cn(h.country_iso3)], [_('Name', 'الاسم'), h => h.kind === 'not-compiled' ? _('Not compiled', 'لم يُجمع') : I.tr('hiatus', h.name)], [_('Type', 'النوع'), h => I.tr('kind', h.kind)],
+        [_('Base Ma', 'القاعدة م.س'), h => h.base_ma, 1], [_('Top Ma', 'القمة م.س'), h => h.top_ma, 1], [_('Megasequence', 'التتابع الكبير'), h => h.tms]],
       rows: () => D.hiatuses},
-    megasequences: {label: 'Megasequences', file: 'megasequences.csv',
-      cols: [['Code', t => t.code], ['Setting', t => t.plate_setting], ['Base Ma', t => t.base_ma, 1], ['Top Ma', t => t.top_ma, 1], ['Starts', t => t.start_age_text], ['Initiated by', t => t.initiating_event], ['Page', t => t.source_page]],
+    megasequences: {label: _('Megasequences', 'التتابعات الكبرى'), file: 'megasequences.csv',
+      cols: [[_('Code', 'الرمز'), t => t.code], [_('Setting', 'الوضع التكتوني'), t => I.tr('setting', t.plate_setting)], [_('Base Ma', 'القاعدة م.س'), t => t.base_ma, 1], [_('Top Ma', 'القمة م.س'), t => t.top_ma, 1],
+        [_('Starts', 'البداية'), t => I.tr('start', t.start_age_text)], [_('Initiated by', 'بدأ بـ'), t => I.tr('event', t.initiating_event)], [_('Page', 'الصفحة'), t => t.source_page]],
       rows: () => D.tms, country: () => true},
-    columns: {label: 'Column areas', file: 'column_locations.csv',
-      cols: [['Order', c => c.column_order, 1], ['Country', c => D.country[c.iso3].name], ['Area', c => c.area_name], ['Basis', c => c.basis], ['Approximate', c => String(c.approximate) === 'true' ? 'yes' : 'no'], ['Covered by source', c => D.country[c.iso3].covered_by_source === 'no' ? 'no' : 'yes']],
+    columns: {label: _('Column areas', 'مناطق الأعمدة'), file: 'column_locations.csv',
+      cols: [[_('Order', 'الترتيب'), c => c.column_order, 1], [_('Country', 'الدولة'), c => cn(c.iso3)], [_('Area', 'المنطقة'), c => I.tr('area', c.area_name)], [_('Basis', 'الأساس'), c => I.tr('basis', c.basis)],
+        [_('Approximate', 'تقريبي'), c => yesno(String(c.approximate) === 'true')], [_('Covered by source', 'يغطيه المصدر'), c => yesno(D.country[c.iso3].covered_by_source !== 'no')]],
       rows: () => D.column_locations.slice().sort((a, b) => a.column_order - b.column_order), country: (c, iso) => c.iso3 === iso},
-    subcols: {label: 'Sub-columns', file: 'sub_columns.csv',
-      cols: [['Country', c => D.country[c.iso3].name], ['Order', c => c.sub_order, 1], ['Code', c => c.code], ['Area', c => c.name], ['Basis', c => c.basis], ['Approximate', c => c.approximate === false ? 'no' : 'yes']],
+    subcols: {label: _('Sub-columns', 'الأعمدة الفرعية'), file: 'sub_columns.csv',
+      cols: [[_('Country', 'الدولة'), c => cn(c.iso3)], [_('Order', 'الترتيب'), c => c.sub_order, 1], [_('Code', 'الرمز'), c => c.code], [_('Area', 'المنطقة'), c => I.tr('area', c.name)], [_('Basis', 'الأساس'), c => I.tr('basis', c.basis)],
+        [_('Approximate', 'تقريبي'), c => yesno(c.approximate !== false)]],
       rows: () => D.sub_columns, country: (c, iso) => c.iso3 === iso},
-    occurrences: {label: 'Unit placements', file: 'unit_occurrences.csv',
-      cols: [['Country', o => D.country[o.country_iso3].name], ['Area', o => subName(o)], ['Unit', o => (D.unit[o.formation_id] || {}).name], ['Part', o => o.piece, 1],
-        ['x left', o => o.x_tl, 1], ['x right', o => o.x_tr, 1], ['Top left Ma', o => o.top_left_ma, 1], ['Top right Ma', o => o.top_right_ma, 1], ['Base left Ma', o => o.base_left_ma, 1], ['Base right Ma', o => o.base_right_ma, 1],
-        ['Approximate', o => o.approximate === false ? 'no' : 'yes'], ['Basis', o => o.basis]],
+    occurrences: {label: _('Unit placements', 'مواضع الوحدات'), file: 'unit_occurrences.csv',
+      cols: [[_('Country', 'الدولة'), o => cn(o.country_iso3)], [_('Area', 'المنطقة'), o => subName(o)], [_('Unit', 'الوحدة'), o => occName(o.formation_id)], [_('Part', 'الجزء'), o => o.piece, 1],
+        [_('x left', 'x يسار'), o => o.x_tl, 1], [_('x right', 'x يمين'), o => o.x_tr, 1], [_('Top left Ma', 'القمة يسار م.س'), o => o.top_left_ma, 1], [_('Top right Ma', 'القمة يمين م.س'), o => o.top_right_ma, 1],
+        [_('Base left Ma', 'القاعدة يسار م.س'), o => o.base_left_ma, 1], [_('Base right Ma', 'القاعدة يمين م.س'), o => o.base_right_ma, 1],
+        [_('Approximate', 'تقريبي'), o => yesno(o.approximate !== false)], [_('Basis', 'الأساس'), o => I.tr('occ', o.basis)]],
       rows: () => D.unit_occurrences},
-    contacts: {label: 'Contacts', file: 'contacts.csv',
-      cols: [['Country', c => occCountry(c)], ['Unit', c => occUnit(c)], ['Side', c => c.side], ['Type', c => c.type], ['Teeth', c => c.teeth, 1], ['Size', c => c.amplitude, 1],
-        ['Next to', c => c.neighbour_occurrence_id && D.occById[c.neighbour_occurrence_id] ? (D.unit[D.occById[c.neighbour_occurrence_id].formation_id] || {}).name : ''], ['Basis', c => c.basis], ['Pages', c => c.source_pages]],
+    contacts: {label: _('Contacts', 'التماسات'), file: 'contacts.csv',
+      cols: [[_('Country', 'الدولة'), c => occCountry(c)], [_('Unit', 'الوحدة'), c => occUnit(c)], [_('Side', 'الجانب'), c => I.ar ? ({top: 'القمة', base: 'القاعدة', left: 'يسار', right: 'يمين'}[c.side] || c.side) : c.side],
+        [_('Type', 'النوع'), c => I.tr('ctype', c.type)], [_('Teeth', 'الأسنان'), c => c.teeth, 1], [_('Size', 'الحجم'), c => c.amplitude, 1],
+        [_('Next to', 'بجوار'), c => c.neighbour_occurrence_id && D.occById[c.neighbour_occurrence_id] ? occName(D.occById[c.neighbour_occurrence_id].formation_id) : ''], [_('Basis', 'الأساس'), c => I.tr('note', c.basis)], [_('Pages', 'الصفحات'), c => c.source_pages]],
       rows: () => D.contacts, country: (c, iso) => D.occById[c.occurrence_id] && D.occById[c.occurrence_id].country_iso3 === iso},
-    links: {label: 'Lateral links', file: 'lateral_links.csv',
-      cols: [['Country', l => D.country[l.country_iso3].name], ['From', l => (D.unit[l.from_formation_id] || {}).name], ['Relation', l => l.relation.replace(/-/g, ' ')], ['To', l => (D.unit[l.to_formation_id] || {}).name],
-        ['Contact', l => l.contact_type], ['Note', l => l.note], ['Pages', l => l.source_pages]],
+    links: {label: _('Lateral links', 'العلاقات الجانبية'), file: 'lateral_links.csv',
+      cols: [[_('Country', 'الدولة'), l => cn(l.country_iso3)], [_('From', 'من'), l => occName(l.from_formation_id)], [_('Relation', 'العلاقة'), l => I.ar ? I.tr('relation', l.relation) : l.relation.replace(/-/g, ' ')], [_('To', 'إلى'), l => occName(l.to_formation_id)],
+        [_('Contact', 'التماس'), l => I.tr('ctype', l.contact_type)], [_('Note', 'ملاحظة'), l => I.tr('note', l.note)], [_('Pages', 'الصفحات'), l => l.source_pages]],
       rows: () => D.lateral_links},
-    history: {label: 'Change history', file: 'change_history.csv',
-      cols: [['When', r => String(r.changed_at || '').replace('T', ' ').slice(0, 16)], ['Editor', r => r.editor], ['Table', r => r.table_name], ['Row', r => r.row_id, 1], ['Column', r => r.column_name === '*' ? 'whole row' : r.column_name],
-        ['Old', r => r.old_value == null ? '' : JSON.stringify(r.old_value)], ['New', r => r.new_value == null ? '' : JSON.stringify(r.new_value)], ['Reason', r => r.reason], ['Kept', r => r.source && /Browser/.test(r.source) ? 'this browser' : 'database']],
+    history: {label: _('Change history', 'سجل التعديلات'), file: 'change_history.csv',
+      cols: [[_('When', 'متى'), r => String(r.changed_at || '').replace('T', ' ').slice(0, 16)], [_('Editor', 'المحرر'), r => r.editor], [_('Table', 'الجدول'), r => r.table_name], [_('Row', 'الصف'), r => r.row_id, 1], [_('Column', 'العمود'), r => r.column_name === '*' ? _('whole row', 'الصف كاملًا') : r.column_name],
+        [_('Old', 'القديم'), r => r.old_value == null ? '' : JSON.stringify(r.old_value)], [_('New', 'الجديد'), r => r.new_value == null ? '' : JSON.stringify(r.new_value)], [_('Reason', 'السبب'), r => r.reason], [_('Kept', 'محفوظ في'), r => r.source && /Browser/.test(r.source) ? _('this browser', 'هذا المتصفح') : _('database', 'قاعدة البيانات')]],
       rows: () => (D.change_history || []).concat(edits), country: () => true},
-    lithologies: {label: 'Lithology key', file: 'lithologies.csv',
-      cols: [['Code', l => l.code], ['Name', l => l.name, 0, l => l.flat_colour || l.colour], ['Flat colour', l => l.flat_colour], ['Pattern colour', l => l.colour], ['Pattern', l => l.pattern_description]],
+    lithologies: {label: _('Lithology key', 'مفتاح الصخارية'), file: 'lithologies.csv',
+      cols: [[_('Code', 'الرمز'), l => l.code], [_('Name', 'الاسم'), l => lname(l.code), 0, l => l.flat_colour || l.colour], [_('Flat colour', 'اللون المسطح'), l => l.flat_colour], [_('Pattern colour', 'لون النقش'), l => l.colour], [_('Pattern', 'النقش'), l => I.tr('pattern', l.pattern_description)]],
       rows: () => D.lithologies, country: () => true}
-  };
+  });
+  let TABS = mkTabs();
   const srcShort = code => {
     const s = D.sources.find(x => x.code === code);
     const b = s && D.bibliography.find(x => code === D.meta.source ? x.list === 'source' : x.reference === s.citation);
     return b ? b.short_citation : code || '';
   };
-  const subName = o => { const sb = (D.subs[o.country_iso3] || []).find(x => x.sub_order === o.sub_order); return sb ? sb.name : ''; };
-  const occCountry = c => { const o = D.occById[c.occurrence_id]; return o ? D.country[o.country_iso3].name : ''; };
-  const occUnit = c => { const o = D.occById[c.occurrence_id]; return o && D.unit[o.formation_id] ? D.unit[o.formation_id].name + (subName(o) && (D.subs[o.country_iso3] || []).length > 1 ? ' (' + subName(o) + ')' : '') : ''; };
+  const subName = o => { const sb = (D.subs[o.country_iso3] || []).find(x => x.sub_order === o.sub_order); return sb ? I.tr('area', sb.name) : ''; };
+  const occCountry = c => { const o = D.occById[c.occurrence_id]; return o ? cn(o.country_iso3) : ''; };
+  const occUnit = c => { const o = D.occById[c.occurrence_id]; return o && D.unit[o.formation_id] ? uname(D.unit[o.formation_id]) + (subName(o) && (D.subs[o.country_iso3] || []).length > 1 ? ' (' + subName(o) + ')' : '') : ''; };
   const ds = Object.assign({tab: 'formations', q: '', iso: '', sort: null, dir: 1}, store.get('data') || {});
   if (!TABS[ds.tab]) ds.tab = 'formations';
-  function setupData() {
+  // tab names and the country list, again after a change of language
+  function dataLabels() {
     $('#tabs').innerHTML = Object.entries(TABS).map(([k, t]) => `<button role="tab" type="button" data-t="${k}">${esc(t.label)}</button>`).join('');
+    $('#dcountry').innerHTML = `<option value="">${_('All countries', 'كل الدول')}</option>` + D.countries.map(c => `<option value="${c.iso3}">${esc(cn(c.iso3))}</option>`).join('');
+  }
+  function setupData() {
+    dataLabels();
     $('#tabs').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b) { ds.tab = b.dataset.t; ds.sort = null; renderTable(); } });
-    $('#dcountry').innerHTML = '<option value="">All countries</option>' + D.countries.map(c => `<option value="${c.iso3}">${esc(c.name)}</option>`).join('');
     $('#q').addEventListener('input', e => { ds.q = e.target.value; renderTable(); });
     $('#dcountry').addEventListener('change', e => { ds.iso = e.target.value; renderTable(); });
     $('#dtable').addEventListener('click', e => {
@@ -1060,13 +1146,13 @@
     $('#dcsv').addEventListener('click', async () => {
       const t = TABS[ds.tab];
       const rows = currentRows();
-      const csv = [t.cols.map(c => c[0])].concat(rows.map(r => t.cols.map(c => c[1](r)))).map(r => r.map(v => {
+      const csv = (I.ar ? '\uFEFF' : '') + [t.cols.map(c => c[0])].concat(rows.map(r => t.cols.map(c => c[1](r)))).map(r => r.map(v => {
         const s = v == null ? '' : String(v);
         return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
       }).join(',')).join('\n');
       try {
-        const r = await StratExport.save('geoscience-arabia_' + t.file, new Blob([csv], {type: 'text/csv'}));
-        $('#dcount').textContent = r.status === 'declined' ? 'Saving was cancelled.' : 'Saved ' + rows.length + ' rows.';
+        const r = await StratExport.save('geoscience-arabia_' + (I.ar ? t.file.replace('.csv', '_ar.csv') : t.file), new Blob([csv], {type: 'text/csv'}));
+        $('#dcount').textContent = r.status === 'declined' ? _('Saving was cancelled.', 'أُلغي الحفظ.') : _('Saved ' + rows.length + ' rows.', 'حُفظت الصفوف (' + rows.length + ').');
       } catch (err) { $('#dcount').textContent = err.message; }
     });
   }
@@ -1077,7 +1163,7 @@
     if (q) rows = rows.filter(r => t.cols.some(c => String(c[1](r) == null ? '' : c[1](r)).toLowerCase().includes(q)));
     if (ds.sort != null && t.cols[ds.sort]) {
       const f = t.cols[ds.sort][1], num = t.cols[ds.sort][2];
-      rows = rows.slice().sort((a, b) => num ? (f(a) - f(b)) * ds.dir : String(f(a)).localeCompare(String(f(b))) * ds.dir);
+      rows = rows.slice().sort((a, b) => num ? (f(a) - f(b)) * ds.dir : String(f(a)).localeCompare(String(f(b)), I.ar ? 'ar' : undefined) * ds.dir);
     }
     return rows;
   }
@@ -1087,12 +1173,14 @@
     $$('#tabs [data-t]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.t === ds.tab)));
     $('#q').value = ds.q; $('#dcountry').value = ds.iso;
     const rows = currentRows();
-    $('#dcount').textContent = rows.length + ' of ' + t.rows().length + ' rows';
+    $('#dcount').textContent = _(rows.length + ' of ' + t.rows().length + ' rows', rows.length + ' من ' + t.rows().length + ' صفًا');
     $('#dtable').innerHTML = '<thead><tr>' + t.cols.map((c, i) => `<th data-i="${i}" scope="col">${esc(c[0])}${ds.sort === i ? (ds.dir > 0 ? ' ▲' : ' ▼') : ''}</th>`).join('') + '</tr></thead><tbody>' +
       rows.map(r => '<tr>' + t.cols.map(c => {
         const v = c[1](r);
         const sw = c[3] ? `<span class="sw" style="background:${esc(c[3](r))}"></span>` : '';
-        return `<td${c[2] ? ' class="n"' : ''}>${sw}${esc(c[2] ? fmt(v) : v)}</td>`;
+        // right to left, a cell without Arabic (pages, codes, English names) keeps its own left-to-right order
+        const ltr = I.ar && v != null && v !== '' && !I.has(v) ? ' dir="ltr"' : '';
+        return `<td${c[2] ? ' class="n"' : ''}${ltr}>${sw}${esc(c[2] ? fmt(v) : v)}</td>`;
       }).join('') + '</tr>').join('') + '</tbody>';
   }
 
@@ -1104,9 +1192,28 @@
     $('#bib-added').innerHTML = B.filter(b => b.list === 'added').map(li).join('');
     $('#bib-other').innerHTML = B.filter(b => b.list === 'other relevant').map(li).join('');
     const nAdd = B.filter(b => b.list === 'added').length;
-    $('#bibnote').textContent = `${B.length.toLocaleString("en")} works: ${(B.length - nAdd).toLocaleString("en")} as listed in Sharland et al. (2001) and ${nAdd} added for the Red Sea areas. ${D.formation_citations.length.toLocaleString("en")} links tie ${new Set(D.formation_citations.map(c => c.formation_id)).size} units to the works cited for them. ${B.filter(b => b.doi).length} works are linked to their DOI.`;
+    $('#bibnote').textContent = I.ar ? `${B.length.toLocaleString("en")} عملًا: ${(B.length - nAdd).toLocaleString("en")} كما وردت في Sharland et al. (2001)، و${nAdd} أضيفت لمناطق البحر الأحمر. تربط ${D.formation_citations.length.toLocaleString("en")} صلة ${new Set(D.formation_citations.map(c => c.formation_id)).size} وحدة بالأعمال المذكورة لها. ${B.filter(b => b.doi).length} عملًا مرتبطة بمعرّف DOI الخاص بها.` :
+      `${B.length.toLocaleString("en")} works: ${(B.length - nAdd).toLocaleString("en")} as listed in Sharland et al. (2001) and ${nAdd} added for the Red Sea areas. ${D.formation_citations.length.toLocaleString("en")} links tie ${new Set(D.formation_citations.map(c => c.formation_id)).size} units to the works cited for them. ${B.filter(b => b.doi).length} works are linked to their DOI.`;
   }
-  $('#tobib').addEventListener('click', e => { e.preventDefault(); $('#bibliography').scrollIntoView({behavior: 'smooth'}); });
+  $$('.tobib').forEach(a => a.addEventListener('click', e => { e.preventDefault(); $('#bibliography').scrollIntoView({behavior: 'smooth'}); }));
+
+  /* ---------- language ---------- */
+  // the Arabic font must be in place before text is measured for the chart
+  const fontsReady = () => !I.ar || !document.fonts ? Promise.resolve() :
+    Promise.all(['400', '700'].map(w => document.fonts.load(`${w} 12px "IBM Plex Sans Arabic"`, 'عربي'))).catch(() => {}).then(() => {});
+  $$('[data-lang-set]').forEach(b => b.addEventListener('click', () => { if (b.dataset.langSet !== I.lang) I.set(b.dataset.langSet); }));
+  I.on(() => {
+    if (!D) return;
+    hideTip(); closeAreas();
+    TABS = mkTabs(); dataLabels(); renderBib();
+    fontsReady().then(() => {
+      G = null;   // new text widths and, right to left, a mirrored layout
+      if (!$('#v-columns').hidden) { draw(true); if (!I.ar) vp.scrollLeft = 0; } else syncHash();
+      if (!$('#v-data').hidden) renderTable();
+      if (panel) { $('#ptitle').textContent = TITLES[panel]; refreshPanel(); }
+      syncTools();
+    });
+  });
 
   /* ---------- start ---------- */
   StratSource.load().then(d => {
@@ -1114,16 +1221,17 @@
     BASE = {o: clone(d.unit_occurrences), c: clone(d.contacts)};
     if (edits.length) rebuild();
     const s = d.sources[0];
-    $('#cite').textContent = s.citation + ' ' + s.publisher + ', ' + s.year + '.';
+    $('#cite').textContent = $('#cite-ar').textContent = s.citation + ' ' + s.publisher + ', ' + s.year + '.';
     renderBib();
-    $('#geosrc').textContent = StratMap.source() || 'Natural Earth';
+    $$('[data-lang="en"] .geosrc').forEach(e => { e.textContent = StratMap.source() || 'Natural Earth'; });
+    $$('[data-lang="ar"] .geosrc').forEach(e => { e.textContent = 'Natural Earth'; });
     if (!Array.isArray(state.isos)) state.isos = d.countries.map(c => c.iso3);
     state.isos = d.countries.map(c => c.iso3).filter(i => state.isos.includes(i));
     if (state.old == null || state.old <= state.young) { state.young = 0; state.old = d.oldest; state.k = null; state.at = 0; }
     readQuery();
     setupData();
-    route();
+    fontsReady().then(route);
   }).catch(e => {
-    document.querySelector('main').insertAdjacentHTML('afterbegin', `<p class="cite">The data could not be loaded: ${esc(e.message)}</p>`);
+    document.querySelector('main').insertAdjacentHTML('afterbegin', `<p class="cite">${_('The data could not be loaded: ', 'تعذر تحميل البيانات: ')}${esc(e.message)}</p>`);
   });
 }
