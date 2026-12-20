@@ -194,6 +194,10 @@ the version as `base_version`). Keep the `downloads` capability declared, becaus
   https://doi.org/ where a DOI is known). MFS and megasequence popups show the same reference with pages.
   There is no separate source line. Units from other works (the Red Sea areas) list only their own references.
   Popups and toolbar labels appear above the pointer, below only where there is no room above.
+- Phones (width 760 px or less, since 2026-12-20): the toolbar shows Countries, Find a formation, MFS lines and a More
+  button (`#more` menu with Age range, Compare, Map, Show all, Share, Export, Settings; no zoom buttons, pinch zooms).
+  The age strip shows Ma, AP and MFS; the `.agex` button at its top opens Era, Period, Epoch and Stage, and the
+  choice is kept in localStorage `ga-strat-ageOpen`. Desktop, tablet and exports keep the full set.
 - Units, members, gaps and flooding surfaces open their popup on click only (since 2026-12-20, Abdullah's ask); the
   mouse over them draws an outline. Time scale, megasequence and header popups still open on the mouse.
 - Formation, MFS and megasequence popups end in a footer with a feedback button and a round "+". Feedback opens a short form (feedback, name, email); "+" adds type (Age, Lithology, Reference,

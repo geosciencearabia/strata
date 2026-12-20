@@ -326,3 +326,21 @@ body.noticed { overflow: hidden; }
 
 /* codes such as J10? keep their question mark on the right in Arabic */
 [dir="rtl"] .tip .pill { direction: ltr; unicode-bidi: isolate; }
+
+/* phones: four toolbar icons, the rest in the More menu; the age strip folds to Ma, AP and MFS */
+.tool.more { display: none; }
+.agex { position: absolute; top: 3px; right: 3px; width: 24px; height: 24px; display: grid; place-items: center; padding: 0; border: 1px solid #CFCCC4;
+  border-radius: 6px; background: var(--paper); color: var(--navy); cursor: pointer; z-index: 1; }
+[dir="rtl"] .agex { right: auto; left: 3px; }
+.more-menu { position: fixed; z-index: 46; min-width: 200px; max-width: calc(100vw - 16px); background: var(--paper); border: 1px solid #DADCE4; border-radius: 10px;
+  box-shadow: 0 10px 28px rgba(27, 31, 60, .18); }
+.more-menu[hidden] { display: none; }
+.more-menu ul { list-style: none; margin: 0; padding: 4px 0; }
+.more-menu button { width: 100%; display: flex; align-items: center; gap: 12px; padding: 10px 14px; border: 0; background: none; color: var(--navy); font: 14px/1.3 var(--font); text-align: start; cursor: pointer; }
+.more-menu button:hover, .more-menu button:focus-visible { background: var(--soft); outline: none; }
+@media (max-width: 760px) {
+  #toolbar [data-tool="range"], #toolbar [data-tool="compare"], #toolbar [data-tool="map"], #toolbar [data-act="all"], #toolbar [data-tool="share"],
+  #toolbar [data-tool="export"], #toolbar [data-tool="settings"], #toolbar [data-act="in"], #toolbar [data-act="out"] { display: none; }
+  .tool.more { display: grid; }
+  .app .bar { justify-content: space-around; }
+}

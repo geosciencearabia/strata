@@ -48,11 +48,15 @@
   const PRES0 = {1: 'Plate-wide', 2: 'Sub-regional', 3: 'Local'};
   const PRES = new Proxy(PRES0, {get: (o, k) => I.tr('term', o[k])});
   const phone = () => matchMedia('(max-width: 760px)').matches;
-  const spec = () => C.scaled(C.withCols(phone() ? C.SPEC.compact : C.SPEC.screen, disp.cols), SIZE[disp.size] || 1);
+  // on a phone the age strip shows Ma, AP and MFS; the > button at its top opens Era, Period, Epoch and Stage
+  const AGE_FOLD = ['era', 'per', 'epo', 'stg'];
+  let ageOpen = store.get('ageOpen') === true;
+  const viewCols = () => phone() && !ageOpen ? Object.assign({}, disp.cols, Object.fromEntries(AGE_FOLD.map(k => [k, false]))) : disp.cols;
+  const spec = () => C.scaled(C.withCols(phone() ? C.SPEC.compact : C.SPEC.screen, viewCols()), SIZE[disp.size] || 1);
 
   // icons
   const ICON = {countries: 'globe', range: 'hourglass', compare: 'columns-3', all: 'maximize-2', in: 'zoom-in', out: 'zoom-out', map: 'map', export: 'download',
-    mfs: 'waves', edit: 'pencil', search: 'search', share: 'link', settings: 'settings'};
+    mfs: 'waves', edit: 'pencil', search: 'search', share: 'link', settings: 'settings', more: 'ellipsis'};
   $$('#toolbar .tool').forEach(b => { b.innerHTML = icon(ICON[b.dataset.tool || b.dataset.act], 20); });
   $$('[data-icon]').forEach(e => { e.innerHTML = icon(e.dataset.icon, 16); });
   if (EDIT_TOOL) $$('[data-tool="edit"]').forEach(b => { b.hidden = false; });
@@ -114,7 +118,8 @@
     // right to left: the columns come first and the time scale sits on the right; each part is drawn mirrored
     $('#grid').style.gridTemplateColumns = I.ar ? `${Math.ceil(G.bodyW)}px ${G.axisW}px` : `${G.axisW}px ${Math.ceil(G.bodyW)}px`;
     $('#grid').style.gridTemplateRows = `${G.headH}px ${Math.ceil(H)}px`;
-    $('#corner').innerHTML = svgWrap(G.axisW, G.headH, C.mir(C.axisHead(sp, G), G.axisW));
+    $('#corner').innerHTML = svgWrap(G.axisW, G.headH, C.mir(C.axisHead(sp, G), G.axisW)) +
+      (phone() && AGE_FOLD.some(k => disp.cols[k]) ? `<button type="button" class="agex" aria-expanded="${ageOpen}" aria-label="${ageOpen ? _('Hide era, period, epoch and stage', 'إخفاء الحقب والعصر والفترة والطابق') : _('Show era, period, epoch and stage', 'إظهار الحقب والعصر والفترة والطابق')}">${icon(ageOpen !== I.ar ? 'chevron-left' : 'chevron-right', 16)}</button>` : '');
     $('#heads').innerHTML = svgWrap(Math.ceil(G.bodyW), G.headH, C.mir(C.colHead(D, sp, G, true, opts()), G.bodyW));
     renderAxis();
     const b = C.body(D, sp, G, 'c', opts());
@@ -364,16 +369,43 @@
     saveDisp(); redraw();
   }
   function setLith(mode) { disp.lith = mode; saveDisp(); redraw(); }
+  $('#corner').addEventListener('click', e => {
+    if (!e.target.closest('.agex')) return;
+    ageOpen = !ageOpen; store.set('ageOpen', ageOpen);
+    keepX(() => redraw());
+  });
+  // on a phone the toolbar keeps four icons; the rest sit in the More menu, with their names
+  const MORE = ['range', 'compare', 'map', 'all', 'share', 'export', 'settings'];
+  const moreMenu = $('#more');
+  function closeMore() { if (!moreMenu.hidden) { moreMenu.hidden = true; $('#toolbar [data-act="more"]').setAttribute('aria-expanded', 'false'); } }
+  function openMore(btn) {
+    moreMenu.innerHTML = '<ul>' + MORE.map(k => { const b = $(`#toolbar [data-tool="${k}"], #toolbar [data-act="${k}"]`);
+      return `<li><button type="button" ${b.dataset.tool ? 'data-tool' : 'data-act'}="${k}">${icon(ICON[k], 18)}<span>${esc(b.getAttribute('aria-label'))}</span></button></li>`; }).join('') + '</ul>';
+    moreMenu.hidden = false;
+    btn.setAttribute('aria-expanded', 'true');
+    const r = btn.getBoundingClientRect(), m = moreMenu.getBoundingClientRect();
+    moreMenu.style.left = Math.max(8, Math.min(innerWidth - m.width - 8, I.ar ? r.left : r.right - m.width)) + 'px';
+    moreMenu.style.top = Math.max(8, r.top - m.height - 6) + 'px';
+    moreMenu.querySelector('button').focus();
+  }
+  moreMenu.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; closeMore(); toolAct(b); });
+  document.addEventListener('pointerdown', e => { if (!moreMenu.hidden && !e.target.closest('#more') && !e.target.closest('[data-act="more"]')) closeMore(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !moreMenu.hidden) { e.stopImmediatePropagation(); closeMore(); } }, true);
+  window.addEventListener('resize', closeMore);
   $('#toolbar').addEventListener('click', e => {
     const b = e.target.closest('button');
     if (!b) return;
+    if (b.dataset.act === 'more') return moreMenu.hidden ? openMore(b) : closeMore();
+    toolAct(b);
+  });
+  function toolAct(b) {
     if (b.dataset.tool === 'edit' && !EDIT_TOOL) return;
     if (b.dataset.tool) return openPanel(panel === b.dataset.tool ? null : b.dataset.tool);
     if (b.dataset.act === 'all') { state.young = 0; state.old = D.oldest; state.isos = D.countries.map(c => c.iso3); state.subs = {}; state.k = null; state.at = 0; G = null; draw(false); }
     if (b.dataset.act === 'in') zoomTo(state.k * 1.5);
     if (b.dataset.act === 'out') zoomTo(state.k / 1.5);
     if (b.dataset.act === 'mfs') toggleAllMfs();
-  });
+  }
   $('#pclose').addEventListener('click', () => openPanel(null));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!rmenu.hidden) closeAreas(); else if (pinned) hideTip(); else if (panel) openPanel(null); } });
 
@@ -532,6 +564,8 @@
   }
   function setCols(k, on) {
     if (k === 'all') SCALE.forEach(([c]) => { disp.cols[c] = true; }); else disp.cols[k] = on;
+    // on a phone, switching on a folded column in Settings opens the age strip so that it shows
+    if (phone() && !ageOpen && (k === 'all' || (on && AGE_FOLD.includes(k)))) { ageOpen = true; store.set('ageOpen', true); }
     saveDisp(); keepX(() => redraw());
   }
   function resetAll() {
