@@ -315,3 +315,8 @@ body.noticed { overflow: hidden; }
 .tip .addf.sent p { font-size: 13px; color: var(--ink); }
 .tip .addf .sid { padding: 8px 10px; background: #FBF1DF; border: 1px solid #F1D29C; border-radius: 6px; }
 .tip .addf .sid b { font-size: 14px; letter-spacing: .02em; }
+
+/* click-only popups: the mouse over a unit, gap or flooding surface draws an outline and a hand cursor */
+#body [data-k^="h"], #body [data-k^="n"] { cursor: pointer; }
+#body path.u.hov, #body [data-k^="h"].hov rect, #body [data-k^="n"].hov rect { stroke: #1B1F3C; stroke-opacity: .75; stroke-width: 1.6px; vector-effect: non-scaling-stroke; }
+#body [data-k^="m"].hov > :first-child, #body path[data-k^="o"].hov { stroke-width: 2.6px; vector-effect: non-scaling-stroke; }

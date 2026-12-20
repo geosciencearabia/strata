@@ -194,8 +194,9 @@ the version as `base_version`). Keep the `downloads` capability declared, becaus
   https://doi.org/ where a DOI is known). MFS and megasequence popups show the same reference with pages.
   There is no separate source line. Units from other works (the Red Sea areas) list only their own references.
   Popups and toolbar labels appear above the pointer, below only where there is no room above.
-- Formation, MFS and megasequence popups end in a footer with a feedback button and a round "+" (pin the popup by
-  clicking first). Feedback opens a short form (feedback, name, email); "+" adds type (Age, Lithology, Reference,
+- Units, members, gaps and flooding surfaces open their popup on click only (since 2026-12-20, Abdullah's ask); the
+  mouse over them draws an outline. Time scale, megasequence and header popups still open on the mouse.
+- Formation, MFS and megasequence popups end in a footer with a feedback button and a round "+". Feedback opens a short form (feedback, name, email); "+" adds type (Age, Lithology, Reference,
   Correction) and DOI or citation. Both send to the Google Sheet as described under "Feedback form" below;
   submissions are reviewed and then entered through the update rules above.
 - The Sources page is short and to the point and ends with the full Bibliography (Referenced and Other

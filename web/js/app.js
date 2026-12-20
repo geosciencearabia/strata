@@ -1059,9 +1059,12 @@
     f.dataset.busy = '1'; btn.disabled = true; btn.textContent = _('Sending…', 'جارٍ الإرسال…');
     try {
       // sent as plain text so the browser makes one simple request to the web app
-      const r = await fetch(FORM_URL, {method: 'POST', body: JSON.stringify(data), redirect: 'follow'});
-      const out = await r.json();
-      if (!out || !out.ok) throw new Error(out && out.error || 'failed');
+      let r, out;
+      // network: the request was refused before an answer came back (Google asking for a sign-in shows up this way);
+      // response: an answer came back that was not the web app's; any other code is the web app's own
+      try { r = await fetch(FORM_URL, {method: 'POST', body: JSON.stringify(data), redirect: 'follow'}); } catch (x) { throw Object.assign(new Error('network'), {why: x}); }
+      try { out = await r.json(); } catch (x) { throw Object.assign(new Error('response'), {why: 'HTTP ' + r.status + ' ' + r.url}); }
+      if (!out || !out.ok) throw Object.assign(new Error(out && out.error || 'failed'), {why: out && out.detail});
       noteSend();
       const z = tip.querySelector('.z');
       z.innerHTML = `<div class="addf sent"><div class="th"><div><b>${_('Thank you, ', 'شكرًا لك، ') + esc(data.name)}</b><small>${esc(c.title)}${c.sub ? ' · ' + esc(c.sub) : ''}</small></div></div>` +
@@ -1075,18 +1078,28 @@
       delete f.dataset.busy; btn.disabled = false; btn.textContent = c && v('type') === 'Feedback' ? _('Send', 'إرسال') : _('Submit', 'إرسال');
       if (ex && ex.message === 'rate') return fail(_('You have sent several messages just now. Please wait a few minutes and try again.', 'أرسلت عدة رسائل للتو. يُرجى الانتظار بضع دقائق ثم المحاولة مرة أخرى.'));
       if (ex && ex.message === 'email') return fail(_('Please enter a valid email address.', 'يُرجى إدخال بريد إلكتروني صحيح.'), f.elements.email);
-      fail(_(`Sorry, your message could not be sent. Please check your connection and try again, or email ${FORM_MAIL}.`, `عذرًا، تعذر إرسال رسالتك. يُرجى التحقق من الاتصال والمحاولة مرة أخرى، أو مراسلتنا على ${FORM_MAIL}.`));
+      const code = ex && ex.message || 'failed';
+      console.error('Feedback could not be sent:', code, ex && ex.why || '');
+      fail(_(`Sorry, your message could not be sent. Please check your connection and try again, or email ${FORM_MAIL}. (Code: ${code})`, `عذرًا، تعذر إرسال رسالتك. يُرجى التحقق من الاتصال والمحاولة مرة أخرى، أو مراسلتنا على ${FORM_MAIL}. (الرمز: ${code})`));
     }
   });
   const grid = $('#grid');
+  // units, members, gaps and flooding surfaces open their popup on click only; the mouse over them draws an outline.
+  // The time scale, megasequence and header popups still open on the mouse, since a click there zooms or opens a menu.
+  const CLICK_ONLY = 'uhnmo';
+  let hov = null;
+  function setHov(g) { if (hov === g) return; if (hov) hov.classList.remove('hov'); hov = g; if (g) g.classList.add('hov'); }
   grid.addEventListener('pointermove', e => {
-    if (e.pointerType !== 'mouse' || pinned) return;
-    const g = e.target.closest('[data-k]');
-    if (!g) return hideTip();
+    if (e.pointerType !== 'mouse') return;
+    const g = e.target.closest('[data-k]'), k = g ? g.dataset.k : '';
+    const click = !!g && CLICK_ONLY.includes(k[0]);
+    setHov(click && !drag ? g : null);
+    if (pinned) return;
+    if (!g || click) return hideTip();
     if (drag) return;
-    show(g.dataset.k, e.clientX, e.clientY, false, g.dataset.o);
+    show(k, e.clientX, e.clientY, false, g.dataset.o);
   });
-  grid.addEventListener('pointerleave', () => { if (!pinned) hideTip(); });
+  grid.addEventListener('pointerleave', () => { setHov(null); if (!pinned) hideTip(); });
   grid.addEventListener('click', e => {
     const g = e.target.closest('[data-k]');
     if (!g) return hideTip();
