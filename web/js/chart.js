@@ -526,7 +526,7 @@
       // members with a draft age: named slices inside each piece of their formation, clipped to its outline;
       // members whose ages overlap share the width of the piece side by side
       const slices = [];
-      if (opts.members !== false) order.forEach(o => {
+      if (opts.members) order.forEach(o => {
         const ms = (d.memOf[o.formation_id] || []).filter(m => m.base_ma != null);
         if (!ms.length) return;
         const ob = Math.max(o.base_left_ma, o.base_right_ma), ot = Math.min(o.top_left_ma, o.top_right_ma);

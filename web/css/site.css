@@ -328,7 +328,10 @@ body.noticed { overflow: hidden; }
 [dir="rtl"] .tip .pill { direction: ltr; unicode-bidi: isolate; }
 
 /* phones: four toolbar icons, the rest in the More menu; the age strip folds to Ma, AP and MFS */
-.tool.more { display: none; }
+/* the toolbar keeps the everyday tools; the rest are in the More menu, on desktop too. .over: moved into More because the bar ran out of room */
+.tool.inmore, #toolbar .over { display: none !important; }
+.tool.more[data-tip]:hover::after { left: auto; right: 0; transform: none; }
+[dir="rtl"] .tool.more[data-tip]:hover::after { right: auto; left: 0; }
 .agex { position: absolute; top: 4px; width: 24px; height: 24px; display: grid; place-items: center; padding: 0; border: 1px solid #CFCCC4;
   border-radius: 6px; background: var(--paper); color: var(--navy); cursor: pointer; z-index: 1; }
 .more-menu { position: fixed; z-index: 46; min-width: 200px; max-width: calc(100vw - 16px); background: var(--paper); border: 1px solid #DADCE4; border-radius: 10px;
@@ -338,9 +341,7 @@ body.noticed { overflow: hidden; }
 .more-menu button { width: 100%; display: flex; align-items: center; gap: 12px; padding: 10px 14px; border: 0; background: none; color: var(--navy); font: 14px/1.3 var(--font); text-align: start; cursor: pointer; }
 .more-menu button:hover, .more-menu button:focus-visible { background: var(--soft); outline: none; }
 @media (max-width: 760px) {
-  #toolbar [data-tool="range"], #toolbar [data-tool="compare"], #toolbar [data-tool="map"], #toolbar [data-act="all"], #toolbar [data-tool="share"],
-  #toolbar [data-tool="export"], #toolbar [data-tool="settings"], #toolbar [data-act="in"], #toolbar [data-act="out"] { display: none; }
-  .tool.more { display: grid; }
+  #toolbar [data-act="all"], #toolbar [data-act="in"], #toolbar [data-act="out"] { display: none; }
   .app .bar { justify-content: space-around; }
 }
 
@@ -387,3 +388,5 @@ tr.go:hover td { background: #F1EFE8; }
 #body [data-k^="e"] rect.ms { transition: fill-opacity .1s; }
 #body [data-k^="e"].hov rect.ms { fill: #1B1F3C; fill-opacity: .10; stroke: #1B1F3C; stroke-opacity: .75; stroke-width: 1.6px; vector-effect: non-scaling-stroke; }
 #dtable .nk { color: var(--muted); white-space: nowrap; }
+/* More menu: a switch shows its state with a tick */
+.more-menu button .on { margin-inline-start: auto; color: var(--navy); display: inline-flex; }

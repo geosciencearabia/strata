@@ -22,23 +22,24 @@
 <section class="view app" id="v-columns">
   <div class="bar" role="toolbar" aria-label="Chart tools" id="toolbar">
     <button type="button" class="tool" data-tool="countries" data-tip="Countries and areas" aria-label="Countries and areas" data-ar-tip="الدول والمناطق" data-ar-label="الدول والمناطق"></button>
-    <button type="button" class="tool" data-tool="range" data-tip="Age range" aria-label="Age range" data-ar-tip="المدى العمري" data-ar-label="المدى العمري"></button>
     <button type="button" class="tool" data-tool="search" data-tip="Find a formation" aria-label="Find a formation" data-ar-tip="البحث عن تكوين" data-ar-label="البحث عن تكوين"></button>
-    <button type="button" class="tool" data-tool="compare" data-tip="Compare countries" aria-label="Compare countries" data-ar-tip="مقارنة الدول" data-ar-label="مقارنة الدول"></button>
+    <span class="sep zs" aria-hidden="true"></span>
+    <button type="button" class="tool zs" data-act="out" data-tip="Zoom out" aria-label="Zoom out" data-ar-tip="تصغير" data-ar-label="تصغير"></button>
+    <input class="zs" type="range" id="zoom" min="0" max="1000" value="0" aria-label="Zoom" data-ar-label="التكبير">
+    <button type="button" class="tool zs" data-act="in" data-tip="Zoom in" aria-label="Zoom in" data-ar-tip="تكبير" data-ar-label="تكبير"></button>
     <button type="button" class="tool" data-act="all" data-tip="Show all" aria-label="Show all" data-ar-tip="عرض الكل" data-ar-label="عرض الكل"></button>
     <span class="sep" aria-hidden="true"></span>
-    <button type="button" class="tool" data-act="out" data-tip="Zoom out" aria-label="Zoom out" data-ar-tip="تصغير" data-ar-label="تصغير"></button>
-    <input type="range" id="zoom" min="0" max="1000" value="0" aria-label="Zoom" data-ar-label="التكبير">
-    <button type="button" class="tool" data-act="in" data-tip="Zoom in" aria-label="Zoom in" data-ar-tip="تكبير" data-ar-label="تكبير"></button>
-    <span class="sep" aria-hidden="true"></span>
     <button type="button" class="tool" data-act="mfs" data-tip="Show all MFS lines" aria-label="Show or hide all MFS lines" data-ar-label="إظهار أو إخفاء كل خطوط أسطح الغمر" aria-pressed="false"></button>
-    <button type="button" class="tool" data-tool="map" data-tip="Map" aria-label="Map" data-ar-tip="الخريطة" data-ar-label="الخريطة"></button>
-    <button type="button" class="tool" data-tool="share" data-tip="Share this view" aria-label="Share this view" data-ar-tip="مشاركة هذا العرض" data-ar-label="مشاركة هذا العرض"></button>
-    <button type="button" class="tool" data-tool="export" data-tip="Export" aria-label="Export" data-ar-tip="تصدير" data-ar-label="تصدير"></button>
+    <button type="button" class="tool inmore" data-act="members" data-tip="Show members" aria-label="Show members" data-ar-tip="إظهار الأعضاء" data-ar-label="إظهار الأعضاء" aria-pressed="false"></button>
+    <button type="button" class="tool inmore" data-tool="range" data-tip="Age range" aria-label="Age range" data-ar-tip="المدى العمري" data-ar-label="المدى العمري"></button>
+    <button type="button" class="tool inmore" data-tool="compare" data-tip="Compare countries" aria-label="Compare countries" data-ar-tip="مقارنة الدول" data-ar-label="مقارنة الدول"></button>
+    <button type="button" class="tool inmore" data-tool="map" data-tip="Map" aria-label="Map" data-ar-tip="الخريطة" data-ar-label="الخريطة"></button>
+    <button type="button" class="tool inmore" data-tool="share" data-tip="Share this view" aria-label="Share this view" data-ar-tip="مشاركة هذا العرض" data-ar-label="مشاركة هذا العرض"></button>
+    <button type="button" class="tool inmore" data-tool="export" data-tip="Export" aria-label="Export" data-ar-tip="تصدير" data-ar-label="تصدير"></button>
     <button type="button" class="tool" data-tool="edit" hidden data-tip="Edit contacts" aria-label="Edit contacts" data-ar-tip="تحرير التماسات" data-ar-label="تحرير التماسات"></button>
     <span class="readout" id="readout" aria-live="polite"></span>
-    <button type="button" class="tool more" data-act="more" aria-haspopup="menu" aria-expanded="false" aria-label="More tools" data-ar-label="أدوات أخرى"></button>
-    <button type="button" class="tool" data-tool="settings" data-tip="Settings" aria-label="Settings" data-ar-tip="الإعدادات" data-ar-label="الإعدادات"></button>
+    <button type="button" class="tool more" data-act="more" aria-haspopup="menu" aria-expanded="false" data-tip="More tools" aria-label="More tools" data-ar-tip="أدوات أخرى" data-ar-label="أدوات أخرى"></button>
+    <button type="button" class="tool inmore" data-tool="settings" data-tip="Settings" aria-label="Settings" data-ar-tip="الإعدادات" data-ar-label="الإعدادات"></button>
   </div>
   <div class="stage">
     <div class="vp" id="vp" tabindex="0" aria-label="Stratigraphic chart. Scroll to move through time." data-ar-label="المخطط الطبقي. مرّر للتنقل عبر الزمن.">
@@ -89,7 +90,7 @@
   </ul>
   </details>
   <details class="fold"><summary><h2>Member ages (draft)</h2></summary>
-  <p>Members with an age found in open published works are drawn as slices inside their formation, with dotted boundaries. These ages are a draft for review and carry a Draft mark in the popups and on the Data page.</p>
+  <p>Members with an age found in open published works can be drawn as slices inside their formation, with dotted boundaries: turn on Show members in the More menu or in Settings. These ages are a draft for review and carry a Draft mark in the popups and on the Data page.</p>
   <ul>
     <li><b>Source:</b> the work and pages the age comes from. Second-hand ages name the work they were taken from.</li>
     <li><b>Confidence:</b> high where the work dates the member itself; medium where the age is broad or second-hand; low where it is the age of the same unit in another country, or of the whole formation.</li>
@@ -130,7 +131,7 @@
   </ul>
   </details>
   <details class="fold"><summary><h2>أعمار الأعضاء (مسودة)</h2></summary>
-  <p>الأعضاء التي وُجد لها عمر في أعمال منشورة متاحة تُرسم شرائح داخل تكوينها بحدود منقطة. هذه الأعمار مسودة للمراجعة، وتحمل علامة «مسودة» في النوافذ المنبثقة وفي صفحة البيانات.</p>
+  <p>الأعضاء التي وُجد لها عمر في أعمال منشورة متاحة يمكن رسمها شرائح داخل تكوينها بحدود منقطة: فعّل «إظهار الأعضاء» من قائمة «أدوات أخرى» أو من الإعدادات. هذه الأعمار مسودة للمراجعة، وتحمل علامة «مسودة» في النوافذ المنبثقة وفي صفحة البيانات.</p>
   <ul>
     <li><b>المصدر:</b> العمل والصفحات التي أُخذ منها العمر. وتذكر الأعمار المنقولة العمل الذي نُقلت عنه.</li>
     <li><b>درجة الثقة:</b> عالية حين يؤرخ العمل العضو نفسه؛ ومتوسطة حين يكون العمر واسعًا أو منقولًا؛ ومنخفضة حين يكون عمر الوحدة نفسها في دولة أخرى أو عمر التكوين كله.</li>

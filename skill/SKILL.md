@@ -202,7 +202,7 @@ the version as `base_version`). Keep the `downloads` capability declared, becaus
 - Sources page: after the intro, each section is a folded `<details class="fold">` with a > marker; the Bibliography and
   its three lists fold too, and the Bibliography link opens it. No Editing section while the editor is off.
 - Phones (width 760 px or less, since 2026-12-20): the toolbar shows Countries, Find a formation, MFS lines and a More
-  button (`#more` menu with Age range, Compare, Map, Show all, Share, Export, Settings). Zoom on phones is two-finger
+  button (`#more` menu with Show members, Age range, Compare, Map, Show all, Share, Export, Settings). Zoom on phones is two-finger
   pinch, which stretches the drawn chart while the fingers move and draws it again at the new scale when they lift
   (no zoom buttons, Abdullah's ask).
   The age strip shows Ma, AP and MFS; the `.agex` button sits in the Ma heading above "Ma" (`headMin` keeps room
@@ -224,9 +224,14 @@ the version as `base_version`). Keep the `downloads` capability declared, becaus
   widen as you zoom in, up to the normal width (`subMin`), keeping the middle columns in place (`fitSpec` and
   `keepX` in `js/app.js`). The user's last view is kept in localStorage `ga-strat-view3`; Show all returns to the
   whole chart.
-- Two kinds of controls. The toolbar holds what changes while browsing (Lucide icons with labels): Countries and
-  areas, Age range, Find a formation, Compare, Show all, zoom out, slider, zoom in, MFS lines, Map, Share this view,
-  Export, Edit contacts, and Settings (gear, far right). Settings holds fixed choices, kept in localStorage
+- Two kinds of controls. Since 2026-12-20 (Abdullah: "add more in desktop as well", "reduce the icons when needed")
+  the desktop toolbar keeps seven tools: Countries and areas, Find a formation, zoom out, slider, zoom in, Show all,
+  MFS lines, and a More button (far end, `#more` menu opening below it) holding, with icon and name, Show members,
+  Age range, Compare countries, Map, Share this view, Export and Settings (buttons stay in the DOM with class
+  `inmore`). `fitBar()` in `js/app.js` moves Show all, then the zoom tools, into More (class `over`) when the bar has
+  no room, so icons never crowd or wrap. Show members (`disp.members`, off by default, `mem=1` in share links, kept
+  in `ga-strat-display`, followed by exports, also a pill in Settings > Columns) draws the members with draft ages.
+  Settings holds fixed choices, kept in localStorage
   `ga-strat-display`: rock type (Sedimentary; Hard rocks shown as coming later), time-scale levels (Era, Period,
   Epoch, Age, All), AP megasequence and MFS columns, text size (Small 0.88, Medium, Large 1.15 for chart labels,
   popups and panels; exports keep print sizes), Legend (Flat colour / Pattern and what is in view), and Reset
@@ -327,7 +332,7 @@ the whole formation. `build_member_ages.py` places stages on GO1996 (early, midd
 last tenth; Wuchiapingian and Changhsingian in the Tatarian, Induan and Olenekian in the Scythian), notes ages outside
 the formation range, appends new works to `bibliography` (`list = added`) and `sources`, and writes the review sheet.
 
-On the site: dated members are drawn as slices inside every piece of their formation (`body()` in `js/chart.js`,
+On the site: with Show members on (off by default), dated members are drawn as slices inside every piece of their formation (`body()` in `js/chart.js`, only when `opts.members`,
 clipped to the piece outline, dotted boundaries, overlapping members side by side, names where they fit and clear of
 the formation name; legend "Member boundary, draft age"); a slice opens a member popup on click (key `e<member id>`)
 with the age, Draft mark, source and pages, confidence, first- or second-hand and note; formation popups list each

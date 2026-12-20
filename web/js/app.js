@@ -23,7 +23,7 @@
   // settings, kept in this browser: lithology as flat colour (default) or pattern, MFS lines (all hidden until
   // switched on), the time-scale and AP/MFS columns shown, text size and rock type
   const COLS = ['era', 'per', 'epo', 'stg', 'apm', 'mfs'];
-  const DEF = () => ({lith: 'flat', mfs: [], cols: {era: true, per: true, epo: true, stg: true, apm: true, mfs: true}, size: 'm', rock: 'sedimentary'});
+  const DEF = () => ({lith: 'flat', members: false, mfs: [], cols: {era: true, per: true, epo: true, stg: true, apm: true, mfs: true}, size: 'm', rock: 'sedimentary'});
   const disp = DEF(), d0 = store.get('display') || {};
   Object.assign(disp, d0, {cols: Object.assign(DEF().cols, d0.cols || {})});
   const mfsOn = new Set(disp.mfs);
@@ -32,7 +32,7 @@
   const applySize = () => document.documentElement.style.setProperty('--fz', SIZE[disp.size] || 1);
   applySize();
   const saveDisp = () => { disp.mfs = [...mfsOn]; store.set('display', disp); syncHash(); };
-  const opts = () => ({lith: disp.lith, mfsOn, selSub, sel: ed.on ? ed.sel : null, rock: disp.rock});
+  const opts = () => ({lith: disp.lith, mfsOn, selSub, sel: ed.on ? ed.sel : null, rock: disp.rock, members: !!disp.members});
   const saved = store.get('view3') || {};   // view3: opens on the whole chart until you change it
   const state = {young: 0, old: null, isos: null, k: null, at: null, subs: {}};
   Object.assign(state, saved);
@@ -66,7 +66,7 @@
 
   // icons
   const ICON = {countries: 'globe', range: 'hourglass', compare: 'columns-3', all: 'maximize-2', in: 'zoom-in', out: 'zoom-out', map: 'map', export: 'download',
-    mfs: 'waves', edit: 'pencil', search: 'search', share: 'link', settings: 'settings', more: 'ellipsis'};
+    mfs: 'waves', members: 'list-tree', edit: 'pencil', search: 'search', share: 'link', settings: 'settings', more: 'ellipsis'};
   $$('#toolbar .tool').forEach(b => { b.innerHTML = icon(ICON[b.dataset.tool || b.dataset.act], 20); });
   $$('[data-icon]').forEach(e => { e.innerHTML = icon(e.dataset.icon, 16); });
   if (EDIT_TOOL) $$('[data-tool="edit"]').forEach(b => { b.hidden = false; });
@@ -136,7 +136,7 @@
     lastSeen = b.seen;
     $('#body').innerHTML = svgWrap(Math.ceil(G.bodyW), Math.ceil(H), C.mir(`<g transform="translate(0 ${PAD})">${b.svg}</g><g id="edl" transform="translate(0 ${PAD})"></g>`, G.bodyW),
       disp.lith === 'pattern' ? StratPatterns.defs('c', D.lithologies, sp.pat) : '');
-    drawHandles(); markHl();
+    drawHandles(); markHl(); fitBar();
   }
   // the unit found by search keeps an orange outline until another is picked
   function markHl() {
@@ -226,6 +226,7 @@
     if (hid.length) q.push('h=' + hid.join('.'));
     if (mfsOn.size) q.push('m=' + (mfsOn.size === D.mfs.length ? 'all' : [...mfsOn].join('.')));
     if (disp.lith === 'pattern') q.push('l=p');
+    if (disp.members) q.push('mem=1');
     if (disp.size !== 'm') q.push('s=' + disp.size);
     if (I.ar) q.push('lang=ar');
     return q.join('&');
@@ -257,6 +258,7 @@
     if (p.get('m') === 'all') D.mfs.forEach(m => mfsOn.add(m.code));
     else if (p.has('m')) p.get('m').split('.').forEach(c => { if (D.mfsByCode[c]) mfsOn.add(c); });
     disp.lith = p.get('l') === 'p' ? 'pattern' : 'flat';
+    disp.members = p.get('mem') === '1';
     disp.size = SIZE[p.get('s')] ? p.get('s') : 'm';
     applySize();
     disp.mfs = [...mfsOn]; store.set('display', disp);
@@ -395,7 +397,11 @@
     $$('#toolbar [data-tool]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tool === panel)));
     const m = $('#toolbar [data-act="mfs"]');
     if (m) { m.setAttribute('aria-pressed', String(mfsOn.size > 0)); m.dataset.tip = mfsOn.size ? _('Hide all MFS lines', 'إخفاء كل خطوط أسطح الغمر') : _('Show all MFS lines', 'إظهار كل خطوط أسطح الغمر'); }
+    const mb = $('#toolbar [data-act="members"]');
+    if (mb) mb.setAttribute('aria-pressed', String(!!disp.members));
   }
+  // Show members: draws the members with a draft age as slices inside their formations (off until switched on)
+  function toggleMembers() { disp.members = !disp.members; saveDisp(); redraw(); }
   function toggleAllMfs() {
     if (mfsOn.size) mfsOn.clear(); else D.mfs.forEach(m => mfsOn.add(m.code));
     saveDisp(); redraw();
@@ -406,24 +412,40 @@
     ageOpen = !ageOpen; store.set('ageOpen', ageOpen);
     keepX(() => redraw());
   });
-  // on a phone the toolbar keeps four icons; the rest sit in the More menu, with their names
-  const MORE = ['range', 'compare', 'map', 'all', 'share', 'export', 'settings'];
+  // the toolbar keeps the everyday tools and the rest sit in the More menu, with their names: on a phone four icons stay;
+  // on a narrow desktop window Show all and then the zoom tools also move into More (fitBar)
+  const MORE_PHONE = ['members', 'range', 'compare', 'map', 'all', 'share', 'export', 'settings'];
+  const MORE_DESK = ['members', 'range', 'compare', 'map', 'share', 'export', 'settings'];
+  let barOver = [];
+  const moreList = () => phone() ? MORE_PHONE : barOver.concat(MORE_DESK);
+  function fitBar() {
+    const bar = $('#toolbar');
+    $$('#toolbar .over').forEach(e => e.classList.remove('over'));
+    barOver = [];
+    if (phone() || !bar.offsetWidth) return;
+    const full = () => bar.scrollWidth > bar.clientWidth + 1;
+    if (full()) { $('#toolbar [data-act="all"]').classList.add('over'); barOver.push('all'); }
+    if (full()) { $$('#toolbar .zs').forEach(e => e.classList.add('over')); barOver.push('out', 'in'); }
+  }
   const moreMenu = $('#more');
   function closeMore() { if (!moreMenu.hidden) { moreMenu.hidden = true; $('#toolbar [data-act="more"]').setAttribute('aria-expanded', 'false'); } }
   function openMore(btn) {
-    moreMenu.innerHTML = '<ul>' + MORE.map(k => { const b = $(`#toolbar [data-tool="${k}"], #toolbar [data-act="${k}"]`);
-      return `<li><button type="button" ${b.dataset.tool ? 'data-tool' : 'data-act'}="${k}">${icon(ICON[k], 18)}<span>${esc(b.getAttribute('aria-label'))}</span></button></li>`; }).join('') + '</ul>';
+    moreMenu.innerHTML = '<ul>' + moreList().map(k => { const b = $(`#toolbar [data-tool="${k}"], #toolbar [data-act="${k}"]`);
+      const sw = k === 'members', on = sw && !!disp.members;
+      return `<li><button type="button" ${b.dataset.tool ? 'data-tool' : 'data-act'}="${k}"${sw ? ` role="menuitemcheckbox" aria-checked="${on}"` : ' role="menuitem"'}>${icon(ICON[k], 18)}<span>${esc(b.getAttribute('aria-label'))}</span>${on ? `<span class="on">${icon('check', 16)}</span>` : ''}</button></li>`; }).join('') + '</ul>';
     moreMenu.hidden = false;
     btn.setAttribute('aria-expanded', 'true');
     const r = btn.getBoundingClientRect(), m = moreMenu.getBoundingClientRect();
     moreMenu.style.left = Math.max(8, Math.min(innerWidth - m.width - 8, I.ar ? r.left : r.right - m.width)) + 'px';
-    moreMenu.style.top = Math.max(8, r.top - m.height - 6) + 'px';
+    // the phone toolbar is at the bottom, so the menu opens above it; on a desktop it opens below the toolbar
+    moreMenu.style.top = (phone() ? Math.max(8, r.top - m.height - 6) : Math.min(innerHeight - m.height - 8, r.bottom + 6)) + 'px';
     moreMenu.querySelector('button').focus();
   }
   moreMenu.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; closeMore(); toolAct(b); });
   document.addEventListener('pointerdown', e => { if (!moreMenu.hidden && !e.target.closest('#more') && !e.target.closest('[data-act="more"]')) closeMore(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !moreMenu.hidden) { e.stopImmediatePropagation(); closeMore(); } }, true);
-  window.addEventListener('resize', closeMore);
+  window.addEventListener('resize', () => { closeMore(); fitBar(); });
+  fitBar();
   $('#toolbar').addEventListener('click', e => {
     const b = e.target.closest('button');
     if (!b) return;
@@ -437,6 +459,7 @@
     if (b.dataset.act === 'in') zoomTo(state.k * 1.5);
     if (b.dataset.act === 'out') zoomTo(state.k / 1.5);
     if (b.dataset.act === 'mfs') toggleAllMfs();
+    if (b.dataset.act === 'members') toggleMembers();
   }
   $('#pclose').addEventListener('click', () => openPanel(null));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!rmenu.hidden) closeAreas(); else if (pinned) hideTip(); else if (panel) openPanel(null); } });
@@ -578,7 +601,7 @@
     const allScale = SCALE.every(([k]) => disp.cols[k]);
     return `<div class="grp"><h3>${_('Rock type', 'نوع الصخور')}</h3>${seg('rock', [['sedimentary', _('Sedimentary', 'رسوبية')], ['hard', _('Hard rocks', 'صخور صلبة'), 1]], disp.rock, _('Rock type', 'نوع الصخور'))}<p class="note">${_('Hard rocks are coming later.', 'الصخور الصلبة قادمة لاحقًا.')}</p></div>` +
       `<div class="grp"><h3>${_('Time scale', 'المقياس الزمني')}</h3><div class="pills">${scaleL().map(pill).join('')}<button type="button" class="pill" data-colall="1" aria-pressed="${allScale}">${_('All', 'الكل')}</button></div></div>` +
-      `<div class="grp"><h3>${_('Columns', 'الأعمدة')}</h3><div class="pills">${pill(['apm', _('AP megasequences', 'التتابعات الكبرى AP')])}${pill(['mfs', 'MFS'])}</div></div>` +
+      `<div class="grp"><h3>${_('Columns', 'الأعمدة')}</h3><div class="pills">${pill(['apm', _('AP megasequences', 'التتابعات الكبرى AP')])}${pill(['mfs', 'MFS'])}<button type="button" class="pill" data-mem="1" aria-pressed="${!!disp.members}">${_('Members (draft ages)', 'الأعضاء (أعمار مبدئية)')}</button></div></div>` +
       `<div class="grp"><h3>${_('Text size', 'حجم النص')}</h3>${seg('fz', [['s', _('Small', 'صغير')], ['m', _('Medium', 'متوسط')], ['l', _('Large', 'كبير')]], disp.size, _('Text size', 'حجم النص'))}</div>` +
       `<div class="grp"><h3>${_('Legend', 'المفتاح')}</h3>${seg('lith', [['flat', _('Flat colour', 'لون مسطح')], ['pattern', _('Pattern', 'نقش')]], disp.lith, _('Lithology display', 'عرض الصخارية'))}<div id="slegend"></div></div>` +
       '<div class="row"><button type="button" class="btn" data-reset="1">' + icon('rotate-ccw', 16) + _('Reset', 'إعادة الضبط') + '</button></div>' +
@@ -721,6 +744,7 @@
     const cl = t.closest('[data-col]');
     if (cl) { setCols(cl.dataset.col, !disp.cols[cl.dataset.col]); return; }
     if (t.closest('[data-colall]')) { setCols('all'); return; }
+    if (t.closest('[data-mem]')) { toggleMembers(); return; }
     const fz = t.closest('[data-fz]');
     if (fz) { disp.size = fz.dataset.fz; applySize(); saveDisp(); keepX(() => redraw()); return; }
     if (t.closest('[data-reset]')) { resetAll(); return; }
@@ -749,7 +773,7 @@
     btn.disabled = true;
     $('#xmsg').textContent = _('Preparing the ' + ex.kind.toUpperCase() + ' file…', 'جارٍ تجهيز ملف ' + ex.kind.toUpperCase() + '…');
     try {
-      const r = await StratExport.exportFigure(ex.kind, D, Object.assign({isos: state.isos, subs: state.subs}, v), ex.size, base, {lith: disp.lith, mfsOn, cols: disp.cols, rock: disp.rock});
+      const r = await StratExport.exportFigure(ex.kind, D, Object.assign({isos: state.isos, subs: state.subs}, v), ex.size, base, {lith: disp.lith, mfsOn, cols: disp.cols, rock: disp.rock, members: !!disp.members});
       $('#xmsg').textContent = r && r.status === 'declined' ? _('Saving was cancelled.', 'أُلغي الحفظ.') : _('Saved ', 'حُفظ ') + base + '_' + ex.size + (I.ar ? '_ar' : '') + '.' + ex.kind;
     } catch (err) {
       $('#xmsg').textContent = err.message || _('The file could not be made.', 'تعذر إنشاء الملف.');
