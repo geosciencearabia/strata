@@ -150,7 +150,7 @@ Exactly three ERROR lines are expected (two append-only refusals and the second 
 Check the site in a headless browser before publishing (Playwright with the @sparticuz/chromium binary works
 when the normal browser download is blocked): open `web/index.html` at 1440 × 900 and 390 × 844, check for console
 errors, screenshot Columns (the opening page) and Sources, toggle one MFS and all MFS, switch flat colour and pattern, click a
-sub-column header and check the map highlight, try edit mode (drag a corner, change a contact, undo, export),
+sub-column header and check the map highlight, try edit mode if it is on (drag a corner, change a contact, undo, export),
 and save each export (SVG, PNG, PDF at single, double and full-page size). Also open a country's area menu and hide
 areas, open a share link, change each setting and Reset, search for a formation and pick it, and check that the
 feedback and "+" forms build the right issue URL. If no browser can be installed, say so.
@@ -224,7 +224,9 @@ the version as `base_version`). Keep the `downloads` capability declared, becaus
   (`all` or codes), `l=p` patterns, `s` text size. The address bar follows the view as it changes.
 - One font, Arial, Helvetica, sans-serif, on the page and in the figures. The `.grid` is `width: max-content` so the
   sticky time scale and headings hold when the chart is wider than the screen.
-- Edit mode (pencil): click a unit to select one occurrence, drag its corner handles, or type the four ages;
+- Edit mode is switched off since 2026-12-20 (Abdullah's ask): `EDIT_TOOL = false` near the top of `js/app.js` hides the
+  pencil, skips edits stored in the browser and hides the Change history tab. Set it to true to bring it all back.
+- Edit mode (pencil, when on): click a unit to select one occurrence, drag its corner handles, or type the four ages;
   set each side's contact type, teeth and size. Give a name and reason. Edits are kept in the browser
   (localStorage `ga-strat-edits`) as change-history records, shown in the Data page's history tab, and can be
   undone, cleared, or exported as JSON or CSV for loading into the database. They do not reach the database by

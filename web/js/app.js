@@ -13,6 +13,8 @@
   const nCountries = n => _(`${n} ${n === 1 ? 'country' : 'countries'}`, arN(n, 'دولة واحدة', 'دولتان', 'دول', 'دولة'));
   const VIEWS = ['columns', 'data', 'sources'];
   const PAD = 14;   // space above and below the time axis, px
+  // the contact editor (pencil) is kept in the code but switched off since 2026-12-20; set true to bring it back
+  const EDIT_TOOL = false;
   const store = {
     get: k => { try { return JSON.parse(localStorage.getItem('ga-strat-' + k)); } catch (e) { return null; } },
     set: (k, v) => { try { localStorage.setItem('ga-strat-' + k, JSON.stringify(v)); } catch (e) { /* not available */ } }
@@ -53,6 +55,7 @@
     mfs: 'waves', edit: 'pencil', search: 'search', share: 'link', settings: 'settings'};
   $$('#toolbar .tool').forEach(b => { b.innerHTML = icon(ICON[b.dataset.tool || b.dataset.act], 20); });
   $$('[data-icon]').forEach(e => { e.innerHTML = icon(e.dataset.icon, 16); });
+  if (EDIT_TOOL) $$('[data-tool="edit"]').forEach(b => { b.hidden = false; });
   $('#pclose').innerHTML = icon('x', 18);
 
   /* ---------- routing ---------- */
@@ -313,6 +316,7 @@
   $('#toolbar').addEventListener('click', e => {
     const b = e.target.closest('button');
     if (!b) return;
+    if (b.dataset.tool === 'edit' && !EDIT_TOOL) return;
     if (b.dataset.tool) return openPanel(panel === b.dataset.tool ? null : b.dataset.tool);
     if (b.dataset.act === 'all') { state.young = 0; state.old = D.oldest; state.isos = D.countries.map(c => c.iso3); state.subs = {}; state.k = null; state.at = 0; G = null; draw(false); }
     if (b.dataset.act === 'in') zoomTo(state.k * 1.5);
@@ -463,7 +467,7 @@
       `<div class="grp"><h3>${_('Text size', 'حجم النص')}</h3>${seg('fz', [['s', _('Small', 'صغير')], ['m', _('Medium', 'متوسط')], ['l', _('Large', 'كبير')]], disp.size, _('Text size', 'حجم النص'))}</div>` +
       `<div class="grp"><h3>${_('Legend', 'المفتاح')}</h3>${seg('lith', [['flat', _('Flat colour', 'لون مسطح')], ['pattern', _('Pattern', 'نقش')]], disp.lith, _('Lithology display', 'عرض الصخارية'))}<div id="slegend"></div></div>` +
       '<div class="row"><button type="button" class="btn" data-reset="1">' + icon('rotate-ccw', 16) + _('Reset', 'إعادة الضبط') + '</button></div>' +
-      '<p class="note">' + _('Reset returns to the whole chart with the first settings. Edits to contacts are kept.', 'تعيد إعادة الضبط المخطط كاملًا بالإعدادات الأولى. تبقى تعديلات التماسات محفوظة.') + '</p>';
+      '<p class="note">' + (EDIT_TOOL ? _('Reset returns to the whole chart with the first settings. Edits to contacts are kept.', 'تعيد إعادة الضبط المخطط كاملًا بالإعدادات الأولى. تبقى تعديلات التماسات محفوظة.') : _('Reset returns to the whole chart with the first settings.', 'تعيد إعادة الضبط المخطط كاملًا بالإعدادات الأولى.')) + '</p>';
   }
   function legendList() {
     const box = $('#slegend');
@@ -1172,12 +1176,14 @@
     history: {label: _('Change history', 'سجل التعديلات'), file: 'change_history.csv',
       cols: [[_('When', 'متى'), r => String(r.changed_at || '').replace('T', ' ').slice(0, 16)], [_('Editor', 'المحرر'), r => r.editor], [_('Table', 'الجدول'), r => r.table_name], [_('Row', 'الصف'), r => r.row_id, 1], [_('Column', 'العمود'), r => r.column_name === '*' ? _('whole row', 'الصف كاملًا') : r.column_name],
         [_('Old', 'القديم'), r => r.old_value == null ? '' : JSON.stringify(r.old_value)], [_('New', 'الجديد'), r => r.new_value == null ? '' : JSON.stringify(r.new_value)], [_('Reason', 'السبب'), r => r.reason], [_('Kept', 'محفوظ في'), r => r.source && /Browser/.test(r.source) ? _('this browser', 'هذا المتصفح') : _('database', 'قاعدة البيانات')]],
-      rows: () => (D.change_history || []).concat(edits), country: () => true},
+      rows: () => (D.change_history || []).concat(edits), country: () => true, off: !EDIT_TOOL},
     lithologies: {label: _('Lithology key', 'مفتاح الصخارية'), file: 'lithologies.csv',
       cols: [[_('Code', 'الرمز'), l => l.code], [_('Name', 'الاسم'), l => lname(l.code), 0, l => l.flat_colour || l.colour], [_('Flat colour', 'اللون المسطح'), l => l.flat_colour], [_('Pattern colour', 'لون النقش'), l => l.colour], [_('Pattern', 'النقش'), l => I.tr('pattern', l.pattern_description)]],
       rows: () => D.lithologies, country: () => true}
   });
-  let TABS = mkTabs();
+  // tabs switched off with their tool (the change history goes with the contact editor)
+  const liveTabs = () => Object.fromEntries(Object.entries(mkTabs()).filter(([, t]) => !t.off));
+  let TABS = liveTabs();
   const srcShort = code => {
     const s = D.sources.find(x => x.code === code);
     const b = s && D.bibliography.find(x => code === D.meta.source ? x.list === 'source' : x.reference === s.citation);
@@ -1267,7 +1273,7 @@
   I.on(() => {
     if (!D) return;
     hideTip(); closeAreas();
-    TABS = mkTabs(); dataLabels(); renderBib();
+    TABS = liveTabs(); dataLabels(); renderBib();
     fontsReady().then(() => {
       G = null;   // new text widths and, right to left, a mirrored layout
       if (!$('#v-columns').hidden) { draw(true); if (!I.ar) vp.scrollLeft = 0; } else syncHash();
@@ -1281,7 +1287,8 @@
   StratSource.load().then(d => {
     D = d;
     BASE = {o: clone(d.unit_occurrences), c: clone(d.contacts)};
-    if (edits.length) rebuild();
+    // edits kept in this browser from the editor apply only while the editor is on; they stay stored for when it comes back
+    if (EDIT_TOOL && edits.length) rebuild();
     const s = d.sources[0];
     $('#cite').textContent = $('#cite-ar').textContent = s.citation + ' ' + s.publisher + ', ' + s.year + '.';
     renderBib();

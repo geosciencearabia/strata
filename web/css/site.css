@@ -320,3 +320,6 @@ body.noticed { overflow: hidden; }
 #body [data-k^="h"], #body [data-k^="n"] { cursor: pointer; }
 #body path.u.hov, #body [data-k^="h"].hov rect, #body [data-k^="n"].hov rect { stroke: #1B1F3C; stroke-opacity: .75; stroke-width: 1.6px; vector-effect: non-scaling-stroke; }
 #body [data-k^="m"].hov > :first-child, #body path[data-k^="o"].hov { stroke-width: 2.6px; vector-effect: non-scaling-stroke; }
+
+/* a tool switched off in the code (the contact editor) stays out of the toolbar */
+.tool[hidden] { display: none; }
