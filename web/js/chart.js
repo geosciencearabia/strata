@@ -544,7 +544,7 @@
           seen.mem = true;
           mem.push(`<g data-k="e${r.m.id}" data-o="${o.id}" style="cursor:pointer" clip-path="url(#${cid})">` +
             R(lx, y0, lw, y1 - y0, ` fill="#FFFFFF" fill-opacity="0.5" stroke="${NAVY}" stroke-width="${f(sw.thin * 1.3)}" class="ms"`) + '</g>');
-          slices.push({lx, lw, y0, y1, name: I.ar ? I.tr('member', r.m.name).replace(/^عضو /, '') : r.m.name.replace(/ Member\b/, ' Mbr').replace(/ Formation\b/, '')});
+          slices.push({lx, lw, y0, y1, name: I.ar ? I.tr('member', r.m.name).replace(/^عضو /, '').replace(/ عضو$/, '') : r.m.name.replace(/ (Member|Mbr|Formation)\b/, '')});
         });
       });
       // labels: one per connected group of pieces of a unit, in its largest open rectangle
