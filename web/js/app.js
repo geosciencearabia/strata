@@ -1054,6 +1054,12 @@
   };
   const ages = (b, t) => `${fmt(b)}–${fmt(t)} ${_('Ma', 'م.س')}`;
   // the members of a unit with their ages, in the order the source lists them (oldest first), shown with the oldest at the bottom
+  // the work that dates a member, then the work that lists it when the member was added after the book
+  const refPg = (b, pg) => ref1(b, pg ? b.short_citation.replace(/\)$/, `, ${/^\d/.test(pg) ? 'p. ' : ''}${pg})`) : b.short_citation);
+  const memRefs = m => {
+    const a = m.bibliography_id ? D.bib[m.bibliography_id] : null, l = m.list_bibliography_id ? D.bib[m.list_bibliography_id] : null;
+    return [a && refPg(a, m.age_pages), l && (l !== a || m.list_pages !== m.age_pages) && refPg(l, m.list_pages)].filter(Boolean).join('<br>');
+  };
   const memList = u => (D.memOf[u.id] || []).slice().reverse().map(m => `<div>${esc(I.tr('member', m.name))}: ${esc(memAge(m))}</div>`).join('');
   // the occurrence a popup describes when none was clicked: the first one in a country on screen
   const firstOcc = fid => { const L = D.piecesOf[fid] || []; return L.find(p => state.isos.includes(p.country_iso3)) || L[0] || null; };
@@ -1143,7 +1149,6 @@
       const m = D.memById[id];
       const u = m && D.unit[m.formation_id];
       if (!u) return '';
-      const b = m.bibliography_id ? D.bib[m.bibliography_id] : null;
       const s0 = m.base_ma != null ? stageAt(m.base_ma - 0.001) : '', s1 = m.base_ma != null ? stageAt(m.top_ma + 0.001) : '';
       const en = v => v ? (I.ar ? `<bdi dir="ltr" lang="en">${esc(v)}</bdi>` : esc(v)) : '';
       // the member above and below in the order the source lists them; the top and bottom members take the formation's contacts
@@ -1156,7 +1161,7 @@
         ageNote: m.base_ma == null ? '' : s0 === s1 ? s1 : _(`${s0} to ${s1}`, `من ${s0} إلى ${s1}`),
         rows: row(_('Upper contact', 'التماس العلوي'), above) + row(_('Lower contact', 'التماس السفلي'), below) +
           rowH(_('Age basis', 'أساس العمر'), en(m.age_text)) +
-          rowH(_('References', 'المراجع'), b ? ref1(b, m.age_pages ? b.short_citation.replace(/\)$/, `, ${/^\d/.test(m.age_pages) ? 'p. ' : ''}${m.age_pages})`) : b.short_citation) : '') +
+          rowH(_('References', 'المراجع'), memRefs(m)) +
           rowH(_('Note', 'ملاحظة'), en(m.age_note)),
         add: {kind: 'Member', id: m.id, fid: m.formation_id}});
     }
@@ -1569,7 +1574,7 @@
         [_('Base Ma', 'القاعدة م.س'), m => m.base_ma, 1, m => m.base_ma == null ? null : ageColour(m.base_ma - 0.001)], [_('Top Ma', 'القمة م.س'), m => m.top_ma, 1, m => m.top_ma == null ? null : ageColour(m.top_ma + 0.001)],
         [_('Status', 'الحالة'), m => m.base_ma == null ? _('Age not known', 'عمر غير معروف') : m.age_status === 'draft' ? DRAFT() : _('Checked', 'مُراجَع'), 0, null, m => m.age_status === 'draft' ? 'draft' : m.base_ma == null ? 'nk' : ''],
         [_('Age in the source', 'العمر في المصدر'), m => m.age_text || ''], [_('Confidence', 'درجة الثقة'), m => confName(m.age_confidence)], [_('First- or second-hand', 'مباشر أم منقول'), m => handName(m.age_hand)],
-        [_('Source', 'المصدر'), m => m.bibliography_id && D.bib[m.bibliography_id] ? D.bib[m.bibliography_id].short_citation : ''], [_('Pages', 'الصفحات'), m => m.age_pages || ''],
+        [_('Source', 'المصدر'), m => { const b = D.bib[m.bibliography_id || m.list_bibliography_id]; return b ? b.short_citation : ''; }], [_('Pages', 'الصفحات'), m => m.bibliography_id ? m.age_pages || '' : m.list_pages || ''],
         [_('Taken from', 'منقول عن'), m => m.age_via || ''], [_('Note', 'ملاحظة'), m => m.age_note || '']].concat(I.ar ? [['الاسم بالإنجليزية', m => m.name]] : []),
       rows: () => D.members.filter(m => D.unit[m.formation_id]), country: (m, iso) => D.unit[m.formation_id].country_iso3 === iso, go: m => m.formation_id},
     mfs: {label: _('Flooding surfaces', 'أسطح الغمر'), file: 'mfs.csv', group: 'units', icon: 'waves',

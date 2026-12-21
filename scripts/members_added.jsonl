@@ -1,0 +1,21 @@
+{"id": 167, "formation_id": 8, "name": "Sha’iba Member", "src": "MEGL", "pages": "Jauf Fm entry", "url": "https://mideastlex.geolex.org/formations/Jauf Fm", "before": 10}
+{"id": 168, "formation_id": 8, "name": "Lower Subbat Member", "src": "MEGL", "pages": "Jauf Fm entry", "url": "https://mideastlex.geolex.org/formations/Jauf Fm", "after": 10}
+{"id": 169, "formation_id": 8, "name": "Upper Subbat Member", "src": "MEGL", "pages": "Jauf Fm entry", "url": "https://mideastlex.geolex.org/formations/Jauf Fm", "after": 168}
+{"id": 170, "formation_id": 8, "name": "Murayr Member", "src": "MEGL", "pages": "Jauf Fm entry", "url": "https://mideastlex.geolex.org/formations/Jauf Fm", "after": 11}
+{"id": 171, "formation_id": 84, "name": "Lower Kharaib Member", "src": "MEGL", "pages": "Kharaib Fm entry", "url": "https://mideastlex.geolex.org/formations/Kharaib Fm", "before": 56}
+{"id": 172, "formation_id": 84, "name": "Upper Kharaib Member", "src": "MEGL", "pages": "Kharaib Fm entry", "url": "https://mideastlex.geolex.org/formations/Kharaib Fm", "after": 56}
+{"id": 173, "formation_id": 84, "name": "Hawar Member", "src": "MEGL", "pages": "Kharaib Fm entry", "url": "https://mideastlex.geolex.org/formations/Kharaib Fm", "after": 172}
+{"id": 174, "formation_id": 119, "name": "Lower Kharaib Member", "src": "MEGL", "pages": "Kharaib Fm entry", "url": "https://mideastlex.geolex.org/formations/Kharaib Fm", "before": 73}
+{"id": 175, "formation_id": 119, "name": "Upper Kharaib Member", "src": "MEGL", "pages": "Kharaib Fm entry", "url": "https://mideastlex.geolex.org/formations/Kharaib Fm", "after": 73}
+{"id": 176, "formation_id": 119, "name": "Hawar Member", "src": "MEGL", "pages": "Kharaib Fm entry", "url": "https://mideastlex.geolex.org/formations/Kharaib Fm", "after": 175}
+{"id": 177, "formation_id": 206, "name": "Darari Member", "src": "MEGL", "pages": "Chia Zairi Fm entry", "url": "https://mideastlex.geolex.org/formations/Chia Zairi Fm", "before": 104, "note": "The lexicon gives Darari as the lower member of the formation."}
+{"id": 178, "formation_id": 206, "name": "Zinnar", "src": "MEGL", "pages": "Chia Zairi Fm entry", "url": "https://mideastlex.geolex.org/formations/Chia Zairi Fm", "after": 104, "note": "The lexicon gives Zinnar as the upper unit of the formation; it does not place it against the Wetzelella Limestone."}
+{"id": 179, "formation_id": 257, "name": "Middle Dolomite Member", "src": "MEGL", "pages": "Soltanieh Fm entry", "url": "https://mideastlex.geolex.org/formations/Soltanieh Fm", "after": 117, "note": "The lexicon lists five members; its Lower Shale Member is taken as the Chapoghlu Member already listed."}
+{"id": 180, "formation_id": 257, "name": "Upper Dolomite Member", "src": "MEGL", "pages": "Soltanieh Fm entry", "url": "https://mideastlex.geolex.org/formations/Soltanieh Fm", "after": 118}
+{"id": 181, "formation_id": 395, "name": "An Numan Member", "src": "MEGL", "pages": "Jabal Kibrit Fm entry", "url": "https://mideastlex.geolex.org/formations/Jabal Kibrit Fm", "before": 162}
+{"id": 182, "formation_id": 395, "name": "Umm Luj Member", "src": "MEGL", "pages": "Jabal Kibrit Fm entry", "url": "https://mideastlex.geolex.org/formations/Jabal Kibrit Fm", "after": 162, "note": "A lateral equivalent that replaces the Wadi Waqb Member in places, not a unit above it."}
+{"id": 183, "formation_id": 395, "name": "Dhaylan Member", "src": "MEGL", "pages": "Jabal Kibrit Fm entry", "url": "https://mideastlex.geolex.org/formations/Jabal Kibrit Fm", "after": 182, "note": "Overlies the Wadi Waqb Member in places."}
+{"id": 184, "formation_id": 396, "name": "Rayaman Member", "src": "MEGL", "pages": "Kial Fm entry", "url": "https://mideastlex.geolex.org/formations/Kial Fm", "before": 163}
+{"id": 185, "formation_id": 396, "name": "Yuba Member", "src": "MEGL", "pages": "Kial Fm entry", "url": "https://mideastlex.geolex.org/formations/Kial Fm", "after": 184}
+{"id": 186, "formation_id": 396, "name": "Nakhlah Member", "src": "MEGL", "pages": "Kial Fm entry", "url": "https://mideastlex.geolex.org/formations/Kial Fm", "after": 185}
+{"id": 187, "formation_id": 396, "name": "Sidr Member", "src": "MEGL", "pages": "Kial Fm entry", "url": "https://mideastlex.geolex.org/formations/Kial Fm", "after": 186, "note": "The Sabya Member replaces the Sidr in part, in the Yanbu and Jizan basins."}

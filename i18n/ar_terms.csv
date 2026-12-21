@@ -437,6 +437,24 @@ member,Wetzelella Limestone,حجر الويتزيليلا الجيري,translate
 member,YR-A,YR-A,translated,no,Code kept,Translated
 member,YR-B,YR-B,translated,no,Code kept,Translated
 member,Yanbu Formation,تكوين ينبع,place name,no,,Arabic spelling of the place the unit is named after
+member,Sha’iba Member,عضو شعيبة,transliterated,yes,Added in the second pass (draft),Transliterated; no published Arabic form found
+member,Lower Subbat Member,عضو صبّات السفلي,transliterated,yes,Added in the second pass (draft),Transliterated; no published Arabic form found
+member,Upper Subbat Member,عضو صبّات العلوي,transliterated,yes,Added in the second pass (draft),Transliterated; no published Arabic form found
+member,Murayr Member,عضو مرير,transliterated,yes,Added in the second pass (draft),Transliterated; no published Arabic form found
+member,Lower Kharaib Member,عضو الخرايب السفلي,transliterated,yes,Added in the second pass (draft),Transliterated; no published Arabic form found
+member,Upper Kharaib Member,عضو الخرايب العلوي,transliterated,yes,Added in the second pass (draft),Transliterated; no published Arabic form found
+member,Hawar Member,عضو حوار,place name,no,Added in the second pass (draft),Arabic spelling of the place the unit is named after
+member,Darari Member,عضو دراري,transliterated,yes,Added in the second pass (draft),Transliterated; no published Arabic form found
+member,Zinnar,زنار,transliterated,yes,Added in the second pass (draft),Transliterated; no published Arabic form found
+member,Middle Dolomite Member,عضو الدولوميت الأوسط,translated,no,Added in the second pass (draft),Translated
+member,Upper Dolomite Member,عضو الدولوميت العلوي,translated,no,Added in the second pass (draft),Translated
+member,An Numan Member,عضو النعمان,transliterated,yes,Added in the second pass (draft),Transliterated; no published Arabic form found
+member,Umm Luj Member,عضو أملج,place name,no,Added in the second pass (draft),Arabic spelling of the place the unit is named after
+member,Dhaylan Member,عضو ضيلان,transliterated,yes,Added in the second pass (draft),Transliterated; no published Arabic form found
+member,Rayaman Member,عضو ريمان,transliterated,yes,Added in the second pass (draft),Transliterated; no published Arabic form found
+member,Yuba Member,عضو يبع,transliterated,yes,Added in the second pass (draft),Transliterated; no published Arabic form found
+member,Nakhlah Member,عضو نخلة,transliterated,yes,Added in the second pass (draft),Transliterated; no published Arabic form found
+member,Sidr Member,عضو سدر,transliterated,yes,Added in the second pass (draft),Transliterated; no published Arabic form found
 country,Jordan,الأردن,established,no,,Common Arabic geological or place name
 country,Syria,سوريا,established,no,,Common Arabic geological or place name
 country,Iraq,العراق,established,no,,Common Arabic geological or place name

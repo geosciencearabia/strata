@@ -151,3 +151,21 @@ Wetzelella Limestone|حجر الويتزيليلا الجيري|R|no|Fossil name
 YR-A|YR-A|R|no|Code kept
 YR-B|YR-B|R|no|Code kept
 Yanbu Formation|تكوين ينبع|P|no|
+Sha’iba Member|عضو شعيبة|T|yes|Added in the second pass (draft)
+Lower Subbat Member|عضو صبّات السفلي|T|yes|Added in the second pass (draft)
+Upper Subbat Member|عضو صبّات العلوي|T|yes|Added in the second pass (draft)
+Murayr Member|عضو مرير|T|yes|Added in the second pass (draft)
+Lower Kharaib Member|عضو الخرايب السفلي|T|yes|Added in the second pass (draft)
+Upper Kharaib Member|عضو الخرايب العلوي|T|yes|Added in the second pass (draft)
+Hawar Member|عضو حوار|P|no|Added in the second pass (draft)
+Darari Member|عضو دراري|T|yes|Added in the second pass (draft)
+Zinnar|زنار|T|yes|Added in the second pass (draft)
+Middle Dolomite Member|عضو الدولوميت الأوسط|R|no|Added in the second pass (draft)
+Upper Dolomite Member|عضو الدولوميت العلوي|R|no|Added in the second pass (draft)
+An Numan Member|عضو النعمان|T|yes|Added in the second pass (draft)
+Umm Luj Member|عضو أملج|P|no|Added in the second pass (draft)
+Dhaylan Member|عضو ضيلان|T|yes|Added in the second pass (draft)
+Rayaman Member|عضو ريمان|T|yes|Added in the second pass (draft)
+Yuba Member|عضو يبع|T|yes|Added in the second pass (draft)
+Nakhlah Member|عضو نخلة|T|yes|Added in the second pass (draft)
+Sidr Member|عضو سدر|T|yes|Added in the second pass (draft)

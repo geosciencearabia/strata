@@ -140,6 +140,9 @@ CREATE TABLE members (
   age_pages     text,
   age_via       text,                                  -- for second-hand ages, the work the age was taken from
   age_note      text,
+  list_status   text CHECK (list_status IN ('draft', 'checked')),  -- set when the member was added after the book
+  list_bibliography_id int REFERENCES bibliography(id),  -- the work that lists the added member
+  list_pages    text,
   CHECK (top_ma IS NULL OR base_ma IS NULL OR top_ma < base_ma),
   CHECK ((base_ma IS NULL) = (age_status IS NULL))
 );

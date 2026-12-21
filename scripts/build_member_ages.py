@@ -6,6 +6,10 @@ scripts/refs_added.json. Writes data/members.csv again with the age columns fill
 cite to data/bibliography.csv and data/sources.csv (same ids and rows that build_refs.py and build_data.py give
 them), and writes i18n/Member_ages_review.xlsx, the review sheet of all members.
 
+scripts/members_added.jsonl lists members found after the book (draft): id, formation_id, name, before or after
+(the id of the member it sits below or above, in the source's order), src, pages, url, note. They are put into
+members.csv at that place, with list_status draft and the work that names them in list_bibliography_id and list_pages.
+
 Each line of member_ages.jsonl is one member: id, age (the source's words), stages or frac, src (a key of
 refs_added.json), pages, conf (high, medium, low), hand (first or second), via (for second-hand ages), url, note.
   stages: "Stage", "early Stage", "Stage-Stage", "late StageA-early StageB" ...
@@ -34,6 +38,9 @@ MODERN = {
     'Wuchiapingian': (252.5, 249.6), 'Changhsingian': (249.6, 248.2),     # Lopingian = Tatarian
     'Induan': (248.2, 245.0), 'Olenekian': (245.0, 241.7),                # Scythian
     'Gelasian': (2.6, 1.8),                                               # top of the 1996 Piacenzian
+    'Tremadocian': TS['Tremadoc'], 'Darriwilian': TS['Llanvirn'],
+    'Paibian': (505.0, 501.667), 'Jiangshanian': (501.667, 498.333),       # Furongian = Merioneth, in thirds
+    'Cambrian Stage 10': (498.333, 495.0),
 }
 TS.update(MODERN)
 MOD = {'earliest': (0.0, 0.1), 'lowermost': (0.0, 0.1), 'early': (0.0, 1 / 3), 'lower': (0.0, 1 / 3),
@@ -103,7 +110,18 @@ CNAME = {c['iso3']: c['name'] for c in csv.DictReader(open(os.path.join(data, 'c
 mem_path = os.path.join(data, 'members.csv')
 mem = list(csv.DictReader(open(mem_path, encoding='utf-8')))
 COLS = ['id', 'formation_id', 'name', 'base_ma', 'top_ma', 'age_status', 'age_text', 'age_confidence', 'age_hand',
-        'bibliography_id', 'age_pages', 'age_via', 'age_note']
+        'bibliography_id', 'age_pages', 'age_via', 'age_note', 'list_status', 'list_bibliography_id', 'list_pages']
+# members found after the book, put in at their place in the source's order
+ADD = [json.loads(l) for l in open(os.path.join(here, 'members_added.jsonl'), encoding='utf-8') if l.strip()]
+ADDED_BY = {a['id']: a for a in ADD}
+mem = [m for m in mem if int(m['id']) not in ADDED_BY]
+for a in ADD:
+    assert a['src'] in WORK or a['src'] in bid_of, a['src']
+    ref = a.get('before', a.get('after'))
+    k = next(n for n, m in enumerate(mem) if int(m['id']) == ref)
+    assert int(mem[k]['formation_id']) == a['formation_id'], a
+    mem.insert(k if 'before' in a else k + 1, {'id': str(a['id']), 'formation_id': str(a['formation_id']), 'name': a['name']})
+assert len({m['id'] for m in mem}) == len(mem)
 rows, review = [], []
 CONF = {'high', 'medium', 'low'}
 for m in mem:
@@ -114,6 +132,9 @@ for m in mem:
     out = {k: '' for k in COLS}
     out.update(id=m['id'], formation_id=m['formation_id'], name=m['name'])
     note = ''
+    a = ADDED_BY.get(i)
+    if a:
+        out.update(list_status='draft', list_bibliography_id=bid_of[a['src']], list_pages=a.get('pages', ''))
     if r:
         assert r['conf'] in CONF and r['hand'] in ('first', 'second'), r
         assert r['src'] in WORK or r['src'] in bid_of, r['src']
@@ -128,11 +149,15 @@ for m in mem:
         note = ' '.join(n for n in notes if n)
         out.update(base_ma='%.2f' % b, top_ma='%.2f' % t, age_status='draft', age_text=r['age'], age_confidence=r['conf'],
                    age_hand=r['hand'], bibliography_id=bid_of[r['src']], age_pages=r.get('pages', ''), age_via=r.get('via', ''), age_note=note)
+    if a and a.get('note'):
+        note = ' '.join(n for n in [a['note'], note] if n)
+        out['age_note'] = note
     rows.append(out)
     review.append((i, m['name'], f['name'], CNAME.get(f['country_iso3'], f['country_iso3']), fb, ft, round(b, 2) if r else None, round(t, 2) if r else None, r['age'] if r else 'Age not known',
                    WORK[r['src']]['short'] if r else '', r.get('pages', '') if r else '', r['conf'] if r else '',
                    ('second-hand' if r['hand'] == 'second' else 'first-hand') if r else '', r.get('via', '') if r else '',
-                   note, r.get('url', '') if r else ''))
+                   note, r.get('url', '') if r else '', 'yes' if a else '', WORK[a['src']]['short'] if a else '',
+                   a.get('pages', '') if a else '', a.get('url', '') if a else ''))
 with open(mem_path, 'w', newline='', encoding='utf-8') as fh:
     wr = csv.DictWriter(fh, COLS, lineterminator='\n')
     wr.writeheader()
@@ -152,7 +177,8 @@ ws = wb.active
 ws.title = 'Member ages (draft)'
 head = ['Member id', 'Member', 'Formation', 'Country', 'Formation base (Ma)', 'Formation top (Ma)',
         'Proposed base (Ma)', 'Proposed top (Ma)', 'Age as given by the source', 'Source', 'Pages',
-        'Confidence', 'First- or second-hand', 'Taken from (second-hand)', 'Notes', 'Link read']
+        'Confidence', 'First- or second-hand', 'Taken from (second-hand)', 'Notes', 'Link read',
+        'New member (draft)', 'Member listed in', 'Listed on', 'Member link read']
 ws.append(head)
 for c in ws[1]:
     c.font = Font(bold=True, color='FFFFFF')
@@ -169,7 +195,7 @@ for r in review:
     ws.cell(row, 12).fill = PatternFill('solid', fgColor=FILL[r[11]])
     if not r[9]:
         ws.cell(row, 9).font = Font(italic=True, color='7F7F7F')
-widths = [9, 26, 26, 16, 10, 10, 10, 10, 48, 26, 22, 11, 13, 40, 44, 40]
+widths = [9, 26, 26, 16, 10, 10, 10, 10, 48, 26, 22, 11, 13, 40, 44, 40, 11, 26, 22, 40]
 for i, w in enumerate(widths):
     ws.column_dimensions[chr(65 + i)].width = w
 ws.freeze_panes = 'C2'
@@ -185,6 +211,8 @@ for line in [
     'Second-hand: the work read repeats an age from another work, named in the column Taken from.',
     'Members with no reliable age found stay Age not known. Nothing was guessed.',
     'Proposed base and top are the source age on the 1996 scale; the chart draws only the part inside the formation range.',
+    'Modern stages: Tremadocian is the 1996 Tremadoc, Darriwilian the 1996 Llanvirn; Paibian, Jiangshanian and Cambrian Stage 10 take thirds of the 1996 Merioneth.',
+    'New member (draft) = yes: the member is not in Sharland et al. (2001); it was added from the work in Member listed in, at the place that work gives it.',
 ]:
     k.append([line])
 k.column_dimensions['A'].width = 150

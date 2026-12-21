@@ -67,7 +67,7 @@ A top age is the younger age and is always smaller than the base age. Every row 
 | mfs | code | 63 MFS codes (Pc10 to Ng40): TMS, age, preservation 1 to 3, page. |
 | formations | id | Unit per country: name, rank, region text, base/top Ma, lithologies, `age_quality`, TMS, pages, source, `rock_type` (sedimentary today; hard rocks planned). |
 | type_localities | id | Draft type localities (since 2026-12-21): `unit_kind` (formation, member), `unit_id`, `unit_name`, `formation_name` (members), `country_iso3` of the place, `place` as the source gives it, `lat`, `lon` (empty when no reliable position, then no pin), `coords_text` (as written), `located_from` (`source`, or the GeoNames place used), `bibliography_id`, `pages`, `confidence`, `status` (`draft`), `note`. One row per unit; a name in several countries gets the same place in each. |
-| members | id | Members listed under a formation. Draft ages where found (since 2026-12-20): `base_ma`, `top_ma` (the source's age on GO1996, not clipped), `age_status` (`draft` until reviewed), `age_text`, `age_confidence` (high, medium, low), `age_hand` (first, second), `bibliography_id`, `age_pages`, `age_via`, `age_note`. |
+| members | id | Members listed under a formation. Draft ages where found (since 2026-12-20): `base_ma`, `top_ma` (the source's age on GO1996, not clipped), `age_status` (`draft` until reviewed), `age_text`, `age_confidence` (high, medium, low), `age_hand` (first, second), `bibliography_id`, `age_pages`, `age_via`, `age_note`. Members added after the book (since 2026-12-21): `list_status` (`draft`), `list_bibliography_id`, `list_pages` (the work that lists them). |
 | unit_occurrences | id | Where a formation is drawn: `country_iso3`, `sub_column_id`, `piece`, the four corners as x (0 to 1 across the sub-column: `x_tl x_tr x_bl x_br`) and age (`top_left_ma top_right_ma base_left_ma base_right_ma`), lithologies, `draw_order`, `approximate`, `basis`, `is_preferred`. A unit across several sub-columns has one row per sub-column. Only one preferred row per formation and sub-column (unique index). |
 | contacts | id | Edge shape of an occurrence: `side` (top, base, left, right), `type` (straight, zigzag, curved, pinch-out, unconformity), `points` as JSON [[x, age], …], `teeth`, `amplitude`, `neighbour_occurrence_id`, `approximate`, `basis`; `geom` LineString built by trigger in a chart space (x = sub-column position, y = Ma). |
 | lateral_links | id | Book relations between units: `relation` (equivalent-to, passes-laterally-into, pinches-out-into, progrades-over, diachronous-contact), `contact_type`, pages, note. |
@@ -367,6 +367,18 @@ it holds `mem=1` or `mem=0`; a slice opens a member popup on click (key `e<membe
 view); formation popups list each member with its age or "Age not known"; the Data page has a Members tab in the Units
 group, where every draft age shows the Draft mark (`.draft`) until the team checks it; then set `age_status` to
 `checked` and drop the mark. Popups no longer show the Draft mark (Abdullah, 2026-12-21).
+
+Second pass (2026-12-21, Abdullah's GO, https://mideastlex.geolex.org first): 73 of 187 members dated. Members the
+book lacks go in `scripts/members_added.jsonl` (`id`, `formation_id`, `name`, `before` or `after` a member id in the
+source's order, `src`, `pages`, `url`, `note`); `build_member_ages.py` inserts them in `members.csv` at that place, so
+the popup contacts follow the source, with `list_status = draft`. Their Arabic names go in `i18n/members.txt`, then run
+`build_ar.py` and `make_terms_sheet.py`. Added so far: Jauf (Sha'iba, Lower and Upper Subbat, Murayr), Kharaib in Qatar
+and the UAE (Lower and Upper Kharaib, Hawar), Chia Zairi (Darari, Zinnar), Soltanieh (Middle and Upper Dolomite; the
+lexicon's Lower Shale is taken as Chapoghlu), Jabal Kibrit (An Numan, Umm Luj, Dhaylan), Kial (Rayaman, Yuba, Nakhlah,
+Sidr). Informal units (Habshan 1-6, Dhruma D1-D7, Upper, Middle and Lower Dhruma) are left out. Modern stages are placed
+on GO1996: Tremadocian = Tremadoc, Darriwilian = Llanvirn, Paibian, Jiangshanian and Cambrian Stage 10 in thirds of the
+Merioneth. Popup References list the age's work, then the work that lists an added member. The review sheets
+(`i18n/*.xlsx`) are kept in the private repo only (Abdullah, 2026-12-21: "push them").
 
 ## Type localities (draft)
 
