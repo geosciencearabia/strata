@@ -144,6 +144,26 @@ CREATE TABLE members (
   CHECK ((base_ma IS NULL) = (age_status IS NULL))
 );
 
+CREATE TABLE type_localities (                         -- draft type localities and type sections, one row per unit
+  id            int PRIMARY KEY,
+  unit_kind     text NOT NULL CHECK (unit_kind IN ('formation', 'member')),
+  unit_id       int NOT NULL,                          -- formations.id or members.id, by unit_kind
+  unit_name     text NOT NULL,
+  formation_name text,                                 -- for a member, its formation
+  country_iso3  char(3) REFERENCES countries(iso3),    -- the country the place is in
+  place         text NOT NULL,                         -- as the source gives it
+  lat           numeric(8,4) CHECK (lat BETWEEN -90 AND 90),
+  lon           numeric(8,4) CHECK (lon BETWEEN -180 AND 180),
+  coords_text   text,                                  -- coordinates as written in the source
+  located_from  text,                                  -- 'source', or the gazetteer place used
+  bibliography_id int NOT NULL REFERENCES bibliography(id),
+  pages         text,
+  confidence    text CHECK (confidence IN ('high', 'medium', 'low')),
+  status        text NOT NULL DEFAULT 'draft' CHECK (status IN ('draft', 'checked')),
+  note          text,
+  CHECK ((lat IS NULL) = (lon IS NULL))
+);
+
 CREATE TABLE mfs_occurrences (                         -- link table: where each MFS is identified
   id            int PRIMARY KEY,
   mfs_code      text NOT NULL REFERENCES mfs(code),

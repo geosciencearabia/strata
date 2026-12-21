@@ -66,6 +66,7 @@ A top age is the younger age and is always smaller than the base age. Every row 
 | megasequences | code | AP1 to AP11 with setting, ages, initiating event, page. |
 | mfs | code | 63 MFS codes (Pc10 to Ng40): TMS, age, preservation 1 to 3, page. |
 | formations | id | Unit per country: name, rank, region text, base/top Ma, lithologies, `age_quality`, TMS, pages, source, `rock_type` (sedimentary today; hard rocks planned). |
+| type_localities | id | Draft type localities (since 2026-12-21): `unit_kind` (formation, member), `unit_id`, `unit_name`, `formation_name` (members), `country_iso3` of the place, `place` as the source gives it, `lat`, `lon` (empty when no reliable position, then no pin), `coords_text` (as written), `located_from` (`source`, or the GeoNames place used), `bibliography_id`, `pages`, `confidence`, `status` (`draft`), `note`. One row per unit; a name in several countries gets the same place in each. |
 | members | id | Members listed under a formation. Draft ages where found (since 2026-12-20): `base_ma`, `top_ma` (the source's age on GO1996, not clipped), `age_status` (`draft` until reviewed), `age_text`, `age_confidence` (high, medium, low), `age_hand` (first, second), `bibliography_id`, `age_pages`, `age_via`, `age_note`. |
 | unit_occurrences | id | Where a formation is drawn: `country_iso3`, `sub_column_id`, `piece`, the four corners as x (0 to 1 across the sub-column: `x_tl x_tr x_bl x_br`) and age (`top_left_ma top_right_ma base_left_ma base_right_ma`), lithologies, `draw_order`, `approximate`, `basis`, `is_preferred`. A unit across several sub-columns has one row per sub-column. Only one preferred row per formation and sub-column (unique index). |
 | contacts | id | Edge shape of an occurrence: `side` (top, base, left, right), `type` (straight, zigzag, curved, pinch-out, unconformity), `points` as JSON [[x, age], …], `teeth`, `amplitude`, `neighbour_occurrence_id`, `approximate`, `basis`; `geom` LineString built by trigger in a chart space (x = sub-column position, y = Ma). |
@@ -123,7 +124,10 @@ Run from the project folder:
 4. `python3 -I scripts/build_refs.py <book text> data` (bibliography and unit citations).
 5. `python3 -I scripts/build_member_ages.py data` (draft member ages, their works in `bibliography` and `sources`,
    and the review sheet `i18n/Member_ages_review.xlsx`). Run it after steps 1 and 4, which rewrite those tables.
-6. `python3 -I scripts/make_bundle.py data web/data/strat.js`, then `cp data/*.csv web/data/`.
+6. `python3 -I scripts/build_type_localities.py .` (draft type localities from `scripts/type_localities.jsonl` and
+   `scripts/refs_tl.json` into `data/type_localities.csv`, new works into `bibliography` and `sources` once, and the
+   review sheet `i18n/Type_localities_review.xlsx`). Safe to run again; run it after step 5.
+7. `python3 -I scripts/make_bundle.py data web/data/strat.js`, then `cp data/*.csv web/data/`.
 
 ## Test the database
 
@@ -170,10 +174,12 @@ the version as `base_version`). Keep the `downloads` capability declared, becaus
   added when fewer than three show in view.
 - Two-level header: the country on top, its named areas (sub-columns) below, all sub-columns the same width.
   When a sub-column is too narrow for its name, the lower row stays thin with no labels. Clicking an area name
-  opens the map with that area highlighted; clicking the country opens the map with all its areas.
-  A country with several areas has a small arrow beside its name (only where the column is wide enough) that opens
-  a menu of its areas with checkboxes and All areas; the arrow is marked orange while some areas are hidden. The
-  Countries panel has the same choice. At least one area stays on. Hidden areas are left out of the chart and exports.
+  opens the map with that area highlighted. A tap anywhere on the country heading (or its small arrow, shown where the
+  column is wide enough) opens the country menu (since 2026-12-21, Abdullah's ask): "Show on map" (opens the Map at
+  that country), then, for a country with several areas, a tick per area with "All" (الجميع) on the left and an orange
+  OK on the right (mirrored in Arabic). Ticks apply only on OK; All ticks every area; a tap outside closes the menu with
+  no change; OK is off while nothing is ticked. The arrow is marked orange while some areas are hidden. The Countries
+  panel has the same choice. Hidden areas are left out of the chart and exports.
 - Units are polygons from the four corners of each occurrence and fill their sub-column. Contacts are drawn on
   the edge they belong to: zigzag as teeth, curved as a bulge, pinch-out as a wedge, unconformity as a low wavy line
   (about 0.45 of the contact amplitude, capped so it never looks like a zigzag). Edges without a contact row are straight. Shared edges inside one unit are not stroked.
@@ -210,7 +216,27 @@ the version as `base_version`). Keep the `downloads` capability declared, becaus
   choice is kept in localStorage `ga-strat-ageOpen`. Desktop, tablet and exports keep the full set.
 - Units, members, gaps and flooding surfaces open their popup on click only (since 2026-12-20, Abdullah's ask); the
   mouse over them draws an outline. Time scale, megasequence and header popups still open on the mouse.
-- Formation, MFS and megasequence popups end in a footer with a feedback button and a round "+". Feedback opens a short form (feedback, name, email); "+" adds type (Age, Lithology, Reference,
+- Popup layout (since 2026-12-21, Abdullah's GO). Every pinned popup has a round close button with a red X at the top
+  right (left in Arabic), styled like the footer buttons; the feedback form keeps it. Formation popup, top to bottom:
+  header (colour square, name, country, and the area only where the country has several areas; type locality pin
+  beside the close button where one is known); age band (Ma and stage, and for a sloping unit a second short line
+  "Top a to b, base c to d Ma, left to right"); Lithology; Upper contact and Lower contact (`neighbour()` in
+  `js/app.js`: the unit whose base or top meets the middle of this unit's edge in the same area, or a country hiatus
+  starting there when no unit meets it, shown as "Unconformity (hiatus N Myr)"; how they meet from the contact on that
+  edge: conformable, unconformable, interfingering, gradational); Members (name and age, oldest at the bottom, no
+  Draft marks); Sequence stratigraphy (megasequence pill outlined, then MFS pills oldest first); Age basis;
+  References. Member popup: header (colour square, name, formation); age band (or "Age not known"); Upper and Lower
+  contact (the member above or below in the order the source lists them, oldest first; the top and bottom members take
+  the formation's contacts); Age basis (the source's words); References (work with page); Note only where there is
+  one. Confidence, first- or second-hand, Taken from and status stay in the review sheet only.
+- Type locality pin: opens the Map with the place pinned (red pin and name) and a caption with the unit, the place,
+  "Draft location, under review" and the source; with several places the pin opens a short list first. Opening the
+  Map any other way drops the pin.
+- Share button in the popup footer: Copy link (the page link that opens the unit with its popup; a member's link opens
+  its formation) and Save as card (`cardSvg()`: the popup's content on a white card, 1080 px wide at 2x, logo and
+  Geoscience Arabia at the top, the site address geosciencearabia.com/strata at the bottom, the UNDER REVIEW mark from
+  `StratExport.underReview`, in the language in use, Latin runs isolated in Arabic so ages and references read right).
+- Formation, MFS and megasequence popups end in a footer with a feedback button, a round "+" and the share button. Feedback opens a short form (feedback, name, email); "+" adds type (Age, Lithology, Reference,
   Correction) and DOI or citation. Both send to the Google Sheet as described under "Feedback form" below;
   submissions are reviewed and then entered through the update rules above.
 - The Sources page is short and to the point and ends with the full Bibliography (Referenced and Other
@@ -337,10 +363,23 @@ clipped to the piece outline, drawn as a light band with solid edges at least 2 
 view, overlapping members side by side, names where they fit and clear of the formation name; legend "Member, draft
 age"); when Show members is switched on, or the notice closes with it on, and no member name fits in view, a note
 (`#mhint`) reads "Members shown. Zoom in to read their names." for 4 seconds. A link changes Show members only when
-it holds `mem=1` or `mem=0`; a slice opens a member popup on click (key `e<member id>`)
-with the age, Draft mark, source and pages, confidence, first- or second-hand and note; formation popups list each
-member with its age or "Age not known"; the Data page has a Members tab in the Units group. Every member age shows the
-Draft mark (`.draft`) until the team checks it; then set `age_status` to `checked` and drop the mark.
+it holds `mem=1` or `mem=0`; a slice opens a member popup on click (key `e<member id>`, layout under The Columns
+view); formation popups list each member with its age or "Age not known"; the Data page has a Members tab in the Units
+group, where every draft age shows the Draft mark (`.draft`) until the team checks it; then set `age_status` to
+`checked` and drop the mark. Popups no longer show the Draft mark (Abdullah, 2026-12-21).
+
+## Type localities (draft)
+
+Since 2026-12-21 (Abdullah's GO) units can carry draft type localities. `scripts/type_localities.jsonl` is the master
+list, one place per line: `kind`, `name` (exact unit name), `formation` (members), `place` (as the source gives it),
+`country`, `lat`, `lon` (null when no reliable position), `coords` (as written), `located` (`source`, or the GeoNames
+place used, "Approximate: <name> (<kind>) in GeoNames, id <n>"), `ref` (a source key such as `MEGL`, a key in
+`refs_tl.json`, or `bib:<id>` for a row of the book's list), `pages` (for the lexicon, "<entry> entry"), `conf`, `note`.
+Main source: the Middle East Geologic Lexicon (mideastlex.geolex.org, Abdullah's pointer); its "Type Locality and
+Naming" section was read for all 189 entries matching site units (2026-12-21); Iraq, Iran, Syria, Turkey and Kuwait
+entries gave none. Rules: a well is pinned at its oil field; long features (escarpments, wadis with no point given) get
+no pin; where GeoNames has two places of the name, no pin until the team picks one; the Burqan entry's swapped latitude
+and longitude are swapped back with a note. GeoNames (CC BY 4.0) is in `sources` and credited on the Sources page.
 
 ## Moving the front end to PostgreSQL
 

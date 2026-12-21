@@ -24,6 +24,7 @@ INSERT INTO column_locations (iso3, column_order, area_name, basis, approximate,
 \copy mfs_occurrences FROM 'data/mfs_occurrences.csv' WITH (FORMAT csv, HEADER true, NULL '')
 \copy hiatuses        FROM 'data/hiatuses.csv'        WITH (FORMAT csv, HEADER true)
 \copy bibliography    FROM 'data/bibliography.csv'    WITH (FORMAT csv, HEADER true, NULL '')
+\copy type_localities FROM 'data/type_localities.csv' WITH (FORMAT csv, HEADER true, NULL '')
 \copy formation_citations FROM 'data/formation_citations.csv' WITH (FORMAT csv, HEADER true, NULL '')
 CREATE TEMP TABLE _subs (id int, iso3 char(3), sub_order int, code text, name text, basis text, approximate boolean,
                          source text, source_pages text, wkt text);
@@ -59,6 +60,7 @@ SELECT 'mfs_occurrences', count(*) FROM mfs_occurrences UNION ALL
 SELECT 'hiatuses', count(*) FROM hiatuses UNION ALL
 SELECT 'bibliography', count(*) FROM bibliography UNION ALL
 SELECT 'formation_citations', count(*) FROM formation_citations UNION ALL
+SELECT 'type_localities', count(*) FROM type_localities UNION ALL
 SELECT 'sub_columns', count(*) FROM sub_columns UNION ALL
 SELECT 'unit_occurrences', count(*) FROM unit_occurrences UNION ALL
 SELECT 'contacts', count(*) FROM contacts UNION ALL

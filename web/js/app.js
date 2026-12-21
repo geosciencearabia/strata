@@ -19,7 +19,7 @@
     get: k => { try { return JSON.parse(localStorage.getItem('ga-strat-' + k)); } catch (e) { return null; } },
     set: (k, v) => { try { localStorage.setItem('ga-strat-' + k, JSON.stringify(v)); } catch (e) { /* not available */ } }
   };
-  let D = null, G = null, lastSeen = null, panel = null, mapIso = null, mapSub = null;
+  let D = null, G = null, lastSeen = null, panel = null, mapIso = null, mapSub = null, tlPin = null;
   // settings, kept in this browser: lithology as flat colour (default) or pattern, MFS lines (all hidden until
   // switched on), the time-scale and AP/MFS columns shown, text size and rock type
   const COLS = ['era', 'per', 'epo', 'stg', 'apm', 'mfs'];
@@ -478,7 +478,8 @@
   const TITLES0 = {countries: ['Countries and areas', 'الدول والمناطق'], range: ['Age range', 'المدى العمري'], compare: ['Compare countries', 'مقارنة الدول'], map: ['Map', 'الخريطة'],
     export: ['Export a figure', 'تصدير شكل'], edit: ['Edit contacts', 'تحرير التماسات'], search: ['Find a formation', 'البحث عن تكوين'], share: ['Share this view', 'مشاركة هذا العرض'], settings: ['Settings', 'الإعدادات']};
   const TITLES = new Proxy(TITLES0, {get: (o, k) => o[k] && _(o[k][0], o[k][1])});
-  function openPanel(name) {
+  function openPanel(name, keepPin) {
+    if (!keepPin) tlPin = null;
     const wasEdit = ed.on;
     panel = name;
     ed.on = name === 'edit';
@@ -503,7 +504,7 @@
 
   function pCountries() {
     const multi = state.isos.filter(iso => C.subsOf(D, iso).length > 1);
-    const areas = multi.length ? '<div class="grp" style="margin-top:16px"><h3>' + _('Areas shown', 'المناطق المعروضة') + '</h3><p class="note" style="margin-top:0">' + _('Also from the arrow beside each country name in the chart.', 'أو من السهم بجوار اسم كل دولة في المخطط.') + '</p>' +
+    const areas = multi.length ? '<div class="grp" style="margin-top:16px"><h3>' + _('Areas shown', 'المناطق المعروضة') + '</h3><p class="note" style="margin-top:0">' + _('Also from the country name in the chart.', 'أو من اسم الدولة في المخطط.') + '</p>' +
       multi.map(iso => {
         const on = C.shownSubs(D, iso, state.subs).map(s => s.sub_order);
         return `<div class="area"><b>${esc(cn(iso))}</b><div class="pills">` + C.subsOf(D, iso).map(s =>
@@ -529,34 +530,39 @@
   // the menu beside a country name in the chart heading
   const rmenu = $('#rmenu');
   let rIso = null;
+  /* the menu on a country heading: Show on map, then the areas to show (ticks apply on OK; All ticks them all;
+     a tap outside closes it with no change) */
   function openAreas(iso, el) {
     rIso = iso;
-    const on = C.shownSubs(D, iso, state.subs).map(s => s.sub_order), subs = C.subsOf(D, iso);
-    rmenu.innerHTML = `<div class="z"><div class="rh"><b>${esc(cn(iso))}</b><small>${_('Areas to show', 'المناطق المعروضة')}</small></div><ul>` + subs.map(s =>
-      `<li><label><input type="checkbox" data-ra="${s.sub_order}"${on.includes(s.sub_order) ? ' checked' : ''}${on.length === 1 && on.includes(s.sub_order) ? ' disabled' : ''}>${esc(I.tr('area', s.name))}</label></li>`).join('') +
-      `</ul><div class="rf"><button type="button" class="btn" data-raall="1"${on.length === subs.length ? ' disabled' : ''}>${icon('check', 14)}${_('All areas', 'كل المناطق')}</button></div></div>`;
+    const on = C.shownSubs(D, iso, state.subs).map(s => s.sub_order), subs = C.subsOf(D, iso), many = subs.length > 1;
+    rmenu.innerHTML = `<div class="z"><div class="rh"><b>${esc(cn(iso))}</b>${many ? `<small>${_('Areas to show', 'المناطق المعروضة')}</small>` : ''}</div>` +
+      `<button type="button" class="rmap" data-rmap="1">${icon('map', 16)}<span>${_('Show on map', 'اعرض على الخريطة')}</span></button>` +
+      (many ? '<ul>' + subs.map(s => `<li><label><input type="checkbox" data-ra="${s.sub_order}"${on.includes(s.sub_order) ? ' checked' : ''}>${esc(I.tr('area', s.name))}</label></li>`).join('') + '</ul>' +
+        `<div class="rf"><button type="button" class="btn" data-raall="1">${_('All', 'الجميع')}</button><button type="button" class="btn ok" data-raok="1">${_('OK', 'موافق')}</button></div>` : '') + '</div>';
     rmenu.hidden = false;
     const r = el.getBoundingClientRect(), m = rmenu.getBoundingClientRect();
     rmenu.style.left = Math.max(8, Math.min(innerWidth - m.width - 8, I.ar ? r.left : r.right - m.width)) + 'px';
     rmenu.style.top = Math.min(innerHeight - m.height - 8, r.bottom + 4) + 'px';
   }
   function closeAreas() { rmenu.hidden = true; rIso = null; }
+  // OK is off while no area is ticked, since a country shows at least one area
   rmenu.addEventListener('change', e => {
-    const i = e.target.closest('[data-ra]');
-    if (!i || !rIso) return;
-    const iso = rIso, list = $$('#rmenu [data-ra]').filter(x => x.checked).map(x => +x.dataset.ra);
-    if (!setAreas(iso, list)) { i.checked = true; return; }
-    const el = $(`#heads [data-k="r${iso}"]`);
-    if (el) openAreas(iso, el); else closeAreas();
+    if (!e.target.closest('[data-ra]')) return;
+    const ok = $('#rmenu [data-raok]');
+    if (ok) ok.disabled = !$$('#rmenu [data-ra]').some(x => x.checked);
   });
   rmenu.addEventListener('click', e => {
-    if (!e.target.closest('[data-raall]') || !rIso) return;
+    if (!rIso) return;
     const iso = rIso;
-    setAreas(iso, C.subsOf(D, iso).map(s => s.sub_order));
-    const el = $(`#heads [data-k="r${iso}"]`);
-    if (el) openAreas(iso, el); else closeAreas();
+    if (e.target.closest('[data-rmap]')) { closeAreas(); pickSub(iso, null); openPanel('map'); return; }
+    if (e.target.closest('[data-raall]')) { $$('#rmenu [data-ra]').forEach(x => { x.checked = true; }); const ok = $('#rmenu [data-raok]'); if (ok) ok.disabled = false; return; }
+    if (e.target.closest('[data-raok]')) {
+      const list = $$('#rmenu [data-ra]').filter(x => x.checked).map(x => +x.dataset.ra);
+      if (list.length) setAreas(iso, list);
+      closeAreas();
+    }
   });
-  document.addEventListener('pointerdown', e => { if (!rmenu.hidden && !e.target.closest('#rmenu') && !e.target.closest('[data-k^="r"]')) closeAreas(); });
+  document.addEventListener('pointerdown', e => { if (!rmenu.hidden && !e.target.closest('#rmenu') && !e.target.closest('[data-k^="r"]') && !e.target.closest('[data-k^="c"]')) closeAreas(); });
   function presets() {
     const o = [[_('Whole record', 'السجل كاملًا'), 0, D.oldest]];
     D.eras.filter(e => e.top_ma < D.oldest).forEach(e => o.push([I.tr('ts', e.name), e.top_ma, Math.min(e.base_ma, D.oldest)]));
@@ -594,7 +600,14 @@
     else cap = loc ? ` ${badge}<br>${esc(I.tr('area', loc.area_name))}${dot} ${esc(I.tr('basis', loc.basis || ''))}${dot}` : '';
     const pills = subs.length > 1 ? '<div class="pills" style="margin-top:10px">' + subs.map(x =>
       `<button type="button" class="pill" data-msub="${x.sub_order}" aria-pressed="${pick ? pick.sub_order === x.sub_order : false}">${esc(I.tr('area', x.name))}</button>`).join('') + '</div>' : '';
-    return `<div class="mapbox">${StratMap.render(iso, pick ? pick.sub_order : null)}</div><div class="mapcap"><b>${esc(cn(iso))}</b>${cap}</div>${pills}` +
+    let pinCap = '';
+    if (tlPin) {
+      const b = tlPin.bibliography_id ? D.bib[tlPin.bibliography_id] : null;
+      const ref = b ? ref1(b, tlPin.pages ? b.short_citation.replace(/\)$/, `, ${/^\d/.test(tlPin.pages) ? 'p. ' : ''}${tlPin.pages})`) : b.short_citation) : '';
+      pinCap = `<div class="tlcap">${icon('map-pin', 16)}<div><b>${_('Type locality of ', 'الموقع النموذجي ل')}${esc(tlPin.unit)}</b><br>` +
+        `<bdi${I.ar ? ' dir="ltr"' : ''}>${esc(tlPin.place)}</bdi><small>${_('Draft location, under review.', 'موقع مبدئي قيد المراجعة.')}${ref ? ' ' + _('Source: ', 'المصدر: ') + ref : ''}</small></div></div>`;
+    }
+    return `<div class="mapbox">${StratMap.render(iso, pick ? pick.sub_order : null, tlPin)}</div>${pinCap}<div class="mapcap"><b>${esc(cn(iso))}</b>${cap}</div>${pills}` +
       '<p class="note">' + _('Click a country on the map or a column heading to switch. Outlines from Natural Earth (public domain).', 'انقر دولة على الخريطة أو رأس عمود للتبديل. الحدود من <bdi>Natural Earth</bdi> (ملكية عامة).') + '</p>';
   }
   function pickSub(iso, order) {
@@ -995,9 +1008,16 @@
   /* ---------- tooltips ---------- */
   const tip = $('#tip');
   let pinned = false;
-  function hideTip() { tip.hidden = true; pinned = false; tip.classList.remove('pinned'); }
+  let tipKey = null;
+  function hideTip() { tip.hidden = true; pinned = false; tipKey = null; tip.classList.remove('pinned', 'haspin'); }
   const TIP_ACT = () => `<button class="add fbk" type="button" title="${_('Send feedback', 'أرسل ملاحظة')}" aria-label="${_('Send feedback', 'أرسل ملاحظة')}">${icon('message-square-text', 16)}</button>` +
-    `<button class="add" type="button" title="${_('Submit new information', 'أضف معلومة جديدة')}" aria-label="${_('Submit new information', 'أضف معلومة جديدة')}">${icon('plus', 16)}</button>`;
+    `<button class="add" type="button" title="${_('Submit new information', 'أضف معلومة جديدة')}" aria-label="${_('Submit new information', 'أضف معلومة جديدة')}">${icon('plus', 16)}</button>` +
+    `<span class="shw"><button class="rb shr" type="button" title="${_('Share', 'مشاركة')}" aria-label="${_('Share', 'مشاركة')}" aria-haspopup="menu" aria-expanded="false">${icon('share-2', 16)}</button>` +
+    `<span class="shm" role="menu" hidden><button type="button" role="menuitem" data-sh="link">${icon('link', 15)}<span>${_('Copy link', 'نسخ الرابط')}</span></button>` +
+    `<button type="button" role="menuitem" data-sh="card">${icon('image-down', 15)}<span>${_('Save as card', 'حفظ كبطاقة')}</span></button></span></span>`;
+  // the round buttons at the top of a pinned popup: the type locality pin (where one is known) and the red close button
+  const closeBtn = () => `<button class="rb x" type="button" title="${_('Close', 'إغلاق')}" aria-label="${_('Close', 'إغلاق')}">${icon('x', 16)}</button>`;
+  const pinBtn = n => `<button class="rb pin" type="button" title="${_('Type locality', 'الموقع النموذجي')}" aria-label="${_('Type locality', 'الموقع النموذجي')}"${n > 1 ? ' aria-haspopup="menu" aria-expanded="false"' : ''}>${icon('map-pin', 16)}</button>`;
   function row(k, v) { return v ? `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>` : ''; }
   function rowH(k, html) { return html ? `<dt>${esc(k)}</dt><dd>${html}</dd>` : ''; }
   const pills = a => a.length ? `<span class="pills">${a.map(x => `<span class="pill">${esc(x)}</span>`).join('')}</span>` : '';
@@ -1005,11 +1025,11 @@
   // one popup layout: header (chip, title, subtitle), optional age band, labelled rows, optional footer to send feedback or submit new information
   let addCtx = null;
   // en: the English name, shown under an Arabic title (kept for the GitHub issue as well)
-  function card({title, sub, chip, age, ageNote, rows, add, en, enSub, draft}) {
+  function card({title, sub, chip, age, ageNote, rows, add, en, enSub, draft, slope}) {
     if (add) addCtx = {title, sub: sub || '', en: en || title, enSub: enSub != null ? enSub : (sub || ''), ...add};
     const enLine = I.ar && en && en !== title ? `<small class="en" dir="ltr" lang="en">${esc(en)}</small>` : '';
     return `<div class="th">${chip ? `<span class="chip" style="background:${esc(chip)}"></span>` : ''}<div><b>${esc(title)}</b>${enLine}${sub ? `<small>${esc(sub)}</small>` : ''}</div></div>` +
-      (age ? `<div class="age"><strong>${esc(age)}</strong>${draft ? `<span class="draft">${esc(DRAFT())}</span>` : ''}${ageNote ? `<span>${esc(ageNote)}</span>` : ''}</div>` : '') +
+      (age ? `<div class="age"><strong>${esc(age)}</strong>${draft ? `<span class="draft">${esc(DRAFT())}</span>` : ''}${ageNote ? `<span>${esc(ageNote)}</span>` : ''}${slope ? `<small class="sl">${esc(slope)}</small>` : ''}</div>` : '') +
       (rows ? `<dl>${rows}</dl>` : '') +
       (add ? `<div class="tf">${TIP_ACT()}</div>` : '');
   }
@@ -1033,8 +1053,62 @@
     return [head].concat(shown).filter(Boolean).join(_('; ', '؛ ')) + (rest.length > 8 ? _(`; and ${rest.length - 8} more`, `؛ و${rest.length - 8} أخرى`) : '');
   };
   const ages = (b, t) => `${fmt(b)}–${fmt(t)} ${_('Ma', 'م.س')}`;
-  // the members of a unit, each with its draft age or 'age not known'
-  const memList = u => (D.memOf[u.id] || []).map(m => `<div>${esc(I.tr('member', m.name))}: ${esc(memAge(m))}${m.age_status === 'draft' ? ` <span class="draft">${esc(DRAFT())}</span>` : ''}</div>`).join('');
+  // the members of a unit with their ages, in the order the source lists them (oldest first), shown with the oldest at the bottom
+  const memList = u => (D.memOf[u.id] || []).slice().reverse().map(m => `<div>${esc(I.tr('member', m.name))}: ${esc(memAge(m))}</div>`).join('');
+  // the occurrence a popup describes when none was clicked: the first one in a country on screen
+  const firstOcc = fid => { const L = D.piecesOf[fid] || []; return L.find(p => state.isos.includes(p.country_iso3)) || L[0] || null; };
+  /* upper and lower contacts: what lies directly above or below a unit in its column area. The neighbour is the unit
+     whose base (or top) meets this unit's top (or base) at the middle of its edge; a hiatus that starts there comes first
+     when no unit meets the edge. How they meet comes from the contact drawn on that edge. */
+  const REL0 = {unconformity: ['unconformable', 'غير متوافق'], zigzag: ['interfingering', 'متداخل'], curved: ['gradational', 'متدرج']};
+  const relName = t => REL0[t] ? _(REL0[t][0], REL0[t][1]) : _('conformable', 'متوافق');
+  function edgeAt(q, side, x) {
+    const [xa, xb, a, b] = side === 'top' ? [q.x_tl, q.x_tr, q.top_left_ma, q.top_right_ma] : [q.x_bl, q.x_br, q.base_left_ma, q.base_right_ma];
+    if (x < Math.min(xa, xb) - 1e-6 || x > Math.max(xa, xb) + 1e-6) return null;
+    return Math.abs(xb - xa) < 1e-9 ? (a + b) / 2 : a + (b - a) * (x - xa) / (xb - xa);
+  }
+  function neighbour(o, side) {
+    const up = side === 'top';
+    const x = up ? (o.x_tl + o.x_tr) / 2 : (o.x_bl + o.x_br) / 2;
+    const age = up ? (o.top_left_ma + o.top_right_ma) / 2 : (o.base_left_ma + o.base_right_ma) / 2;
+    const own = (D.contactOf[o.id] || {})[side];
+    let q = own && own.neighbour_occurrence_id != null ? D.occById[own.neighbour_occurrence_id] : null, gap = 0;
+    if (!q) {
+      let best = null;
+      (D.occ[o.country_iso3] || []).forEach(p => {
+        if (p.sub_order !== o.sub_order || p.formation_id === o.formation_id) return;
+        const e = edgeAt(p, up ? 'base' : 'top', x);
+        if (e == null) return;
+        const d = up ? age - e : e - age;   // how far beyond this unit's edge the other unit's edge lies
+        if (d < -0.3) return;
+        if (!best || d < best.d) best = {p, d};
+      });
+      if (best) { q = best.p; gap = best.d; }
+    }
+    const h = D.hiatuses.find(z => z.country_iso3 === o.country_iso3 && Math.abs((up ? z.base_ma : z.top_ma) - age) <= 0.3);
+    if (h && (!q || gap > 0.3)) return {h};
+    if (!q) return null;
+    const c = own || (D.contactOf[q.id] || {})[up ? 'base' : 'top'];
+    return {q, rel: c ? c.type : 'straight'};
+  }
+  function contactText(n) {
+    if (!n) return '';
+    if (n.h) {
+      const y = fmt(n.h.base_ma - n.h.top_ma);
+      return n.h.kind === 'unconformity' ? _(`Unconformity (hiatus ${y} Myr)`, `عدم توافق (فجوة ترسيبية ${y} مليون سنة)`)
+        : n.h.kind === 'gap' ? _(`Gap in the compiled record (${y} Myr)`, `فجوة في السجل المجمّع (${y} مليون سنة)`)
+        : _('Younger record not compiled yet', 'لم يُجمع السجل الأحدث بعد');
+    }
+    const u = D.unit[n.q.formation_id];
+    return u ? uname(u) + _(', ', '، ') + relName(n.rel) : '';
+  }
+  // a sloping unit: its top and base ages from the left of the column area to the right (mirrored in Arabic)
+  function slopeLine(o) {
+    if (!o || (o.top_left_ma === o.top_right_ma && o.base_left_ma === o.base_right_ma)) return '';
+    const e = (a, b) => a === b ? fmt(a) : _(`${fmt(a)} to ${fmt(b)}`, `${fmt(a)} إلى ${fmt(b)}`);
+    return _(`Top ${e(o.top_left_ma, o.top_right_ma)}, base ${e(o.base_left_ma, o.base_right_ma)} Ma, left to right`,
+      `القمة ${e(o.top_left_ma, o.top_right_ma)}، القاعدة ${e(o.base_left_ma, o.base_right_ma)} م.س، من اليمين إلى اليسار`);
+  }
   const CT0 = {zigzag: ['interfingering', 'متداخل'], curved: ['gradational', 'متدرج'], 'pinch-out': ['pinch-out', 'تلاشٍ'], unconformity: ['unconformity', 'عدم توافق']};
   const CT = new Proxy(CT0, {get: (o, k) => o[k] && _(o[k][0], o[k][1])});
   const SIDE_AR = {top: 'القمة', base: 'القاعدة', left: 'الجانب الأيمن', right: 'الجانب الأيسر'};   // shown mirrored
@@ -1045,26 +1119,23 @@
       const u = D.unit[id];
       if (!u) return '';
       const L = D.lith, lp = L[u.lith_primary], ls = u.lith_secondary ? L[u.lith_secondary] : null;
-      const o = occId != null ? D.occById[occId] : null;
-      const subs = o ? (D.subs[o.country_iso3] || []) : [];
-      const sb = o ? subs.find(x => x.sub_order === o.sub_order) : null;
-      const sub = [cn(u.country_iso3), sb && subs.length > 1 ? I.tr('area', sb.name) : I.tr('region', u.region)].filter(Boolean).join(dot);
-      const enSub = [D.country[u.country_iso3].name, sb && subs.length > 1 ? sb.name : u.region].filter(Boolean).join(dot);
-      let here = '', cons = [];
-      if (o) {
-        cons = Object.values(D.contactOf[o.id] || {}).filter(c => c.type !== 'straight').map(c => I.ar ? (SIDE_AR[c.side] || c.side) + ': ' + (CT[c.type] || c.type) : c.side + ' ' + (CT[c.type] || c.type));
-        // right to left the data's left side is drawn on the right, so the Arabic reads from right to left
-        if (o.top_left_ma !== o.top_right_ma || o.base_left_ma !== o.base_right_ma)
-          here = _(`Base ${fmt(o.base_left_ma)} to ${fmt(o.base_right_ma)}, top ${fmt(o.top_left_ma)} to ${fmt(o.top_right_ma)} Ma, left to right`,
-            `القاعدة من ${fmt(o.base_left_ma)} إلى ${fmt(o.base_right_ma)}، والقمة من ${fmt(o.top_left_ma)} إلى ${fmt(o.top_right_ma)} م.س، من اليمين إلى اليسار`);
-      }
+      const o = occId != null ? D.occById[occId] : firstOcc(u.id);
+      const subs = D.subs[u.country_iso3] || [], many = subs.length > 1;
+      const sb = o && many ? subs.find(x => x.sub_order === o.sub_order) : null;
+      // the country, and the area only where the country has several
+      const sub = [cn(u.country_iso3), sb ? I.tr('area', sb.name) : ''].filter(Boolean).join(dot);
+      const enSub = [D.country[u.country_iso3].name, sb ? sb.name : ''].filter(Boolean).join(dot);
       const lith = `<div>${sw(lp.flat_colour || lp.colour)}${esc(lname(lp.code))}</div>` + (ls ? `<div>${sw(ls.flat_colour || ls.colour)}${esc(lname(ls.code))} <span style="color:var(--muted)">${_('(secondary)', '(ثانوي)')}</span></div>` : '');
       const s0 = stageAt(u.base_ma - 0.001), s1 = stageAt(u.top_ma + 0.001);
+      const seq = (u.tms ? `<span class="pill ap">${esc(u.tms)}</span>` : '') + (u.mfs || []).slice().sort((a, b) => ((D.mfsByCode[b] || {}).age_ma || 0) - ((D.mfsByCode[a] || {}).age_ma || 0)).map(c => `<span class="pill">${esc(c)}</span>`).join('');
       return card({title: uname(u), en: u.name, sub, enSub, chip: lp.flat_colour || lp.colour,
-        age: ages(u.base_ma, u.top_ma), ageNote: s0 === s1 ? s1 : _(`${s0} to ${s1}`, `من ${s0} إلى ${s1}`),
-        rows: rowH(_('Lithology', 'الصخارية'), lith) + row(_('In this area', 'في هذه المنطقة'), here) + rowH(_('Megasequence', 'التتابع الكبير'), u.tms ? pills([u.tms]) : '') +
-          rowH('MFS', pills(u.mfs)) + rowH(_('Members', 'الأعضاء'), memList(u)) +
-          row(_('Contacts', 'التماسات'), cons.length ? cons.join(cm) + apx : '') + row(_('Age basis', 'أساس العمر'), QUAL[u.age_quality]) +
+        age: ages(u.base_ma, u.top_ma), ageNote: s0 === s1 ? s1 : _(`${s0} to ${s1}`, `من ${s0} إلى ${s1}`), slope: slopeLine(o),
+        rows: rowH(_('Lithology', 'الصخارية'), lith) +
+          row(_('Upper contact', 'التماس العلوي'), o ? contactText(neighbour(o, 'top')) : '') +
+          row(_('Lower contact', 'التماس السفلي'), o ? contactText(neighbour(o, 'base')) : '') +
+          rowH(_('Members', 'الأعضاء'), memList(u)) +
+          rowH(_('Sequence stratigraphy', 'الطبقية التتابعية'), seq ? `<span class="pills">${seq}</span>` : '') +
+          row(_('Age basis', 'أساس العمر'), QUAL[u.age_quality]) +
           rowH(_('References', 'المراجع'), cites(u.refs, u.source_pages, u.source && u.source !== D.meta.source)),
         add: {kind: 'Formation', id: u.id}});
     }
@@ -1075,14 +1146,18 @@
       const b = m.bibliography_id ? D.bib[m.bibliography_id] : null;
       const s0 = m.base_ma != null ? stageAt(m.base_ma - 0.001) : '', s1 = m.base_ma != null ? stageAt(m.top_ma + 0.001) : '';
       const en = v => v ? (I.ar ? `<bdi dir="ltr" lang="en">${esc(v)}</bdi>` : esc(v)) : '';
-      return card({title: I.tr('member', m.name), en: m.name, sub: [uname(u), cn(u.country_iso3)].join(dot), enSub: [u.name, D.country[u.country_iso3].name].join(dot),
-        chip: D.lith[u.lith_primary].flat_colour || D.lith[u.lith_primary].colour, age: memAge(m), draft: m.age_status === 'draft',
+      // the member above and below in the order the source lists them; the top and bottom members take the formation's contacts
+      const o = occId != null ? D.occById[occId] : firstOcc(u.id);
+      const L = D.memOf[u.id] || [], i = L.indexOf(m), mn = x => I.tr('member', x.name);
+      const above = i >= 0 && L[i + 1] ? mn(L[i + 1]) : o ? contactText(neighbour(o, 'top')) : '';
+      const below = i > 0 ? mn(L[i - 1]) : o ? contactText(neighbour(o, 'base')) : '';
+      return card({title: mn(m), en: m.name, sub: uname(u), enSub: u.name,
+        chip: D.lith[u.lith_primary].flat_colour || D.lith[u.lith_primary].colour, age: memAge(m),
         ageNote: m.base_ma == null ? '' : s0 === s1 ? s1 : _(`${s0} to ${s1}`, `من ${s0} إلى ${s1}`),
-        rows: rowH(_('Age in the source', 'العمر في المصدر'), en(m.age_text)) + row(_('Confidence', 'درجة الثقة'), confName(m.age_confidence)) +
-          row(_('First- or second-hand', 'مباشر أم منقول'), handName(m.age_hand)) + rowH(_('Taken from', 'منقول عن'), en(m.age_via)) +
-          rowH(_('Source', 'المصدر'), b ? ref1(b, m.age_pages ? b.short_citation.replace(/\)$/, `, ${/^\d/.test(m.age_pages) ? 'p. ' : ''}${m.age_pages})`) : b.short_citation) : '') +
-          rowH(_('Note', 'ملاحظة'), en(m.age_note)) + row(_('Formation', 'التكوين'), uname(u) + _(', ', '، ') + ages(u.base_ma, u.top_ma)) +
-          row(_('Status', 'الحالة'), m.age_status === 'draft' ? _('Draft age, under review', 'عمر مبدئي قيد المراجعة') : m.base_ma != null ? _('Checked', 'مُراجَع') : ''),
+        rows: row(_('Upper contact', 'التماس العلوي'), above) + row(_('Lower contact', 'التماس السفلي'), below) +
+          rowH(_('Age basis', 'أساس العمر'), en(m.age_text)) +
+          rowH(_('References', 'المراجع'), b ? ref1(b, m.age_pages ? b.short_citation.replace(/\)$/, `, ${/^\d/.test(m.age_pages) ? 'p. ' : ''}${m.age_pages})`) : b.short_citation) : '') +
+          rowH(_('Note', 'ملاحظة'), en(m.age_note)),
         add: {kind: 'Member', id: m.id, fid: m.formation_id}});
     }
     if (t === 'h') {
@@ -1123,14 +1198,14 @@
       const c = D.country[id], loc = D.colLoc[id];
       if (!c) return '';
       return card({title: cn(id), sub: c.covered_by_source === 'no' ? _('Not covered by the source', 'لا يغطيه المصدر') : (loc ? I.tr('area', loc.area_name) : '') + apx,
-        rows: row(_('Map', 'الخريطة'), _('Click the heading to see it on the map', 'انقر الرأس لرؤيتها على الخريطة'))});
+        rows: row(_('Click', 'انقر'), C.subsOf(D, id).length > 1 ? _('For the map and the areas to show', 'لعرض الخريطة والمناطق المعروضة') : _('For the map', 'لعرض الخريطة'))});
     }
     if (t === 'r') {
       const c = D.country[id];
       if (!c) return '';
       const n = C.subsOf(D, id).length, on = C.shownSubs(D, id, state.subs).length;
       return card({title: cn(id), sub: on < n ? _(`${on} of ${n} areas shown`, `المعروض ${on} من ${n}`) : _(`All ${n} areas shown`, `كل المناطق معروضة (${n})`),
-        rows: row(_('Areas', 'المناطق'), _('Click to choose which areas to show', 'انقر لاختيار المناطق المعروضة'))});
+        rows: row(_('Click', 'انقر'), _('For the map and the areas to show', 'لعرض الخريطة والمناطق المعروضة'))});
     }
     if (t === 's') {
       const [iso, ord] = id.split('|');
@@ -1162,10 +1237,19 @@
     addCtx = null;
     const html = describe(key, occId);
     if (!html) return hideTip();
-    tip.innerHTML = (pin ? `<button class="x" type="button" aria-label="${_('Close', 'إغلاق')}">${icon('x', 14)}</button>` : '') + `<div class="z">${html}</div>`;
+    tipKey = key;
+    const tl = pin ? tlOf(key) : [];
+    tip.innerHTML = (pin ? `<div class="hb">${tl.length ? pinBtn(tl.length) : ''}${closeBtn()}</div>` : '') + `<div class="z">${html}</div>`;
+    if (tl.length > 1) {
+      // several type localities: the pin opens a short list to pick from
+      const th = tip.querySelector('.th');
+      if (th) th.insertAdjacentHTML('afterend', `<div class="tlm" role="menu" hidden>${tl.map((l, i) =>
+        `<button type="button" role="menuitem" data-tl="${i}">${icon('map-pin', 14)}<span>${esc(tlName(l))}</span></button>`).join('')}</div>`);
+    }
     tip.hidden = false;
     pinned = !!pin;
     tip.classList.toggle('pinned', pinned);
+    tip.classList.toggle('haspin', !!tl.length);
     place(x, y);
   }
   /* "+" and feedback in a popup: a short form that sends to the Geoscience Arabia sheet through its web app;
@@ -1179,7 +1263,8 @@
     if (!c) return;
     const AT = {Age: 'العمر', Lithology: 'الصخارية', Reference: 'مرجع', Correction: 'تصحيح'};
     formOpened = Date.now();
-    tip.innerHTML = `<button class="x" type="button" aria-label="${_('Close', 'إغلاق')}">${icon('x', 14)}</button>` +
+    tip.classList.remove('haspin');
+    tip.innerHTML = `<div class="hb">${closeBtn()}</div>` +
       `<div class="z"><form class="addf" novalidate><div class="th"><div><b>${fb ? _('Send feedback', 'أرسل ملاحظة') : _('Submit new information', 'أضف معلومة جديدة')}</b><small>${esc(c.title)}${c.sub ? ' · ' + esc(c.sub) : ''}</small></div></div>` +
       (fb ? '<input type="hidden" name="type" value="Feedback">' : `<label>${_('Type', 'النوع')}<select name="type">${ADD_TYPES.map(t => I.ar ? `<option value="${t}">${AT[t]}</option>` : `<option>${t}</option>`).join('')}</select></label>`) +
       `<label>${fb ? _('Feedback', 'الملاحظة') : _('Note', 'ملاحظة')}<textarea name="note" rows="4" required maxlength="5000" placeholder="${fb ? _('What works, what is unclear or wrong', 'ما الذي يعمل، وما غير الواضح أو الخاطئ') : _('What should change or be added', 'ما الذي يجب تغييره أو إضافته')}"></textarea></label>` +
@@ -1200,6 +1285,156 @@
     const q = {Formation: 'u', Member: 'u', MFS: 'mfs', Megasequence: 'ap'}[c.kind], id = c.kind === 'Member' ? c.fid : c.id;
     return q ? u + (u.includes('?') ? '&' : '?') + q + '=' + encodeURIComponent(id) : u;
   }
+  /* type localities: draft locations, researched for review. The pin in a popup header opens the Map with the place
+     pinned and named; a unit with several places offers a short list first. */
+  const tlOf = key => !key || !D.tlOf ? [] : (key[0] === 'u' ? D.tlOf['formation|' + key.slice(1)] : key[0] === 'e' ? D.tlOf['member|' + key.slice(1)] : null) || [];
+  const tlName = l => l.place;
+  function openTL(loc, key) {
+    if (!loc) return;
+    const m = key && key[0] === 'e' ? D.memById[key.slice(1)] : null;
+    const u = m ? D.unit[m.formation_id] : key && key[0] === 'u' ? D.unit[key.slice(1)] : null;
+    tlPin = Object.assign({}, loc, {unit: m ? I.tr('member', m.name) : u ? uname(u) : ''});
+    hideTip();
+    pickSub(D.country[loc.country_iso3] ? loc.country_iso3 : (u ? u.country_iso3 : mapIso), null);
+    openPanel('map', true);
+  }
+  /* share from a popup: copy the page link that opens this unit with its popup, or save the popup as a card (PNG) */
+  async function copyTipLink(btn) {
+    const c = addCtx;
+    if (!c) return;
+    const url = pageLink(c);
+    let ok = false;
+    try { await navigator.clipboard.writeText(url); ok = true; } catch (e) {
+      const t = document.createElement('textarea');
+      t.value = url; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+      document.body.appendChild(t); t.select();
+      try { ok = document.execCommand('copy'); } catch (x) { ok = false; }
+      t.remove();
+    }
+    flash(btn, ok ? _('Link copied', 'نُسخ الرابط') : _('Could not copy the link', 'تعذر نسخ الرابط'));
+  }
+  function flash(btn, msg) {
+    const sp = btn.querySelector('span');
+    if (!sp.dataset.label) sp.dataset.label = sp.textContent;
+    sp.textContent = msg;
+    clearTimeout(btn._t);
+    btn._t = setTimeout(() => { sp.textContent = sp.dataset.label; }, 2400);
+  }
+  async function saveCard(btn) {
+    const z = tip.querySelector('.z'), c = addCtx;
+    if (!z || !c || btn.disabled) return;
+    btn.disabled = true;
+    flash(btn, _('Preparing the card…', 'جارٍ تجهيز البطاقة…'));
+    try {
+      const card = cardSvg(z, StratExport.fontFace(await StratExport.loadArFont()));
+      const cv = await StratExport.toCanvas(card.svg, card.w, card.h, 144);
+      const blob = await new Promise(r => cv.toBlob(r, 'image/png'));
+      const name = 'geoscience-arabia_' + (String(c.en || c.title).replace(/[^A-Za-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'unit') + (I.ar ? '_ar' : '') + '.png';
+      const r = await StratExport.save(name, blob);
+      flash(btn, r && r.status === 'declined' ? _('Saving was cancelled', 'أُلغي الحفظ') : _('Card saved', 'حُفظت البطاقة'));
+    } catch (e) {
+      console.error('The card could not be made:', e);
+      flash(btn, _('The card could not be made', 'تعذر إنشاء البطاقة'));
+    }
+    btn.disabled = false;
+  }
+  /* The card: the popup's content on a clean white card, with the Geoscience Arabia logo at the top, the site address
+     at the bottom and the under review mark, in the language in use. Built as SVG from what the popup shows. */
+  const SITE = 'geosciencearabia.com/strata';
+  function cardSvg(z, head) {
+    const W = 1080, m = 64, ar = I.ar, NAVY = C.NAVY, MUTED = '#5A5F74', INK = '#22263A', LINE = '#E2E0D9';
+    const F = ar ? "'IBM Plex Sans Arabic', Arial, Helvetica, sans-serif" : 'Arial, Helvetica, sans-serif';
+    const f = n => Math.round(n * 10) / 10;
+    const xs = ar ? W - m : m;                      // where lines start
+    const wrapT = (t, size, maxW, bold) => {
+      const words = String(t || '').trim().split(/\s+/).filter(Boolean), out = [];
+      let cur = '';
+      words.forEach(w => { const n = cur ? cur + ' ' + w : w; if (!cur || C.tw(n, size, bold) <= maxW * 0.96) cur = n; else { out.push(cur); cur = w; } });
+      if (cur) out.push(cur);
+      return out;
+    };
+    // right to left, each run of Latin letters and numbers is kept as one left-to-right piece (an age range, a code, a reference)
+    const iso = t => ar ? String(t).replace(/[A-Za-z0-9][A-Za-z0-9 .,:;()'’&\/–-]*[A-Za-z0-9).]|[A-Za-z0-9]/g, m => '\u2066' + m + '\u2069') : t;
+    const T = (x, y, size, t, a) => `<text x="${f(x)}" y="${f(y)}" font-size="${size}"${ar ? ' direction="rtl" text-anchor="start"' : ''}${a || ''}>${esc(iso(t))}</text>`;
+    let y = m, b = '';
+    // brand
+    const lh = 76, ls = lh / 547, lw = 604 * ls;
+    b += `<g transform="translate(${f(ar ? W - m - lw : m)} ${f(y)}) scale(${ls.toFixed(5)})">${C.LOGO}</g>`;
+    const bx = ar ? W - m - lw - 22 : m + lw + 22;
+    b += T(bx, y + 34, 32, _('Geoscience Arabia', 'علوم الأرض العربية'), ` font-weight="bold" fill="${NAVY}"`);
+    b += T(bx, y + 66, 21, _('Arabian Plate stratigraphic columns', 'الأعمدة الطبقية للصفيحة العربية'), ` fill="${MUTED}"`);
+    y += lh + 30;
+    b += `<rect x="${m}" y="${f(y)}" width="${W - 2 * m}" height="3" fill="#F1A93B"/>`;
+    y += 44;
+    // header: colour square, name, English name under an Arabic one, country and area or formation
+    const th = z.querySelector('.th');
+    const chip = th && th.querySelector('.chip');
+    const tx0 = chip ? (ar ? xs - 50 : xs + 50) : xs, tw0 = W - 2 * m - (chip ? 50 : 0);
+    if (chip) b += `<rect x="${f(ar ? xs - 34 : xs)}" y="${f(y - 30)}" width="34" height="34" rx="5" fill="${esc(chip.style.background)}" stroke="rgba(0,0,0,.2)"/>`;
+    const title = th ? th.querySelector('b').textContent : c0(z);
+    wrapT(title, 42, tw0, true).forEach((l, i) => { b += T(tx0, y + i * 50, 42, l, ` font-weight="bold" fill="${NAVY}"`); y += i ? 50 : 0; });
+    (th ? [...th.querySelectorAll('small')] : []).forEach(sm => {
+      wrapT(sm.textContent, 24, tw0).forEach(l => { y += 36; b += sm.classList.contains('en') ? `<text x="${f(tx0)}" y="${f(y)}" font-size="24" fill="${MUTED}"${ar ? ' text-anchor="end"' : ''}>${esc(l)}</text>` : T(tx0, y, 24, l, ` fill="${MUTED}"`); });
+    });
+    y += 30;
+    // age band
+    const ag = z.querySelector('.age');
+    if (ag) {
+      const st = ag.querySelector('strong').textContent, note = ag.querySelector(':scope > span:not(.draft)'), sl = ag.querySelector('.sl');
+      const lines = [[st, 32, true, NAVY]];
+      if (note) wrapT(note.textContent, 24, W - 2 * m - 48).forEach(l => lines.push([l, 24, false, MUTED]));
+      if (sl) wrapT(sl.textContent, 22, W - 2 * m - 48).forEach(l => lines.push([l, 22, false, MUTED]));
+      const hh = 30 + lines.reduce((a, l) => a + l[1] * 1.45, 0);
+      b += `<rect x="${m}" y="${f(y)}" width="${W - 2 * m}" height="${f(hh)}" rx="10" fill="#F4F3EF"/>`;
+      let yy = y + 14;
+      lines.forEach(([t, sz, bold, col]) => { yy += sz * 1.45; b += T(ar ? xs - 24 : xs + 24, yy - sz * 0.35, sz, t, ` fill="${col}"${bold ? ' font-weight="bold"' : ''}`); });
+      y += hh + 18;
+    }
+    // rows: label above, value below; each block line of a value on its own line
+    const dts = [...z.querySelectorAll('dl > dt')];
+    dts.forEach(dt => {
+      const dd = dt.nextElementSibling;
+      if (!dd) return;
+      y += 34;
+      b += T(xs, y, 19, ar ? dt.textContent : dt.textContent.toUpperCase(), ` font-weight="bold" fill="${MUTED}"${ar ? '' : ' letter-spacing="1"'}`);
+      const pills = dd.querySelectorAll('.pill');
+      if (pills.length) {
+        y += 14;
+        let px = 0, rowY = y;
+        [...pills].forEach(pl => {
+          const t = pl.textContent, w = C.tw(t, 22, false) + 28;
+          if (px + w > W - 2 * m) { px = 0; rowY += 44; }
+          const x0 = ar ? W - m - px - w : m + px;
+          b += `<rect x="${f(x0)}" y="${f(rowY)}" width="${f(w)}" height="36" rx="18" fill="${pl.classList.contains('ap') ? '#FFFFFF' : '#EEF0F5'}" stroke="${pl.classList.contains('ap') ? NAVY : 'none'}" stroke-width="1.5"/>` +
+            `<text x="${f(x0 + w / 2)}" y="${f(rowY + 25)}" font-size="22" text-anchor="middle" fill="${NAVY}" direction="ltr">${esc(t)}</text>`;
+          px += w + 10;
+        });
+        y = rowY + 36;
+        return;
+      }
+      const blocks = dd.querySelectorAll(':scope > div').length ? [...dd.querySelectorAll(':scope > div')] : [dd];
+      blocks.forEach(bl => {
+        const swc = bl.querySelector('.sw');
+        const ind = swc ? 34 : 0;
+        wrapT(bl.textContent, 26, W - 2 * m - ind).forEach((l, i) => {
+          y += 38;
+          if (swc && !i) b += `<rect x="${f(ar ? xs - 22 : xs)}" y="${f(y - 21)}" width="22" height="22" rx="4" fill="${esc(swc.style.background)}" stroke="rgba(0,0,0,.2)"/>`;
+          b += T(ar ? xs - ind : xs + ind, y, 26, l, ` fill="${INK}"`);
+        });
+      });
+    });
+    // site address at the bottom
+    y += 46;
+    b += `<rect x="${m}" y="${f(y)}" width="${W - 2 * m}" height="2" fill="${LINE}"/>`;
+    y += 48;
+    b += `<text x="${f(xs)}" y="${f(y)}" font-size="24" font-weight="bold" fill="${NAVY}" direction="ltr"${ar ? ' text-anchor="end"' : ''}>${SITE}</text>`;
+    const H = Math.ceil(y + m * 0.8);
+    let svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="${F}">${head || ''}` +
+      `<rect width="${W}" height="${H}" fill="#FFFFFF"/>${b}</svg>`;
+    svg = StratExport.underReview(svg, W, H);
+    return {svg, w: W, h: H};
+  }
+  const c0 = z => (z.textContent || '').trim().slice(0, 80);
   // at most one send every 30 seconds and five an hour from one browser
   function sendsLeft() {
     const now = Date.now(), L = (store.get('sends') || []).filter(t => now - t < 3600e3);
@@ -1209,6 +1444,24 @@
   let backKey = null;
   tip.addEventListener('click', e => {
     if (e.target.closest('.x')) return hideTip();
+    const pb = e.target.closest('.pin');
+    if (pb) {
+      const tl = tlOf(tipKey);
+      if (tl.length === 1) return openTL(tl[0], tipKey);
+      const m = tip.querySelector('.tlm');
+      if (m) { m.hidden = !m.hidden; pb.setAttribute('aria-expanded', String(!m.hidden)); }
+      return;
+    }
+    const tb = e.target.closest('[data-tl]');
+    if (tb) return openTL(tlOf(tipKey)[+tb.dataset.tl], tipKey);
+    const sh = e.target.closest('.shr');
+    if (sh) {
+      const m = tip.querySelector('.shm');
+      if (m) { m.hidden = !m.hidden; sh.setAttribute('aria-expanded', String(!m.hidden)); }
+      return;
+    }
+    const sa = e.target.closest('[data-sh]');
+    if (sa) return sa.dataset.sh === 'link' ? copyTipLink(sa) : saveCard(sa);
     if (e.target.closest('.fbk')) return addForm(true);
     if (e.target.closest('.add')) return addForm(false);
     if (e.target.closest('.back') && backKey) { const r = tip.getBoundingClientRect(); show(backKey[0], r.left - 14, r.top - 14, true, backKey[1]); }
@@ -1291,8 +1544,8 @@
       if (t) { hideTip(); fitInterval(Math.max(t.top_ma, state.young), Math.min(t.base_ma, state.old), true); }
       return;
     }
-    if (k[0] === 'r') { hideTip(); if (rIso === k.slice(1)) closeAreas(); else openAreas(k.slice(1), g); return; }
-    if (k[0] === 'c') { hideTip(); pickSub(k.slice(1), null); openPanel('map'); return; }
+    // a tap anywhere on the country heading opens its menu: Show on map and the areas to show
+    if (k[0] === 'r' || k[0] === 'c') { const iso = k.slice(1); hideTip(); if (rIso === iso) closeAreas(); else openAreas(iso, $(`#heads [data-k="r${iso}"]`) || g); return; }
     if (k[0] === 's') { const [iso, ord] = k.slice(1).split('|'); hideTip(); pickSub(iso, (D.subs[iso] || []).length > 1 ? +ord : null); openPanel('map'); return; }
     if (k[0] === 'M') { const code = k.slice(1); if (mfsOn.has(code)) mfsOn.delete(code); else mfsOn.add(code); saveDisp(); hideTip(); redraw(); return; }
     if (ed.on && k[0] === 'u' && g.dataset.o) { hideTip(); ed.sel = +g.dataset.o; redraw(); return; }

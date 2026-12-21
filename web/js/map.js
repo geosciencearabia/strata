@@ -21,7 +21,7 @@
   /* Returns an SVG string. iso: the selected country, or none to show the whole area.
      sub: the sub-column order to highlight. All sub-column areas of the country are outlined, clipped to
      the country, and the chosen one is shaded and named. */
-  function render(iso, sub) {
+  function render(iso, sub, pin) {
     const G = window.STRAT_GEO;
     if (!G) return '<p>The map outlines did not load.</p>';
     const sel = G.countries.find(c => c.iso3 === iso);
@@ -75,6 +75,17 @@
       const lx = Math.min(VW - half - 6, Math.max(half + 6, X(lon)));
       const ly = Math.min(VH - 30, Math.max(18, Y(lat) + 5));
       s += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" font-size="15" text-anchor="middle" fill="#8A5408" font-weight="bold" pointer-events="none" paint-order="stroke" stroke="#FFFFFF" stroke-width="3">${tx(lab)}</text>`;
+    }
+    // a type locality, pinned and named
+    if (pin && pin.lat != null && pin.lon != null) {
+      const px = X(pin.lon), py = Y(pin.lat);
+      if (px >= 0 && px <= VW && py >= 0 && py <= VH) {
+        const lab = String(pin.place || '').length > 44 ? String(pin.place).slice(0, 43) + '…' : String(pin.place || '');
+        const right = px > VW * 0.62;
+        s += `<g pointer-events="none"><path transform="translate(${px.toFixed(1)} ${py.toFixed(1)})" d="M0 0C-2 -6 -9 -10 -9 -17A9 9 0 1 1 9 -17C9 -10 2 -6 0 0Z" fill="#C0392B" stroke="#FFFFFF" stroke-width="1.8"/>` +
+          `<circle cx="${px.toFixed(1)}" cy="${(py - 17).toFixed(1)}" r="3.4" fill="#FFFFFF"/>` +
+          `<text x="${(px + (right ? -14 : 14)).toFixed(1)}" y="${(py - 13).toFixed(1)}" font-size="14" font-weight="bold" fill="#8E2A1F"${right ? ' text-anchor="end"' : ''} paint-order="stroke" stroke="#FFFFFF" stroke-width="3.5" direction="ltr">${esc(lab)}</text></g>`;
+      }
     }
     s += '</g>' + `<rect width="${VW.toFixed(0)}" height="${VH.toFixed(0)}" fill="none" stroke="#C9CCD6"/>`;
     // scale bar, 500 km at 26° N

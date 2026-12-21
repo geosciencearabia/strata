@@ -179,5 +179,5 @@
     }
   }
 
-  window.StratExport = {SIZES, compose, exportFigure, save, toCanvas, png, pdf, loadArFont, fontFace};
+  window.StratExport = {SIZES, compose, exportFigure, save, toCanvas, png, pdf, loadArFont, fontFace, underReview};
 })();

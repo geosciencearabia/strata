@@ -49,6 +49,9 @@
     raw.members.forEach(m => d.unit[m.formation_id] && d.unit[m.formation_id].members.push(m.name));
     // members as rows, with their draft ages where one was found
     d.memById = Object.fromEntries(raw.members.map(m => [m.id, m]));
+    // type localities with a known place on the map, by unit (formation|id or member|id)
+    d.tlOf = {};
+    (raw.type_localities || []).filter(t => t.lat != null && t.lon != null).forEach(t => (d.tlOf[t.unit_kind + '|' + t.unit_id] = d.tlOf[t.unit_kind + '|' + t.unit_id] || []).push(t));
     d.memOf = {};
     raw.members.forEach(m => (d.memOf[m.formation_id] = d.memOf[m.formation_id] || []).push(m));
     raw.mfs_occurrences.forEach(o => {

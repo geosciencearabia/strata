@@ -1,0 +1,77 @@
+{
+ "_note": "Works added for the draft type localities in type_localities.jsonl. MEGL, Laboun2010 and bib:<id> rows already exist. GeoNames gives the approximate positions noted in located_from.",
+ "works": [
+  {
+   "key": "Powell2015",
+   "short": "Powell et al. (2015)",
+   "authors": "Powell, J.H., A.M. Abed and G.H. Jarrar",
+   "year": "2015",
+   "reference": "Powell, J.H., A.M. Abed and G.H. Jarrar (2015). Ediacaran Araba Complex of Jordan. GeoArabia, v. 20, no. 1, p. 99-156.",
+   "publisher": "Gulf PetroLink, Bahrain"
+  },
+  {
+   "key": "Powell2014",
+   "short": "Powell et al. (2014)",
+   "authors": "Powell, J.H., A.M. Abed and Y.-M. Le Nindre",
+   "year": "2014",
+   "reference": "Powell, J.H., A.M. Abed and Y.-M. Le Nindre (2014). Cambrian stratigraphy of Jordan. GeoArabia, v. 19, no. 3, p. 81-134.",
+   "publisher": "Gulf PetroLink, Bahrain"
+  },
+  {
+   "key": "Shirazi2017",
+   "short": "Parvaneh Nejad Shirazi (2017)",
+   "authors": "Parvaneh Nejad Shirazi, M.",
+   "year": "2017",
+   "reference": "Parvaneh Nejad Shirazi, M. (2017). Upper Cretaceous planktic foraminifera from the Zagros basin (north-northwest Shiraz), Iran. Journal of Tethys, v. 5, no. 2, p. 138-153.",
+   "publisher": "Payame Noor University"
+  },
+  {
+   "key": "GSQJ2019",
+   "short": "Geosciences Scientific Quarterly Journal (2019)",
+   "authors": "",
+   "year": "2019",
+   "reference": "Investigation of lithostratigraphy and biostratigraphy of the Sarvak Formation at type section (2019). Geosciences Scientific Quarterly Journal, v. 29, no. 113, p. 155-164 (authors not listed in the record read; magiran.com/p2061408).",
+   "publisher": "Geological Survey of Iran"
+  },
+  {
+   "key": "Arampour2021",
+   "short": "Arampour et al. (2021)",
+   "authors": "Arampour, A., M. Afghah and M. Parvaneh Nejad Shirazi",
+   "year": "2021",
+   "reference": "Arampour, A., M. Afghah and M. Parvaneh Nejad Shirazi (2021). Iranian Journal of Earth Sciences, v. 13, no. 3, p. 223-237.",
+   "publisher": "Islamic Azad University"
+  },
+  {
+   "key": "Abtahiyan2023",
+   "short": "Abtahiyan et al. (2023)",
+   "authors": "Abtahiyan, A., M. Afghah and V. Ahmadi",
+   "year": "2023",
+   "reference": "Abtahiyan, A., M. Afghah and V. Ahmadi (2023). Iranian Journal of Earth Sciences, v. 15, no. 2, p. 94-105.",
+   "publisher": "Islamic Azad University"
+  },
+  {
+   "key": "Yavari2017",
+   "short": "Yavari et al. (2017)",
+   "authors": "Yavari, M., M. Yazdi, H. Ghalavand and M.H. Adabi",
+   "year": "2017",
+   "reference": "Yavari, M., M. Yazdi, H. Ghalavand and M.H. Adabi (2017). Urgonian type microfossils of the Dariyan Formation, from southwest of Iran (northeast of Shiraz). Journal of Sciences, Islamic Republic of Iran, v. 28, no. 3, p. 255-265.",
+   "publisher": "University of Tehran"
+  },
+  {
+   "key": "WikiAsmari",
+   "short": "Wikipedia, Asmari Formation (2026)",
+   "authors": "Wikipedia contributors",
+   "year": "2026",
+   "reference": "Wikipedia contributors. Asmari Formation. Wikipedia, read 21 December 2026.",
+   "publisher": "Wikimedia Foundation"
+  },
+  {
+   "key": "GeoNames",
+   "short": "GeoNames (2026)",
+   "authors": "GeoNames",
+   "year": "2026",
+   "reference": "GeoNames geographical database, geonames.org, licensed CC BY 4.0; read 21 December 2026 for approximate positions of named places.",
+   "publisher": "GeoNames"
+  }
+ ]
+}
