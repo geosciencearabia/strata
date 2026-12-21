@@ -1261,6 +1261,28 @@
      the visitor gets a confirmation email with the submission ID */
   const FORM_URL = 'https://script.google.com/macros/s/AKfycbzoNpqDX1Rf6zEY6lAfzvDcGMYoIwXlBIwy6QdGR5zV1xBRCNhbx5OOa8DmX_p98zg4SA/exec';
   const FORM_MAIL = 'info@geosciencearabia.com';
+  // view count in the footer, from the same web app: one view per visit (this tab's session), then read only; hidden if it can't be reached
+  let views = null;
+  const showViews = () => {
+    const el = $('#views');
+    if (!el || views == null) return;
+    el.lastElementChild.textContent = I.ar ? views.toLocaleString('ar-EG') + ' مشاهدة' : views.toLocaleString('en') + (views === 1 ? ' view' : ' views');
+    el.hidden = false;
+  };
+  (async () => {
+    let first = true;
+    try { first = !sessionStorage.getItem('ga-strat-viewed'); } catch (e) { /* not available */ }
+    try {
+      const r = await fetch(FORM_URL + '?a=' + (first ? 'view' : 'count'), {redirect: 'follow'});
+      const j = await r.json();
+      const n = j && j.ok ? Number(j.total) : NaN;
+      if (!Number.isFinite(n) || n < 0) return;
+      if (first) try { sessionStorage.setItem('ga-strat-viewed', '1'); } catch (e) { /* not available */ }
+      views = n;
+      showViews();
+    } catch (e) { /* the counter stays hidden */ }
+  })();
+  I.on(showViews);
   const ADD_TYPES = ['Age', 'Lithology', 'Reference', 'Correction'];
   let formOpened = 0;
   function addForm(fb) {

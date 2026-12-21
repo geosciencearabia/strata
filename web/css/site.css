@@ -221,6 +221,8 @@ body.cols .foot { position: fixed; left: 0; right: 0; bottom: 0; height: var(--f
 .app svg [fill="#FFFFFF"] { fill: var(--paper); }
 .foot .links { display: flex; gap: 16px; }
 .foot a { color: var(--muted); text-decoration: none; }
+.foot .views { display: inline-flex; align-items: center; gap: 5px; font-variant-numeric: tabular-nums; }
+.foot .views[hidden] { display: none; }
 .foot a:hover { color: var(--navy); text-decoration: underline; }
 
 /* areas menu beside a country name */

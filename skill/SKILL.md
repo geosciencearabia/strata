@@ -245,6 +245,10 @@ the version as `base_version`). Keep the `downloads` capability declared, becaus
   and geosciencearabia.com (link to https://geosciencearabia.com; Abdullah's correction, 2026-12-21). On Columns it is fixed at the
   bottom on desktop (`--footH`) and hidden on phones. On Data and Sources the body is a flex column at least the
   window height, so the footer sits at the bottom on tall screens. Data and outline credits stay on the Sources page.
+- The footer also shows the view count (`#views`, eye icon, "12,480 views" / "١٢٬٤٨٠ مشاهدة"), read from the same Apps
+  Script web app as the forms: `?a=view` once per visit (sessionStorage `ga-strat-viewed`), `?a=count` after that.
+  The script keeps the total in row 2 of the sheet's "Views" tab and one row per day below it (made on first use).
+  If the script can't be reached the count stays hidden.
 - Keep all page text to the point; no repeated explanations.
 - Columns opens on the whole chart: all 13 countries and their areas over the full age range, fitted to the
   screen width and height. Column width follows the zoom: at full zoom-out the columns fit the width, and they
