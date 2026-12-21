@@ -315,6 +315,9 @@ html[lang="ar"] [data-lang="en"], html[lang="en"] [data-lang="ar"] { display: no
 
 /* Under review: a strip above the top bar on every page, and a notice to close on every visit */
 body { padding-top: var(--warnH); }
+/* Data and Sources fill the window, so the footer sits at the bottom on tall screens */
+body:not(.cols) { display: flex; flex-direction: column; box-sizing: border-box; height: auto; min-height: 100vh; }
+body:not(.cols) > main { flex: 1 0 auto; }
 .review { position: fixed; top: 0; left: 0; right: 0; z-index: 40; padding: 7px 16px; background: var(--orange); color: #1B1E3C;
   font-size: 13px; font-weight: 500; line-height: 1.4; text-align: center; border-bottom: 1px solid #D08F27; }
 .review b { font-weight: 700; }

@@ -241,9 +241,10 @@ the version as `base_version`). Keep the `downloads` capability declared, becaus
   submissions are reviewed and then entered through the update rules above.
 - The Sources page is short and to the point and ends with the full Bibliography (Referenced and Other
   relevant, alphabetical), each with its DOI link where known. Credit is Sharland et al. (2001) and the works it cites.
-- A slim footer shows on every page: "© Geoscience Arabia" on the left; on the right info@geoarabia.com (mailto link)
-  and geoarabia.com (link to https://geoarabia.com). On Columns it is fixed at the
-  bottom on desktop (`--footH`) and hidden on phones. Data and outline credits stay on the Sources page.
+- A slim footer shows on every page: "© Geoscience Arabia" on the left; on the right info@geosciencearabia.com (mailto link)
+  and geosciencearabia.com (link to https://geosciencearabia.com; Abdullah's correction, 2026-12-21). On Columns it is fixed at the
+  bottom on desktop (`--footH`) and hidden on phones. On Data and Sources the body is a flex column at least the
+  window height, so the footer sits at the bottom on tall screens. Data and outline credits stay on the Sources page.
 - Keep all page text to the point; no repeated explanations.
 - Columns opens on the whole chart: all 13 countries and their areas over the full age range, fitted to the
   screen width and height. Column width follows the zoom: at full zoom-out the columns fit the width, and they
