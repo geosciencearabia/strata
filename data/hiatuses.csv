@@ -1,125 +1,102 @@
-id,country_iso3,top_ma,base_ma,kind,name,tms,note
-1,JOR,17.0,28.0,gap,Gap in compiled record,AP11,Interval with no unit in this data set
-2,JOR,34.0,40.0,unconformity,Late Eocene to Oligocene unconformity (AP10/AP11 boundary),AP10,Interval with no unit in this data set
-3,JOR,126.0,153.8,unconformity,Latest Jurassic unconformity (AP7/AP8),AP8,Interval with no unit in this data set
-4,JOR,168.4,170.0,gap,Gap in compiled record,AP7,Interval with no unit in this data set
-5,JOR,175.4,180.0,gap,Gap in compiled record,AP7,Interval with no unit in this data set
-6,JOR,185.5,210.0,gap,Gap in compiled record,AP6,Interval with no unit in this data set
-7,JOR,248.3,250.0,gap,Gap in compiled record,AP6,Interval with no unit in this data set
-8,JOR,256.0,417.8,unconformity,'Hercynian' unconformity (AP4/AP5); Onset of 'Hercynian' uplift (AP3/AP4),AP4,Interval with no unit in this data set
-9,JOR,440.8,447.0,unconformity,Late Ordovician glacial unconformity,AP3,Interval with no unit in this data set
-10,JOR,518.0,569.5,gap,Gap in compiled record,AP1,Interval with no unit in this data set
-11,JOR,0.0,14.0,not-compiled,Younger units not compiled,AP11,No younger unit compiled from the source
-12,SYR,15.5,19.5,gap,Gap in compiled record,AP11,Interval with no unit in this data set
-13,SYR,23.5,28.0,gap,Gap in compiled record,AP11,Interval with no unit in this data set
-14,SYR,33.5,37.0,unconformity,Late Eocene to Oligocene unconformity (AP10/AP11 boundary),AP10,Interval with no unit in this data set
-15,SYR,49.5,65.0,unconformity,Base Palaeogene unconformity (AP9/AP10 boundary),AP10,Interval with no unit in this data set
-16,SYR,85.5,86.0,gap,Gap in compiled record,AP9,Interval with no unit in this data set
-17,SYR,88.5,92.0,unconformity,Middle Turonian unconformity (AP8/AP9 boundary),AP9,Interval with no unit in this data set
-18,SYR,112.0,121.0,unconformity,Late Aptian unconformity,AP8,Interval with no unit in this data set
-19,SYR,126.5,156.0,unconformity,Latest Jurassic unconformity (AP7/AP8),AP8,Interval with no unit in this data set
-20,SYR,186.0,205.7,gap,Gap in compiled record,AP6,Interval with no unit in this data set
-21,SYR,253.0,318.0,unconformity,Base Khuff unconformity (AP5/AP6); 'Hercynian' unconformity (AP4/AP5),AP5,Interval with no unit in this data set
-22,SYR,355.5,425.0,unconformity,Onset of 'Hercynian' uplift (AP3/AP4),AP3,Interval with no unit in this data set
-23,SYR,440.5,445.0,unconformity,Late Ordovician glacial unconformity,AP3,Interval with no unit in this data set
-24,SYR,0.0,11.0,not-compiled,Younger units not compiled,AP11,No younger unit compiled from the source
-25,IRQ,15.6,19.5,gap,Gap in compiled record,AP11,Interval with no unit in this data set
-26,IRQ,23.5,24.0,gap,Gap in compiled record,AP11,Interval with no unit in this data set
-27,IRQ,33.5,37.0,unconformity,Late Eocene to Oligocene unconformity (AP10/AP11 boundary),AP10,Interval with no unit in this data set
-28,IRQ,49.5,52.0,gap,Gap in compiled record,AP10,Interval with no unit in this data set
-29,IRQ,62.0,65.0,unconformity,Base Palaeogene unconformity (AP9/AP10 boundary),AP9,Interval with no unit in this data set
-30,IRQ,147.3,149.0,unconformity,Latest Jurassic unconformity (AP7/AP8),AP8,Interval with no unit in this data set
-31,IRQ,175.5,180.0,gap,Gap in compiled record,AP7,Interval with no unit in this data set
-32,IRQ,256.0,260.0,gap,Gap in compiled record,AP5,Interval with no unit in this data set
-33,IRQ,300.0,348.0,gap,Gap in compiled record,AP4,Interval with no unit in this data set
-34,IRQ,355.5,425.0,unconformity,Onset of 'Hercynian' uplift (AP3/AP4),AP3,Interval with no unit in this data set
-35,IRQ,440.5,446.0,unconformity,Late Ordovician glacial unconformity,AP3,Interval with no unit in this data set
-36,IRQ,0.0,5.3,not-compiled,Younger units not compiled,AP11,No younger unit compiled from the source
-37,IRN,88.5,92.0,unconformity,Middle Turonian unconformity (AP8/AP9 boundary),AP9,Interval with no unit in this data set
-38,IRN,111.5,113.5,unconformity,Late Aptian unconformity,AP8,Interval with no unit in this data set
-39,IRN,186.0,190.0,gap,Gap in compiled record,AP6,Interval with no unit in this data set
-40,IRN,280.0,348.0,unconformity,'Hercynian' unconformity (AP4/AP5),AP4,Interval with no unit in this data set
-41,IRN,362.0,385.0,unconformity,Onset of 'Hercynian' uplift (AP3/AP4),AP3,Interval with no unit in this data set
-42,IRN,396.0,428.0,gap,Gap in compiled record,AP3,Interval with no unit in this data set
-43,IRN,441.0,460.0,unconformity,Late Ordovician glacial unconformity,AP2,Interval with no unit in this data set
-44,IRN,515.0,530.0,gap,Gap in compiled record,AP1,Interval with no unit in this data set
-45,IRN,0.0,8.0,not-compiled,Younger units not compiled,AP11,No younger unit compiled from the source
-46,OMN,33.5,40.0,unconformity,Late Eocene to Oligocene unconformity (AP10/AP11 boundary),AP10,Interval with no unit in this data set
-47,OMN,59.0,65.0,unconformity,Base Palaeogene unconformity (AP9/AP10 boundary),AP10,Interval with no unit in this data set
-48,OMN,89.0,92.0,unconformity,Middle Turonian unconformity (AP8/AP9 boundary),AP9,Interval with no unit in this data set
-49,OMN,111.5,113.0,unconformity,Late Aptian unconformity,AP8,Interval with no unit in this data set
-50,OMN,143.5,151.0,unconformity,Latest Jurassic unconformity (AP7/AP8),AP8,Interval with no unit in this data set
-51,OMN,190.0,221.5,gap,Gap in compiled record,AP6,Interval with no unit in this data set
-52,OMN,258.0,262.0,gap,Gap in compiled record,AP5,Interval with no unit in this data set
-53,OMN,305.0,390.0,unconformity,Onset of 'Hercynian' uplift (AP3/AP4),AP4,Interval with no unit in this data set
-54,OMN,405.0,430.0,gap,Gap in compiled record,AP3,Interval with no unit in this data set
-55,OMN,441.0,448.0,unconformity,Late Ordovician glacial unconformity,AP3,Interval with no unit in this data set
-56,OMN,514.0,518.0,gap,Gap in compiled record,AP2,Interval with no unit in this data set
-57,OMN,530.0,535.0,gap,Gap in compiled record,AP1,Interval with no unit in this data set
-58,OMN,0.0,17.0,not-compiled,Younger units not compiled,AP11,No younger unit compiled from the source
-59,YEM,15.3,18.0,gap,Gap in compiled record,AP11,Interval with no unit in this data set
-60,YEM,33.5,40.0,unconformity,Late Eocene to Oligocene unconformity (AP10/AP11 boundary),AP10,Interval with no unit in this data set
-61,YEM,59.0,65.0,unconformity,Base Palaeogene unconformity (AP9/AP10 boundary),AP10,Interval with no unit in this data set
-62,YEM,88.6,92.5,unconformity,Middle Turonian unconformity (AP8/AP9 boundary),AP9,Interval with no unit in this data set
-63,YEM,162.5,540.0,unconformity,Early Jurassic unconformity (AP6/AP7); Base Khuff unconformity (AP5/AP6); 'Hercynian' unconformity (AP4/AP5); Onset of 'Hercynian' uplift (AP3/AP4); Late Ordovician glacial unconformity,AP4,Interval with no unit in this data set
-64,YEM,555.0,562.0,gap,Gap in compiled record,AP1,Interval with no unit in this data set
-65,YEM,0.0,10.0,not-compiled,Younger units not compiled,AP11,No younger unit compiled from the source
-66,ARE,12.5,14.5,gap,Gap in compiled record,AP11,Interval with no unit in this data set
-67,ARE,23.4,23.8,gap,Gap in compiled record,AP11,Interval with no unit in this data set
-68,ARE,33.5,40.0,unconformity,Late Eocene to Oligocene unconformity (AP10/AP11 boundary),AP10,Interval with no unit in this data set
-69,ARE,59.0,65.0,unconformity,Base Palaeogene unconformity (AP9/AP10 boundary),AP10,Interval with no unit in this data set
-70,ARE,88.6,92.0,unconformity,Middle Turonian unconformity (AP8/AP9 boundary),AP9,Interval with no unit in this data set
-71,ARE,111.5,113.0,unconformity,Late Aptian unconformity,AP8,Interval with no unit in this data set
-72,ARE,255.0,258.0,unconformity,Base Khuff unconformity (AP5/AP6),AP5,Interval with no unit in this data set
-73,ARE,285.0,530.0,unconformity,'Hercynian' unconformity (AP4/AP5); Onset of 'Hercynian' uplift (AP3/AP4); Late Ordovician glacial unconformity,AP3,Interval with no unit in this data set
-74,ARE,0.0,8.0,not-compiled,Younger units not compiled,AP11,No younger unit compiled from the source
-75,QAT,19.0,40.0,unconformity,Late Eocene to Oligocene unconformity (AP10/AP11 boundary),AP11,Interval with no unit in this data set
-76,QAT,59.0,65.0,unconformity,Base Palaeogene unconformity (AP9/AP10 boundary),AP10,Interval with no unit in this data set
-77,QAT,88.6,92.0,unconformity,Middle Turonian unconformity (AP8/AP9 boundary),AP9,Interval with no unit in this data set
-78,QAT,111.5,113.0,unconformity,Late Aptian unconformity,AP8,Interval with no unit in this data set
-79,QAT,176.5,205.7,unconformity,Early Jurassic unconformity (AP6/AP7),AP6,Interval with no unit in this data set
-80,QAT,255.0,409.0,unconformity,Base Khuff unconformity (AP5/AP6); 'Hercynian' unconformity (AP4/AP5); Onset of 'Hercynian' uplift (AP3/AP4),AP4,Interval with no unit in this data set
-81,QAT,418.5,425.0,gap,Gap in compiled record,AP3,Interval with no unit in this data set
-82,QAT,0.0,15.0,not-compiled,Younger units not compiled,AP11,No younger unit compiled from the source
-83,SAU,23.4,39.0,unconformity,Late Eocene to Oligocene unconformity (AP10/AP11 boundary),AP11,Interval with no unit in this data set
-84,SAU,58.5,65.0,unconformity,Base Palaeogene unconformity (AP9/AP10 boundary),AP10,Interval with no unit in this data set
-85,SAU,88.6,92.0,unconformity,Middle Turonian unconformity (AP8/AP9 boundary),AP9,Interval with no unit in this data set
-86,SAU,111.5,114.0,unconformity,Late Aptian unconformity,AP8,Interval with no unit in this data set
-87,SAU,176.5,180.1,gap,Gap in compiled record,AP7,Interval with no unit in this data set
-88,SAU,193.0,205.7,gap,Gap in compiled record,AP6,Interval with no unit in this data set
-89,SAU,255.0,262.0,unconformity,Base Khuff unconformity (AP5/AP6),AP5,Interval with no unit in this data set
-90,SAU,305.0,326.0,gap,Gap in compiled record,AP4,Interval with no unit in this data set
-91,SAU,350.0,354.5,gap,Gap in compiled record,AP4,Interval with no unit in this data set
-92,SAU,408.0,409.0,gap,Gap in compiled record,AP3,Interval with no unit in this data set
-93,SAU,418.5,424.0,gap,Gap in compiled record,AP3,Interval with no unit in this data set
-94,SAU,443.0,443.5,gap,Gap in compiled record,AP3,Interval with no unit in this data set
-95,SAU,472.0,478.0,gap,Gap in compiled record,AP2,Interval with no unit in this data set
-96,SAU,515.0,530.0,gap,Gap in compiled record,AP1,Interval with no unit in this data set
-97,SAU,562.0,568.0,gap,Gap in compiled record,AP1,Interval with no unit in this data set
-98,SAU,0.0,15.0,not-compiled,Younger units not compiled,AP11,No younger unit compiled from the source
-99,KWT,23.4,40.0,unconformity,Late Eocene to Oligocene unconformity (AP10/AP11 boundary),AP11,Interval with no unit in this data set
-100,KWT,59.0,65.0,unconformity,Base Palaeogene unconformity (AP9/AP10 boundary),AP10,Interval with no unit in this data set
-101,KWT,88.5,92.0,unconformity,Middle Turonian unconformity (AP8/AP9 boundary),AP9,Interval with no unit in this data set
-102,KWT,111.5,114.0,unconformity,Late Aptian unconformity,AP8,Interval with no unit in this data set
-103,KWT,192.0,205.7,gap,Gap in compiled record,AP6,Interval with no unit in this data set
-104,KWT,255.0,391.0,unconformity,Base Khuff unconformity (AP5/AP6); 'Hercynian' unconformity (AP4/AP5); Onset of 'Hercynian' uplift (AP3/AP4),AP4,Interval with no unit in this data set
-105,KWT,0.0,1.8,not-compiled,Younger units not compiled,AP11,No younger unit compiled from the source
-106,LBN,88.4,89.0,gap,Gap in compiled record,AP9,Interval with no unit in this data set
-107,LBN,112.0,113.0,unconformity,Late Aptian unconformity,AP8,Interval with no unit in this data set
-108,LBN,126.5,145.0,gap,Gap in compiled record,AP8,Interval with no unit in this data set
-109,LBN,0.0,65.0,not-compiled,Younger units not compiled,AP11,No younger unit compiled from the source
-110,TUR,55.0,60.0,gap,Gap in compiled record,AP10,Interval with no unit in this data set
-111,TUR,78.4,83.0,gap,Gap in compiled record,AP9,Interval with no unit in this data set
-112,TUR,86.0,92.8,unconformity,Middle Turonian unconformity (AP8/AP9 boundary),AP9,Interval with no unit in this data set
-113,TUR,111.4,150.0,unconformity,Late Aptian unconformity; Latest Jurassic unconformity (AP7/AP8),AP8,Interval with no unit in this data set
-114,TUR,162.5,163.0,gap,Gap in compiled record,AP7,Interval with no unit in this data set
-115,TUR,185.5,210.0,gap,Gap in compiled record,AP6,Interval with no unit in this data set
-116,TUR,226.5,228.0,gap,Gap in compiled record,AP6,Interval with no unit in this data set
-117,TUR,245.5,247.8,gap,Gap in compiled record,AP6,Interval with no unit in this data set
-118,TUR,253.0,330.0,unconformity,Base Khuff unconformity (AP5/AP6); 'Hercynian' unconformity (AP4/AP5),AP5,Interval with no unit in this data set
-119,TUR,355.5,385.0,unconformity,Onset of 'Hercynian' uplift (AP3/AP4),AP3,Interval with no unit in this data set
-120,TUR,418.5,425.0,gap,Gap in compiled record,AP3,Interval with no unit in this data set
-121,TUR,441.0,444.0,gap,Gap in compiled record,AP3,Interval with no unit in this data set
-122,TUR,453.5,484.5,gap,Gap in compiled record,AP2,Interval with no unit in this data set
-123,TUR,550.5,569.5,gap,Gap in compiled record,AP1,Interval with no unit in this data set
-124,TUR,0.0,37.0,not-compiled,Younger units not compiled,AP11,No younger unit compiled from the source
+id,country_iso3,top_ma,base_ma,kind,name,tms,note,status,bibliography_id,pages
+1,JOR,3.58,5.3,gap,Gap in compiled record,AP11,No work read says what this interval holds,not known,,
+2,JOR,23.8,28,gap,Gap in compiled record,AP11,"Uplift, emergence and erosion in the Oligocene; the Miocene conglomerate lies unconformably on older rocks.",gap,152,"I11, I21"
+3,JOR,34,40,unconformity,Late Eocene to Oligocene unconformity (AP10/AP11 boundary),AP10,No work read says what this interval holds,,,
+4,JOR,132,153.8,unconformity,Latest Jurassic unconformity (AP7/AP8),AP8,No work read says what this interval holds,,,
+5,JOR,168.4,170,gap,Gap in compiled record,AP7,No work read says what this interval holds,not known,,
+6,JOR,175.4,180,gap,Gap in compiled record,AP7,No work read says what this interval holds,not known,,
+7,JOR,185.5,210,gap,Gap in compiled record,AP6,Regression in the Late Triassic and Early Jurassic.,gap,152,I11
+8,JOR,256,417.8,unconformity,'Hercynian' unconformity (AP4/AP5); Onset of 'Hercynian' uplift (AP3/AP4),AP4,No work read says what this interval holds,,,
+9,JOR,440.8,443,gap,Gap in compiled record,AP3,No work read says what this interval holds,not known,,
+10,JOR,445,447,unconformity,Late Ordovician glacial unconformity,AP2,No work read says what this interval holds,,,
+11,JOR,0,1.2,not-compiled,Younger units not compiled,AP11,"Pleistocene and Holocene deposits, among them the Lisan Formation (late Pleistocene, too short to draw).",unnamed,152,I22
+12,SYR,23.5,28,gap,Gap in compiled record,AP11,The Euphrates lies directly on the Chilou in northeast Syria.,no break,515,314
+13,SYR,49.5,54.8,gap,Gap in compiled record,AP10,Unconformity between the Aaliji and the Jaddala in northeast Syria.,gap,515,314
+14,SYR,85.5,86,gap,Gap in compiled record,AP9,The Massive Limestone (Soukhne) lies directly on the R’mah Chert.,no break,515,314
+15,SYR,88.5,89,gap,Gap in compiled record,AP9,No work read says what this interval holds,not known,,
+16,SYR,132,154.1,unconformity,Latest Jurassic unconformity (AP7/AP8),AP8,No work read says what this interval holds,,,
+17,SYR,256.1,318,unconformity,'Hercynian' unconformity (AP4/AP5),AP5,No work read says what this interval holds,,,
+18,SYR,355.5,425,unconformity,Onset of 'Hercynian' uplift (AP3/AP4),AP3,No work read says what this interval holds,,,
+19,SYR,440.5,445,unconformity,Late Ordovician glacial unconformity,AP3,No work read says what this interval holds,,,
+20,IRQ,15.6,16.4,gap,Gap in compiled record,AP11,No work read says what this interval holds,not known,,
+21,IRQ,147.3,149,unconformity,Latest Jurassic unconformity (AP7/AP8),AP8,No work read says what this interval holds,,,
+22,IRQ,175.5,180,gap,Gap in compiled record,AP7,Unconformity below the Sargelu.,gap,1106,187
+23,IRQ,256,260,gap,Gap in compiled record,AP5,The Chia Zairi lies directly on the Ga’ara.,no break,119,232
+24,IRQ,300,320,gap,Gap in compiled record,AP4,Mid-Carboniferous hiatus.,gap,999,"66, 68"
+25,IRQ,370,425,gap,Gap in compiled record,AP3,"Late Silurian to Late Devonian hiatus. Aqrawi (1998, p. 232) shows Devonian rocks with no formation name in wells Akkas-1 and Rumaila North-172.",gap,999,"66, 68"
+26,IRQ,440.5,446,unconformity,Late Ordovician glacial unconformity,AP3,No work read says what this interval holds,,,
+27,IRQ,475,505,gap,Gap in compiled record,AP2,The base of the Khabour is not exposed and no well has reached it.,not known,999,77
+28,IRN,88.5,92,unconformity,Middle Turonian unconformity (AP8/AP9 boundary),AP9,No work read says what this interval holds,,,
+29,IRN,111.5,113.5,unconformity,Late Aptian unconformity,AP8,No work read says what this interval holds,,,
+30,IRN,186,190,gap,Gap in compiled record,AP6,No work read says what this interval holds,not known,,
+31,IRN,280,303,unconformity,'Hercynian' unconformity (AP4/AP5),AP5,No work read says what this interval holds,,,
+32,OMN,89,92,unconformity,Middle Turonian unconformity (AP8/AP9 boundary),AP9,No work read says what this interval holds,,,
+33,OMN,111.5,113,unconformity,Late Aptian unconformity,AP8,No work read says what this interval holds,,,
+34,OMN,144.2,151,unconformity,Latest Jurassic unconformity (AP7/AP8),AP8,No work read says what this interval holds,,,
+35,OMN,190,221.5,gap,Gap in compiled record,AP6,The Jurassic lies unconformably on the Triassic Mahil.,gap,1039,22
+36,OMN,258,262,gap,Gap in compiled record,AP5,The Khuff lies conformably on the upper Gharif.,no break,1067,66
+37,OMN,305,390,unconformity,Onset of 'Hercynian' uplift (AP3/AP4),AP4,No work read says what this interval holds,,,
+38,OMN,405,430,gap,Gap in compiled record,AP3,Hiatus between the Sahmah and the Misfar.,gap,1041,56
+39,OMN,441,448,unconformity,Late Ordovician glacial unconformity,AP3,No work read says what this interval holds,,,
+40,OMN,0,1.8,not-compiled,Younger units not compiled,AP11,Quaternary gravels and sand.,unnamed,28,"394, 395"
+41,YEM,33.7,40,unconformity,Late Eocene to Oligocene unconformity (AP10/AP11 boundary),AP10,No work read says what this interval holds,,,
+42,YEM,180.1,241.7,unconformity,Early Jurassic unconformity (AP6/AP7),AP6,No work read says what this interval holds,,,
+43,YEM,248.2,256.1,unconformity,Base Khuff unconformity (AP5/AP6),AP6,No work read says what this interval holds,,,
+44,YEM,555,562,gap,Gap in compiled record,AP1,The units are conformable.,no break,164,H11
+45,ARE,23.4,23.8,gap,Gap in compiled record,AP11,Unconformity above the Asmari.,gap,1059,"121, 128"
+46,ARE,88.6,92,unconformity,Middle Turonian unconformity (AP8/AP9 boundary),AP9,No work read says what this interval holds,,,
+47,ARE,111.5,113,unconformity,Late Aptian unconformity,AP8,No work read says what this interval holds,,,
+48,ARE,256.1,258,gap,Gap in compiled record,AP5,Pre-Khuff unconformity at the base of the Khuff.,gap,1043,127
+49,ARE,285,449,unconformity,'Hercynian' unconformity (AP4/AP5); Onset of 'Hercynian' uplift (AP3/AP4); Late Ordovician glacial unconformity,AP3,No work read says what this interval holds,,,
+50,ARE,478,530,gap,Gap in compiled record,AP2,No work read says what this interval holds,not known,,
+51,ARE,0,1.8,not-compiled,Younger units not compiled,AP11,Quaternary surficial deposits.,unnamed,1020,"388, 389"
+52,QAT,11.2,15,gap,Gap in compiled record,AP11,The Hofuf lies unconformably on the Dam.,gap,1028,24
+53,QAT,19,40,unconformity,Late Eocene to Oligocene unconformity (AP10/AP11 boundary),AP11,No work read says what this interval holds,,,
+54,QAT,59,65,unconformity,Base Palaeogene unconformity (AP9/AP10 boundary),AP10,No work read says what this interval holds,,,
+55,QAT,88.6,92,unconformity,Middle Turonian unconformity (AP8/AP9 boundary),AP9,No work read says what this interval holds,,,
+56,QAT,111.5,113,unconformity,Late Aptian unconformity,AP8,No work read says what this interval holds,,,
+57,QAT,176.5,180.1,gap,Gap in compiled record,AP7,Aalenian hiatus.,gap,1031,"679, 680"
+58,QAT,189.6,205.7,gap,Gap in compiled record,AP6,Early Jurassic hiatus.,gap,45,"361, 366"
+59,QAT,255,409,unconformity,Base Khuff unconformity (AP5/AP6); 'Hercynian' unconformity (AP4/AP5); Onset of 'Hercynian' uplift (AP3/AP4),AP4,No work read says what this interval holds,,,
+60,QAT,418.5,425,gap,Gap in compiled record,AP3,No work read says what this interval holds,not known,,
+61,QAT,0,3.58,not-compiled,Younger units not compiled,AP11,No work read says what this interval holds,not known,,
+62,BHR,59,65,unconformity,Base Palaeogene unconformity (AP9/AP10 boundary),AP10,No work read says what this interval holds,,,
+63,BHR,189.6,205.7,gap,Gap in compiled record,AP6,Early Jurassic hiatus.,gap,45,"361, 366"
+64,BHR,0,37,not-compiled,Younger units not compiled,AP11,No upper Eocene or Oligocene rocks. Miocene rocks lie unconformably on the Dammam and have no formal name; beach sand and sabkha are younger.,unnamed,1012,"E3, E4"
+65,SAU,30,32,gap,Gap in compiled record,AP11,Pre-rift unconformity.,gap,1099,170
+66,SAU,33.7,37,unconformity,Late Eocene to Oligocene unconformity (AP10/AP11 boundary),AP10,No work read says what this interval holds,,,
+67,SAU,176.5,180.1,gap,Gap in compiled record,AP7,Aalenian hiatus.,gap,1060,159
+68,SAU,193,205.7,gap,Gap in compiled record,AP6,Early Jurassic hiatus.,gap,1060,156
+69,SAU,255,262,unconformity,Base Khuff unconformity (AP5/AP6),AP5,No work read says what this interval holds,,,
+70,SAU,305,326,gap,Gap in compiled record,AP4,"Pre-Unayzah unconformity. Konert et al. (2001, p. 413) place the Unayzah-C member in this interval.",gap,1102,58
+71,SAU,350,354.5,gap,Gap in compiled record,AP4,Unconformity below the Berwath.,gap,1025,"414, 427"
+72,SAU,418.5,424,gap,Gap in compiled record,AP3,Pre-Tawil unconformity.,gap,38,"56, 57"
+73,SAU,562,568,gap,Gap in compiled record,AP1,No work read says what this interval holds,not known,,
+74,KWT,23.4,40,unconformity,Late Eocene to Oligocene unconformity (AP10/AP11 boundary),AP11,No work read says what this interval holds,,,
+75,KWT,59,65,unconformity,Base Palaeogene unconformity (AP9/AP10 boundary),AP10,No work read says what this interval holds,,,
+76,KWT,88.5,92,unconformity,Middle Turonian unconformity (AP8/AP9 boundary),AP9,No work read says what this interval holds,,,
+77,KWT,111.5,114,unconformity,Late Aptian unconformity,AP8,No work read says what this interval holds,,,
+78,KWT,192,205.7,gap,Gap in compiled record,AP6,Regional erosion and non-deposition before the Toarcian.,gap,45,361
+79,KWT,256.1,391,unconformity,'Hercynian' unconformity (AP4/AP5); Onset of 'Hercynian' uplift (AP3/AP4),AP4,No work read says what this interval holds,,,
+80,KWT,0,1.8,not-compiled,Younger units not compiled,AP11,The Kuwait Group reaches into the Quaternary with no formation named.,unnamed,235,245
+81,LBN,14.8,65,unconformity,Late Eocene to Oligocene unconformity (AP10/AP11 boundary); Base Palaeogene unconformity (AP9/AP10 boundary),AP10,No work read says what this interval holds,,,
+82,LBN,88.4,89,gap,Gap in compiled record,AP9,No work read says what this interval holds,not known,,
+83,LBN,112,113,unconformity,Late Aptian unconformity,AP8,No work read says what this interval holds,,,
+84,LBN,126.5,145,gap,Gap in compiled record,AP8,Karst surface and hiatus at the top of the Salima.,gap,997,"251, 255"
+85,LBN,0,5.3,not-compiled,Younger units not compiled,AP11,No work read says what this interval holds,not known,,
+86,TUR,11.2,16.4,gap,Gap in compiled record,AP11,No work read says what this interval holds,not known,,
+87,TUR,23.8,28.5,gap,Gap in compiled record,AP11,"The Silvan Group (Firat, Lice) lies unconformably on the Midyat Group.",gap,1109,20
+88,TUR,55,60,gap,Gap in compiled record,AP10,No work read says what this interval holds,not known,,
+89,TUR,86,92.8,unconformity,Middle Turonian unconformity (AP8/AP9 boundary),AP9,No work read says what this interval holds,,,
+90,TUR,121,150,unconformity,Latest Jurassic unconformity (AP7/AP8),AP8,No work read says what this interval holds,,,
+91,TUR,162.5,163,gap,Gap in compiled record,AP7,No work read says what this interval holds,not known,,
+92,TUR,185.5,210,gap,Gap in compiled record,AP6,No work read says what this interval holds,not known,,
+93,TUR,226.5,228,gap,Gap in compiled record,AP6,No work read says what this interval holds,not known,,
+94,TUR,245.5,247.8,gap,Gap in compiled record,AP6,No work read says what this interval holds,not known,,
+95,TUR,290,330,unconformity,'Hercynian' unconformity (AP4/AP5),AP4,No work read says what this interval holds,,,
+96,TUR,418.5,425,gap,Gap in compiled record,AP3,"The Dadas Formation is placed here, from the early Silurian up.",no break,1110,"608, 611"
+97,TUR,441,443,gap,Gap in compiled record,AP3,The Dadas shale lies directly on the Yurteri Formation.,no break,1110,"608, 611"
+98,TUR,453.5,470,gap,Gap in compiled record,AP2,The Bedinan lies directly on the Konur Formation.,no break,1110,"604, 606"
+99,TUR,478.3,484.5,gap,Gap in compiled record,AP2,No work read says what this interval holds,not known,,
+100,TUR,550.5,569.5,gap,Gap in compiled record,AP1,The Sadan lies directly on the Telbesmi (Derik) Formation.,no break,1110,598
+101,TUR,0,3.58,not-compiled,Younger units not compiled,AP11,Quaternary alluvium.,unnamed,1109,"19, 21, 23"

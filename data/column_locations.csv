@@ -7,7 +7,7 @@ OMN,5,Interior and north Oman,Interior Oman subsurface and the Oman Mountains,tr
 YEM,6,Sab'atayn and Masila basins,Marib-Sab'atayn and Masila basins of central and eastern Yemen,true,"MULTIPOLYGON(((45.4 15.2,45.9 16.3,48 16.4,50.2 15.9,49.6 14.8,47.2 14.5,45.4 15.2)))"
 ARE,7,Abu Dhabi subsurface,"Mainly the Abu Dhabi subsurface, with notes on Dubai and the north",true,"MULTIPOLYGON(((52 24,52.6 22.9,55.1 22.7,55.7 24.3,54.5 24.7,53 24.4,52 24)))"
 QAT,8,Qatar subsurface,Qatar peninsula subsurface,true,"MULTIPOLYGON(((50.8 24.6,51.6 24.6,51.65 26.05,51.2 26.15,50.8 25.5,50.8 24.6)))"
-BHR,9,Not covered by the source,The source gives no correlation entries for Bahrain,true,
+BHR,9,Bahrain Island,"The island and its oil field, from the works listed with each unit",true,"MULTIPOLYGON(((50.44 26.24,50.6 26.29,50.67 26.25,50.63 25.95,50.57 25.79,50.46 25.97,50.44 26.24)))"
 SAU,10,Central Arabia,Interior outcrop belt and subsurface of central Saudi Arabia,true,"MULTIPOLYGON(((44.5 26.6,46.6 27.6,48.6 27,49.1 24,48 21,46 20.5,44.5 22.5,44 24.5,44.5 26.6)))"
 KWT,11,Kuwait subsurface,Kuwait subsurface,true,"MULTIPOLYGON(((46.6 29.1,47.4 29,47.7 28.6,48.35 28.55,48.1 29.4,47.7 30.05,46.6 30,46.6 29.1)))"
 LBN,12,Mount Lebanon,Mount Lebanon outcrop,true,"MULTIPOLYGON(((35.5 33.3,35.9 33.4,36.3 34.4,36 34.6,35.6 34,35.5 33.3)))"

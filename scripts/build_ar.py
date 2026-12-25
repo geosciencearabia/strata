@@ -45,6 +45,11 @@ for en, ar, b, chk, note in read('names_core.txt', 5):
 
 # full unit names from the core name and the rank word
 SUFFIX = [
+    (' Volcaniclastic Formation', lambda a: 'تكوين ' + a + ' الفتاتي البركاني'),
+    (' Volcanic Group', lambda a: 'مجموعة ' + a + ' البركانية'),
+    (' Volcanic Series', lambda a: 'سلسلة ' + a + ' البركانية'),
+    (' Volcanics', lambda a: 'بركانيات ' + a),
+    (' Basalt', lambda a: 'بازلت ' + a),
     (' Shale Formation', lambda a: 'تكوين طَفل ' + a),
     (' Anhydrite Formation', lambda a: 'تكوين أنهيدريت ' + a),
     (' Dolomite Formation', lambda a: 'تكوين دولوميت ' + a),

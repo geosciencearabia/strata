@@ -12,6 +12,16 @@
   const I = window.StratI18n || {ar: false, font: FONT, _: e => e, tr: (g, e) => e, svg: x => x, list: a => a.join(', ')};
   const _ = I._;
   // Okabe-Ito colours, safe for colour-blind readers
+  const BARE = '#EDEEF2', UNDATED = '#E6E7EB';   // no rock type in the works read; the part of a unit whose members have no age
+  const FADE = 0.16;                             // units outside the chosen setting (outcrop or subsurface)
+  // the letters beside a unit's name: O seen in outcrop, S in the subsurface
+  const MARK = {O: ['O', 'م'], S: ['S', 'ت']};
+  const markOf = u => (u.setting || '').split('').map(c => MARK[c] ? _(MARK[c][0], MARK[c][1]) : '').join(_('', ' '));
+  // the "sources differ" sign, drawn so that every export has it: s wide, its middle left at x, y; turned with upright text
+  const neq = (x, y, s, a, up) => {
+    const k = I.ar && !up ? -1 : 1, h = s / 2, d = `M${f(-h)} ${f(-s * 0.2)}H${f(h)}M${f(-h)} ${f(s * 0.2)}H${f(h)}M${f(-k * s * 0.28)} ${f(s * 0.55)}L${f(k * s * 0.28)} ${f(-s * 0.55)}`;
+    return `<path transform="translate(${f(x + (up ? 0 : h))} ${f(y)})${up ? ' rotate(-90)' : ''}" d="${d}" fill="none" stroke="${NAVY}" stroke-width="${f(s * 0.15)}" class="ne" pointer-events="none"${a || ''}/>`;
+  };
   const MFS_STYLE = {
     1: {colour: '#D55E00', label: 'MFS, plate-wide', ar: 'سطح غمر أقصى على امتداد الصفيحة'},
     2: {colour: '#0072B2', label: 'MFS, sub-regional', ar: 'سطح غمر أقصى شبه إقليمي'},
@@ -444,13 +454,36 @@
   }
 
   /* The country columns. opts: {lith: 'flat' | 'pattern', mfsOn: Set of codes, sel: occurrence id}.
+     setting: '' | 'O' | 'S' fades the units not known in outcrop or in the subsurface.
      Returns {svg, seen} where seen lists what the legend must show. */
   function body(d, spec, g, idp, opts) {
     opts = opts || {};
     const lith = opts.lith === 'pattern' ? 'pattern' : 'flat', on = opts.mfsOn || new Set();
     const fs = spec.fs, sw = spec.sw, back = [], fills = [], strokes = [], deco = [], over = [], labels = [], mem = [], mlabels = [], defs = [], ubox = [];
-    const seen = {lith: new Set(), mfs: new Set(), unc: false, uq: false, occ: false, occq: false, nocov: false, zig: false, pinch: false, curve: false, nc: false, mem: false};
-    const fillOf = code => lith === 'pattern' ? `url(#${idp}p-${code})` : (d.lith[code].flat_colour || d.lith[code].colour);
+    const seen = {lith: new Set(), mfs: new Set(), unc: false, uq: false, apx: false, occ: false, occq: false, nocov: false, zig: false, pinch: false, curve: false, nc: false, mem: false, undated: false, bare: false, mark: false, differ: false, mix: new Set()};
+    const fillOf = code => !code ? BARE : lith === 'pattern' ? `url(#${idp}p-${code})` : (d.lith[code].flat_colour || d.lith[code].colour);
+    // the second rock is striped across the main one; one tile for each pair of rocks in view
+    const fillFor = o => {
+      const a = o.lith_primary, b = o.lith_secondary;
+      if (!a || !b || a === b) return fillOf(a);
+      const id = `${idp}x-${a}-${b}`;
+      if (!seen.mix.has(a + '-' + b)) { seen.mix.add(a + '-' + b); defs.push(StratPatterns.mix(id, d.lith[a], d.lith[b], lith === 'pattern', spec.pat)); }
+      return `url(#${id})`;
+    };
+    // files: stripes as plain shapes cut to the unit, and a plain fill under symbols, since viewers show seams between small tiles
+    const stripe = (o, ol, op) => {
+      const a = o.lith_primary, b = o.lith_secondary, xs = Object.values(ol.k).filter(Array.isArray);
+      const x0 = Math.min(...xs.map(p => p[0])) - g.subW * 0.3, x1 = Math.max(...xs.map(p => p[0])) + g.subW * 0.3;
+      const y0 = Math.max(0, Math.min(...xs.map(p => p[1]))), y1 = Math.min(g.plotH, Math.max(...xs.map(p => p[1])));
+      const P1 = 13 * (spec.pat || 1), wd = P1 * 0.36;
+      let s = '';
+      for (let c = Math.floor((x0 + y0) / P1) * P1; c < x1 + y1; c += P1) s += `M${f(c - y0)} ${f(y0)}H${f(c + wd - y0)}L${f(c + wd - y1)} ${f(y1)}H${f(c - y1)}Z`;
+      const id = `${idp}s${o.id}`;
+      defs.push(`<clipPath id="${id}"><path d="${ol.path}"/></clipPath>`);
+      seen.mix.has(a + '-' + b) || fillFor(o);
+      return `<g clip-path="url(#${id})"${op}><path d="${s}" fill="${fillOf(b)}"/></g>`;
+    };
+    const fades = u => !!opts.setting && !(u.setting || '').includes(opts.setting);
     back.push(R(0, 0, g.bodyW, g.plotH, ' fill="#FFFFFF"'));
     g.isos.forEach(iso => {
       const cx = g.colX[iso], cw = g.colW[iso];
@@ -474,7 +507,8 @@
           if (free.length) {
             seen.nc = true;
             const fx0 = g.X(iso, free[0].sub_order, 0), fx1 = g.X(iso, free[free.length - 1].sub_order, 1);
-            labels.push(T((fx0 + fx1) / 2, ly, fs.s, fit(_('Not compiled', 'لم يُجمع'), fs.s, fx1 - fx0 - 4), ' text-anchor="middle" fill="#9A9DAA"'));
+            const nm = h.status === 'unnamed' ? _('No named unit', 'لا وحدة مسماة') : _('Not compiled', 'لم يُجمع');
+            if (tw(nm, fs.s) <= fx1 - fx0 - 4) labels.push(T((fx0 + fx1) / 2, ly, fs.s, nm, ' text-anchor="middle" fill="#9A9DAA"'));
           }
         }
       });
@@ -489,18 +523,32 @@
         if (c.neighbour_occurrence_id) (byNeighbour[c.neighbour_occurrence_id] = byNeighbour[c.neighbour_occurrence_id] || []).push({c, owner: o});
       }));
       const shapes = {};
+      // units whose members carry ages: their own name and box are left out while members are shown
+      const hidden = new Set();
+      if (opts.members) list.forEach(o => {
+        const u = d.unit[o.formation_id];
+        if (u && (d.memOf[u.id] || []).some(m => m.base_ma != null && Math.min(m.base_ma, u.base_ma) - Math.max(m.top_ma, u.top_ma) > 1e-6)) hidden.add(u.id);
+      });
       order.forEach(o => {
         const u = d.unit[o.formation_id];
         if (!u) return;
-        seen.lith.add(o.lith_primary);
-        const q = o.age_quality === 'uncertain';
-        if (q) seen.uq = true;
+        // with members on, a unit that has dated members shows them alone; what is left of it is light grey
+        const split = hidden.has(o.formation_id), op = fades(u) ? ` opacity="${FADE}"` : '';
+        if (split) seen.undated = true;
+        else if (o.lith_primary) { seen.lith.add(o.lith_primary); if (o.lith_secondary) seen.lith.add(o.lith_secondary); }
+        else seen.bare = true;
+        const plain = !split && opts.mm && o.lith_primary, two = plain && o.lith_secondary && o.lith_secondary !== o.lith_primary;
+        const fill = split ? UNDATED : two && lith === 'flat' ? fillOf(o.lith_primary) : fillFor(o);
+        const q = o.age_quality === 'uncertain', apx = o.age_quality === 'approximate';
+        if (q && !split) seen.uq = true;
+        if (apx && !split) seen.apx = true;
         const ol = outline(g, o, cons(o));
         shapes[o.id] = ol;
-        fills.push({z: o.draw_order, s: `<path data-k="u${o.formation_id}" data-o="${o.id}" class="u${opts.sel === o.id ? ' sel' : ''}" d="${ol.path}" fill="${fillOf(o.lith_primary)}" stroke="${fillOf(o.lith_primary)}" stroke-width="${f(sw.thin * 0.8)}" style="cursor:pointer"/>`});
+        if (plain && lith === 'pattern') fills.push({z: o.draw_order, s: `<path d="${ol.path}" fill="${d.lith[o.lith_primary].colour}"${op}/>`});
+        fills.push({z: o.draw_order, s: `<path data-k="u${o.formation_id}" data-o="${o.id}" class="u${opts.sel === o.id ? ' sel' : ''}" d="${ol.path}" fill="${fill}" stroke="${split ? UNDATED : fill.startsWith('url') && opts.mm ? 'none' : fill}" stroke-width="${f(sw.thin * 0.8)}"${op} style="cursor:pointer"/>` + (two && lith === 'flat' ? stripe(o, ol, op) : '')});
         // outline: decorated sides in full, straight sides only where they separate different units
         const parts = strokeParts(d, o, list, byNeighbour);
-        const dash = q ? ` stroke-dasharray="${spec.dash}"` : '';
+        const dash = q || apx ? ` stroke-dasharray="${q ? spec.dash : spec.mdash}"` : '';
         let sp = '';
         ol.sides.forEach(sd => {
           const c = sd.c;
@@ -518,10 +566,10 @@
           if (c && c.type === 'unconformity') {
             seen.unc = true;
             const amp0 = Math.min((c.amplitude || 0.05) * g.subW, fs.s * 0.32), amp = amp0 * 0.45;
-            deco.push(`<path d="${P(wavyPts(A, B, amp, Math.max(amp0 * 3.2, 3)))}" fill="none" stroke="${NAVY}" stroke-width="${sw.unc}"/>`);
+            deco.push(`<path d="${P(wavyPts(A, B, amp, Math.max(amp0 * 3.2, 3)))}" fill="none" stroke="${NAVY}" stroke-width="${sw.unc}"${op}/>`);
           }
         });
-        if (sp) strokes.push({z: o.draw_order, s: `<path d="${sp}" fill="none" stroke="${LINE}" stroke-width="${sw.unit}" stroke-linejoin="round"${dash}/>`});
+        if (sp && !split) strokes.push({z: o.draw_order, s: `<path d="${sp}" fill="none" stroke="${LINE}" stroke-width="${sw.unit}" stroke-linejoin="round"${dash}${op}/>`});
       });
       // members with a draft age: named slices inside each piece of their formation, clipped to its outline;
       // members whose ages overlap share the width of the piece side by side
@@ -542,16 +590,26 @@
           // a light band with solid edges, at least 2 units tall, so a member shows even in the full view
           const lx = x0 + r.lane * lw, ym = (g.yu(r.t) + g.yu(r.b)) / 2, hh = Math.max(2, g.yu(r.b) - g.yu(r.t)), y0 = ym - hh / 2, y1 = ym + hh / 2;
           seen.mem = true;
-          mem.push(`<g data-k="e${r.m.id}" data-o="${o.id}" style="cursor:pointer" clip-path="url(#${cid})">` +
-            R(lx, y0, lw, y1 - y0, ` fill="#FFFFFF" fill-opacity="0.5" stroke="${NAVY}" stroke-width="${f(sw.thin * 1.3)}" class="ms"`) + '</g>');
-          slices.push({lx, lw, y0, y1, name: I.ar ? I.tr('member', r.m.name).replace(/^عضو /, '').replace(/ عضو$/, '') : r.m.name.replace(/ (Member|Mbr|Formation)\b/, '')});
+          if (o.lith_primary) { seen.lith.add(o.lith_primary); if (o.lith_secondary) seen.lith.add(o.lith_secondary); }
+          const op = fades(d.unit[o.formation_id]) ? ` opacity="${FADE}"` : '';
+          // the rock colour is the formation's
+          mem.push(`<g data-k="e${r.m.id}" data-o="${o.id}" style="cursor:pointer" clip-path="url(#${cid})"${op}>` +
+            (opts.mm && o.lith_primary ? R(lx, y0, lw, y1 - y0, ` fill="${lith === 'pattern' ? d.lith[o.lith_primary].colour : fillOf(o.lith_primary)}"`) : '') +
+            R(lx, y0, lw, y1 - y0, ` fill="${fillFor(o)}"`) + R(lx, y0, lw, y1 - y0, ' fill="#FFFFFF" fill-opacity="0.4" class="ms"') + '</g>');
+          // one outline and one name for a member that runs on into the next area
+          const plain = (shapes[o.id].path.match(/L/g) || []).length <= 4;
+          const last = plain && slices.find(q => q.id === r.m.id && q.plain && Math.abs(q.lx + q.lw - lx) < 0.5 && Math.abs(q.y0 - y0) < 0.5 && Math.abs(q.y1 - y1) < 0.5);
+          if (last) { last.lw += lw; return; }
+          slices.push({id: r.m.id, plain, cid, lx, lw, y0, y1, op, name: I.ar ? I.tr('member', r.m.name).replace(/^عضو /, '').replace(/ عضو$/, '') : r.m.name.replace(/ (Member|Mbr|Formation)\b/, '')});
         });
       });
+      slices.forEach(q => mem.push(R(q.lx, q.y0, q.lw, q.y1 - q.y0, ` fill="none" stroke="${NAVY}" stroke-width="${f(sw.thin * 1.3)}" pointer-events="none"${q.plain ? '' : ` clip-path="url(#${q.cid})"`}${q.op}`)));
       // labels: one per connected group of pieces of a unit, in its largest open rectangle
       const groups = {};
       order.forEach(o => (groups[o.formation_id] = groups[o.formation_id] || []).push(o));
       const lenses = order.filter(o => o.draw_order > 0);
       Object.entries(groups).forEach(([fid, ps]) => {
+        if (hidden.has(+fid)) return;
         const u = d.unit[fid];
         const rects = ps.map(o => ({x0: g.X(iso, o.sub_order, Math.max(o.x_tl, o.x_bl)), x1: g.X(iso, o.sub_order, Math.min(o.x_tr, o.x_br)),
           y0: g.yu(Math.max(o.top_left_ma, o.top_right_ma)), y1: g.yu(Math.min(o.base_left_ma, o.base_right_ma)), o}));
@@ -581,28 +639,44 @@
         const best = cands.sort((a, b) => (b.x1 - b.x0) * (b.y1 - b.y0) - (a.x1 - a.x0) * (a.y1 - a.y0))[0];
         const q = ps.some(o => o.age_quality === 'uncertain');
         const name = unitName(u.name) + (q ? _(' ?', ' ؟') : ''), nw = tw(name, fs.l);
+        // the setting letters follow the name in smaller type; the name gives way to them where room is short
+        const mk = markOf(u), df = (u.differs || []).length > 0, ms = fs.l * 0.8, gp = fs.l * 0.32, ns = fs.l * 0.5;
+        const lw = mk ? tw(mk, ms, true) + gp : 0, mw = lw + (df ? ns + gp * 0.8 : 0);
         const w = best.x1 - best.x0, h = best.y1 - best.y0, mx = (best.x0 + best.x1) / 2, my = (best.y0 + best.y1) / 2;
-        if (h >= fs.l * 1.15 && nw <= w - 4) {
-          labels.push(T(mx, my + fs.l * 0.36, fs.l, name, ` text-anchor="middle" fill="${TEXT}" pointer-events="none"`));
-          ubox.push([mx - nw / 2, my - fs.l * 0.6, mx + nw / 2, my + fs.l * 0.6]);
-        } else if (w >= fs.l * 1.15 && nw <= h - 4) {
-          labels.push(`<text transform="translate(${f(mx + fs.l * 0.36)} ${f(my)}) rotate(-90)" text-anchor="middle" font-size="${fs.l}" fill="${TEXT}" pointer-events="none">${tx(name)}</text>`);
-          ubox.push([mx - fs.l * 0.6, my - nw / 2, mx + fs.l * 0.6, my + nw / 2]);
+        const op = fades(u) ? ` opacity="${FADE * 1.6}"` : '';
+        const level = (t, tw0) => {
+          const x0 = mx - (tw0 + mw) / 2;
+          labels.push(T(x0, my + fs.l * 0.36, fs.l, t, ` fill="${TEXT}" pointer-events="none"${op}`));
+          if (mk) labels.push(T(x0 + tw0 + gp, my + fs.l * 0.36, f(ms), mk, ` fill="${NAVY}" fill-opacity="0.75" font-weight="bold" class="om" pointer-events="none"${op}`));
+          if (df) labels.push(neq(x0 + tw0 + lw + gp * 0.8, my + fs.l * 0.06, ns, op));
+          ubox.push([x0, my - fs.l * 0.6, x0 + tw0 + mw, my + fs.l * 0.6]);
+          if (mk) seen.mark = true;
+          if (df) seen.differ = true;
+        };
+        if (h >= fs.l * 1.15 && nw + mw <= w - 4) level(name, nw);
+        else if (w >= fs.l * 1.15 && nw + mw <= h - 4) {
+          // upright text runs from the bottom up; Arabic runs from the top down, so its letters come below the name
+          const dir = I.ar ? 1 : -1, yn = my - dir * mw / 2, ym = my + dir * ((nw + mw) / 2 - (mw - lw) - (lw - gp) / 2);
+          const up = (yy, sz, t, a) => labels.push(`<text transform="translate(${f(mx + fs.l * 0.36)} ${f(yy)}) rotate(-90)" text-anchor="middle" font-size="${f(sz)}"${a} pointer-events="none"${op}>${tx(t)}</text>`);
+          up(yn, fs.l, name, ` fill="${TEXT}"`);
+          if (mk) { up(ym, ms, mk, ` fill="${NAVY}" fill-opacity="0.75" font-weight="bold" class="om"`); seen.mark = true; }
+          if (df) { labels.push(neq(mx + fs.l * 0.06, my + dir * ((nw + mw) / 2 - ns / 2), ns, op, true)); seen.differ = true; }
+          ubox.push([mx - fs.l * 0.6, my - (nw + mw) / 2, mx + fs.l * 0.6, my + (nw + mw) / 2]);
         } else if (h >= fs.l * 1.15 && w > fs.l * 2.5) {
-          const t = fit(name, fs.l, w - 4);
-          if (t) { labels.push(T(mx, my + fs.l * 0.36, fs.l, t, ` text-anchor="middle" fill="${TEXT}" pointer-events="none"`)); ubox.push([mx - (w - 4) / 2, my - fs.l * 0.6, mx + (w - 4) / 2, my + fs.l * 0.6]); }
+          const t = fit(name, fs.l, w - 4 - mw);
+          if (t) level(t, tw(t, fs.l));
         }
       });
-      // member names at the left of their slice, where they fit and keep clear of the formation names
+      // member names in the middle of their slice, where they fit
       const ms0 = fs.s * 0.92;
       slices.forEach(sl => {
         const top = Math.max(0, sl.y0), bot = Math.min(g.plotH, sl.y1);
-        if (bot - top < ms0 * 1.3 || sl.lw < ms0 * 3) return;
-        const t = fit(sl.name, ms0, sl.lw - 6);
-        if (!t) return;
-        const ly = (top + bot) / 2, bx = [sl.lx + 2, ly - ms0 * 0.6, sl.lx + 4 + tw(t, ms0), ly + ms0 * 0.6];
-        if (ubox.some(u => u[0] < bx[2] && u[2] > bx[0] && u[1] < bx[3] && u[3] > bx[1])) return;
-        mlabels.push(T(sl.lx + 3, ly + ms0 * 0.35, ms0, t, ` fill="#2E3C6E" class="ml" pointer-events="none"`));
+        const nm = tw(sl.name, ms0), at = ` text-anchor="middle" fill="${TEXT}" class="ml" pointer-events="none"${sl.op}`;
+        if (bot - top >= ms0 * 1.3 && (nm <= sl.lw - 4 || (nm > bot - top - 4 && sl.lw >= ms0 * 3))) {
+          const t = fit(sl.name, ms0, sl.lw - 4);
+          if (t) mlabels.push(T(sl.lx + sl.lw / 2, (top + bot) / 2 + ms0 * 0.35, ms0, t, at));
+        } else if (sl.lw >= ms0 * 1.2 && nm <= bot - top - 4)
+          mlabels.push(`<text transform="translate(${f(sl.lx + sl.lw / 2 + ms0 * 0.35)} ${f((top + bot) / 2)}) rotate(-90)" font-size="${f(ms0)}"${at}>${tx(sl.name)}</text>`);
       });
       // MFS identified in this country, at the right edge of its column, for the lines that are on
       const occ = {};
@@ -636,6 +710,10 @@
     opts = opts || {};
     const it = [], sw = spec.sw, pat = opts.lith === 'pattern';
     d.lithologies.filter(l => seen.lith.has(l.code)).forEach(l => it.push({sw: R(0, 0, w, h, ` fill="${pat ? `url(#${idp}p-${l.code})` : (l.flat_colour || l.colour)}" stroke="${LINE}" stroke-width="${sw.thin}"`), t: I.tr('lithology', l.name)}));
+    if (seen.mix.size) it.push({sw: R(0, 0, w, h, ` fill="url(#${idp}x-${[...seen.mix][0]})" stroke="${LINE}" stroke-width="${sw.thin}"`), t: _('Stripes: the second rock type', 'الخطوط المائلة: الصخر الثاني')});
+    if (seen.bare) it.push({sw: R(0, 0, w, h, ` fill="${BARE}" stroke="${LINE}" stroke-width="${sw.thin}"`), t: _('Rock type not given', 'نوع الصخر غير مذكور')});
+    if (seen.mark) it.push({sw: T(w / 2, h * 0.5 + spec.fs.l * 0.3, f(spec.fs.l * 0.82), _('O  S', 'م  ت'), ` text-anchor="middle" font-weight="bold" fill="${NAVY}"`), t: _('O outcrop, S subsurface', 'م منكشف، ت تحت السطح')});
+    if (seen.differ) it.push({sw: neq(w / 2 - spec.fs.l * 0.35, h / 2, spec.fs.l * 0.7), t: _('Sources differ (see the unit)', 'المصادر مختلفة (انظر الوحدة)')});
     [1, 2, 3].filter(p => seen.mfs.has(p)).forEach(p => it.push({sw: Ln(0, h / 2, w, h / 2, ` stroke="${MFS_STYLE[p].colour}" stroke-width="${sw.mfs * 1.3}" stroke-dasharray="${spec.dash}"`), t: _(MFS_STYLE[p].label, MFS_STYLE[p].ar)}));
     const a = h * 0.32;
     if (seen.occ) it.push({sw: `<path d="M${f(w * 0.7)} ${f(h / 2)} l${f(-a * 1.7)} ${f(-a)} l0 ${f(2 * a)} Z" fill="${NAVY}"/>`, t: _('MFS found in the country', 'سطح غمر أقصى موجود في الدولة')});
@@ -648,8 +726,10 @@
     }
     if (seen.pinch) it.push({sw: R(0, 0, w, h, ' fill="#E3E4EA"') + `<path d="M0 ${f(h * 0.15)}L${f(w * 0.45)} ${f(h * 0.15)}L${f(w * 0.9)} ${f(h * 0.5)}L${f(w * 0.45)} ${f(h * 0.85)}L0 ${f(h * 0.85)}Z" fill="#9FA3B3" stroke="${LINE}" stroke-width="${sw.unit}"/>`, t: _('Pinch-out', 'تلاشٍ')});
     if (seen.curve) it.push({sw: R(0, 0, w, h, ' fill="#E3E4EA"') + `<path d="M0 ${f(h)}L0 ${f(h * 0.6)}Q${f(w / 2)} ${f(-h * 0.1)} ${f(w)} ${f(h * 0.6)}L${f(w)} ${f(h)}Z" fill="#9FA3B3" stroke="${LINE}" stroke-width="${sw.unit}"/>`, t: _('Gradational contact', 'تماس متدرج')});
-    if (seen.mem) it.push({sw: R(0, 0, w, h, ' fill="#9FA3B3"') + R(0, h * 0.25, w, h * 0.5, ` fill="#FFFFFF" fill-opacity="0.5" stroke="${NAVY}" stroke-width="${sw.thin * 1.3}"`), t: _('Member, draft age', 'عضو، عمر مبدئي')});
+    if (seen.mem) it.push({sw: R(0, 0, w, h, ' fill="#9FA3B3"') + R(0, h * 0.25, w, h * 0.5, ` fill="#FFFFFF" fill-opacity="0.4" stroke="${NAVY}" stroke-width="${sw.thin * 1.3}"`), t: _('Member, draft age', 'عضو، عمر مبدئي')});
+    if (seen.undated) it.push({sw: R(0, 0, w, h, ` fill="${UNDATED}"`), t: _('Members not dated', 'أعضاء غير مؤرخة')});
     if (seen.uq) it.push({sw: R(0.3, 0.3, w - 0.6, h - 0.6, ` fill="none" stroke="${LINE}" stroke-width="${sw.unit}" stroke-dasharray="${spec.dash}"`), t: _('Age uncertain (?)', 'عمر غير مؤكد (؟)')});
+    if (seen.apx) it.push({sw: R(0.3, 0.3, w - 0.6, h - 0.6, ` fill="none" stroke="${LINE}" stroke-width="${sw.unit}" stroke-dasharray="${spec.mdash}"`), t: _('Approximate position', 'موضع تقريبي')});
     if (seen.nocov) it.push({sw: R(0, 0, w, h, ` fill="#F4F4F6" stroke="${LINE}" stroke-width="${sw.thin}"`), t: _('Not covered by the source', 'لا يغطيه المصدر')});
     return it;
   }
@@ -662,7 +742,9 @@
     const g = geom(d, Object.assign({}, o, {width: W - 2 * m, plotH}), Object.assign({}, spec, {subMin: 0}));
     const logoH = fs.h * 2.6;
     const names = g.isos.length === d.countries.length ? _('all countries', 'جميع الدول') : I.list(g.isos.map(i => cname(d, i)));
-    const sub = wrap(_('Geoscience Arabia. ', 'علوم الأرض العربية. ') + names, fs.s, W - 2 * m - logoH * 1.3, 3);
+    const only = opts.setting === 'O' ? _('. Units known in outcrop; the others are faded', '. الوحدات المنكشفة؛ وغيرها باهت')
+      : opts.setting === 'S' ? _('. Units known in the subsurface; the others are faded', '. الوحدات المعروفة تحت السطح؛ وغيرها باهت') : '';
+    const sub = wrap(_('Geoscience Arabia. ', 'علوم الأرض العربية. ') + names + only, fs.s, W - 2 * m - logoH * 1.3, 3);
     const titleH = Math.max(logoH, fs.h * 1.05 + sub.length * fs.s * 1.3) + fs.h * 0.8;
     const range = `${+g.young.toFixed(2)}–${+g.old.toFixed(2)} ${_('Ma', 'م.س')}`;
     const title = _('Arabian Plate stratigraphy, ', 'طباقية الصفيحة العربية، ') + range;
@@ -677,12 +759,12 @@
       T(swW + fs.l * 0.6, swH * 0.5 + fs.s * 0.36, fs.s, fit(it.t, fs.s, colW - swW - fs.l), ` fill="${NAVY}"`) + '</g>').join('');
     const legH = Math.ceil(items.length / ncol) * rowH;
     const srcY = legTop + legH + fs.s * 1.6;
-    const red = g.isos.some(iso => g.subs(iso).some(s => s.source && s.source !== 'Sharland2001'));
+    const more = g.isos.some(iso => (d.occ[iso] || []).some(o => g.shows(iso, o.sub_order) && o.source !== 'Sharland2001'));
     const src = wrap(I.ar ? 'المصدر: \u2066Sharland\u00A0et\u00A0al.\u00A0(2001)\u2069، \u2066Arabian\u00A0Plate\u00A0Sequence\u00A0Stratigraphy\u2069، \u2066GeoArabia\u00A0Special\u00A0Publication\u00A02\u2069' +
-      (red ? '؛ ومناطق البحر الأحمر من \u2066Hughes\u00A0et\u00A0al.\u00A0(1999)\u2069 و\u2066Hughes\u00A0and\u00A0Johnson\u00A0(2005)\u2069 و\u2066Fedorik\u00A0et\u00A0al.\u00A0(2023)\u2069 و\u2066Coleman\u00A0et\u00A0al.\u00A0(1983)\u2069' : '') +
+      (more ? '؛ وللوحدات التي لا ترد فيه، الأعمال المذكورة مع كل وحدة في الموقع' : '') +
       '. الأعمار بملايين السنين (م.س) على المقياس الزمني لـ \u2066Gradstein\u00A0and\u00A0Ogg\u00A0(1996)\u2069. مناطق الأعمدة الفرعية والتماسات الجانبية تقريبية. إعداد علوم الأرض العربية.'
       : 'Source: Sharland et al. (2001), Arabian Plate Sequence Stratigraphy, GeoArabia Special Publication 2' +
-      (red ? '; Red Sea areas from Hughes et al. (1999), Hughes and Johnson (2005), Fedorik et al. (2023) and Coleman et al. (1983)' : '') +
+      (more ? '; for units not in it, the works listed with each unit on the site' : '') +
       '. Ages in Ma on the Gradstein and Ogg (1996) time scale. Sub-column areas and lateral contacts are approximate. Compiled by Geoscience Arabia.', fs.s, W - 2 * m, 6);
     const H = Math.max(opts.minH || 0, srcY + src.length * fs.s * 1.3 + m * 0.6);
     const ls = logoH / 547;

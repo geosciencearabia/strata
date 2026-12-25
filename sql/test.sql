@@ -66,3 +66,14 @@ SELECT s.code, s.name, count(o.id) AS placements FROM sub_columns s LEFT JOIN un
 SELECT count(*) AS added_units_without_refs FROM formations f WHERE f.source <> 'Sharland2001'
   AND NOT EXISTS (SELECT 1 FROM formation_citations c WHERE c.formation_id = f.id);
 SELECT rock_type, count(*) FROM formations GROUP BY rock_type;
+\echo '11. Units: every unit has a source row, one drawn row each; setting and gap status'
+SELECT count(*) AS units_without_source FROM formations f WHERE NOT EXISTS (SELECT 1 FROM unit_sources s WHERE s.formation_id = f.id);
+SELECT count(*) AS units_without_one_drawn FROM (SELECT formation_id FROM unit_sources GROUP BY formation_id HAVING count(*) FILTER (WHERE drawn) <> 1) d;
+SELECT coalesce(setting, 'not known') AS setting, count(*) FROM formations GROUP BY 1 ORDER BY 1;
+SELECT kind, coalesce(status, '') AS status, count(*) FROM hiatuses GROUP BY 1, 2 ORDER BY 1, 2;
+\echo '12. Age basis of units from other works: published = the age of the drawn source, to 0.1 Myr; the first two must be 0'
+SELECT count(*) AS published_but_not_the_sources_age FROM formations f JOIN unit_sources s ON s.formation_id = f.id AND s.drawn
+ WHERE f.age_quality = 'published' AND (s.base_ma IS NULL OR abs(f.base_ma - s.base_ma) > 0.1 OR abs(f.top_ma - s.top_ma) > 0.1);
+SELECT count(*) AS outside_or_undated_without_note FROM formations f JOIN unit_sources s ON s.formation_id = f.id AND s.drawn
+ WHERE f.age_quality = 'approximate' AND f.note IS NULL AND (s.base_ma IS NULL OR f.base_ma > s.base_ma + 0.1 OR f.top_ma < s.top_ma - 0.1);
+SELECT age_quality, count(*) FROM formations WHERE source <> 'Sharland2001' GROUP BY 1 ORDER BY 1;

@@ -20,12 +20,13 @@ INSERT INTO column_locations (iso3, column_order, area_name, basis, approximate,
 \copy megasequences   FROM 'data/megasequences.csv'   WITH (FORMAT csv, HEADER true)
 \copy mfs             FROM 'data/mfs.csv'             WITH (FORMAT csv, HEADER true)
 \copy formations      FROM 'data/formations.csv'      WITH (FORMAT csv, HEADER true, NULL '')
-\copy members         FROM 'data/members.csv'         WITH (FORMAT csv, HEADER true, NULL '')
 \copy mfs_occurrences FROM 'data/mfs_occurrences.csv' WITH (FORMAT csv, HEADER true, NULL '')
-\copy hiatuses        FROM 'data/hiatuses.csv'        WITH (FORMAT csv, HEADER true)
 \copy bibliography    FROM 'data/bibliography.csv'    WITH (FORMAT csv, HEADER true, NULL '')
+\copy members         FROM 'data/members.csv'         WITH (FORMAT csv, HEADER true, NULL '')
+\copy hiatuses        FROM 'data/hiatuses.csv'        WITH (FORMAT csv, HEADER true, NULL '')
 \copy type_localities FROM 'data/type_localities.csv' WITH (FORMAT csv, HEADER true, NULL '')
 \copy formation_citations FROM 'data/formation_citations.csv' WITH (FORMAT csv, HEADER true, NULL '')
+\copy unit_sources    FROM 'data/unit_sources.csv'    WITH (FORMAT csv, HEADER true, NULL '')
 CREATE TEMP TABLE _subs (id int, iso3 char(3), sub_order int, code text, name text, basis text, approximate boolean,
                          source text, source_pages text, wkt text);
 \copy _subs FROM 'data/sub_columns.csv' WITH (FORMAT csv, HEADER true, NULL '')

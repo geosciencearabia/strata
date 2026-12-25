@@ -1,0 +1,61 @@
+country_iso3,top_ma,base_ma,name
+JOR,34.0,40.0,Late Eocene to Oligocene unconformity (AP10/AP11 boundary)
+JOR,126.0,153.8,Latest Jurassic unconformity (AP7/AP8)
+JOR,256.0,417.8,'Hercynian' unconformity (AP4/AP5); Onset of 'Hercynian' uplift (AP3/AP4)
+JOR,440.8,447.0,Late Ordovician glacial unconformity
+SYR,33.5,37.0,Late Eocene to Oligocene unconformity (AP10/AP11 boundary)
+SYR,49.5,65.0,Base Palaeogene unconformity (AP9/AP10 boundary)
+SYR,88.5,92.0,Middle Turonian unconformity (AP8/AP9 boundary)
+SYR,112.0,121.0,Late Aptian unconformity
+SYR,126.5,156.0,Latest Jurassic unconformity (AP7/AP8)
+SYR,253.0,318.0,Base Khuff unconformity (AP5/AP6); 'Hercynian' unconformity (AP4/AP5)
+SYR,355.5,425.0,Onset of 'Hercynian' uplift (AP3/AP4)
+SYR,440.5,445.0,Late Ordovician glacial unconformity
+IRQ,33.5,37.0,Late Eocene to Oligocene unconformity (AP10/AP11 boundary)
+IRQ,62.0,65.0,Base Palaeogene unconformity (AP9/AP10 boundary)
+IRQ,147.3,149.0,Latest Jurassic unconformity (AP7/AP8)
+IRQ,355.5,425.0,Onset of 'Hercynian' uplift (AP3/AP4)
+IRQ,440.5,446.0,Late Ordovician glacial unconformity
+IRN,88.5,92.0,Middle Turonian unconformity (AP8/AP9 boundary)
+IRN,111.5,113.5,Late Aptian unconformity
+IRN,280.0,348.0,'Hercynian' unconformity (AP4/AP5)
+IRN,362.0,385.0,Onset of 'Hercynian' uplift (AP3/AP4)
+IRN,441.0,460.0,Late Ordovician glacial unconformity
+OMN,33.5,40.0,Late Eocene to Oligocene unconformity (AP10/AP11 boundary)
+OMN,59.0,65.0,Base Palaeogene unconformity (AP9/AP10 boundary)
+OMN,89.0,92.0,Middle Turonian unconformity (AP8/AP9 boundary)
+OMN,111.5,113.0,Late Aptian unconformity
+OMN,143.5,151.0,Latest Jurassic unconformity (AP7/AP8)
+OMN,305.0,390.0,Onset of 'Hercynian' uplift (AP3/AP4)
+OMN,441.0,448.0,Late Ordovician glacial unconformity
+YEM,33.5,40.0,Late Eocene to Oligocene unconformity (AP10/AP11 boundary)
+YEM,59.0,65.0,Base Palaeogene unconformity (AP9/AP10 boundary)
+YEM,88.6,92.5,Middle Turonian unconformity (AP8/AP9 boundary)
+YEM,162.5,540.0,Early Jurassic unconformity (AP6/AP7); Base Khuff unconformity (AP5/AP6); 'Hercynian' unconformity (AP4/AP5); Onset of 'Hercynian' uplift (AP3/AP4); Late Ordovician glacial unconformity
+ARE,33.5,40.0,Late Eocene to Oligocene unconformity (AP10/AP11 boundary)
+ARE,59.0,65.0,Base Palaeogene unconformity (AP9/AP10 boundary)
+ARE,88.6,92.0,Middle Turonian unconformity (AP8/AP9 boundary)
+ARE,111.5,113.0,Late Aptian unconformity
+ARE,255.0,258.0,Base Khuff unconformity (AP5/AP6)
+ARE,285.0,530.0,'Hercynian' unconformity (AP4/AP5); Onset of 'Hercynian' uplift (AP3/AP4); Late Ordovician glacial unconformity
+QAT,19.0,40.0,Late Eocene to Oligocene unconformity (AP10/AP11 boundary)
+QAT,59.0,65.0,Base Palaeogene unconformity (AP9/AP10 boundary)
+QAT,88.6,92.0,Middle Turonian unconformity (AP8/AP9 boundary)
+QAT,111.5,113.0,Late Aptian unconformity
+QAT,176.5,205.7,Early Jurassic unconformity (AP6/AP7)
+QAT,255.0,409.0,Base Khuff unconformity (AP5/AP6); 'Hercynian' unconformity (AP4/AP5); Onset of 'Hercynian' uplift (AP3/AP4)
+SAU,23.4,39.0,Late Eocene to Oligocene unconformity (AP10/AP11 boundary)
+SAU,58.5,65.0,Base Palaeogene unconformity (AP9/AP10 boundary)
+SAU,88.6,92.0,Middle Turonian unconformity (AP8/AP9 boundary)
+SAU,111.5,114.0,Late Aptian unconformity
+SAU,255.0,262.0,Base Khuff unconformity (AP5/AP6)
+KWT,23.4,40.0,Late Eocene to Oligocene unconformity (AP10/AP11 boundary)
+KWT,59.0,65.0,Base Palaeogene unconformity (AP9/AP10 boundary)
+KWT,88.5,92.0,Middle Turonian unconformity (AP8/AP9 boundary)
+KWT,111.5,114.0,Late Aptian unconformity
+KWT,255.0,391.0,Base Khuff unconformity (AP5/AP6); 'Hercynian' unconformity (AP4/AP5); Onset of 'Hercynian' uplift (AP3/AP4)
+LBN,112.0,113.0,Late Aptian unconformity
+TUR,86.0,92.8,Middle Turonian unconformity (AP8/AP9 boundary)
+TUR,111.4,150.0,Late Aptian unconformity; Latest Jurassic unconformity (AP7/AP8)
+TUR,253.0,330.0,Base Khuff unconformity (AP5/AP6); 'Hercynian' unconformity (AP4/AP5)
+TUR,355.5,385.0,Onset of 'Hercynian' uplift (AP3/AP4)

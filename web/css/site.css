@@ -426,3 +426,17 @@ tr.go:hover td { background: #F1EFE8; }
   background: var(--navy); color: #FFFFFF; border-radius: 9px; font-size: 13.5px; box-shadow: 0 8px 22px rgba(27, 31, 60, .22); pointer-events: none; }
 .mhint[hidden] { display: none; }
 @media (max-width: 760px) { .mhint { bottom: calc(var(--barH) + env(safe-area-inset-bottom) + 12px); } }
+
+/* what each source says of a unit, in its popup */
+.srow { margin: 0 0 6px; }
+.srow small { display: block; color: var(--muted); font-size: inherit; opacity: .95; }
+.srow em { font-style: normal; color: #A34700; }
+.ne { display: inline-block; margin-inline-end: 4px; font-weight: 700; color: #A34700; }
+.smore summary { cursor: pointer; color: var(--navy); text-decoration: underline; margin-bottom: 6px; }
+.more-menu button .on { margin-inline-start: auto; }
+.tip dt.w, .tip dd.w { grid-column: 1 / -1; }
+.tip dt.w { margin-top: 4px; }
+.tip.pinned { max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); display: flex; flex-direction: column; }
+.tip.pinned[hidden] { display: none; }
+.tip.pinned > .z { overflow-y: auto; min-height: 0; overscroll-behavior: contain; }
+.tip.pinned .tf { position: sticky; bottom: 0; z-index: 1; }

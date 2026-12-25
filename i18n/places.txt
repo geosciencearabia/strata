@@ -203,3 +203,31 @@ mfspos|middle|الوسط|R|no|
 mfspos|top|القمة|R|no|
 mfspos|lower|الجزء السفلي|R|no|
 mfspos|upper|الجزء العلوي|R|no|
+region|Adiyaman and Gaziantep|أديامان وغازي عنتاب|P|yes|
+region|Bekaa|البقاع|E|no|
+region|Central Arabia outcrop|منكشفات وسط الجزيرة العربية|R|no|
+region|Coastal Range outcrop|منكشفات السلسلة الساحلية|R|no|
+region|Dibba Zone outcrop|منكشفات نطاق دبا|R|yes|
+region|Eastern Oman outcrop|منكشفات شرق عُمان|R|no|
+region|Haushi-Huqf outcrop|منكشفات حوشي–الحقف|P|no|
+region|Interior Fars|فارس الداخلية|R|no|
+region|Lebanese coast|الساحل اللبناني|R|no|
+region|Lurestan|لرستان|E|no|
+region|North and Central Arabia|شمال الجزيرة العربية ووسطها|R|no|
+region|Northern subsurface|تحت سطح الشمال|R|no|
+region|Outcrop|المنكشفات|R|no|
+region|Rub’ Al-Khali|الربع الخالي|E|no|
+region|South and central Iraq|جنوب العراق ووسطه|R|no|
+region|Southwest (Wajid outcrop)|الجنوب الغربي (منكشفات الوجيد)|R|no|
+region|Tihamah|تهامة|E|no|
+region|Western highlands|المرتفعات الغربية|R|no|
+region|Western highlands to Masila|من المرتفعات الغربية إلى المسيلة|R|no|
+area|Bahrain Island|جزيرة البحرين|E|no|
+area|Rub’ Al-Khali|الربع الخالي|E|no|
+area|Southwest (Wajid)|الجنوب الغربي (الوجيد)|R|no|
+area|Western highlands|المرتفعات الغربية|R|no|
+basis|Southern edge of the Rub’ Al-Khali basin in north and northeast Yemen|الحافة الجنوبية لحوض الربع الخالي في شمال اليمن وشمال شرقه|R|no|
+basis|The island and its oil field|الجزيرة وحقلها النفطي|R|no|
+basis|The island and its oil field, from the works listed with each unit|الجزيرة وحقلها النفطي، من الأعمال المذكورة مع كل وحدة|R|no|
+basis|Wajid outcrop belt in southwest Saudi Arabia|حزام منكشفات الوجيد في جنوب غرب السعودية|R|no|
+basis|Western highlands, the Tihamah plain and the Aden volcanics|المرتفعات الغربية وسهل تهامة وبركانيات عدن|R|no|

@@ -6,19 +6,19 @@ id,formation_id,name,base_ma,top_ma,age_status,age_text,age_confidence,age_hand,
 5,4,Kahfah Member,,,,,,,,,,,,,
 6,4,Ra’an Member,,,,,,,,,,,,,
 7,4,Quwarah Member,452.00,449.00,draft,Late Caradoc,medium,first,963,"41-50, abstract and section 3.3",,,,,
-8,6,Qusaiba Member,443.00,434.67,draft,Graptolites from the lowermost Rhuddanian (lubricus Biozone) to the lower Telychian (guerichi Biozone),high,first,968,"3-25, abstract",,,,,
-9,6,Sharawra Member,428.00,422.00,draft,Wenlock (palynology),high,first,969,3-12,,Read from the abstract record only. Drawn only where it overlaps the formation range used on the chart (443.0-424.0 Ma).,,,
+8,6,Qusaiba Member,443.00,428.00,draft,Llandovery (correlation charts),medium,first,1024,"235, 240",,,,,
+9,6,Sharawra Member,428.00,422.00,draft,Wenlock (palynology),high,first,37,3-12,,Read from the abstract record only. Drawn only where it overlaps the formation range used on the chart (443.0-424.0 Ma).,,,
 167,8,Sha’iba Member,411.00,400.00,draft,Brachiopods known from the Pragian and possibly the Emsian; papillensis-baqaensis palynozone,medium,second,967,"193, 199","Breuer et al. (2015), citing brachiopod studies",Drawn only where it overlaps the formation range used on the chart (408.0-391.0 Ma).,draft,973,Jauf Fm entry
 10,8,Qasr Limestone Member,411.00,400.00,draft,Pragian (conodonts range to middle Emsian),medium,second,967,"193, 199",Breuer et al. (2015) citing Janjou et al. and Boucot et al.,Drawn only where it overlaps the formation range used on the chart (408.0-391.0 Ma).,,,
 168,8,Lower Subbat Member,400.00,397.00,draft,"Early Emsian; milleri palynozone, with the Pragian/Emsian boundary in the uppermost Qasr or lowermost Subbat",medium,first,967,199,,,draft,973,Jauf Fm entry
 169,8,Upper Subbat Member,397.00,394.00,draft,Base of the middle to late Emsian lindlarensis-sextantii palynozone,medium,first,967,199,,,draft,973,Jauf Fm entry
 11,8,Hammamiyat Member,394.00,391.00,draft,Emsian; late Emsian per Al-Hajri et al. (1999); lindlarensis-sextantii palynozone,high,first,967,"193, 199",,,,,
 170,8,Murayr Member,391.90,391.00,draft,Annulatus-protea palynozone; top close to the Emsian/Eifelian boundary,medium,first,967,"193, 199-200",,,draft,973,Jauf Fm entry
-12,11,Juwayl Member,327.00,277.27,draft,"Juwayl (raised to formation by Saudi Aramco): Ghazal Member Serpukhovian? to Asselian, Jawb Member Asselian to Early Sakmarian",medium,first,970,abstract,,Saudi Aramco nomenclature treats Juwayl as a formation of the Unayzah Group. Drawn only where it overlaps the formation range used on the chart (305.0-262.0 Ma).,,,
-13,12,Huqayl Member,252.50,249.60,draft,"Late Permian, possibly Wuchiapingian (foraminifera)",medium,second,962,,"Wikipedia, Khuff Formation article, citing Vaslet et al. (2005)",,,,
-14,12,Duhaysan Member,252.50,248.20,draft,"Late Permian, Wuchiapingian to Changhsingian",medium,second,962,,"Wikipedia, Khuff Formation article, citing Vaslet et al. (2005)",,,,
-15,12,Midhnab Member,249.60,248.20,draft,Changhsingian,medium,second,962,,"Wikipedia, Khuff Formation article, citing Vaslet et al. (2005)",,,,
-16,12,Khartam Member,248.67,245.00,draft,"Lower part latest Permian, upper part Early Triassic",medium,second,962,,"Wikipedia, Khuff Formation article, citing Vaslet et al. (2005)",Drawn only where it overlaps the formation range used on the chart (255.0-245.8 Ma).,,,
+12,11,Juwayl Member,323.00,268.80,draft,Late Carboniferous to early Permian (palynology),medium,first,1085,97,,"The outcrop Juwayl of the Wajid area, equivalent to the Unayzah B and C members of the subsurface. Drawn only where it overlaps the formation range used on the chart (305.0-262.0 Ma).",,,
+13,12,Huqayl Member,252.50,249.60,draft,"Late Permian, possibly Wuchiapingian (smaller foraminifers), tentative",medium,first,962,77,,,,,
+14,12,Duhaysan Member,252.50,248.20,draft,"Late Permian, Wuchiapingian to Changhsingian (foraminifers)",medium,first,962,77,,,,,
+15,12,Midhnab Member,249.60,248.20,draft,Changhsingian (foraminifers),medium,first,962,77,,,,,
+16,12,Khartam Member,248.67,245.00,draft,"Lower part latest Permian, upper part Early Triassic",medium,first,962,77,,Drawn only where it overlaps the formation range used on the chart (255.0-245.8 Ma).,,,
 17,17,Hisyan Member,162.73,161.07,draft,Upper Hisyan Member (unit D7): Middle Callovian (Coronatum Zone); the paper places D7 in the Tuwaiq Mountain Formation,medium,first,964,"34, 36",,Age is for the upper part of the member. Drawn only where it overlaps the formation range used on the chart (176.5-161.5 Ma).,,,
 18,17,Lower Fadhili,,,,,,,,,,,,,
 19,17,Upper Fadhili,,,,,,,,,,,,,
@@ -39,9 +39,9 @@ id,formation_id,name,base_ma,top_ma,age_status,age_text,age_confidence,age_hand,
 34,28,Rumaila Member,98.90,97.10,draft,"Early Cenomanian, given for the Rumaila Formation of Kuwait",low,second,976,"27-50, section 2.3.2",Review chapter in The Geology of Kuwait,"Age of the same unit in Kuwait, applied here by correlation.",,,
 35,28,Mishrif Member,95.30,92.00,draft,"Late Cenomanian to early Turonian, given for the Mishrif Formation of Kuwait",low,second,976,"27-50, section 2.3.2",Review chapter in The Geology of Kuwait,"Age of the same unit in Kuwait, applied here by correlation.",,,
 36,30,Khanasir Member,85.80,71.30,draft,Could be as old as Santonian (Meandropsina vidali); rudist biostrome at its top is Campanian,low,first,971,780-781,,,,,
-37,30,Hajajah Member,71.30,65.00,draft,Maastrichtian (foraminifera),high,first,972,"157-164, abstract",,,,,
+37,30,Hajajah Member,67.10,65.00,draft,Late Maastrichtian,medium,first,1054,51,,"Philip et al. (2002, p. 699) give Maastrichtian.",,,
 38,30,Atj Member,,,,,,,,,,,,,
-39,30,Lina Member,65.00,54.80,draft,"Paleocene (foraminifera), as 'Linah Shale Member'",high,first,972,"157-164, abstract",,"Younger than the Aruma top used on the site (65.0 Ma). Outside the formation range used on the chart (88.6-65.0 Ma), so it is not drawn.",,,
+39,30,Lina Member,65.00,54.80,draft,Paleocene,high,first,1032,"699, 714",,"Younger than the Aruma top used on the site (65.0 Ma). Outside the formation range used on the chart (88.6-65.0 Ma), so it is not drawn.",,,
 40,31,Shammar Member,61.00,57.90,draft,Middle Paleocene adopted for the Shammar Member (Oman data); MFS Pg10 (Late Paleocene) placed in the member,low,second,973,Umm Er Radhuma Fm entry,"Middle East Geologic Lexicon, compiled from Forbes et al. (2010); age is from Oman wells","Age from Oman, applied to the same member name in Saudi Arabia. Drawn only where it overlaps the formation range used on the chart (58.5-52.0 Ma).",,,
 41,33,Midra Shale Member,49.58,45.53,draft,"Latest Ypresian to middle Lutetian (Ypresian 0.9 up to Lutetian 0.45 up), given for the Midra Shale of Qatar",low,second,974,"Midra Shale Member entry, Qatar lexicon","Qatar Geologic Lexicon (qatarlex.geolex.org), from LeBlanc (2021)","Age of the same member in Qatar, applied here by correlation. Drawn only where it overlaps the formation range used on the chart (49.5-39.0 Ma).",,,
 42,41,Marrat A,,,,,,,,,,,,,
@@ -57,16 +57,16 @@ id,formation_id,name,base_ma,top_ma,age_status,age_text,age_confidence,age_hand,
 52,50,Middle Shale Member,,,,,,,,,,,,,
 53,50,Upper Sandstone Member,,,,,,,,,,,,,
 54,67,Lower Fars,15.33,11.20,draft,Late Langhian (about 15.5 Ma) to late Serravallian (about 12 Ma),medium,second,976,"27-50, section 2.4.2.1",Review chapter in The Geology of Kuwait,Drawn only where it overlaps the formation range used on the chart (19.0-11.5 Ma).,,,
-55,69,Qusaiba Member,443.00,434.67,draft,"Graptolites from the lowermost Rhuddanian (lubricus Biozone) to the lower Telychian (guerichi Biozone), Saudi Arabia",low,first,968,"3-25, abstract",,"Age from the Saudi type area, applied to the same member in Qatar.",,,
+55,69,Qusaiba Member,443.00,428.00,draft,"Llandovery (correlation charts, Saudi Arabia)",low,first,1024,"235, 240",,"Age from Saudi Arabia, applied to the same member in Qatar.",,,
 171,84,Lower Kharaib Member,,,,,,,,,,,draft,973,Kharaib Fm entry
 56,84,Dense Zone,,,,,,,,,,,,,
 172,84,Upper Kharaib Member,,,,,,,,,,,draft,973,Kharaib Fm entry
 173,84,Hawar Member,121.00,120.12,draft,Earliest Aptian (Hawar equivalent in outcrop),medium,second,973,Kharaib Fm entry,"Middle East Geologic Lexicon, citing Immenhauser et al. (2004)",Drawn only where it overlaps the formation range used on the chart (125.0-120.6 Ma).,draft,973,Kharaib Fm entry
 57,97,Midra Shale Member,49.58,45.53,draft,Latest Ypresian to middle Lutetian (Ypresian 0.9 up to Lutetian 0.45 up); 'Middle Eocene',medium,second,974,"Midra Shale Member entry, Qatar lexicon","Qatar Geologic Lexicon (qatarlex.geolex.org), from LeBlanc (2021)",Drawn only where it overlaps the formation range used on the chart (49.5-40.0 Ma).,,,
-58,101,Khuff D,256.10,248.20,draft,Permian (Khuff D; Ghawar field),low,first,977,abstract,,"Units named in Saudi Arabia (Ghawar), applied to the same informal units in the UAE; only Permian or Triassic is given. Drawn only where it overlaps the formation range used on the chart (255.0-245.8 Ma).",,,
-59,101,Khuff C,256.10,248.20,draft,Permian (Khuff C; Ghawar field),low,first,977,abstract,,"Units named in Saudi Arabia (Ghawar), applied to the same informal units in the UAE; only Permian or Triassic is given. Drawn only where it overlaps the formation range used on the chart (255.0-245.8 Ma).",,,
-60,101,Khuff B,248.20,241.70,draft,"Triassic (Khuff B, base at the Permian-Triassic unconformity; Ghawar field)",low,first,977,abstract,,"Units named in Saudi Arabia (Ghawar), applied to the same informal units in the UAE; only Permian or Triassic is given. Drawn only where it overlaps the formation range used on the chart (255.0-245.8 Ma).",,,
-61,101,Khuff A,248.20,241.70,draft,"Triassic (Khuff A, above the Permian-Triassic unconformity; Ghawar field)",low,first,977,abstract,,"Units named in Saudi Arabia (Ghawar), applied to the same informal units in the UAE; only Permian or Triassic is given. Drawn only where it overlaps the formation range used on the chart (255.0-245.8 Ma).",,,
+58,101,Khuff D,256.10,252.50,draft,"Middle Permian (Wordian to Capitanian), Khuff-D of Saudi Arabia",low,first,1061,18,,"Units named in Saudi Arabia, applied to the same informal units in the UAE. Read from the correlation chart. Drawn only where it overlaps the formation range used on the chart (255.0-245.8 Ma).",,,
+59,101,Khuff C,252.50,249.00,draft,"Late Permian, Khuff-C of Saudi Arabia",low,first,1061,18,,"Units named in Saudi Arabia, applied to the same informal units in the UAE. Read from the correlation chart.",,,
+60,101,Khuff B,249.00,247.50,draft,"Latest Permian to earliest Triassic (the boundary lies within it), Khuff-B of Saudi Arabia",low,first,1061,18,,"Units named in Saudi Arabia, applied to the same informal units in the UAE. Read from the correlation chart.",,,
+61,101,Khuff A,247.50,245.00,draft,"Early Triassic, Khuff-A of Saudi Arabia",low,first,1061,18,,"Units named in Saudi Arabia, applied to the same informal units in the UAE. Read from the correlation chart. Drawn only where it overlaps the formation range used on the chart (255.0-245.8 Ma).",,,
 62,103,Gulailah-B,,,,,,,,,,,,,
 63,103,Gulailah-D,,,,,,,,,,,,,
 64,107,Member E,,,,,,,,,,,,,
@@ -159,7 +159,7 @@ id,formation_id,name,base_ma,top_ma,age_status,age_text,age_confidence,age_hand,
 144,308,R’mah Chert,,,,,,,,,,,,,
 145,310,Erek Marl,,,,,,,,,,,,,
 146,316,Lower Fars,15.65,10.38,draft,"Langhian (0.47 up) to Tortonian (0.2 up), given for the Fatha (Lower Fars) Formation of Iraq",low,second,973,Fatha Fm entry,"Middle East Geologic Lexicon, from Jassim and Goff (2006), p. 156, fig. 14-2","Age of the same unit in Iraq, applied here by correlation. Drawn only where it overlaps the formation range used on the chart (14.5-11.0 Ma).",,,
-147,325,Batra Mudstone Member,442.33,441.67,draft,Middle Rhuddanian (lower Llandovery) for the Batra 'hot shales',medium,first,978,abstract,,"Older than the Mudawwara base used on the site (440.8 Ma). Outside the formation range used on the chart (440.8-430.0 Ma), so it is not drawn.",,,
+147,325,Batra Mudstone Member,443.00,426.00,draft,"Rhuddanian to Sheinwoodian, as the Batra Formation",low,first,973,Batra Fm,,The lexicon uses Batra for the whole Silurian shale. Drawn only where it overlaps the formation range used on the chart (440.8-430.0 Ma).,,,
 148,349,Amman Silicified Limestone,85.80,71.30,draft,Santonian-Campanian (table of Jordan formations),medium,second,979,"78, table 1",,Drawn only where it overlaps the formation range used on the chart (83.5-72.0 Ma).,,,
 149,350,Al Hisa Phosphorite,,,,,,,,,,,,,
 150,351,Ghareb,71.30,65.00,draft,Maastrichtian (ammonites) for the Muwaqqar Chalk Marl; Maastrichtian-Paleocene in earlier work,low,first,979,"77, 82-83",,Age given for the Muwaqqar Chalk Marl; Ghareb is its equivalent name. Drawn only where it overlaps the formation range used on the chart (68.3-58.0 Ma).,,,
@@ -186,3 +186,22 @@ id,formation_id,name,base_ma,top_ma,age_status,age_text,age_confidence,age_hand,
 164,399,Ifal Formation,4.44,1.80,draft,"Pliocene, from mid-Zanclean (correlation with the Wardan Formation, Gulf of Suez)",medium,second,958,49-126,"Middle East Geologic Lexicon, from Hughes and Johnson (2005), Hughes et al. (1999) and Al-Husseini (2008)",,,,
 165,399,Badr Formation,1.80,0.01,draft,Pleistocene (schematic column of Hughes and Johnson 2005); includes planktonic foraminifera Zone N23,medium,second,958,49-126,"Middle East Geologic Lexicon, from Hughes and Johnson (2005), Hughes et al. (1999) and Al-Husseini (2008)",,,,
 166,400,Baid Formation,,,,,,,,,,,,,
+188,1,Rubtayn Formation,,,,,,,,,,,draft,1074,69
+189,1,Badayi Formation,,,,,,,,,,,draft,1074,69
+190,1,Umm Al ’Aisah Formation,,,,,,,,,,,draft,1074,69
+191,1,Jifn Formation,,,,,,,,,,,draft,1074,69
+192,402,Hashim Formation,,,,Not older than 596 ± 10 Ma (youngest detrital zircons),,,1101,17,,"A limit on the age, not an age, so it is not drawn.",draft,1101,17
+193,402,Zhufar Formation,,,,Not older than 612 ± 7 Ma (youngest detrital zircons),,,1101,17,,"A limit on the age, not an age, so it is not drawn.",draft,1101,17
+194,402,Ridam Formation,,,,Younger than the Hashim and Zhufar formations,,,1101,17,,,draft,1101,17
+195,140,Ghubrah Formation,,,,723 +16/-10 Ma,,,1034,17,,"Older than the oldest age on the chart, so it is not drawn.",draft,1034,17
+196,140,Saqlah Formation,,,,,,,,,,Volcaniclastic; between the Ghubrah and Fiq formations.,draft,1034,17
+197,140,Fiq Formation,,,,,,,,,,,draft,1034,17
+198,465,Karim Formation,,,,,,,,,,,draft,296,438
+199,465,Haradh Formation,,,,,,,,,,,draft,296,438
+200,250,Sheikh Alas Formation,,,,,,,,,,,draft,1068,17
+201,250,Shurau Formation,,,,,,,,,,,draft,1068,17
+202,250,Tarjil Formation,,,,,,,,,,,draft,1068,17
+203,250,Baba Formation,,,,,,,,,,,draft,1068,17
+204,250,Bajwan Formation,,,,,,,,,,,draft,1068,17
+205,265,Chal-e Shah Formation,280.00,268.80,draft,Sakmarian to Artinskian,medium,first,973,Chal-e Shah Fm,,The lexicon lists it as a formation below the Faraghan; Al-Husseini (2006) gives it as the lower part of the Faraghan.,draft,973,Chal-e Shah Fm
+206,598,Lahbari Member,,,,Late Miocene to Pliocene,,,991,16,,,draft,991,16

@@ -21,6 +21,8 @@ All project files are under `/mnt/project-files/geoscience-arabia-strat/`:
   `js/map.js`, `js/export.js`, `js/app.js`, `js/i18n.js`, `data/strat.js`, `data/geo.js` and `data/ar.js` (generated), `assets/logo.svg`,
   `vendor/` (jsPDF 2.5.1 and svg2pdf.js 2.2.3, MIT; licence files for Lucide (ISC) and the Natural Earth outlines).
 - `scripts/`:
+  - `apply_review.py` applies the December 2026 review inputs in `scripts/review/` (abstract-only works out, units, sources, settings and
+    gaps in) to the base tables; run it once on the tables of the release before, then `build_columns.py`.
   - `build_data.py` extracts and validates units, MFS, megasequences and hiatuses from the source text,
     reading the curated unit list `formations_src.txt`, then appends units from other works listed in
     `formations_added.txt` (today the Saudi Red Sea areas). Hiatuses come from the book's units only.
@@ -73,7 +75,8 @@ A top age is the younger age and is always smaller than the base age. Every row 
 | lateral_links | id | Book relations between units: `relation` (equivalent-to, passes-laterally-into, pinches-out-into, progrades-over, diachronous-contact), `contact_type`, pages, note. |
 | change_history | id | Append-only audit: `changed_at`, `editor`, `table_name`, `row_id`, `column_name` (`*` for a whole row), `old_value`, `new_value`, `reason`, `source`. UPDATE, DELETE and TRUNCATE are refused by trigger. |
 | mfs_occurrences | id | MFS by country and formation, status present/uncertain/absent, page. |
-| hiatuses | id | Gaps per country: `unconformity`, `gap` (no unit compiled), `not-compiled`. |
+| hiatuses | id | Gaps per country: `unconformity`, `gap` (no unit compiled), `not-compiled`. `status` says what the works read show: `gap` (confirmed), `no break`, `unnamed` (rocks with no formation name), `not known`; with `bibliography_id`, `pages` and `note`. |
+| unit_sources | id | What each work says of a unit: `name_in_source`, `rank_in_source`, `age_text`, `base_ma top_ma`, `setting` (O, S, OS), `pages`; `drawn` marks the work the chart follows, `differs` lists age, name or rank where it differs from the chart (age: the chart's range runs more than 2 Myr, 5 Myr in the Palaeozoic and older, outside the work's). |
 | wells, well_tops | id | Empty, for later well-based columns (PostGIS Point). |
 
 Database functions: `audit_row()` writes `change_history` on every insert, update and delete of
@@ -84,12 +87,14 @@ including a deleted row; `rollback_to(timestamptz)` reverses every change after 
 `v_occurrences` (preferred occurrences with sub-column and unit names), `v_formation_citations` (short citations per unit, by year).
 
 Column order, left to right after the time scale: Jordan, Syria, Iraq, Iran, Oman, Yemen, UAE, Qatar, Bahrain,
-Saudi Arabia, Kuwait, Lebanon, Turkey. Bahrain has a column but no units (`covered_by_source = no`), drawn as
-"Not covered by the source". A new country gets the next `display_order`, a `column_locations` row and at least
+Saudi Arabia, Kuwait, Lebanon, Turkey. Bahrain's units come from works other than the book. A new country gets the next `display_order`, a `column_locations` row and at least
 one `sub_columns` row.
 
 `age_quality`: `bracketed` (two or more MFS inside), `one-mfs`, `estimated`, `uncertain` (drawn dashed with "?"),
-`published` (units from other works: stage ages moved to GO1996 by stage boundaries, radiometric ages as published).
+`published` (units from other works, drawn at the age the source gives: stage ages moved to GO1996 by stage boundaries,
+radiometric ages as published), `approximate` (units from other works whose source gives a wider age or none: the box is placed
+between its neighbours, finely dashed; set by `apply_review.py`, which compares the box with the drawn row of `unit_sources`
+to 0.1 Myr and stops if a box leaves its source's age without a note). Never call an approximate figure the source's own.
 
 Saudi Arabia has five areas, left to right: NW Red Sea (Midyan to Yanbu), SW Red Sea (Jizan and the Tihama),
 North, Central, Eastern Province. The two Red Sea areas are marked `added` in `subcolumns.json`, take ids after the
@@ -180,6 +185,9 @@ the version as `base_version`). Keep the `downloads` capability declared, becaus
   OK on the right (mirrored in Arabic). Ticks apply only on OK; All ticks every area; a tap outside closes the menu with
   no change; OK is off while nothing is ticked. The arrow is marked orange while some areas are hidden. The Countries
   panel has the same choice. Hidden areas are left out of the chart and exports.
+- A second rock type is drawn as diagonal stripes across the main one (`StratPatterns.mix`); files use plain shapes so no seams show.
+  The letters O and S beside a name are its `setting`, the ≠ sign means the works differ. The filter icon fades units outside the
+  chosen setting (`disp.setting`, `f=` in links). With members on, a unit with dated members shows only them; the rest is light grey.
 - Units are polygons from the four corners of each occurrence and fill their sub-column. Contacts are drawn on
   the edge they belong to: zigzag as teeth, curved as a bulge, pinch-out as a wedge, unconformity as a low wavy line
   (about 0.45 of the contact amplitude, capped so it never looks like a zigzag). Edges without a contact row are straight. Shared edges inside one unit are not stroked.

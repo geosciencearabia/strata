@@ -49,3 +49,42 @@ note|Zubair deltaics pass laterally into Sarmord marls, then Balambo basinal fac
 note|Basinal Kometan deposited in front of the Mishrif shelf|ترسب كوميتان الحوضي أمام رف المشرف|R|no|
 note|Kometan passes northeast into the top of the Balambo|يتحول كوميتان نحو الشمال الشرقي إلى أعلى بالامبو|R|no|
 note|K70 lies in Hawar shales in Abu Dhabi; the base Shu'aiba is diachronous|يقع K70 في طَفل حوار في أبوظبي؛ وقاعدة الشعيبة متباينة العمر|R|no|
+note|No work read says what this interval holds|لا يذكر أي عمل مقروء ما تضمه هذه الفترة|R|no|
+note|Uplift, emergence and erosion in the Oligocene; the Miocene conglomerate lies unconformably on older rocks.|رفع وانكشاف وتعرية في الأوليجوسين؛ ويعلو كونغلوميرات الميوسين صخورًا أقدم بعدم توافق.|R|no|
+note|Regression in the Late Triassic and Early Jurassic.|انحسار بحري في الترياسي المتأخر والجوراسي المبكر.|R|no|
+note|Ram unconformity.|عدم توافق رم.|R|no|
+note|Pleistocene and Holocene deposits, among them the Lisan Formation (late Pleistocene, too short to draw).|رواسب البليستوسين والهولوسين، ومنها تكوين اللسان (البليستوسين المتأخر، وفترته أقصر من أن تُرسم).|R|no|
+note|The Euphrates lies directly on the Chilou in northeast Syria.|يعلو تكوين الفرات تكوين شيلو مباشرة في شمال شرق سوريا.|R|yes|
+note|Unconformity between the Aaliji and the Jaddala in northeast Syria.|عدم توافق بين عاليجي والجدالة في شمال شرق سوريا.|R|yes|
+note|The Massive Limestone (Soukhne) lies directly on the R’mah Chert.|يعلو الحجر الجيري الكتلي (السخنة) صوان الرماح مباشرة.|R|yes|
+note|Unconformity below the Sargelu.|عدم توافق أسفل ساركلو.|R|no|
+note|The Chia Zairi lies directly on the Ga’ara.|يعلو جيا زيري تكوين الكعرة مباشرة.|R|yes|
+note|Mid-Carboniferous hiatus.|فجوة ترسيبية في منتصف الكربوني.|R|no|
+note|Late Silurian to Late Devonian hiatus. Aqrawi (1998, p. 232) shows Devonian rocks with no formation name in wells Akkas-1 and Rumaila North-172.|فجوة ترسيبية من السيلوري المتأخر إلى الديفوني المتأخر. ويبين عمل Aqrawi (1998, p. 232) صخورًا ديفونية بلا اسم تكوين في البئرين عكاس-1 والرميلة الشمالي-172.|R|no|
+note|The base of the Khabour is not exposed and no well has reached it.|قاعدة الخابور غير منكشفة ولم تبلغها أي بئر.|R|no|
+note|The Jurassic lies unconformably on the Triassic Mahil.|يعلو الجوراسي تكوين محيل الترياسي بعدم توافق.|R|no|
+note|The Khuff lies conformably on the upper Gharif.|يعلو الخف الجزء العلوي من الغريف بتوافق.|R|no|
+note|Hiatus between the Sahmah and the Misfar.|فجوة ترسيبية بين سحمة ومسفر.|R|yes|
+note|Quaternary gravels and sand.|حصى ورمال رباعية.|R|no|
+note|The units are conformable.|الوحدات متوافقة.|R|no|
+note|Unconformity above the Asmari.|عدم توافق فوق آسماري.|R|no|
+note|Quaternary surficial deposits.|رواسب سطحية رباعية.|R|no|
+note|The Hofuf lies unconformably on the Dam.|يعلو الهفوف الدام بعدم توافق.|R|no|
+note|Aalenian hiatus.|فجوة ترسيبية في الآليني.|R|no|
+note|Early Jurassic hiatus.|فجوة ترسيبية في الجوراسي المبكر.|R|no|
+note|No upper Eocene or Oligocene rocks. Miocene rocks lie unconformably on the Dammam and have no formal name; beach sand and sabkha are younger.|لا صخور من الإيوسين العلوي أو الأوليجوسين. تعلو صخور الميوسين الدمام بعدم توافق وليس لها اسم رسمي؛ ورمال الشواطئ والسبخات أحدث.|R|no|
+note|Pre-rift unconformity.|عدم توافق ما قبل التصدع.|R|no|
+note|Pre-Unayzah unconformity. Konert et al. (2001, p. 413) place the Unayzah-C member in this interval.|عدم توافق ما قبل عنيزة. ويضع عمل Konert et al. (2001, p. 413) عضو عنيزة-C في هذه الفترة.|R|no|
+note|Unconformity below the Berwath.|عدم توافق أسفل برواث.|R|no|
+note|The Jauf lies directly on the Tawil; the contact is a disconformity.|يعلو الجوف الطويل مباشرة، والتماس عدم توافق متوازٍ.|R|yes|
+note|Pre-Tawil unconformity.|عدم توافق ما قبل الطويل.|R|no|
+note|Regional erosion and non-deposition before the Toarcian.|تعرية إقليمية وانعدام ترسيب قبل التوارسي.|R|no|
+note|The Kuwait Group reaches into the Quaternary with no formation named.|تمتد مجموعة الكويت إلى الرباعي بلا اسم تكوين.|R|no|
+note|Karst surface and hiatus at the top of the Salima.|سطح كارستي وفجوة ترسيبية أعلى صليما.|R|yes|
+note|The Silvan Group (Firat, Lice) lies unconformably on the Midyat Group.|تعلو مجموعة سيلفان (فرات، ليجه) مجموعة مديات بعدم توافق.|R|yes|
+note|The Dadas Formation is placed here, from the early Silurian up.|يوضع تكوين دداش هنا، من السيلوري المبكر فأعلى.|R|yes|
+note|The Dadas shale lies directly on the Yurteri Formation.|يعلو طَفل دداش تكوين يورتيري مباشرة.|R|yes|
+note|The Bedinan lies directly on the Konur Formation.|يعلو بدينان تكوين كونور مباشرة.|R|yes|
+note|The Sadan lies directly on the Telbesmi (Derik) Formation.|يعلو سادان تكوين تلبسمي (ديريك) مباشرة.|R|yes|
+note|Quaternary alluvium.|رواسب نهرية رباعية.|R|no|
+note|Pre-Khuff unconformity at the base of the Khuff.|عدم توافق ما قبل الخف عند قاعدة الخف.|R|no|

@@ -169,3 +169,22 @@ Rayaman Member|عضو ريمان|T|yes|Added in the second pass (draft)
 Yuba Member|عضو يبع|T|yes|Added in the second pass (draft)
 Nakhlah Member|عضو نخلة|T|yes|Added in the second pass (draft)
 Sidr Member|عضو سدر|T|yes|Added in the second pass (draft)
+Baba Formation|تكوين بابا|P|yes|
+Badayi Formation|تكوين البدائع|P|yes|
+Bajwan Formation|تكوين باجوان|P|yes|
+Chal-e Shah Formation|تكوين جال شاه|T|yes|
+Fiq Formation|تكوين فيق|P|yes|
+Ghubrah Formation|تكوين الغبرة|P|yes|
+Haradh Formation|تكوين حرض|P|yes|
+Hashim Formation|تكوين هاشم|P|yes|
+Jifn Formation|تكوين جفن|P|yes|
+Karim Formation|تكوين كريم|P|yes|
+Lahbari Member|عضو لهبري|T|yes|
+Ridam Formation|تكوين ردام|T|yes|
+Rubtayn Formation|تكوين ربتين|T|yes|
+Saqlah Formation|تكوين صقلة|P|yes|
+Sheikh Alas Formation|تكوين شيخ علاس|P|yes|
+Shurau Formation|تكوين شوراو|P|yes|
+Tarjil Formation|تكوين ترجيل|P|yes|
+Umm Al ’Aisah Formation|تكوين أم العيسة|P|yes|
+Zhufar Formation|تكوين ظفر|T|yes|

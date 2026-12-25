@@ -1,0 +1,43 @@
+# iso | top_ma | base_ma | status (gap = the works show no rocks of this age; no break = the units are in contact in the works; unnamed = rocks present, no formation name) | reference key | pages | note
+JOR | 17 | 28 | gap | REF032 | I11, I21 | Uplift, emergence and erosion in the Oligocene; the Miocene conglomerate lies unconformably on older rocks.
+JOR | 185.5 | 210 | gap | REF032 | I11 | Regression in the Late Triassic and Early Jurassic.
+JOR | 530 | 550 | gap | REF252 | 83 | Ram unconformity.
+JOR | 0 | 1.2 | unnamed | REF032 | I22 | Pleistocene and Holocene deposits, among them the Lisan Formation (late Pleistocene, too short to draw).
+SYR | 23.5 | 28 | no break | REF065 | 314 | The Euphrates lies directly on the Chilou in northeast Syria.
+SYR | 49.5 | 54.8 | gap | REF065 | 314 | Unconformity between the Aaliji and the Jaddala in northeast Syria.
+SYR | 85.5 | 86 | no break | REF065 | 314 | The Massive Limestone (Soukhne) lies directly on the R’mah Chert.
+IRQ | 175.5 | 180 | gap | REF267 | 187 | Unconformity below the Sargelu.
+IRQ | 256 | 260 | no break | REF071 | 232 | The Chia Zairi lies directly on the Ga’ara.
+IRQ | 300 | 323 | gap | Hadidy2007 | 66, 68 | Mid-Carboniferous hiatus.
+IRQ | 370 | 425 | gap | Hadidy2007 | 66, 68 | Late Silurian to Late Devonian hiatus. Aqrawi (1998, p. 232) shows Devonian rocks with no formation name in wells Akkas-1 and Rumaila North-172.
+OMN | 190 | 221.5 | gap | REF133 | 22 | The Jurassic lies unconformably on the Triassic Mahil.
+OMN | 258 | 262 | no break | REF190 | 66 | The Khuff lies conformably on the upper Gharif.
+OMN | 405 | 430 | gap | REF138 | 56 | Hiatus between the Sahmah and the Misfar.
+OMN | 0 | 1.8 | unnamed | REF048 | 394, 395 | Quaternary gravels and sand.
+YEM | 555 | 562 | no break | PP560H | H11 | The units are conformable.
+ARE | 23.4 | 23.8 | gap | REF170 | 121, 128 | Unconformity above the Asmari.
+ARE | 0 | 3.58 | unnamed | REF096 | 388, 389 | Quaternary surficial deposits.
+QAT | 11.2 | 15 | gap | REF111 | 24 | The Hofuf lies unconformably on the Dam.
+QAT | 176.5 | 180.1 | gap | REF119 | 679, 680 | Aalenian hiatus.
+QAT | 189.6 | 205.7 | gap | REF066 | 361, 366 | Early Jurassic hiatus.
+BHR | 176.5 | 180.1 | gap | REF066 | 361, 366 | Aalenian hiatus.
+BHR | 189.6 | 205.7 | gap | REF066 | 361, 366 | Early Jurassic hiatus.
+BHR | 0 | 40 | unnamed | REF028 | E3, E4 | No upper Eocene or Oligocene rocks. Miocene rocks lie unconformably on the Dammam and have no formal name; beach sand and sabkha are younger.
+SAU | 30 | 32 | gap | REF254 | 170 | Pre-rift unconformity.
+SAU | 176.5 | 180.1 | gap | REF174 | 159 | Aalenian hiatus.
+SAU | 193 | 205.7 | gap | REF174 | 156 | Early Jurassic hiatus.
+SAU | 305 | 326 | gap | REF259 | 58 | Pre-Unayzah unconformity. Konert et al. (2001, p. 413) place the Unayzah-C member in this interval.
+SAU | 350 | 354.5 | gap | REF108 | 414, 427 | Unconformity below the Berwath.
+SAU | 408 | 409 | no break | REF138 | 53, 55 | The Jauf lies directly on the Tawil; the contact is a disconformity.
+SAU | 418.5 | 424 | gap | REF082 | 56, 57 | Pre-Tawil unconformity.
+KWT | 192 | 205.7 | gap | REF066 | 361 | Regional erosion and non-deposition before the Toarcian.
+KWT | 0 | 1.8 | unnamed | REF046 | 245 | The Kuwait Group reaches into the Quaternary with no formation named.
+LBN | 126.5 | 145 | gap | Granier2016 | 251, 255 | Karst surface and hiatus at the top of the Salima.
+TUR | 23.8 | 30 | gap | Sahbaz2018 | 20 | The Silvan Group (Firat, Lice) lies unconformably on the Midyat Group.
+TUR | 418.5 | 425 | no break | Senalp2024 | 608, 611 | The Dadas Formation is placed here, from the early Silurian up.
+TUR | 441 | 443 | no break | Senalp2024 | 608, 611 | The Dadas shale lies directly on the Yurteri Formation.
+TUR | 453.5 | 470 | no break | Senalp2024 | 604, 606 | The Bedinan lies directly on the Konur Formation.
+TUR | 550.5 | 569.5 | no break | Senalp2024 | 598 | The Sadan lies directly on the Telbesmi (Derik) Formation.
+TUR | 0 | 3.58 | unnamed | Sahbaz2018 | 19, 21, 23 | Quaternary alluvium.
+IRQ | 475 | 505 | not known | Hadidy2007 | 77 | The base of the Khabour is not exposed and no well has reached it.
+ARE | 256.1 | 258 | gap | REF141 | 127 | Pre-Khuff unconformity at the base of the Khuff.

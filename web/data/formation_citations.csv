@@ -47,7 +47,6 @@ id,formation_id,bibliography_id,source,source_page,basis
 46,7,931,Sharland2001,79,Unit named in the same sentence as the citation
 47,8,38,Sharland2001,103,Unit named in the same sentence as the citation
 48,8,204,Sharland2001,103,Unit named in the same sentence as the citation
-49,8,536,Sharland2001,103,Unit named in the same sentence as the citation
 50,8,555,Sharland2001,103,Unit named in the same sentence as the citation
 51,8,931,Sharland2001,103,Unit named in the same sentence as the citation
 52,9,38,Sharland2001,103,Unit named in the same sentence as the citation
@@ -84,7 +83,6 @@ id,formation_id,bibliography_id,source,source_page,basis
 83,12,224,Sharland2001,103,Unit named in the same sentence as the citation
 84,12,311,Sharland2001,95,Unit named in the same sentence as the citation
 85,12,332,Sharland2001,103,Unit named in the same sentence as the citation
-86,12,342,Sharland2001,103,Unit named in the same sentence as the citation
 87,12,429,Sharland2001,103,Unit named in the same sentence as the citation
 88,12,445,Sharland2001,103,Unit named in the same sentence as the citation
 89,12,526,Sharland2001,89,Unit named in the same sentence as the citation
@@ -114,7 +112,6 @@ id,formation_id,bibliography_id,source,source_page,basis
 113,18,295,Sharland2001,103,Unit named in the same sentence as the citation
 114,18,409,Sharland2001,103,Unit named in the same sentence as the citation
 115,18,566,Sharland2001,103,Unit named in the same sentence as the citation
-116,18,863,Sharland2001,101,Unit named in the same sentence as the citation
 117,18,951,Sharland2001,103,Unit named in the same sentence as the citation
 118,19,125,Sharland2001,103,Unit named in the same sentence as the citation
 119,19,295,Sharland2001,103,Unit named in the same sentence as the citation
@@ -148,7 +145,6 @@ id,formation_id,bibliography_id,source,source_page,basis
 147,26,95,Sharland2001,103,Unit named in the same sentence as the citation
 148,26,711,Sharland2001,103,Unit named in the same sentence as the citation
 149,26,712,Sharland2001,103,Unit named in the same sentence as the citation
-150,27,17,Sharland2001,42,Unit named in the same sentence as the citation
 151,27,32,Sharland2001,54,Unit named in the same sentence as the citation
 152,27,234,Sharland2001,103,Unit named in the same sentence as the citation
 153,27,451,Sharland2001,103,Unit named in the same sentence as the citation
@@ -195,7 +191,6 @@ id,formation_id,bibliography_id,source,source_page,basis
 194,37,186,Sharland2001,103,Unit named in the same sentence as the citation
 195,37,224,Sharland2001,103,Unit named in the same sentence as the citation
 196,37,311,Sharland2001,95,Unit named in the same sentence as the citation
-197,37,342,Sharland2001,103,Unit named in the same sentence as the citation
 198,37,445,Sharland2001,103,Unit named in the same sentence as the citation
 199,37,524,Sharland2001,103,Unit named in the same sentence as the citation
 200,37,526,Sharland2001,89,Unit named in the same sentence as the citation
@@ -211,22 +206,17 @@ id,formation_id,bibliography_id,source,source_page,basis
 210,40,524,Sharland2001,103,Unit named in the same sentence as the citation
 211,41,32,Sharland2001,103,Unit named in the same sentence as the citation
 212,41,45,Sharland2001,90,Unit named in the same sentence as the citation
-213,41,645,Sharland2001,102,Unit named in the same sentence as the citation
 214,41,951,Sharland2001,90,Unit named in the same sentence as the citation
 215,42,32,Sharland2001,103,Unit named in the same sentence as the citation
 216,42,566,Sharland2001,103,Unit named in the same sentence as the citation
 217,42,951,Sharland2001,103,Unit named in the same sentence as the citation
-218,43,33,Sharland2001,99,Unit named in the same sentence as the citation
 219,43,566,Sharland2001,103,Unit named in the same sentence as the citation
-220,43,863,Sharland2001,103,Unit named in the same sentence as the citation
 221,43,951,Sharland2001,99,Unit named in the same sentence as the citation
 222,44,125,Sharland2001,101,Unit named in the same sentence as the citation
 223,44,295,Sharland2001,103,Unit named in the same sentence as the citation
 224,44,465,Sharland2001,103,Unit named in the same sentence as the citation
 225,44,754,Sharland2001,103,Unit named in the same sentence as the citation
-226,44,863,Sharland2001,101,Unit named in the same sentence as the citation
 227,44,951,Sharland2001,103,Unit named in the same sentence as the citation
-228,45,33,Sharland2001,99,Unit named in the same sentence as the citation
 229,45,50,Sharland2001,99,Unit named in the same sentence as the citation
 230,45,100,Sharland2001,103,Unit named in the same sentence as the citation
 231,45,127,Sharland2001,103,Unit named in the same sentence as the citation
@@ -315,7 +305,6 @@ id,formation_id,bibliography_id,source,source_page,basis
 314,71,186,Sharland2001,103,Unit named in the same sentence as the citation
 315,71,224,Sharland2001,103,Unit named in the same sentence as the citation
 316,71,311,Sharland2001,95,Unit named in the same sentence as the citation
-317,71,342,Sharland2001,103,Unit named in the same sentence as the citation
 318,71,398,Sharland2001,103,Unit named in the same sentence as the citation
 319,71,445,Sharland2001,103,Unit named in the same sentence as the citation
 320,71,526,Sharland2001,89,Unit named in the same sentence as the citation
@@ -401,7 +390,6 @@ id,formation_id,bibliography_id,source,source_page,basis
 400,101,186,Sharland2001,103,Unit named in the same sentence as the citation
 401,101,224,Sharland2001,103,Unit named in the same sentence as the citation
 402,101,311,Sharland2001,95,Unit named in the same sentence as the citation
-403,101,342,Sharland2001,103,Unit named in the same sentence as the citation
 404,101,411,Sharland2001,103,Unit named in the same sentence as the citation
 405,101,429,Sharland2001,103,Unit named in the same sentence as the citation
 406,101,445,Sharland2001,103,Unit named in the same sentence as the citation
@@ -427,7 +415,6 @@ id,formation_id,bibliography_id,source,source_page,basis
 426,107,732,Sharland2001,103,Unit named in the same sentence as the citation
 427,108,91,Sharland2001,103,Unit named in the same sentence as the citation
 428,108,410,Sharland2001,103,Unit named in the same sentence as the citation
-429,108,863,Sharland2001,103,Unit named in the same sentence as the citation
 430,109,95,Sharland2001,103,Unit named in the same sentence as the citation
 431,109,100,Sharland2001,103,Unit named in the same sentence as the citation
 432,109,295,Sharland2001,103,Unit named in the same sentence as the citation
@@ -561,21 +548,17 @@ id,formation_id,bibliography_id,source,source_page,basis
 560,140,376,Sharland2001,103,Unit named in the same sentence as the citation
 561,140,378,Sharland2001,67,Unit named in the same sentence as the citation
 562,140,432,Sharland2001,103,Unit named in the same sentence as the citation
-563,140,536,Sharland2001,103,Unit named in the same sentence as the citation
 564,140,566,Sharland2001,103,Unit named in the same sentence as the citation
 565,141,372,Sharland2001,103,Unit named in the same sentence as the citation
 566,141,376,Sharland2001,103,Unit named in the same sentence as the citation
-567,142,107,Sharland2001,103,Unit named in the same sentence as the citation
 568,142,949,Sharland2001,103,Unit named in the same sentence as the citation
 569,143,215,Sharland2001,103,Unit named in the same sentence as the citation
 570,143,376,Sharland2001,103,Unit named in the same sentence as the citation
 571,143,378,Sharland2001,67,Unit named in the same sentence as the citation
 572,143,382,Sharland2001,103,Unit named in the same sentence as the citation
 573,143,644,Sharland2001,103,Unit named in the same sentence as the citation
-574,144,107,Sharland2001,103,Unit named in the same sentence as the citation
 575,144,256,Sharland2001,103,Unit named in the same sentence as the citation
 576,144,372,Sharland2001,103,Unit named in the same sentence as the citation
-577,144,536,Sharland2001,103,Unit named in the same sentence as the citation
 578,144,566,Sharland2001,103,Unit named in the same sentence as the citation
 579,144,949,Sharland2001,103,Unit named in the same sentence as the citation
 580,145,256,Sharland2001,103,Unit named in the same sentence as the citation
@@ -597,7 +580,6 @@ id,formation_id,bibliography_id,source,source_page,basis
 596,151,296,Sharland2001,70,Unit named in the same sentence as the citation
 597,151,678,Sharland2001,103,Unit named in the same sentence as the citation
 598,152,296,Sharland2001,70,Unit named in the same sentence as the citation
-599,153,915,Sharland2001,103,Unit named in the same sentence as the citation
 600,154,57,Sharland2001,103,Unit named in the same sentence as the citation
 601,154,80,Sharland2001,103,Unit named in the same sentence as the citation
 602,154,112,Sharland2001,103,Unit named in the same sentence as the citation
@@ -625,7 +607,6 @@ id,formation_id,bibliography_id,source,source_page,basis
 624,157,186,Sharland2001,68,Unit named in the same sentence as the citation
 625,157,224,Sharland2001,89,Unit named in the same sentence as the citation
 626,157,311,Sharland2001,95,Unit named in the same sentence as the citation
-627,157,342,Sharland2001,103,Unit named in the same sentence as the citation
 628,157,429,Sharland2001,103,Unit named in the same sentence as the citation
 629,157,445,Sharland2001,103,Unit named in the same sentence as the citation
 630,157,446,Sharland2001,103,Unit named in the same sentence as the citation
@@ -788,21 +769,16 @@ id,formation_id,bibliography_id,source,source_page,basis
 787,211,752,Sharland2001,40,Unit named in the same sentence as the citation
 788,212,802,Sharland2001,103,Unit named in the same sentence as the citation
 789,213,752,Sharland2001,40,Unit named in the same sentence as the citation
-790,214,33,Sharland2001,99,Unit named in the same sentence as the citation
 791,214,161,Sharland2001,40,Unit named in the same sentence as the citation
 792,214,951,Sharland2001,99,Unit named in the same sentence as the citation
 793,216,295,Sharland2001,103,Unit named in the same sentence as the citation
 794,216,465,Sharland2001,103,Unit named in the same sentence as the citation
 795,216,754,Sharland2001,103,Unit named in the same sentence as the citation
-796,216,863,Sharland2001,103,Unit named in the same sentence as the citation
 797,216,951,Sharland2001,103,Unit named in the same sentence as the citation
-798,217,33,Sharland2001,99,Unit named in the same sentence as the citation
 799,217,295,Sharland2001,103,Unit named in the same sentence as the citation
 800,217,438,Sharland2001,103,Unit named in the same sentence as the citation
 801,217,754,Sharland2001,103,Unit named in the same sentence as the citation
-802,217,863,Sharland2001,103,Unit named in the same sentence as the citation
 803,217,951,Sharland2001,99,Unit named in the same sentence as the citation
-804,218,33,Sharland2001,99,Unit named in the same sentence as the citation
 805,218,127,Sharland2001,103,Unit named in the same sentence as the citation
 806,218,544,Sharland2001,99,Unit named in the same sentence as the citation
 807,218,566,Sharland2001,103,Unit named in the same sentence as the citation
@@ -866,7 +842,6 @@ id,formation_id,bibliography_id,source,source_page,basis
 865,250,298,Sharland2001,103,Unit named in the same sentence as the citation
 866,251,264,Sharland2001,103,Unit named in the same sentence as the citation
 867,251,374,Sharland2001,103,Unit named in the same sentence as the citation
-868,251,391,Sharland2001,103,Unit named in the same sentence as the citation
 869,251,406,Sharland2001,103,Unit named in the same sentence as the citation
 870,253,374,Sharland2001,103,Unit named in the same sentence as the citation
 871,253,485,Sharland2001,103,Unit named in the same sentence as the citation
@@ -979,7 +954,6 @@ id,formation_id,bibliography_id,source,source_page,basis
 978,297,170,Sharland2001,96,Unit named in the same sentence as the citation
 979,297,264,Sharland2001,103,Unit named in the same sentence as the citation
 980,297,469,Sharland2001,103,Unit named in the same sentence as the citation
-981,299,391,Sharland2001,103,Unit named in the same sentence as the citation
 982,299,469,Sharland2001,103,Unit named in the same sentence as the citation
 983,300,161,Sharland2001,103,Unit named in the same sentence as the citation
 984,300,705,Sharland2001,103,Unit named in the same sentence as the citation
@@ -990,13 +964,11 @@ id,formation_id,bibliography_id,source,source_page,basis
 989,304,25,Sharland2001,103,Unit named in the same sentence as the citation
 990,304,111,Sharland2001,103,Unit named in the same sentence as the citation
 991,304,178,Sharland2001,103,Unit named in the same sentence as the citation
-992,304,391,Sharland2001,103,Unit named in the same sentence as the citation
 993,304,784,Sharland2001,103,Unit named in the same sentence as the citation
 994,305,264,Sharland2001,103,Unit named in the same sentence as the citation
 995,306,95,Sharland2001,103,Unit named in the same sentence as the citation
 996,306,111,Sharland2001,103,Unit named in the same sentence as the citation
 997,306,264,Sharland2001,103,Unit named in the same sentence as the citation
-998,306,391,Sharland2001,103,Unit named in the same sentence as the citation
 999,306,705,Sharland2001,103,Unit named in the same sentence as the citation
 1000,306,784,Sharland2001,103,Unit named in the same sentence as the citation
 1001,307,705,Sharland2001,103,Unit named in the same sentence as the citation
@@ -1014,7 +986,6 @@ id,formation_id,bibliography_id,source,source_page,basis
 1013,314,161,Sharland2001,103,Unit named in the same sentence as the citation
 1014,314,264,Sharland2001,103,Unit named in the same sentence as the citation
 1015,314,374,Sharland2001,103,Unit named in the same sentence as the citation
-1016,314,391,Sharland2001,103,Unit named in the same sentence as the citation
 1017,314,406,Sharland2001,103,Unit named in the same sentence as the citation
 1018,315,374,Sharland2001,103,Unit named in the same sentence as the citation
 1019,315,485,Sharland2001,103,Unit named in the same sentence as the citation
@@ -1026,7 +997,6 @@ id,formation_id,bibliography_id,source,source_page,basis
 1025,317,709,Sharland2001,103,Unit named in the same sentence as the citation
 1026,317,852,Sharland2001,65,Unit named in the same sentence as the citation
 1027,318,161,Sharland2001,103,Unit named in the same sentence as the citation
-1028,318,536,Sharland2001,103,Unit named in the same sentence as the citation
 1029,318,687,Sharland2001,103,Unit named in the same sentence as the citation
 1030,318,748,Sharland2001,62,Unit named in the same sentence as the citation
 1031,319,709,Sharland2001,103,Unit named in the same sentence as the citation
@@ -1062,17 +1032,14 @@ id,formation_id,bibliography_id,source,source_page,basis
 1061,339,110,Sharland2001,103,Unit named in the same sentence as the citation
 1062,340,110,Sharland2001,103,Unit named in the same sentence as the citation
 1063,341,111,Sharland2001,103,Unit named in the same sentence as the citation
-1064,341,391,Sharland2001,103,Unit named in the same sentence as the citation
 1065,341,705,Sharland2001,103,Unit named in the same sentence as the citation
 1066,341,710,Sharland2001,103,Unit named in the same sentence as the citation
 1067,342,111,Sharland2001,103,Unit named in the same sentence as the citation
-1068,342,391,Sharland2001,103,Unit named in the same sentence as the citation
 1069,342,705,Sharland2001,103,Unit named in the same sentence as the citation
 1070,342,710,Sharland2001,103,Unit named in the same sentence as the citation
 1071,343,111,Sharland2001,103,Unit named in the same sentence as the citation
 1072,343,710,Sharland2001,103,Unit named in the same sentence as the citation
 1073,344,111,Sharland2001,103,Unit named in the same sentence as the citation
-1074,344,391,Sharland2001,103,Unit named in the same sentence as the citation
 1075,344,784,Sharland2001,103,Unit named in the same sentence as the citation
 1076,345,111,Sharland2001,103,Unit named in the same sentence as the citation
 1077,345,710,Sharland2001,103,Unit named in the same sentence as the citation
@@ -1118,7 +1085,6 @@ id,formation_id,bibliography_id,source,source_page,basis
 1117,367,882,Sharland2001,103,Unit named in the same sentence as the citation
 1118,368,270,Sharland2001,103,Unit named in the same sentence as the citation
 1119,368,490,Sharland2001,103,Unit named in the same sentence as the citation
-1120,369,536,Sharland2001,103,Unit named in the same sentence as the citation
 1121,370,269,Sharland2001,103,Unit named in the same sentence as the citation
 1122,370,272,Sharland2001,103,Unit named in the same sentence as the citation
 1123,370,709,Sharland2001,103,Unit named in the same sentence as the citation
@@ -1182,3 +1148,1688 @@ id,formation_id,bibliography_id,source,source_page,basis
 1181,400,960,Fedorik2023,,Unit described in this work
 1182,400,961,Fedorik2023,,Unit described in this work
 1183,400,958,Fedorik2023,,Unit described in this work
+1184,1,1074,AlHusseini2011,,Read for this unit; pages in unit_sources
+1185,1,1101,AlHusseini2015,,Read for this unit; pages in unit_sources
+1186,2,1074,AlHusseini2011,,Read for this unit; pages in unit_sources
+1187,3,711,Powers1966,,Read for this unit; pages in unit_sources
+1188,3,1024,Senalp2001,,Read for this unit; pages in unit_sources
+1189,3,1025,Konert2001,,Read for this unit; pages in unit_sources
+1190,3,962,Vaslet2005,,Read for this unit; pages in unit_sources
+1191,4,1024,Senalp2001,,Read for this unit; pages in unit_sources
+1192,4,1025,Konert2001,,Read for this unit; pages in unit_sources
+1193,4,1085,Melvin2013,,Read for this unit; pages in unit_sources
+1194,5,1024,Senalp2001,,Read for this unit; pages in unit_sources
+1195,5,1025,Konert2001,,Read for this unit; pages in unit_sources
+1196,5,1085,Melvin2013,,Read for this unit; pages in unit_sources
+1197,5,1102,AlAjmi2015,,Read for this unit; pages in unit_sources
+1198,6,631,Milner1998,,Read for this unit; pages in unit_sources
+1199,6,931,Wender1998,,Read for this unit; pages in unit_sources
+1200,6,7,AbuAli1999,,Read for this unit; pages in unit_sources
+1201,6,1025,Konert2001,,Read for this unit; pages in unit_sources
+1202,6,1006,Pollastro2003,,Read for this unit; pages in unit_sources
+1203,6,1102,AlAjmi2015,,Read for this unit; pages in unit_sources
+1204,7,38,AlHajri1999,,Read for this unit; pages in unit_sources
+1205,7,1025,Konert2001,,Read for this unit; pages in unit_sources
+1206,7,1041,AlHusseini2006,,Read for this unit; pages in unit_sources
+1207,8,711,Powers1966,,Read for this unit; pages in unit_sources
+1208,8,1025,Konert2001,,Read for this unit; pages in unit_sources
+1209,8,1041,AlHusseini2006,,Read for this unit; pages in unit_sources
+1210,9,1025,Konert2001,,Read for this unit; pages in unit_sources
+1211,9,1041,AlHusseini2006,,Read for this unit; pages in unit_sources
+1212,10,1025,Konert2001,,Read for this unit; pages in unit_sources
+1213,10,1085,Melvin2013,,Read for this unit; pages in unit_sources
+1214,11,931,Wender1998,,Read for this unit; pages in unit_sources
+1215,11,7,AbuAli1999,,Read for this unit; pages in unit_sources
+1216,11,1025,Konert2001,,Read for this unit; pages in unit_sources
+1217,11,1006,Pollastro2003,,Read for this unit; pages in unit_sources
+1218,11,962,Vaslet2005,,Read for this unit; pages in unit_sources
+1219,11,1085,Melvin2013,,Read for this unit; pages in unit_sources
+1220,12,711,Powers1966,,Read for this unit; pages in unit_sources
+1221,12,38,AlHajri1999,,Read for this unit; pages in unit_sources
+1222,12,1025,Konert2001,,Read for this unit; pages in unit_sources
+1223,12,962,Vaslet2005,,Read for this unit; pages in unit_sources
+1224,12,1067,Knox2010,,Read for this unit; pages in unit_sources
+1225,12,1079,Issautier2012,,Read for this unit; pages in unit_sources
+1226,13,711,Powers1966,,Read for this unit; pages in unit_sources
+1227,13,931,Wender1998,,Read for this unit; pages in unit_sources
+1228,13,962,Vaslet2005,,Read for this unit; pages in unit_sources
+1229,13,1079,Issautier2012,,Read for this unit; pages in unit_sources
+1230,14,711,Powers1966,,Read for this unit; pages in unit_sources
+1231,14,931,Wender1998,,Read for this unit; pages in unit_sources
+1232,14,962,Vaslet2005,,Read for this unit; pages in unit_sources
+1233,14,1060,AlHusseini2009,,Read for this unit; pages in unit_sources
+1234,14,1079,Issautier2012,,Read for this unit; pages in unit_sources
+1235,15,711,Powers1966,,Read for this unit; pages in unit_sources
+1236,15,1037,Haq2005,,Read for this unit; pages in unit_sources
+1237,15,1054,LeNindre2008,,Read for this unit; pages in unit_sources
+1238,15,1060,AlHusseini2009,,Read for this unit; pages in unit_sources
+1239,15,1079,Issautier2012,,Read for this unit; pages in unit_sources
+1240,16,346,Fischer2001,,Read for this unit; pages in unit_sources
+1241,16,1054,LeNindre2008,,Read for this unit; pages in unit_sources
+1242,16,1060,AlHusseini2009,,Read for this unit; pages in unit_sources
+1243,17,711,Powers1966,,Read for this unit; pages in unit_sources
+1244,17,346,Fischer2001,,Read for this unit; pages in unit_sources
+1245,17,1054,LeNindre2008,,Read for this unit; pages in unit_sources
+1246,17,1060,AlHusseini2009,,Read for this unit; pages in unit_sources
+1247,18,711,Powers1966,,Read for this unit; pages in unit_sources
+1248,18,346,Fischer2001,,Read for this unit; pages in unit_sources
+1249,18,1054,LeNindre2008,,Read for this unit; pages in unit_sources
+1250,18,1060,AlHusseini2009,,Read for this unit; pages in unit_sources
+1251,19,711,Powers1966,,Read for this unit; pages in unit_sources
+1252,19,346,Fischer2001,,Read for this unit; pages in unit_sources
+1253,19,1053,AlHusseini2008,,Read for this unit; pages in unit_sources
+1254,19,1060,AlHusseini2009,,Read for this unit; pages in unit_sources
+1255,20,711,Powers1966,,Read for this unit; pages in unit_sources
+1256,20,966,Hughes1996,,Read for this unit; pages in unit_sources
+1257,20,346,Fischer2001,,Read for this unit; pages in unit_sources
+1258,20,1060,AlHusseini2009,,Read for this unit; pages in unit_sources
+1259,21,711,Powers1966,,Read for this unit; pages in unit_sources
+1260,21,966,Hughes1996,,Read for this unit; pages in unit_sources
+1261,21,1018,Weijermars1999,,Read for this unit; pages in unit_sources
+1262,21,1060,AlHusseini2009,,Read for this unit; pages in unit_sources
+1263,22,711,Powers1966,,Read for this unit; pages in unit_sources
+1264,22,1018,Weijermars1999,,Read for this unit; pages in unit_sources
+1265,22,346,Fischer2001,,Read for this unit; pages in unit_sources
+1266,22,1060,AlHusseini2009,,Read for this unit; pages in unit_sources
+1267,23,711,Powers1966,,Read for this unit; pages in unit_sources
+1268,23,1018,Weijermars1999,,Read for this unit; pages in unit_sources
+1269,23,1060,AlHusseini2009,,Read for this unit; pages in unit_sources
+1270,24,711,Powers1966,,Read for this unit; pages in unit_sources
+1271,24,1018,Weijermars1999,,Read for this unit; pages in unit_sources
+1272,24,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+1273,25,1054,LeNindre2008,,Read for this unit; pages in unit_sources
+1274,26,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+1275,26,1054,LeNindre2008,,Read for this unit; pages in unit_sources
+1276,27,1054,LeNindre2008,,Read for this unit; pages in unit_sources
+1277,28,711,Powers1966,,Read for this unit; pages in unit_sources
+1278,28,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+1279,28,1032,Philip2002,,Read for this unit; pages in unit_sources
+1280,28,1054,LeNindre2008,,Read for this unit; pages in unit_sources
+1281,29,631,Milner1998,,Read for this unit; pages in unit_sources
+1282,30,1032,Philip2002,,Read for this unit; pages in unit_sources
+1283,30,1053,AlHusseini2008,,Read for this unit; pages in unit_sources
+1284,30,1054,LeNindre2008,,Read for this unit; pages in unit_sources
+1285,31,1018,Weijermars1999,,Read for this unit; pages in unit_sources
+1286,31,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+1287,31,1054,LeNindre2008,,Read for this unit; pages in unit_sources
+1288,31,994,ElAlfy2019,,Read for this unit; pages in unit_sources
+1289,32,711,Powers1966,,Read for this unit; pages in unit_sources
+1290,32,1018,Weijermars1999,,Read for this unit; pages in unit_sources
+1291,32,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+1292,32,994,ElAlfy2019,,Read for this unit; pages in unit_sources
+1293,33,1018,Weijermars1999,,Read for this unit; pages in unit_sources
+1294,33,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+1295,33,994,ElAlfy2019,,Read for this unit; pages in unit_sources
+1296,34,711,Powers1966,,Read for this unit; pages in unit_sources
+1297,34,1018,Weijermars1999,,Read for this unit; pages in unit_sources
+1298,34,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+1299,35,1018,Weijermars1999,,Read for this unit; pages in unit_sources
+1300,35,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+1301,37,1038,Abdullah2005,,Read for this unit; pages in unit_sources
+1302,37,1057,Tanoli2008,,Read for this unit; pages in unit_sources
+1303,38,1038,Abdullah2005,,Read for this unit; pages in unit_sources
+1304,39,1038,Abdullah2005,,Read for this unit; pages in unit_sources
+1305,40,45,AlHusseini1997,,Read for this unit; pages in unit_sources
+1306,40,1038,Abdullah2005,,Read for this unit; pages in unit_sources
+1307,41,235,Carman1996,,Read for this unit; pages in unit_sources
+1308,41,1038,Abdullah2005,,Read for this unit; pages in unit_sources
+1309,42,235,Carman1996,,Read for this unit; pages in unit_sources
+1310,42,45,AlHusseini1997,,Read for this unit; pages in unit_sources
+1311,42,1038,Abdullah2005,,Read for this unit; pages in unit_sources
+1312,43,235,Carman1996,,Read for this unit; pages in unit_sources
+1313,43,45,AlHusseini1997,,Read for this unit; pages in unit_sources
+1314,43,1038,Abdullah2005,,Read for this unit; pages in unit_sources
+1315,44,235,Carman1996,,Read for this unit; pages in unit_sources
+1316,44,45,AlHusseini1997,,Read for this unit; pages in unit_sources
+1317,44,1038,Abdullah2005,,Read for this unit; pages in unit_sources
+1318,45,235,Carman1996,,Read for this unit; pages in unit_sources
+1319,45,45,AlHusseini1997,,Read for this unit; pages in unit_sources
+1320,45,1038,Abdullah2005,,Read for this unit; pages in unit_sources
+1321,46,1013,Milton1967,,Read for this unit; pages in unit_sources
+1322,46,45,AlHusseini1997,,Read for this unit; pages in unit_sources
+1323,46,951,Yousif1997,,Read for this unit; pages in unit_sources
+1324,46,32,AlFares1998b,,Read for this unit; pages in unit_sources
+1325,46,1038,Abdullah2005,,Read for this unit; pages in unit_sources
+1326,47,45,AlHusseini1997,,Read for this unit; pages in unit_sources
+1327,47,1038,Abdullah2005,,Read for this unit; pages in unit_sources
+1328,48,235,Carman1996,,Read for this unit; pages in unit_sources
+1329,48,243,Christian1997,,Read for this unit; pages in unit_sources
+1330,48,1038,Abdullah2005,,Read for this unit; pages in unit_sources
+1331,49,1013,Milton1967,,Read for this unit; pages in unit_sources
+1332,49,243,Christian1997,,Read for this unit; pages in unit_sources
+1333,49,1038,Abdullah2005,,Read for this unit; pages in unit_sources
+1334,50,1013,Milton1967,,Read for this unit; pages in unit_sources
+1335,50,243,Christian1997,,Read for this unit; pages in unit_sources
+1336,50,1038,Abdullah2005,,Read for this unit; pages in unit_sources
+1337,51,243,Christian1997,,Read for this unit; pages in unit_sources
+1338,51,1038,Abdullah2005,,Read for this unit; pages in unit_sources
+1339,52,1013,Milton1967,,Read for this unit; pages in unit_sources
+1340,52,243,Christian1997,,Read for this unit; pages in unit_sources
+1341,52,1023,AlEidan2001,,Read for this unit; pages in unit_sources
+1342,52,1038,Abdullah2005,,Read for this unit; pages in unit_sources
+1343,53,1013,Milton1967,,Read for this unit; pages in unit_sources
+1344,53,243,Christian1997,,Read for this unit; pages in unit_sources
+1345,53,1038,Abdullah2005,,Read for this unit; pages in unit_sources
+1346,53,1065,Cross2010,,Read for this unit; pages in unit_sources
+1347,54,1013,Milton1967,,Read for this unit; pages in unit_sources
+1348,54,235,Carman1996,,Read for this unit; pages in unit_sources
+1349,54,243,Christian1997,,Read for this unit; pages in unit_sources
+1350,54,1038,Abdullah2005,,Read for this unit; pages in unit_sources
+1351,54,1065,Cross2010,,Read for this unit; pages in unit_sources
+1352,55,235,Carman1996,,Read for this unit; pages in unit_sources
+1353,55,243,Christian1997,,Read for this unit; pages in unit_sources
+1354,55,1038,Abdullah2005,,Read for this unit; pages in unit_sources
+1355,55,1065,Cross2010,,Read for this unit; pages in unit_sources
+1356,56,1038,Abdullah2005,,Read for this unit; pages in unit_sources
+1357,57,4,Abdullah1997,,Read for this unit; pages in unit_sources
+1358,57,243,Christian1997,,Read for this unit; pages in unit_sources
+1359,57,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+1360,57,1038,Abdullah2005,,Read for this unit; pages in unit_sources
+1361,58,235,Carman1996,,Read for this unit; pages in unit_sources
+1362,58,1038,Abdullah2005,,Read for this unit; pages in unit_sources
+1363,60,243,Christian1997,,Read for this unit; pages in unit_sources
+1364,60,1038,Abdullah2005,,Read for this unit; pages in unit_sources
+1365,61,243,Christian1997,,Read for this unit; pages in unit_sources
+1366,61,1038,Abdullah2005,,Read for this unit; pages in unit_sources
+1367,62,4,Abdullah1997,,Read for this unit; pages in unit_sources
+1368,62,243,Christian1997,,Read for this unit; pages in unit_sources
+1369,62,1038,Abdullah2005,,Read for this unit; pages in unit_sources
+1370,63,1038,Abdullah2005,,Read for this unit; pages in unit_sources
+1371,64,235,Carman1996,,Read for this unit; pages in unit_sources
+1372,64,32,AlFares1998b,,Read for this unit; pages in unit_sources
+1373,64,1038,Abdullah2005,,Read for this unit; pages in unit_sources
+1374,65,235,Carman1996,,Read for this unit; pages in unit_sources
+1375,65,32,AlFares1998b,,Read for this unit; pages in unit_sources
+1376,65,1038,Abdullah2005,,Read for this unit; pages in unit_sources
+1377,66,1013,Milton1967,,Read for this unit; pages in unit_sources
+1378,66,1038,Abdullah2005,,Read for this unit; pages in unit_sources
+1379,67,1013,Milton1967,,Read for this unit; pages in unit_sources
+1380,67,235,Carman1996,,Read for this unit; pages in unit_sources
+1381,67,1038,Abdullah2005,,Read for this unit; pages in unit_sources
+1382,68,1013,Milton1967,,Read for this unit; pages in unit_sources
+1383,68,235,Carman1996,,Read for this unit; pages in unit_sources
+1384,68,1038,Abdullah2005,,Read for this unit; pages in unit_sources
+1385,71,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+1386,71,1046,AlHusseini2006a,,Read for this unit; pages in unit_sources
+1387,71,1061,Knaust2009,,Read for this unit; pages in unit_sources
+1388,71,974,LeBlanc2021,,Read for this unit; pages in unit_sources
+1389,72,974,LeBlanc2021,,Read for this unit; pages in unit_sources
+1390,73,1031,Ibrahim2002,,Read for this unit; pages in unit_sources
+1391,73,974,LeBlanc2021,,Read for this unit; pages in unit_sources
+1392,74,45,AlHusseini1997,,Read for this unit; pages in unit_sources
+1393,74,1031,Ibrahim2002,,Read for this unit; pages in unit_sources
+1394,75,45,AlHusseini1997,,Read for this unit; pages in unit_sources
+1395,75,1031,Ibrahim2002,,Read for this unit; pages in unit_sources
+1396,75,974,LeBlanc2021,,Read for this unit; pages in unit_sources
+1397,76,45,AlHusseini1997,,Read for this unit; pages in unit_sources
+1398,76,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+1399,76,1031,Ibrahim2002,,Read for this unit; pages in unit_sources
+1400,76,974,LeBlanc2021,,Read for this unit; pages in unit_sources
+1401,77,45,AlHusseini1997,,Read for this unit; pages in unit_sources
+1402,77,1031,Ibrahim2002,,Read for this unit; pages in unit_sources
+1403,77,1047,Raven2007,,Read for this unit; pages in unit_sources
+1404,77,974,LeBlanc2021,,Read for this unit; pages in unit_sources
+1405,78,45,AlHusseini1997,,Read for this unit; pages in unit_sources
+1406,78,1031,Ibrahim2002,,Read for this unit; pages in unit_sources
+1407,78,974,LeBlanc2021,,Read for this unit; pages in unit_sources
+1408,79,45,AlHusseini1997,,Read for this unit; pages in unit_sources
+1409,79,1031,Ibrahim2002,,Read for this unit; pages in unit_sources
+1410,79,974,LeBlanc2021,,Read for this unit; pages in unit_sources
+1411,80,45,AlHusseini1997,,Read for this unit; pages in unit_sources
+1412,80,974,LeBlanc2021,,Read for this unit; pages in unit_sources
+1413,81,45,AlHusseini1997,,Read for this unit; pages in unit_sources
+1414,81,243,Christian1997,,Read for this unit; pages in unit_sources
+1415,81,974,LeBlanc2021,,Read for this unit; pages in unit_sources
+1416,82,243,Christian1997,,Read for this unit; pages in unit_sources
+1417,82,974,LeBlanc2021,,Read for this unit; pages in unit_sources
+1418,83,243,Christian1997,,Read for this unit; pages in unit_sources
+1419,83,974,LeBlanc2021,,Read for this unit; pages in unit_sources
+1420,84,243,Christian1997,,Read for this unit; pages in unit_sources
+1421,84,1031,Ibrahim2002,,Read for this unit; pages in unit_sources
+1422,84,974,LeBlanc2021,,Read for this unit; pages in unit_sources
+1423,85,243,Christian1997,,Read for this unit; pages in unit_sources
+1424,85,974,LeBlanc2021,,Read for this unit; pages in unit_sources
+1425,86,243,Christian1997,,Read for this unit; pages in unit_sources
+1426,86,1021,Ibrahim2000,,Read for this unit; pages in unit_sources
+1427,86,1047,Raven2007,,Read for this unit; pages in unit_sources
+1428,86,974,LeBlanc2021,,Read for this unit; pages in unit_sources
+1429,87,243,Christian1997,,Read for this unit; pages in unit_sources
+1430,87,1021,Ibrahim2000,,Read for this unit; pages in unit_sources
+1431,87,974,LeBlanc2021,,Read for this unit; pages in unit_sources
+1432,88,243,Christian1997,,Read for this unit; pages in unit_sources
+1433,88,1021,Ibrahim2000,,Read for this unit; pages in unit_sources
+1434,88,974,LeBlanc2021,,Read for this unit; pages in unit_sources
+1435,89,243,Christian1997,,Read for this unit; pages in unit_sources
+1436,89,1021,Ibrahim2000,,Read for this unit; pages in unit_sources
+1437,89,974,LeBlanc2021,,Read for this unit; pages in unit_sources
+1438,90,243,Christian1997,,Read for this unit; pages in unit_sources
+1439,90,1021,Ibrahim2000,,Read for this unit; pages in unit_sources
+1440,90,974,LeBlanc2021,,Read for this unit; pages in unit_sources
+1441,91,243,Christian1997,,Read for this unit; pages in unit_sources
+1442,91,974,LeBlanc2021,,Read for this unit; pages in unit_sources
+1443,92,243,Christian1997,,Read for this unit; pages in unit_sources
+1444,92,974,LeBlanc2021,,Read for this unit; pages in unit_sources
+1445,93,243,Christian1997,,Read for this unit; pages in unit_sources
+1446,93,974,LeBlanc2021,,Read for this unit; pages in unit_sources
+1447,94,243,Christian1997,,Read for this unit; pages in unit_sources
+1448,94,974,LeBlanc2021,,Read for this unit; pages in unit_sources
+1449,95,993,UNESCWA2013,,Read for this unit; pages in unit_sources
+1450,95,974,LeBlanc2021,,Read for this unit; pages in unit_sources
+1451,96,993,UNESCWA2013,,Read for this unit; pages in unit_sources
+1452,96,974,LeBlanc2021,,Read for this unit; pages in unit_sources
+1453,97,1028,AlSaad2002,,Read for this unit; pages in unit_sources
+1454,97,993,UNESCWA2013,,Read for this unit; pages in unit_sources
+1455,97,974,LeBlanc2021,,Read for this unit; pages in unit_sources
+1456,98,1028,AlSaad2002,,Read for this unit; pages in unit_sources
+1457,98,974,LeBlanc2021,,Read for this unit; pages in unit_sources
+1458,99,1097,Searle2014,,Read for this unit; pages in unit_sources
+1459,100,1043,Alsharhan2006,,Read for this unit; pages in unit_sources
+1460,100,1097,Searle2014,,Read for this unit; pages in unit_sources
+1461,101,1043,Alsharhan2006,,Read for this unit; pages in unit_sources
+1462,101,1059,Searle2009,,Read for this unit; pages in unit_sources
+1463,101,1062,Maurer2009,,Read for this unit; pages in unit_sources
+1464,101,1097,Searle2014,,Read for this unit; pages in unit_sources
+1465,102,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+1466,102,1043,Alsharhan2006,,Read for this unit; pages in unit_sources
+1467,102,1062,Maurer2009,,Read for this unit; pages in unit_sources
+1468,102,1097,Searle2014,,Read for this unit; pages in unit_sources
+1469,103,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+1470,103,1097,Searle2014,,Read for this unit; pages in unit_sources
+1471,104,45,AlHusseini1997,,Read for this unit; pages in unit_sources
+1472,104,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+1473,104,1097,Searle2014,,Read for this unit; pages in unit_sources
+1474,105,1097,Searle2014,,Read for this unit; pages in unit_sources
+1475,106,45,AlHusseini1997,,Read for this unit; pages in unit_sources
+1476,107,1097,Searle2014,,Read for this unit; pages in unit_sources
+1477,108,100,AlSilwadi1996,,Read for this unit; pages in unit_sources
+1478,108,45,AlHusseini1997,,Read for this unit; pages in unit_sources
+1479,108,877,Taher1997,,Read for this unit; pages in unit_sources
+1480,108,1029,AlSuwaidi2002,,Read for this unit; pages in unit_sources
+1481,109,45,AlHusseini1997,,Read for this unit; pages in unit_sources
+1482,109,877,Taher1997,,Read for this unit; pages in unit_sources
+1483,109,1029,AlSuwaidi2002,,Read for this unit; pages in unit_sources
+1484,109,1097,Searle2014,,Read for this unit; pages in unit_sources
+1485,110,45,AlHusseini1997,,Read for this unit; pages in unit_sources
+1486,110,128,Aziz1997,,Read for this unit; pages in unit_sources
+1487,111,1029,AlSuwaidi2002,,Read for this unit; pages in unit_sources
+1488,112,45,AlHusseini1997,,Read for this unit; pages in unit_sources
+1489,113,100,AlSilwadi1996,,Read for this unit; pages in unit_sources
+1490,113,45,AlHusseini1997,,Read for this unit; pages in unit_sources
+1491,113,128,Aziz1997,,Read for this unit; pages in unit_sources
+1492,114,243,Christian1997,,Read for this unit; pages in unit_sources
+1493,114,877,Taher1997,,Read for this unit; pages in unit_sources
+1494,114,1097,Searle2014,,Read for this unit; pages in unit_sources
+1495,115,100,AlSilwadi1996,,Read for this unit; pages in unit_sources
+1496,115,877,Taher1997,,Read for this unit; pages in unit_sources
+1497,115,1097,Searle2014,,Read for this unit; pages in unit_sources
+1498,116,243,Christian1997,,Read for this unit; pages in unit_sources
+1499,116,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+1500,116,1097,Searle2014,,Read for this unit; pages in unit_sources
+1501,117,243,Christian1997,,Read for this unit; pages in unit_sources
+1502,117,877,Taher1997,,Read for this unit; pages in unit_sources
+1503,118,877,Taher1997,,Read for this unit; pages in unit_sources
+1504,119,128,Aziz1997,,Read for this unit; pages in unit_sources
+1505,119,243,Christian1997,,Read for this unit; pages in unit_sources
+1506,119,1030,vanBuchem2002,,Read for this unit; pages in unit_sources
+1507,119,1097,Searle2014,,Read for this unit; pages in unit_sources
+1508,120,1030,vanBuchem2002,,Read for this unit; pages in unit_sources
+1509,121,128,Aziz1997,,Read for this unit; pages in unit_sources
+1510,121,243,Christian1997,,Read for this unit; pages in unit_sources
+1511,121,1030,vanBuchem2002,,Read for this unit; pages in unit_sources
+1512,121,1097,Searle2014,,Read for this unit; pages in unit_sources
+1513,122,243,Christian1997,,Read for this unit; pages in unit_sources
+1514,122,1030,vanBuchem2002,,Read for this unit; pages in unit_sources
+1515,122,1097,Searle2014,,Read for this unit; pages in unit_sources
+1516,123,243,Christian1997,,Read for this unit; pages in unit_sources
+1517,123,1097,Searle2014,,Read for this unit; pages in unit_sources
+1518,124,243,Christian1997,,Read for this unit; pages in unit_sources
+1519,124,631,Milner1998,,Read for this unit; pages in unit_sources
+1520,125,877,Taher1997,,Read for this unit; pages in unit_sources
+1521,125,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+1522,126,243,Christian1997,,Read for this unit; pages in unit_sources
+1523,126,1097,Searle2014,,Read for this unit; pages in unit_sources
+1524,128,243,Christian1997,,Read for this unit; pages in unit_sources
+1525,128,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+1526,129,243,Christian1997,,Read for this unit; pages in unit_sources
+1527,129,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+1528,130,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+1529,130,1097,Searle2014,,Read for this unit; pages in unit_sources
+1530,131,243,Christian1997,,Read for this unit; pages in unit_sources
+1531,131,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+1532,131,1059,Searle2009,,Read for this unit; pages in unit_sources
+1533,131,1097,Searle2014,,Read for this unit; pages in unit_sources
+1534,132,243,Christian1997,,Read for this unit; pages in unit_sources
+1535,132,672,Noweir1998,,Read for this unit; pages in unit_sources
+1536,132,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+1537,132,1059,Searle2009,,Read for this unit; pages in unit_sources
+1538,132,1097,Searle2014,,Read for this unit; pages in unit_sources
+1539,133,1059,Searle2009,,Read for this unit; pages in unit_sources
+1540,134,1059,Searle2009,,Read for this unit; pages in unit_sources
+1541,135,672,Noweir1998,,Read for this unit; pages in unit_sources
+1542,135,1059,Searle2009,,Read for this unit; pages in unit_sources
+1543,136,1059,Searle2009,,Read for this unit; pages in unit_sources
+1544,139,1059,Searle2009,,Read for this unit; pages in unit_sources
+1545,139,1097,Searle2014,,Read for this unit; pages in unit_sources
+1546,140,1025,Konert2001,,Read for this unit; pages in unit_sources
+1547,140,1034,LeGuerroue2005,,Read for this unit; pages in unit_sources
+1548,140,1058,Rieu2008,,Read for this unit; pages in unit_sources
+1549,140,1096,AlHusseini2014,,Read for this unit; pages in unit_sources
+1550,141,566,Loosveld1996,,Read for this unit; pages in unit_sources
+1551,141,1017,Mount1998,,Read for this unit; pages in unit_sources
+1552,141,1034,LeGuerroue2005,,Read for this unit; pages in unit_sources
+1553,142,28,AlBelushi1996,,Read for this unit; pages in unit_sources
+1554,142,631,Milner1998,,Read for this unit; pages in unit_sources
+1555,142,1025,Konert2001,,Read for this unit; pages in unit_sources
+1556,142,1058,Rieu2008,,Read for this unit; pages in unit_sources
+1557,142,1078,Nicholas2012,,Read for this unit; pages in unit_sources
+1558,142,1096,AlHusseini2014,,Read for this unit; pages in unit_sources
+1559,143,678,Oterdoom1999,,Read for this unit; pages in unit_sources
+1560,143,1011,Pollastro1999,,Read for this unit; pages in unit_sources
+1561,143,1025,Konert2001,,Read for this unit; pages in unit_sources
+1562,143,1058,Rieu2008,,Read for this unit; pages in unit_sources
+1563,143,1078,Nicholas2012,,Read for this unit; pages in unit_sources
+1564,143,1096,AlHusseini2014,,Read for this unit; pages in unit_sources
+1565,144,1011,Pollastro1999,,Read for this unit; pages in unit_sources
+1566,144,1025,Konert2001,,Read for this unit; pages in unit_sources
+1567,144,1036,Amthor2005,,Read for this unit; pages in unit_sources
+1568,144,1058,Rieu2008,,Read for this unit; pages in unit_sources
+1569,144,1078,Nicholas2012,,Read for this unit; pages in unit_sources
+1570,144,1096,AlHusseini2014,,Read for this unit; pages in unit_sources
+1571,145,1017,Mount1998,,Read for this unit; pages in unit_sources
+1572,145,1011,Pollastro1999,,Read for this unit; pages in unit_sources
+1573,145,1025,Konert2001,,Read for this unit; pages in unit_sources
+1574,145,1036,Amthor2005,,Read for this unit; pages in unit_sources
+1575,145,1071,AlHusseini2010,,Read for this unit; pages in unit_sources
+1576,145,1078,Nicholas2012,,Read for this unit; pages in unit_sources
+1577,145,1096,AlHusseini2014,,Read for this unit; pages in unit_sources
+1578,146,566,Loosveld1996,,Read for this unit; pages in unit_sources
+1579,146,296,Droste1997,,Read for this unit; pages in unit_sources
+1580,146,631,Milner1998,,Read for this unit; pages in unit_sources
+1581,146,678,Oterdoom1999,,Read for this unit; pages in unit_sources
+1582,146,1025,Konert2001,,Read for this unit; pages in unit_sources
+1583,146,1078,Nicholas2012,,Read for this unit; pages in unit_sources
+1584,147,631,Milner1998,,Read for this unit; pages in unit_sources
+1585,147,1025,Konert2001,,Read for this unit; pages in unit_sources
+1586,147,1040,Molyneux2006,,Read for this unit; pages in unit_sources
+1587,148,1017,Mount1998,,Read for this unit; pages in unit_sources
+1588,148,1040,Molyneux2006,,Read for this unit; pages in unit_sources
+1589,148,1070,Rickards2010,,Read for this unit; pages in unit_sources
+1590,149,296,Droste1997,,Read for this unit; pages in unit_sources
+1591,149,631,Milner1998,,Read for this unit; pages in unit_sources
+1592,149,678,Oterdoom1999,,Read for this unit; pages in unit_sources
+1593,149,1025,Konert2001,,Read for this unit; pages in unit_sources
+1594,149,1040,Molyneux2006,,Read for this unit; pages in unit_sources
+1595,150,678,Oterdoom1999,,Read for this unit; pages in unit_sources
+1596,150,1025,Konert2001,,Read for this unit; pages in unit_sources
+1597,150,1040,Molyneux2006,,Read for this unit; pages in unit_sources
+1598,150,1070,Rickards2010,,Read for this unit; pages in unit_sources
+1599,151,1025,Konert2001,,Read for this unit; pages in unit_sources
+1600,151,1040,Molyneux2006,,Read for this unit; pages in unit_sources
+1601,152,631,Milner1998,,Read for this unit; pages in unit_sources
+1602,152,678,Oterdoom1999,,Read for this unit; pages in unit_sources
+1603,152,1011,Pollastro1999,,Read for this unit; pages in unit_sources
+1604,152,1025,Konert2001,,Read for this unit; pages in unit_sources
+1605,152,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+1606,152,1040,Molyneux2006,,Read for this unit; pages in unit_sources
+1607,153,566,Loosveld1996,,Read for this unit; pages in unit_sources
+1608,153,296,Droste1997,,Read for this unit; pages in unit_sources
+1609,153,631,Milner1998,,Read for this unit; pages in unit_sources
+1610,153,1025,Konert2001,,Read for this unit; pages in unit_sources
+1611,154,28,AlBelushi1996,,Read for this unit; pages in unit_sources
+1612,154,296,Droste1997,,Read for this unit; pages in unit_sources
+1613,154,1011,Pollastro1999,,Read for this unit; pages in unit_sources
+1614,154,1025,Konert2001,,Read for this unit; pages in unit_sources
+1615,154,1040,Molyneux2006,,Read for this unit; pages in unit_sources
+1616,154,1046,AlHusseini2006a,,Read for this unit; pages in unit_sources
+1617,155,1015,AlLamki1996,,Read for this unit; pages in unit_sources
+1618,155,1011,Pollastro1999,,Read for this unit; pages in unit_sources
+1619,155,1022,Blood2001,,Read for this unit; pages in unit_sources
+1620,155,1025,Konert2001,,Read for this unit; pages in unit_sources
+1621,155,1042,Angiolini2006,,Read for this unit; pages in unit_sources
+1622,155,1046,AlHusseini2006a,,Read for this unit; pages in unit_sources
+1623,156,1073,Poppelreiter2011,,Read for this unit; pages in unit_sources
+1624,156,1078,Nicholas2012,,Read for this unit; pages in unit_sources
+1625,156,1081,Obermaier2012,,Read for this unit; pages in unit_sources
+1626,156,1090,Baud2013,,Read for this unit; pages in unit_sources
+1627,156,1091,Bendias2013,,Read for this unit; pages in unit_sources
+1628,157,631,Milner1998,,Read for this unit; pages in unit_sources
+1629,157,46,AlHusseini2000,,Read for this unit; pages in unit_sources
+1630,157,1025,Konert2001,,Read for this unit; pages in unit_sources
+1631,157,1061,Knaust2009,,Read for this unit; pages in unit_sources
+1632,157,1062,Maurer2009,,Read for this unit; pages in unit_sources
+1633,157,1091,Bendias2013,,Read for this unit; pages in unit_sources
+1634,158,631,Milner1998,,Read for this unit; pages in unit_sources
+1635,158,1025,Konert2001,,Read for this unit; pages in unit_sources
+1636,158,1073,Poppelreiter2011,,Read for this unit; pages in unit_sources
+1637,158,1081,Obermaier2012,,Read for this unit; pages in unit_sources
+1638,158,1105,Obermaier2015,,Read for this unit; pages in unit_sources
+1639,159,631,Milner1998,,Read for this unit; pages in unit_sources
+1640,159,1073,Poppelreiter2011,,Read for this unit; pages in unit_sources
+1641,159,1081,Obermaier2012,,Read for this unit; pages in unit_sources
+1642,159,1091,Bendias2013,,Read for this unit; pages in unit_sources
+1643,160,45,AlHusseini1997,,Read for this unit; pages in unit_sources
+1644,160,631,Milner1998,,Read for this unit; pages in unit_sources
+1645,160,1039,Rousseau2006,,Read for this unit; pages in unit_sources
+1646,160,1081,Obermaier2012,,Read for this unit; pages in unit_sources
+1647,160,1091,Bendias2013,,Read for this unit; pages in unit_sources
+1648,161,631,Milner1998,,Read for this unit; pages in unit_sources
+1649,161,1011,Pollastro1999,,Read for this unit; pages in unit_sources
+1650,161,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+1651,161,1039,Rousseau2006,,Read for this unit; pages in unit_sources
+1652,161,1073,Poppelreiter2011,,Read for this unit; pages in unit_sources
+1653,162,45,AlHusseini1997,,Read for this unit; pages in unit_sources
+1654,162,1039,Rousseau2006,,Read for this unit; pages in unit_sources
+1655,163,45,AlHusseini1997,,Read for this unit; pages in unit_sources
+1656,163,1039,Rousseau2006,,Read for this unit; pages in unit_sources
+1657,164,45,AlHusseini1997,,Read for this unit; pages in unit_sources
+1658,164,631,Milner1998,,Read for this unit; pages in unit_sources
+1659,164,1039,Rousseau2006,,Read for this unit; pages in unit_sources
+1660,165,45,AlHusseini1997,,Read for this unit; pages in unit_sources
+1661,165,1039,Rousseau2006,,Read for this unit; pages in unit_sources
+1662,166,243,Christian1997,,Read for this unit; pages in unit_sources
+1663,166,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+1664,166,1030,vanBuchem2002,,Read for this unit; pages in unit_sources
+1665,166,1039,Rousseau2006,,Read for this unit; pages in unit_sources
+1666,167,243,Christian1997,,Read for this unit; pages in unit_sources
+1667,167,631,Milner1998,,Read for this unit; pages in unit_sources
+1668,167,1030,vanBuchem2002,,Read for this unit; pages in unit_sources
+1669,167,1033,Immenhauser2004,,Read for this unit; pages in unit_sources
+1670,168,243,Christian1997,,Read for this unit; pages in unit_sources
+1671,168,631,Milner1998,,Read for this unit; pages in unit_sources
+1672,168,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+1673,168,1030,vanBuchem2002,,Read for this unit; pages in unit_sources
+1674,168,1033,Immenhauser2004,,Read for this unit; pages in unit_sources
+1675,169,243,Christian1997,,Read for this unit; pages in unit_sources
+1676,169,631,Milner1998,,Read for this unit; pages in unit_sources
+1677,169,1030,vanBuchem2002,,Read for this unit; pages in unit_sources
+1678,169,1033,Immenhauser2004,,Read for this unit; pages in unit_sources
+1679,170,243,Christian1997,,Read for this unit; pages in unit_sources
+1680,170,631,Milner1998,,Read for this unit; pages in unit_sources
+1681,170,1030,vanBuchem2002,,Read for this unit; pages in unit_sources
+1682,170,1033,Immenhauser2004,,Read for this unit; pages in unit_sources
+1683,171,243,Christian1997,,Read for this unit; pages in unit_sources
+1684,171,1011,Pollastro1999,,Read for this unit; pages in unit_sources
+1685,171,1030,vanBuchem2002,,Read for this unit; pages in unit_sources
+1686,171,1033,Immenhauser2004,,Read for this unit; pages in unit_sources
+1687,171,1052,Simmons2007,,Read for this unit; pages in unit_sources
+1688,172,1015,AlLamki1996,,Read for this unit; pages in unit_sources
+1689,172,243,Christian1997,,Read for this unit; pages in unit_sources
+1690,172,1011,Pollastro1999,,Read for this unit; pages in unit_sources
+1691,172,1033,Immenhauser2004,,Read for this unit; pages in unit_sources
+1692,172,1071,AlHusseini2010,,Read for this unit; pages in unit_sources
+1693,173,289,Desaubliaux1996,,Read for this unit; pages in unit_sources
+1694,173,243,Christian1997,,Read for this unit; pages in unit_sources
+1695,173,631,Milner1998,,Read for this unit; pages in unit_sources
+1696,173,1011,Pollastro1999,,Read for this unit; pages in unit_sources
+1697,173,1033,Immenhauser2004,,Read for this unit; pages in unit_sources
+1698,173,1044,Fournier2006,,Read for this unit; pages in unit_sources
+1699,174,289,Desaubliaux1996,,Read for this unit; pages in unit_sources
+1700,174,1044,Fournier2006,,Read for this unit; pages in unit_sources
+1701,174,1059,Searle2009,,Read for this unit; pages in unit_sources
+1702,174,1071,AlHusseini2010,,Read for this unit; pages in unit_sources
+1703,175,243,Christian1997,,Read for this unit; pages in unit_sources
+1704,175,1011,Pollastro1999,,Read for this unit; pages in unit_sources
+1705,175,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+1706,175,1033,Immenhauser2004,,Read for this unit; pages in unit_sources
+1707,175,1059,Searle2009,,Read for this unit; pages in unit_sources
+1708,175,1071,AlHusseini2010,,Read for this unit; pages in unit_sources
+1709,175,1097,Searle2014,,Read for this unit; pages in unit_sources
+1710,176,243,Christian1997,,Read for this unit; pages in unit_sources
+1711,176,672,Noweir1998,,Read for this unit; pages in unit_sources
+1712,176,1020,Noweir2000,,Read for this unit; pages in unit_sources
+1713,176,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+1714,176,1044,Fournier2006,,Read for this unit; pages in unit_sources
+1715,176,1059,Searle2009,,Read for this unit; pages in unit_sources
+1716,177,1015,AlLamki1996,,Read for this unit; pages in unit_sources
+1717,177,631,Milner1998,,Read for this unit; pages in unit_sources
+1718,177,1044,Fournier2006,,Read for this unit; pages in unit_sources
+1719,177,1059,Searle2009,,Read for this unit; pages in unit_sources
+1720,178,1015,AlLamki1996,,Read for this unit; pages in unit_sources
+1721,178,631,Milner1998,,Read for this unit; pages in unit_sources
+1722,178,1059,Searle2009,,Read for this unit; pages in unit_sources
+1723,179,1015,AlLamki1996,,Read for this unit; pages in unit_sources
+1724,179,631,Milner1998,,Read for this unit; pages in unit_sources
+1725,179,672,Noweir1998,,Read for this unit; pages in unit_sources
+1726,179,1020,Noweir2000,,Read for this unit; pages in unit_sources
+1727,179,1059,Searle2009,,Read for this unit; pages in unit_sources
+1728,180,631,Milner1998,,Read for this unit; pages in unit_sources
+1729,180,1044,Fournier2006,,Read for this unit; pages in unit_sources
+1730,180,1059,Searle2009,,Read for this unit; pages in unit_sources
+1731,181,631,Milner1998,,Read for this unit; pages in unit_sources
+1732,181,973,MEGL,,Read for this unit; pages in unit_sources
+1733,182,1044,Fournier2006,,Read for this unit; pages in unit_sources
+1734,183,164,Beydoun1966,,Read for this unit; pages in unit_sources
+1735,183,1005,PEPA,,Read for this unit; pages in unit_sources
+1736,184,164,Beydoun1966,,Read for this unit; pages in unit_sources
+1737,184,1005,PEPA,,Read for this unit; pages in unit_sources
+1738,185,164,Beydoun1966,,Read for this unit; pages in unit_sources
+1739,185,1009,Ahlbrandt2002,,Read for this unit; pages in unit_sources
+1740,185,1072,Hakimi2011,,Read for this unit; pages in unit_sources
+1741,185,1084,Sachsenhofer2012,,Read for this unit; pages in unit_sources
+1742,186,164,Beydoun1966,,Read for this unit; pages in unit_sources
+1743,186,995,ElNakhal1996,,Read for this unit; pages in unit_sources
+1744,186,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+1745,186,1009,Ahlbrandt2002,,Read for this unit; pages in unit_sources
+1746,186,1072,Hakimi2011,,Read for this unit; pages in unit_sources
+1747,186,1084,Sachsenhofer2012,,Read for this unit; pages in unit_sources
+1748,187,164,Beydoun1966,,Read for this unit; pages in unit_sources
+1749,187,995,ElNakhal1996,,Read for this unit; pages in unit_sources
+1750,187,214,Brannan1999,,Read for this unit; pages in unit_sources
+1751,187,1009,Ahlbrandt2002,,Read for this unit; pages in unit_sources
+1752,187,1084,Sachsenhofer2012,,Read for this unit; pages in unit_sources
+1753,188,164,Beydoun1966,,Read for this unit; pages in unit_sources
+1754,188,995,ElNakhal1996,,Read for this unit; pages in unit_sources
+1755,188,214,Brannan1999,,Read for this unit; pages in unit_sources
+1756,188,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+1757,188,1009,Ahlbrandt2002,,Read for this unit; pages in unit_sources
+1758,188,1072,Hakimi2011,,Read for this unit; pages in unit_sources
+1759,188,1084,Sachsenhofer2012,,Read for this unit; pages in unit_sources
+1760,189,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+1761,189,1009,Ahlbrandt2002,,Read for this unit; pages in unit_sources
+1762,189,1052,Simmons2007,,Read for this unit; pages in unit_sources
+1763,189,1072,Hakimi2011,,Read for this unit; pages in unit_sources
+1764,189,1084,Sachsenhofer2012,,Read for this unit; pages in unit_sources
+1765,189,1005,PEPA,,Read for this unit; pages in unit_sources
+1766,190,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+1767,190,1052,Simmons2007,,Read for this unit; pages in unit_sources
+1768,190,1005,PEPA,,Read for this unit; pages in unit_sources
+1769,191,164,Beydoun1966,,Read for this unit; pages in unit_sources
+1770,191,995,ElNakhal1996,,Read for this unit; pages in unit_sources
+1771,191,214,Brannan1999,,Read for this unit; pages in unit_sources
+1772,191,1009,Ahlbrandt2002,,Read for this unit; pages in unit_sources
+1773,191,1072,Hakimi2011,,Read for this unit; pages in unit_sources
+1774,191,1084,Sachsenhofer2012,,Read for this unit; pages in unit_sources
+1775,191,1005,PEPA,,Read for this unit; pages in unit_sources
+1776,192,995,ElNakhal1996,,Read for this unit; pages in unit_sources
+1777,192,1009,Ahlbrandt2002,,Read for this unit; pages in unit_sources
+1778,192,1072,Hakimi2011,,Read for this unit; pages in unit_sources
+1779,192,1084,Sachsenhofer2012,,Read for this unit; pages in unit_sources
+1780,192,1005,PEPA,,Read for this unit; pages in unit_sources
+1781,193,995,ElNakhal1996,,Read for this unit; pages in unit_sources
+1782,193,1072,Hakimi2011,,Read for this unit; pages in unit_sources
+1783,193,1005,PEPA,,Read for this unit; pages in unit_sources
+1784,194,995,ElNakhal1996,,Read for this unit; pages in unit_sources
+1785,194,1072,Hakimi2011,,Read for this unit; pages in unit_sources
+1786,194,1084,Sachsenhofer2012,,Read for this unit; pages in unit_sources
+1787,194,1010,Schenk2025,,Read for this unit; pages in unit_sources
+1788,194,1005,PEPA,,Read for this unit; pages in unit_sources
+1789,195,995,ElNakhal1996,,Read for this unit; pages in unit_sources
+1790,195,1072,Hakimi2011,,Read for this unit; pages in unit_sources
+1791,195,1084,Sachsenhofer2012,,Read for this unit; pages in unit_sources
+1792,195,1005,PEPA,,Read for this unit; pages in unit_sources
+1793,196,996,ElNakhal1998,,Read for this unit; pages in unit_sources
+1794,196,214,Brannan1999,,Read for this unit; pages in unit_sources
+1795,196,1072,Hakimi2011,,Read for this unit; pages in unit_sources
+1796,196,1084,Sachsenhofer2012,,Read for this unit; pages in unit_sources
+1797,197,996,ElNakhal1998,,Read for this unit; pages in unit_sources
+1798,197,214,Brannan1999,,Read for this unit; pages in unit_sources
+1799,197,1072,Hakimi2011,,Read for this unit; pages in unit_sources
+1800,197,1084,Sachsenhofer2012,,Read for this unit; pages in unit_sources
+1801,198,996,ElNakhal1998,,Read for this unit; pages in unit_sources
+1802,198,214,Brannan1999,,Read for this unit; pages in unit_sources
+1803,198,1084,Sachsenhofer2012,,Read for this unit; pages in unit_sources
+1804,199,1005,PEPA,,Read for this unit; pages in unit_sources
+1805,200,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+1806,200,1005,PEPA,,Read for this unit; pages in unit_sources
+1807,201,1005,PEPA,,Read for this unit; pages in unit_sources
+1808,202,119,Aqrawi1998a,,Read for this unit; pages in unit_sources
+1809,202,999,AlHadidy2007,,Read for this unit; pages in unit_sources
+1810,202,1106,Mackertich2015,,Read for this unit; pages in unit_sources
+1811,203,999,AlHadidy2007,,Read for this unit; pages in unit_sources
+1812,203,1106,Mackertich2015,,Read for this unit; pages in unit_sources
+1813,204,999,AlHadidy2007,,Read for this unit; pages in unit_sources
+1814,204,1106,Mackertich2015,,Read for this unit; pages in unit_sources
+1815,205,1045,Mohammed2006,,Read for this unit; pages in unit_sources
+1816,205,999,AlHadidy2007,,Read for this unit; pages in unit_sources
+1817,205,1106,Mackertich2015,,Read for this unit; pages in unit_sources
+1818,206,119,Aqrawi1998a,,Read for this unit; pages in unit_sources
+1819,206,1045,Mohammed2006,,Read for this unit; pages in unit_sources
+1820,206,1046,AlHusseini2006a,,Read for this unit; pages in unit_sources
+1821,206,999,AlHadidy2007,,Read for this unit; pages in unit_sources
+1822,206,1103,Zebari2015,,Read for this unit; pages in unit_sources
+1823,206,1106,Mackertich2015,,Read for this unit; pages in unit_sources
+1824,207,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+1825,207,1046,AlHusseini2006a,,Read for this unit; pages in unit_sources
+1826,207,999,AlHadidy2007,,Read for this unit; pages in unit_sources
+1827,207,1103,Zebari2015,,Read for this unit; pages in unit_sources
+1828,207,1106,Mackertich2015,,Read for this unit; pages in unit_sources
+1829,208,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+1830,208,999,AlHadidy2007,,Read for this unit; pages in unit_sources
+1831,208,1083,AlQayim2012,,Read for this unit; pages in unit_sources
+1832,208,1103,Zebari2015,,Read for this unit; pages in unit_sources
+1833,208,1106,Mackertich2015,,Read for this unit; pages in unit_sources
+1834,209,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+1835,209,1045,Mohammed2006,,Read for this unit; pages in unit_sources
+1836,209,1083,AlQayim2012,,Read for this unit; pages in unit_sources
+1837,209,1103,Zebari2015,,Read for this unit; pages in unit_sources
+1838,209,1106,Mackertich2015,,Read for this unit; pages in unit_sources
+1839,210,1083,AlQayim2012,,Read for this unit; pages in unit_sources
+1840,210,1103,Zebari2015,,Read for this unit; pages in unit_sources
+1841,210,1106,Mackertich2015,,Read for this unit; pages in unit_sources
+1842,211,1106,Mackertich2015,,Read for this unit; pages in unit_sources
+1843,212,1083,AlQayim2012,,Read for this unit; pages in unit_sources
+1844,212,1103,Zebari2015,,Read for this unit; pages in unit_sources
+1845,212,1106,Mackertich2015,,Read for this unit; pages in unit_sources
+1846,213,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+1847,213,1106,Mackertich2015,,Read for this unit; pages in unit_sources
+1848,214,1045,Mohammed2006,,Read for this unit; pages in unit_sources
+1849,214,1063,AlAmeri2009,,Read for this unit; pages in unit_sources
+1850,214,1083,AlQayim2012,,Read for this unit; pages in unit_sources
+1851,214,1087,Abeed2013,,Read for this unit; pages in unit_sources
+1852,214,1103,Zebari2015,,Read for this unit; pages in unit_sources
+1853,214,1106,Mackertich2015,,Read for this unit; pages in unit_sources
+1854,215,973,MEGL,,Read for this unit; pages in unit_sources
+1855,216,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+1856,216,1035,Dunnington2005,,Read for this unit; pages in unit_sources
+1857,216,1063,AlAmeri2009,,Read for this unit; pages in unit_sources
+1858,216,1087,Abeed2013,,Read for this unit; pages in unit_sources
+1859,216,1106,Mackertich2015,,Read for this unit; pages in unit_sources
+1860,217,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+1861,217,1063,AlAmeri2009,,Read for this unit; pages in unit_sources
+1862,217,1083,AlQayim2012,,Read for this unit; pages in unit_sources
+1863,217,1103,Zebari2015,,Read for this unit; pages in unit_sources
+1864,217,1106,Mackertich2015,,Read for this unit; pages in unit_sources
+1865,218,1045,Mohammed2006,,Read for this unit; pages in unit_sources
+1866,218,1063,AlAmeri2009,,Read for this unit; pages in unit_sources
+1867,218,1087,Abeed2013,,Read for this unit; pages in unit_sources
+1868,218,1103,Zebari2015,,Read for this unit; pages in unit_sources
+1869,218,1106,Mackertich2015,,Read for this unit; pages in unit_sources
+1870,219,1083,AlQayim2012,,Read for this unit; pages in unit_sources
+1871,219,1103,Zebari2015,,Read for this unit; pages in unit_sources
+1872,219,1106,Mackertich2015,,Read for this unit; pages in unit_sources
+1873,220,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+1874,220,1083,AlQayim2012,,Read for this unit; pages in unit_sources
+1875,220,1103,Zebari2015,,Read for this unit; pages in unit_sources
+1876,220,1106,Mackertich2015,,Read for this unit; pages in unit_sources
+1877,222,1063,AlAmeri2009,,Read for this unit; pages in unit_sources
+1878,222,1087,Abeed2013,,Read for this unit; pages in unit_sources
+1879,223,243,Christian1997,,Read for this unit; pages in unit_sources
+1880,223,1063,AlAmeri2009,,Read for this unit; pages in unit_sources
+1881,223,1087,Abeed2013,,Read for this unit; pages in unit_sources
+1882,224,64,AlNaqib1967,,Read for this unit; pages in unit_sources
+1883,224,243,Christian1997,,Read for this unit; pages in unit_sources
+1884,224,1045,Mohammed2006,,Read for this unit; pages in unit_sources
+1885,224,1063,AlAmeri2009,,Read for this unit; pages in unit_sources
+1886,224,1087,Abeed2013,,Read for this unit; pages in unit_sources
+1887,226,1103,Zebari2015,,Read for this unit; pages in unit_sources
+1888,226,1106,Mackertich2015,,Read for this unit; pages in unit_sources
+1889,227,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+1890,227,1083,AlQayim2012,,Read for this unit; pages in unit_sources
+1891,227,1103,Zebari2015,,Read for this unit; pages in unit_sources
+1892,227,1106,Mackertich2015,,Read for this unit; pages in unit_sources
+1893,228,1069,AlQayim2010,,Read for this unit; pages in unit_sources
+1894,228,1083,AlQayim2012,,Read for this unit; pages in unit_sources
+1895,228,1103,Zebari2015,,Read for this unit; pages in unit_sources
+1896,228,1106,Mackertich2015,,Read for this unit; pages in unit_sources
+1897,229,64,AlNaqib1967,,Read for this unit; pages in unit_sources
+1898,229,243,Christian1997,,Read for this unit; pages in unit_sources
+1899,229,1045,Mohammed2006,,Read for this unit; pages in unit_sources
+1900,229,1063,AlAmeri2009,,Read for this unit; pages in unit_sources
+1901,229,1069,AlQayim2010,,Read for this unit; pages in unit_sources
+1902,229,1087,Abeed2013,,Read for this unit; pages in unit_sources
+1903,230,1069,AlQayim2010,,Read for this unit; pages in unit_sources
+1904,230,1083,AlQayim2012,,Read for this unit; pages in unit_sources
+1905,230,1103,Zebari2015,,Read for this unit; pages in unit_sources
+1906,230,1106,Mackertich2015,,Read for this unit; pages in unit_sources
+1907,231,64,AlNaqib1967,,Read for this unit; pages in unit_sources
+1908,231,243,Christian1997,,Read for this unit; pages in unit_sources
+1909,231,1045,Mohammed2006,,Read for this unit; pages in unit_sources
+1910,231,1063,AlAmeri2009,,Read for this unit; pages in unit_sources
+1911,231,1069,AlQayim2010,,Read for this unit; pages in unit_sources
+1912,231,1087,Abeed2013,,Read for this unit; pages in unit_sources
+1913,232,64,AlNaqib1967,,Read for this unit; pages in unit_sources
+1914,232,243,Christian1997,,Read for this unit; pages in unit_sources
+1915,232,1063,AlAmeri2009,,Read for this unit; pages in unit_sources
+1916,232,1069,AlQayim2010,,Read for this unit; pages in unit_sources
+1917,232,1086,Mahdi2013,,Read for this unit; pages in unit_sources
+1918,232,1087,Abeed2013,,Read for this unit; pages in unit_sources
+1919,233,64,AlNaqib1967,,Read for this unit; pages in unit_sources
+1920,233,243,Christian1997,,Read for this unit; pages in unit_sources
+1921,233,1045,Mohammed2006,,Read for this unit; pages in unit_sources
+1922,233,1063,AlAmeri2009,,Read for this unit; pages in unit_sources
+1923,233,1069,AlQayim2010,,Read for this unit; pages in unit_sources
+1924,233,1087,Abeed2013,,Read for this unit; pages in unit_sources
+1925,234,243,Christian1997,,Read for this unit; pages in unit_sources
+1926,235,243,Christian1997,,Read for this unit; pages in unit_sources
+1927,235,1063,AlAmeri2009,,Read for this unit; pages in unit_sources
+1928,235,1086,Mahdi2013,,Read for this unit; pages in unit_sources
+1929,235,1087,Abeed2013,,Read for this unit; pages in unit_sources
+1930,236,243,Christian1997,,Read for this unit; pages in unit_sources
+1931,236,1063,AlAmeri2009,,Read for this unit; pages in unit_sources
+1932,236,1086,Mahdi2013,,Read for this unit; pages in unit_sources
+1933,236,1087,Abeed2013,,Read for this unit; pages in unit_sources
+1934,237,243,Christian1997,,Read for this unit; pages in unit_sources
+1935,237,1063,AlAmeri2009,,Read for this unit; pages in unit_sources
+1936,237,1086,Mahdi2013,,Read for this unit; pages in unit_sources
+1937,237,1087,Abeed2013,,Read for this unit; pages in unit_sources
+1938,238,1050,Haddad2007,,Read for this unit; pages in unit_sources
+1939,238,1083,AlQayim2012,,Read for this unit; pages in unit_sources
+1940,239,243,Christian1997,,Read for this unit; pages in unit_sources
+1941,239,1050,Haddad2007,,Read for this unit; pages in unit_sources
+1942,239,1053,AlHusseini2008,,Read for this unit; pages in unit_sources
+1943,239,1063,AlAmeri2009,,Read for this unit; pages in unit_sources
+1944,239,1086,Mahdi2013,,Read for this unit; pages in unit_sources
+1945,239,1087,Abeed2013,,Read for this unit; pages in unit_sources
+1946,240,1050,Haddad2007,,Read for this unit; pages in unit_sources
+1947,240,1083,AlQayim2012,,Read for this unit; pages in unit_sources
+1948,240,1094,Jaff2014,,Read for this unit; pages in unit_sources
+1949,240,1106,Mackertich2015,,Read for this unit; pages in unit_sources
+1950,241,243,Christian1997,,Read for this unit; pages in unit_sources
+1951,241,1050,Haddad2007,,Read for this unit; pages in unit_sources
+1952,241,1053,AlHusseini2008,,Read for this unit; pages in unit_sources
+1953,241,1063,AlAmeri2009,,Read for this unit; pages in unit_sources
+1954,241,1087,Abeed2013,,Read for this unit; pages in unit_sources
+1955,242,243,Christian1997,,Read for this unit; pages in unit_sources
+1956,242,1045,Mohammed2006,,Read for this unit; pages in unit_sources
+1957,242,1050,Haddad2007,,Read for this unit; pages in unit_sources
+1958,242,1053,AlHusseini2008,,Read for this unit; pages in unit_sources
+1959,242,1063,AlAmeri2009,,Read for this unit; pages in unit_sources
+1960,242,1087,Abeed2013,,Read for this unit; pages in unit_sources
+1961,243,243,Christian1997,,Read for this unit; pages in unit_sources
+1962,243,1045,Mohammed2006,,Read for this unit; pages in unit_sources
+1963,243,1050,Haddad2007,,Read for this unit; pages in unit_sources
+1964,243,1053,AlHusseini2008,,Read for this unit; pages in unit_sources
+1965,243,1063,AlAmeri2009,,Read for this unit; pages in unit_sources
+1966,243,1064,AlBanna2010,,Read for this unit; pages in unit_sources
+1967,243,1087,Abeed2013,,Read for this unit; pages in unit_sources
+1968,244,1045,Mohammed2006,,Read for this unit; pages in unit_sources
+1969,244,1053,AlHusseini2008,,Read for this unit; pages in unit_sources
+1970,244,1064,AlBanna2010,,Read for this unit; pages in unit_sources
+1971,244,1083,AlQayim2012,,Read for this unit; pages in unit_sources
+1972,244,1094,Jaff2014,,Read for this unit; pages in unit_sources
+1973,244,1103,Zebari2015,,Read for this unit; pages in unit_sources
+1974,244,1106,Mackertich2015,,Read for this unit; pages in unit_sources
+1975,245,243,Christian1997,,Read for this unit; pages in unit_sources
+1976,245,1045,Mohammed2006,,Read for this unit; pages in unit_sources
+1977,245,1050,Haddad2007,,Read for this unit; pages in unit_sources
+1978,245,1063,AlAmeri2009,,Read for this unit; pages in unit_sources
+1979,245,1064,AlBanna2010,,Read for this unit; pages in unit_sources
+1980,245,1087,Abeed2013,,Read for this unit; pages in unit_sources
+1981,246,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+1982,246,1064,AlBanna2010,,Read for this unit; pages in unit_sources
+1983,246,1106,Mackertich2015,,Read for this unit; pages in unit_sources
+1984,247,1063,AlAmeri2009,,Read for this unit; pages in unit_sources
+1985,247,1087,Abeed2013,,Read for this unit; pages in unit_sources
+1986,248,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+1987,248,1045,Mohammed2006,,Read for this unit; pages in unit_sources
+1988,248,1055,AlBanna2008,,Read for this unit; pages in unit_sources
+1989,248,1068,AlBanna2010a,,Read for this unit; pages in unit_sources
+1990,248,1106,Mackertich2015,,Read for this unit; pages in unit_sources
+1991,249,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+1992,249,1045,Mohammed2006,,Read for this unit; pages in unit_sources
+1993,249,1063,AlAmeri2009,,Read for this unit; pages in unit_sources
+1994,249,1087,Abeed2013,,Read for this unit; pages in unit_sources
+1995,250,1035,Dunnington2005,,Read for this unit; pages in unit_sources
+1996,250,1055,AlBanna2008,,Read for this unit; pages in unit_sources
+1997,250,1068,AlBanna2010a,,Read for this unit; pages in unit_sources
+1998,250,1106,Mackertich2015,,Read for this unit; pages in unit_sources
+1999,251,1035,Dunnington2005,,Read for this unit; pages in unit_sources
+2000,251,1045,Mohammed2006,,Read for this unit; pages in unit_sources
+2001,251,1055,AlBanna2008,,Read for this unit; pages in unit_sources
+2002,251,1056,AlJuboury2008,,Read for this unit; pages in unit_sources
+2003,251,1068,AlBanna2010a,,Read for this unit; pages in unit_sources
+2004,251,1106,Mackertich2015,,Read for this unit; pages in unit_sources
+2005,252,1055,AlBanna2008,,Read for this unit; pages in unit_sources
+2006,252,1056,AlJuboury2008,,Read for this unit; pages in unit_sources
+2007,252,1068,AlBanna2010a,,Read for this unit; pages in unit_sources
+2008,252,1106,Mackertich2015,,Read for this unit; pages in unit_sources
+2009,253,1045,Mohammed2006,,Read for this unit; pages in unit_sources
+2010,253,1056,AlJuboury2008,,Read for this unit; pages in unit_sources
+2011,253,1068,AlBanna2010a,,Read for this unit; pages in unit_sources
+2012,253,1106,Mackertich2015,,Read for this unit; pages in unit_sources
+2013,254,1045,Mohammed2006,,Read for this unit; pages in unit_sources
+2014,254,1056,AlJuboury2008,,Read for this unit; pages in unit_sources
+2015,254,1063,AlAmeri2009,,Read for this unit; pages in unit_sources
+2016,254,1068,AlBanna2010a,,Read for this unit; pages in unit_sources
+2017,254,1083,AlQayim2012,,Read for this unit; pages in unit_sources
+2018,254,1087,Abeed2013,,Read for this unit; pages in unit_sources
+2019,254,1103,Zebari2015,,Read for this unit; pages in unit_sources
+2020,254,1106,Mackertich2015,,Read for this unit; pages in unit_sources
+2021,255,1045,Mohammed2006,,Read for this unit; pages in unit_sources
+2022,255,1056,AlJuboury2008,,Read for this unit; pages in unit_sources
+2023,255,1068,AlBanna2010a,,Read for this unit; pages in unit_sources
+2024,255,1083,AlQayim2012,,Read for this unit; pages in unit_sources
+2025,255,1103,Zebari2015,,Read for this unit; pages in unit_sources
+2026,255,1106,Mackertich2015,,Read for this unit; pages in unit_sources
+2027,256,46,AlHusseini2000,,Read for this unit; pages in unit_sources
+2028,256,1025,Konert2001,,Read for this unit; pages in unit_sources
+2029,256,991,Alavi2004,,Read for this unit; pages in unit_sources
+2030,256,1083,AlQayim2012,,Read for this unit; pages in unit_sources
+2031,256,973,MEGL,,Read for this unit; pages in unit_sources
+2032,257,46,AlHusseini2000,,Read for this unit; pages in unit_sources
+2033,257,1025,Konert2001,,Read for this unit; pages in unit_sources
+2034,257,973,MEGL,,Read for this unit; pages in unit_sources
+2035,258,1025,Konert2001,,Read for this unit; pages in unit_sources
+2036,258,991,Alavi2004,,Read for this unit; pages in unit_sources
+2037,258,973,MEGL,,Read for this unit; pages in unit_sources
+2038,259,1025,Konert2001,,Read for this unit; pages in unit_sources
+2039,259,991,Alavi2004,,Read for this unit; pages in unit_sources
+2040,260,973,MEGL,,Read for this unit; pages in unit_sources
+2041,261,1025,Konert2001,,Read for this unit; pages in unit_sources
+2042,261,991,Alavi2004,,Read for this unit; pages in unit_sources
+2043,261,1088,Davydov2013,,Read for this unit; pages in unit_sources
+2044,261,973,MEGL,,Read for this unit; pages in unit_sources
+2045,262,973,MEGL,,Read for this unit; pages in unit_sources
+2046,263,973,MEGL,,Read for this unit; pages in unit_sources
+2047,265,1025,Konert2001,,Read for this unit; pages in unit_sources
+2048,265,991,Alavi2004,,Read for this unit; pages in unit_sources
+2049,265,1046,AlHusseini2006a,,Read for this unit; pages in unit_sources
+2050,265,998,AlHusseini2007,,Read for this unit; pages in unit_sources
+2051,265,1088,Davydov2013,,Read for this unit; pages in unit_sources
+2052,266,1025,Konert2001,,Read for this unit; pages in unit_sources
+2053,266,991,Alavi2004,,Read for this unit; pages in unit_sources
+2054,266,998,AlHusseini2007,,Read for this unit; pages in unit_sources
+2055,266,1061,Knaust2009,,Read for this unit; pages in unit_sources
+2056,266,1088,Davydov2013,,Read for this unit; pages in unit_sources
+2057,266,973,MEGL,,Read for this unit; pages in unit_sources
+2058,267,1025,Konert2001,,Read for this unit; pages in unit_sources
+2059,267,991,Alavi2004,,Read for this unit; pages in unit_sources
+2060,267,1046,AlHusseini2006a,,Read for this unit; pages in unit_sources
+2061,267,998,AlHusseini2007,,Read for this unit; pages in unit_sources
+2062,267,1061,Knaust2009,,Read for this unit; pages in unit_sources
+2063,267,1088,Davydov2013,,Read for this unit; pages in unit_sources
+2064,268,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+2065,268,991,Alavi2004,,Read for this unit; pages in unit_sources
+2066,268,998,AlHusseini2007,,Read for this unit; pages in unit_sources
+2067,268,1103,Zebari2015,,Read for this unit; pages in unit_sources
+2068,268,973,MEGL,,Read for this unit; pages in unit_sources
+2069,269,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+2070,269,991,Alavi2004,,Read for this unit; pages in unit_sources
+2071,270,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+2072,270,991,Alavi2004,,Read for this unit; pages in unit_sources
+2073,270,998,AlHusseini2007,,Read for this unit; pages in unit_sources
+2074,270,973,MEGL,,Read for this unit; pages in unit_sources
+2075,272,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+2076,272,991,Alavi2004,,Read for this unit; pages in unit_sources
+2077,272,998,AlHusseini2007,,Read for this unit; pages in unit_sources
+2078,273,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+2079,273,991,Alavi2004,,Read for this unit; pages in unit_sources
+2080,273,998,AlHusseini2007,,Read for this unit; pages in unit_sources
+2081,274,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+2082,274,991,Alavi2004,,Read for this unit; pages in unit_sources
+2083,275,243,Christian1997,,Read for this unit; pages in unit_sources
+2084,275,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+2085,275,991,Alavi2004,,Read for this unit; pages in unit_sources
+2086,275,998,AlHusseini2007,,Read for this unit; pages in unit_sources
+2087,275,973,MEGL,,Read for this unit; pages in unit_sources
+2088,276,243,Christian1997,,Read for this unit; pages in unit_sources
+2089,276,991,Alavi2004,,Read for this unit; pages in unit_sources
+2090,276,998,AlHusseini2007,,Read for this unit; pages in unit_sources
+2091,276,973,MEGL,,Read for this unit; pages in unit_sources
+2092,277,243,Christian1997,,Read for this unit; pages in unit_sources
+2093,277,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+2094,277,991,Alavi2004,,Read for this unit; pages in unit_sources
+2095,277,998,AlHusseini2007,,Read for this unit; pages in unit_sources
+2096,277,973,MEGL,,Read for this unit; pages in unit_sources
+2097,278,243,Christian1997,,Read for this unit; pages in unit_sources
+2098,278,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+2099,278,991,Alavi2004,,Read for this unit; pages in unit_sources
+2100,278,998,AlHusseini2007,,Read for this unit; pages in unit_sources
+2101,278,973,MEGL,,Read for this unit; pages in unit_sources
+2102,279,991,Alavi2004,,Read for this unit; pages in unit_sources
+2103,279,998,AlHusseini2007,,Read for this unit; pages in unit_sources
+2104,280,243,Christian1997,,Read for this unit; pages in unit_sources
+2105,280,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+2106,280,991,Alavi2004,,Read for this unit; pages in unit_sources
+2107,280,998,AlHusseini2007,,Read for this unit; pages in unit_sources
+2108,280,1095,Beiranvand2014,,Read for this unit; pages in unit_sources
+2109,280,973,MEGL,,Read for this unit; pages in unit_sources
+2110,281,243,Christian1997,,Read for this unit; pages in unit_sources
+2111,281,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+2112,281,991,Alavi2004,,Read for this unit; pages in unit_sources
+2113,281,998,AlHusseini2007,,Read for this unit; pages in unit_sources
+2114,281,1092,Zohdi2013,,Read for this unit; pages in unit_sources
+2115,281,1095,Beiranvand2014,,Read for this unit; pages in unit_sources
+2116,281,973,MEGL,,Read for this unit; pages in unit_sources
+2117,282,991,Alavi2004,,Read for this unit; pages in unit_sources
+2118,282,973,MEGL,,Read for this unit; pages in unit_sources
+2119,283,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+2120,283,991,Alavi2004,,Read for this unit; pages in unit_sources
+2121,283,1092,Zohdi2013,,Read for this unit; pages in unit_sources
+2122,283,1095,Beiranvand2014,,Read for this unit; pages in unit_sources
+2123,283,973,MEGL,,Read for this unit; pages in unit_sources
+2124,284,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+2125,284,991,Alavi2004,,Read for this unit; pages in unit_sources
+2126,284,1092,Zohdi2013,,Read for this unit; pages in unit_sources
+2127,285,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+2128,285,991,Alavi2004,,Read for this unit; pages in unit_sources
+2129,285,998,AlHusseini2007,,Read for this unit; pages in unit_sources
+2130,285,1000,Homke2009,,Read for this unit; pages in unit_sources
+2131,285,1092,Zohdi2013,,Read for this unit; pages in unit_sources
+2132,285,973,MEGL,,Read for this unit; pages in unit_sources
+2133,286,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+2134,286,991,Alavi2004,,Read for this unit; pages in unit_sources
+2135,286,1000,Homke2009,,Read for this unit; pages in unit_sources
+2136,286,1092,Zohdi2013,,Read for this unit; pages in unit_sources
+2137,286,973,MEGL,,Read for this unit; pages in unit_sources
+2138,287,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+2139,287,991,Alavi2004,,Read for this unit; pages in unit_sources
+2140,287,1092,Zohdi2013,,Read for this unit; pages in unit_sources
+2141,287,973,MEGL,,Read for this unit; pages in unit_sources
+2142,288,515,Kent1997,,Read for this unit; pages in unit_sources
+2143,288,1019,Brew1999,,Read for this unit; pages in unit_sources
+2144,288,1025,Konert2001,,Read for this unit; pages in unit_sources
+2145,288,1027,Brew2001,,Read for this unit; pages in unit_sources
+2146,289,515,Kent1997,,Read for this unit; pages in unit_sources
+2147,289,1019,Brew1999,,Read for this unit; pages in unit_sources
+2148,289,1025,Konert2001,,Read for this unit; pages in unit_sources
+2149,289,1027,Brew2001,,Read for this unit; pages in unit_sources
+2150,290,515,Kent1997,,Read for this unit; pages in unit_sources
+2151,290,1019,Brew1999,,Read for this unit; pages in unit_sources
+2152,290,1025,Konert2001,,Read for this unit; pages in unit_sources
+2153,290,1027,Brew2001,,Read for this unit; pages in unit_sources
+2154,291,515,Kent1997,,Read for this unit; pages in unit_sources
+2155,291,1019,Brew1999,,Read for this unit; pages in unit_sources
+2156,291,1025,Konert2001,,Read for this unit; pages in unit_sources
+2157,291,1027,Brew2001,,Read for this unit; pages in unit_sources
+2158,292,515,Kent1997,,Read for this unit; pages in unit_sources
+2159,292,1019,Brew1999,,Read for this unit; pages in unit_sources
+2160,292,1025,Konert2001,,Read for this unit; pages in unit_sources
+2161,292,1027,Brew2001,,Read for this unit; pages in unit_sources
+2162,292,1098,Ghabra2014,,Read for this unit; pages in unit_sources
+2163,294,515,Kent1997,,Read for this unit; pages in unit_sources
+2164,294,1019,Brew1999,,Read for this unit; pages in unit_sources
+2165,294,1025,Konert2001,,Read for this unit; pages in unit_sources
+2166,294,1027,Brew2001,,Read for this unit; pages in unit_sources
+2167,294,1048,Caron2007,,Read for this unit; pages in unit_sources
+2168,294,1049,Hips2007,,Read for this unit; pages in unit_sources
+2169,294,1098,Ghabra2014,,Read for this unit; pages in unit_sources
+2170,295,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+2171,295,1048,Caron2007,,Read for this unit; pages in unit_sources
+2172,295,980,MoutyGout2010,,Read for this unit; pages in unit_sources
+2173,296,1019,Brew1999,,Read for this unit; pages in unit_sources
+2174,296,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+2175,296,1027,Brew2001,,Read for this unit; pages in unit_sources
+2176,296,1048,Caron2007,,Read for this unit; pages in unit_sources
+2177,296,1049,Hips2007,,Read for this unit; pages in unit_sources
+2178,296,980,MoutyGout2010,,Read for this unit; pages in unit_sources
+2179,297,515,Kent1997,,Read for this unit; pages in unit_sources
+2180,297,1019,Brew1999,,Read for this unit; pages in unit_sources
+2181,297,1027,Brew2001,,Read for this unit; pages in unit_sources
+2182,297,1048,Caron2007,,Read for this unit; pages in unit_sources
+2183,297,1049,Hips2007,,Read for this unit; pages in unit_sources
+2184,297,980,MoutyGout2010,,Read for this unit; pages in unit_sources
+2185,297,1098,Ghabra2014,,Read for this unit; pages in unit_sources
+2186,298,515,Kent1997,,Read for this unit; pages in unit_sources
+2187,298,1019,Brew1999,,Read for this unit; pages in unit_sources
+2188,298,1027,Brew2001,,Read for this unit; pages in unit_sources
+2189,298,1048,Caron2007,,Read for this unit; pages in unit_sources
+2190,298,1049,Hips2007,,Read for this unit; pages in unit_sources
+2191,298,980,MoutyGout2010,,Read for this unit; pages in unit_sources
+2192,298,1098,Ghabra2014,,Read for this unit; pages in unit_sources
+2193,299,1019,Brew1999,,Read for this unit; pages in unit_sources
+2194,299,1027,Brew2001,,Read for this unit; pages in unit_sources
+2195,299,1048,Caron2007,,Read for this unit; pages in unit_sources
+2196,299,980,MoutyGout2010,,Read for this unit; pages in unit_sources
+2197,299,1098,Ghabra2014,,Read for this unit; pages in unit_sources
+2198,300,1019,Brew1999,,Read for this unit; pages in unit_sources
+2199,300,980,MoutyGout2010,,Read for this unit; pages in unit_sources
+2200,301,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+2201,301,980,MoutyGout2010,,Read for this unit; pages in unit_sources
+2202,303,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+2203,304,515,Kent1997,,Read for this unit; pages in unit_sources
+2204,304,1019,Brew1999,,Read for this unit; pages in unit_sources
+2205,304,1027,Brew2001,,Read for this unit; pages in unit_sources
+2206,304,1048,Caron2007,,Read for this unit; pages in unit_sources
+2207,304,1098,Ghabra2014,,Read for this unit; pages in unit_sources
+2208,305,1019,Brew1999,,Read for this unit; pages in unit_sources
+2209,306,515,Kent1997,,Read for this unit; pages in unit_sources
+2210,306,1019,Brew1999,,Read for this unit; pages in unit_sources
+2211,306,1027,Brew2001,,Read for this unit; pages in unit_sources
+2212,306,1048,Caron2007,,Read for this unit; pages in unit_sources
+2213,307,1027,Brew2001,,Read for this unit; pages in unit_sources
+2214,307,1048,Caron2007,,Read for this unit; pages in unit_sources
+2215,307,1080,Ghanem2012,,Read for this unit; pages in unit_sources
+2216,308,515,Kent1997,,Read for this unit; pages in unit_sources
+2217,308,1027,Brew2001,,Read for this unit; pages in unit_sources
+2218,308,1048,Caron2007,,Read for this unit; pages in unit_sources
+2219,309,1019,Brew1999,,Read for this unit; pages in unit_sources
+2220,309,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+2221,309,1027,Brew2001,,Read for this unit; pages in unit_sources
+2222,309,1098,Ghabra2014,,Read for this unit; pages in unit_sources
+2223,310,1027,Brew2001,,Read for this unit; pages in unit_sources
+2224,310,1048,Caron2007,,Read for this unit; pages in unit_sources
+2225,311,515,Kent1997,,Read for this unit; pages in unit_sources
+2226,311,1019,Brew1999,,Read for this unit; pages in unit_sources
+2227,311,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+2228,311,1027,Brew2001,,Read for this unit; pages in unit_sources
+2229,311,1048,Caron2007,,Read for this unit; pages in unit_sources
+2230,311,1098,Ghabra2014,,Read for this unit; pages in unit_sources
+2231,312,515,Kent1997,,Read for this unit; pages in unit_sources
+2232,312,1019,Brew1999,,Read for this unit; pages in unit_sources
+2233,312,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+2234,312,1098,Ghabra2014,,Read for this unit; pages in unit_sources
+2235,313,515,Kent1997,,Read for this unit; pages in unit_sources
+2236,313,1019,Brew1999,,Read for this unit; pages in unit_sources
+2237,313,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+2238,314,515,Kent1997,,Read for this unit; pages in unit_sources
+2239,315,515,Kent1997,,Read for this unit; pages in unit_sources
+2240,315,1019,Brew1999,,Read for this unit; pages in unit_sources
+2241,315,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+2242,315,1027,Brew2001,,Read for this unit; pages in unit_sources
+2243,315,1098,Ghabra2014,,Read for this unit; pages in unit_sources
+2244,316,515,Kent1997,,Read for this unit; pages in unit_sources
+2245,316,1019,Brew1999,,Read for this unit; pages in unit_sources
+2246,316,1027,Brew2001,,Read for this unit; pages in unit_sources
+2247,316,1098,Ghabra2014,,Read for this unit; pages in unit_sources
+2248,317,981,Powell2015,,Read for this unit; pages in unit_sources
+2249,318,152,Bender1975,,Read for this unit; pages in unit_sources
+2250,318,1025,Konert2001,,Read for this unit; pages in unit_sources
+2251,318,982,Powell2014,,Read for this unit; pages in unit_sources
+2252,318,981,Powell2015,,Read for this unit; pages in unit_sources
+2253,319,1025,Konert2001,,Read for this unit; pages in unit_sources
+2254,319,1089,Stephenson2013,,Read for this unit; pages in unit_sources
+2255,319,982,Powell2014,,Read for this unit; pages in unit_sources
+2256,320,1025,Konert2001,,Read for this unit; pages in unit_sources
+2257,320,982,Powell2014,,Read for this unit; pages in unit_sources
+2258,321,152,Bender1975,,Read for this unit; pages in unit_sources
+2259,321,1025,Konert2001,,Read for this unit; pages in unit_sources
+2260,321,982,Powell2014,,Read for this unit; pages in unit_sources
+2261,322,1025,Konert2001,,Read for this unit; pages in unit_sources
+2262,322,982,Powell2014,,Read for this unit; pages in unit_sources
+2263,322,973,MEGL,,Read for this unit; pages in unit_sources
+2264,323,119,Aqrawi1998a,,Read for this unit; pages in unit_sources
+2265,323,1025,Konert2001,,Read for this unit; pages in unit_sources
+2266,324,973,MEGL,,Read for this unit; pages in unit_sources
+2267,325,119,Aqrawi1998a,,Read for this unit; pages in unit_sources
+2268,325,1025,Konert2001,,Read for this unit; pages in unit_sources
+2269,325,973,MEGL,,Read for this unit; pages in unit_sources
+2270,326,119,Aqrawi1998a,,Read for this unit; pages in unit_sources
+2271,326,1025,Konert2001,,Read for this unit; pages in unit_sources
+2272,327,1089,Stephenson2013,,Read for this unit; pages in unit_sources
+2273,327,982,Powell2014,,Read for this unit; pages in unit_sources
+2274,328,1089,Stephenson2013,,Read for this unit; pages in unit_sources
+2275,328,981,Powell2015,,Read for this unit; pages in unit_sources
+2276,328,973,MEGL,,Read for this unit; pages in unit_sources
+2277,329,973,MEGL,,Read for this unit; pages in unit_sources
+2278,332,973,MEGL,,Read for this unit; pages in unit_sources
+2279,334,973,MEGL,,Read for this unit; pages in unit_sources
+2280,335,973,MEGL,,Read for this unit; pages in unit_sources
+2281,336,973,MEGL,,Read for this unit; pages in unit_sources
+2282,337,973,MEGL,,Read for this unit; pages in unit_sources
+2283,338,973,MEGL,,Read for this unit; pages in unit_sources
+2284,339,973,MEGL,,Read for this unit; pages in unit_sources
+2285,341,152,Bender1975,,Read for this unit; pages in unit_sources
+2286,341,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+2287,341,1076,Powell2011,,Read for this unit; pages in unit_sources
+2288,341,1082,Powell2012,,Read for this unit; pages in unit_sources
+2289,341,982,Powell2014,,Read for this unit; pages in unit_sources
+2290,342,1076,Powell2011,,Read for this unit; pages in unit_sources
+2291,343,1076,Powell2011,,Read for this unit; pages in unit_sources
+2292,344,1076,Powell2011,,Read for this unit; pages in unit_sources
+2293,345,1076,Powell2011,,Read for this unit; pages in unit_sources
+2294,346,1076,Powell2011,,Read for this unit; pages in unit_sources
+2295,347,1076,Powell2011,,Read for this unit; pages in unit_sources
+2296,348,1076,Powell2011,,Read for this unit; pages in unit_sources
+2297,348,1082,Powell2012,,Read for this unit; pages in unit_sources
+2298,349,1076,Powell2011,,Read for this unit; pages in unit_sources
+2299,349,1082,Powell2012,,Read for this unit; pages in unit_sources
+2300,350,1076,Powell2011,,Read for this unit; pages in unit_sources
+2301,350,1082,Powell2012,,Read for this unit; pages in unit_sources
+2302,351,1076,Powell2011,,Read for this unit; pages in unit_sources
+2303,351,1104,Hussein2015,,Read for this unit; pages in unit_sources
+2304,352,1076,Powell2011,,Read for this unit; pages in unit_sources
+2305,352,1104,Hussein2015,,Read for this unit; pages in unit_sources
+2306,353,1076,Powell2011,,Read for this unit; pages in unit_sources
+2307,355,1076,Powell2011,,Read for this unit; pages in unit_sources
+2308,356,1112,Walley1997,,Read for this unit; pages in unit_sources
+2309,356,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+2310,356,1108,Roberts2007,,Read for this unit; pages in unit_sources
+2311,357,1112,Walley1997,,Read for this unit; pages in unit_sources
+2312,357,1108,Roberts2007,,Read for this unit; pages in unit_sources
+2313,358,1112,Walley1997,,Read for this unit; pages in unit_sources
+2314,358,1108,Roberts2007,,Read for this unit; pages in unit_sources
+2315,358,997,Granier2016,,Read for this unit; pages in unit_sources
+2316,359,1112,Walley1997,,Read for this unit; pages in unit_sources
+2317,359,1108,Roberts2007,,Read for this unit; pages in unit_sources
+2318,360,1112,Walley1997,,Read for this unit; pages in unit_sources
+2319,360,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+2320,360,1108,Roberts2007,,Read for this unit; pages in unit_sources
+2321,361,1112,Walley1997,,Read for this unit; pages in unit_sources
+2322,361,1108,Roberts2007,,Read for this unit; pages in unit_sources
+2323,362,1112,Walley1997,,Read for this unit; pages in unit_sources
+2324,362,1108,Roberts2007,,Read for this unit; pages in unit_sources
+2325,363,1112,Walley1997,,Read for this unit; pages in unit_sources
+2326,364,1112,Walley1997,,Read for this unit; pages in unit_sources
+2327,364,1108,Roberts2007,,Read for this unit; pages in unit_sources
+2328,364,1093,Ghanem2013,,Read for this unit; pages in unit_sources
+2329,365,1112,Walley1997,,Read for this unit; pages in unit_sources
+2330,365,1108,Roberts2007,,Read for this unit; pages in unit_sources
+2331,366,1112,Walley1997,,Read for this unit; pages in unit_sources
+2332,366,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+2333,366,1108,Roberts2007,,Read for this unit; pages in unit_sources
+2334,367,1001,Kent2010,,Read for this unit; pages in unit_sources
+2335,367,1110,Senalp2024,,Read for this unit; pages in unit_sources
+2336,367,973,MEGL,,Read for this unit; pages in unit_sources
+2337,368,1025,Konert2001,,Read for this unit; pages in unit_sources
+2338,368,1001,Kent2010,,Read for this unit; pages in unit_sources
+2339,368,1110,Senalp2024,,Read for this unit; pages in unit_sources
+2340,368,973,MEGL,,Read for this unit; pages in unit_sources
+2341,369,1025,Konert2001,,Read for this unit; pages in unit_sources
+2342,369,1001,Kent2010,,Read for this unit; pages in unit_sources
+2343,369,1110,Senalp2024,,Read for this unit; pages in unit_sources
+2344,369,973,MEGL,,Read for this unit; pages in unit_sources
+2345,370,1025,Konert2001,,Read for this unit; pages in unit_sources
+2346,370,1001,Kent2010,,Read for this unit; pages in unit_sources
+2347,370,1110,Senalp2024,,Read for this unit; pages in unit_sources
+2348,370,973,MEGL,,Read for this unit; pages in unit_sources
+2349,371,1001,Kent2010,,Read for this unit; pages in unit_sources
+2350,371,973,MEGL,,Read for this unit; pages in unit_sources
+2351,372,1025,Konert2001,,Read for this unit; pages in unit_sources
+2352,372,1001,Kent2010,,Read for this unit; pages in unit_sources
+2353,372,1004,Ozdemir2013,,Read for this unit; pages in unit_sources
+2354,372,1110,Senalp2024,,Read for this unit; pages in unit_sources
+2355,373,1001,Kent2010,,Read for this unit; pages in unit_sources
+2356,374,1025,Konert2001,,Read for this unit; pages in unit_sources
+2357,374,1004,Ozdemir2013,,Read for this unit; pages in unit_sources
+2358,374,1110,Senalp2024,,Read for this unit; pages in unit_sources
+2359,374,973,MEGL,,Read for this unit; pages in unit_sources
+2360,375,1025,Konert2001,,Read for this unit; pages in unit_sources
+2361,376,1001,Kent2010,,Read for this unit; pages in unit_sources
+2362,376,973,MEGL,,Read for this unit; pages in unit_sources
+2363,378,1025,Konert2001,,Read for this unit; pages in unit_sources
+2364,378,1110,Senalp2024,,Read for this unit; pages in unit_sources
+2365,380,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+2366,381,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+2367,384,1014,Mulayim2016,,Read for this unit; pages in unit_sources
+2368,384,1109,Sahbaz2018,,Read for this unit; pages in unit_sources
+2369,385,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+2370,385,1004,Ozdemir2013,,Read for this unit; pages in unit_sources
+2371,385,1014,Mulayim2016,,Read for this unit; pages in unit_sources
+2372,385,1109,Sahbaz2018,,Read for this unit; pages in unit_sources
+2373,386,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+2374,386,1014,Mulayim2016,,Read for this unit; pages in unit_sources
+2375,386,1109,Sahbaz2018,,Read for this unit; pages in unit_sources
+2376,387,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+2377,387,1014,Mulayim2016,,Read for this unit; pages in unit_sources
+2378,387,1109,Sahbaz2018,,Read for this unit; pages in unit_sources
+2379,388,1109,Sahbaz2018,,Read for this unit; pages in unit_sources
+2380,389,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+2381,389,1109,Sahbaz2018,,Read for this unit; pages in unit_sources
+2382,390,1109,Sahbaz2018,,Read for this unit; pages in unit_sources
+2383,391,1109,Sahbaz2018,,Read for this unit; pages in unit_sources
+2384,392,1099,Tubbs2014,,Read for this unit; pages in unit_sources
+2385,393,1099,Tubbs2014,,Read for this unit; pages in unit_sources
+2386,393,1100,Hughes2014,,Read for this unit; pages in unit_sources
+2387,394,1099,Tubbs2014,,Read for this unit; pages in unit_sources
+2388,395,1099,Tubbs2014,,Read for this unit; pages in unit_sources
+2389,395,1100,Hughes2014,,Read for this unit; pages in unit_sources
+2390,396,959,Hughes1999,,Read for this unit; pages in unit_sources
+2391,396,1099,Tubbs2014,,Read for this unit; pages in unit_sources
+2392,397,1099,Tubbs2014,,Read for this unit; pages in unit_sources
+2393,398,959,Hughes1999,,Read for this unit; pages in unit_sources
+2394,398,1099,Tubbs2014,,Read for this unit; pages in unit_sources
+2395,399,1099,Tubbs2014,,Read for this unit; pages in unit_sources
+2396,399,1100,Hughes2014,,Read for this unit; pages in unit_sources
+2397,400,959,Hughes1999,,Read for this unit; pages in unit_sources
+2398,401,1074,AlHusseini2011,,Read for this unit; pages in unit_sources
+2399,401,1101,AlHusseini2015,,Read for this unit; pages in unit_sources
+2400,402,1101,AlHusseini2015,,Read for this unit; pages in unit_sources
+2401,403,1074,AlHusseini2011,,Read for this unit; pages in unit_sources
+2402,403,711,Powers1966,,Read for this unit; pages in unit_sources
+2403,403,46,AlHusseini2000,,Read for this unit; pages in unit_sources
+2404,403,1025,Konert2001,,Read for this unit; pages in unit_sources
+2405,403,1096,AlHusseini2014,,Read for this unit; pages in unit_sources
+2406,404,46,AlHusseini2000,,Read for this unit; pages in unit_sources
+2407,404,1025,Konert2001,,Read for this unit; pages in unit_sources
+2408,405,1024,Senalp2001,,Read for this unit; pages in unit_sources
+2409,405,1025,Konert2001,,Read for this unit; pages in unit_sources
+2410,405,1102,AlAjmi2015,,Read for this unit; pages in unit_sources
+2411,406,1051,Knox2007,,Read for this unit; pages in unit_sources
+2412,406,1102,AlAjmi2015,,Read for this unit; pages in unit_sources
+2413,407,1102,AlAjmi2015,,Read for this unit; pages in unit_sources
+2414,407,1051,Knox2007,,Read for this unit; pages in unit_sources
+2415,408,1102,AlAjmi2015,,Read for this unit; pages in unit_sources
+2416,408,1051,Knox2007,,Read for this unit; pages in unit_sources
+2417,409,1102,AlAjmi2015,,Read for this unit; pages in unit_sources
+2418,409,1051,Knox2007,,Read for this unit; pages in unit_sources
+2419,409,1085,Melvin2013,,Read for this unit; pages in unit_sources
+2420,410,1054,LeNindre2008,,Read for this unit; pages in unit_sources
+2421,410,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+2422,411,1054,LeNindre2008,,Read for this unit; pages in unit_sources
+2423,412,1054,LeNindre2008,,Read for this unit; pages in unit_sources
+2424,413,1054,LeNindre2008,,Read for this unit; pages in unit_sources
+2425,414,1054,LeNindre2008,,Read for this unit; pages in unit_sources
+2426,415,958,HughesJohnson2005,,Read for this unit; pages in unit_sources
+2427,416,958,HughesJohnson2005,,Read for this unit; pages in unit_sources
+2428,417,711,Powers1966,,Read for this unit; pages in unit_sources
+2429,417,1018,Weijermars1999,,Read for this unit; pages in unit_sources
+2430,417,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+2431,418,711,Powers1966,,Read for this unit; pages in unit_sources
+2432,419,1057,Tanoli2008,,Read for this unit; pages in unit_sources
+2433,420,1038,Abdullah2005,,Read for this unit; pages in unit_sources
+2434,421,974,LeBlanc2021,,Read for this unit; pages in unit_sources
+2435,421,1031,Ibrahim2002,,Read for this unit; pages in unit_sources
+2436,422,1028,AlSaad2002,,Read for this unit; pages in unit_sources
+2437,422,974,LeBlanc2021,,Read for this unit; pages in unit_sources
+2438,423,974,LeBlanc2021,,Read for this unit; pages in unit_sources
+2439,423,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+2440,423,1043,Alsharhan2006,,Read for this unit; pages in unit_sources
+2441,423,1046,AlHusseini2006a,,Read for this unit; pages in unit_sources
+2442,424,1046,AlHusseini2006a,,Read for this unit; pages in unit_sources
+2443,425,1081,Obermaier2012,,Read for this unit; pages in unit_sources
+2444,426,45,AlHusseini1997,,Read for this unit; pages in unit_sources
+2445,427,45,AlHusseini1997,,Read for this unit; pages in unit_sources
+2446,428,45,AlHusseini1997,,Read for this unit; pages in unit_sources
+2447,429,45,AlHusseini1997,,Read for this unit; pages in unit_sources
+2448,430,45,AlHusseini1997,,Read for this unit; pages in unit_sources
+2449,431,45,AlHusseini1997,,Read for this unit; pages in unit_sources
+2450,432,45,AlHusseini1997,,Read for this unit; pages in unit_sources
+2451,432,1018,Weijermars1999,,Read for this unit; pages in unit_sources
+2452,433,45,AlHusseini1997,,Read for this unit; pages in unit_sources
+2453,434,243,Christian1997,,Read for this unit; pages in unit_sources
+2454,434,45,AlHusseini1997,,Read for this unit; pages in unit_sources
+2455,435,243,Christian1997,,Read for this unit; pages in unit_sources
+2456,436,243,Christian1997,,Read for this unit; pages in unit_sources
+2457,436,974,LeBlanc2021,,Read for this unit; pages in unit_sources
+2458,437,243,Christian1997,,Read for this unit; pages in unit_sources
+2459,438,243,Christian1997,,Read for this unit; pages in unit_sources
+2460,438,974,LeBlanc2021,,Read for this unit; pages in unit_sources
+2461,439,243,Christian1997,,Read for this unit; pages in unit_sources
+2462,440,243,Christian1997,,Read for this unit; pages in unit_sources
+2463,441,243,Christian1997,,Read for this unit; pages in unit_sources
+2464,441,1018,Weijermars1999,,Read for this unit; pages in unit_sources
+2465,441,974,LeBlanc2021,,Read for this unit; pages in unit_sources
+2466,442,243,Christian1997,,Read for this unit; pages in unit_sources
+2467,443,243,Christian1997,,Read for this unit; pages in unit_sources
+2468,444,243,Christian1997,,Read for this unit; pages in unit_sources
+2469,445,243,Christian1997,,Read for this unit; pages in unit_sources
+2470,446,243,Christian1997,,Read for this unit; pages in unit_sources
+2471,447,993,UNESCWA2013,,Read for this unit; pages in unit_sources
+2472,447,1012,Willis1967,,Read for this unit; pages in unit_sources
+2473,447,1107,Amer2023,,Read for this unit; pages in unit_sources
+2474,448,1107,Amer2023,,Read for this unit; pages in unit_sources
+2475,448,1012,Willis1967,,Read for this unit; pages in unit_sources
+2476,448,993,UNESCWA2013,,Read for this unit; pages in unit_sources
+2477,449,1012,Willis1967,,Read for this unit; pages in unit_sources
+2478,449,993,UNESCWA2013,,Read for this unit; pages in unit_sources
+2479,449,1107,Amer2023,,Read for this unit; pages in unit_sources
+2480,450,1077,Fortey2011,,Read for this unit; pages in unit_sources
+2481,450,1097,Searle2014,,Read for this unit; pages in unit_sources
+2482,451,1097,Searle2014,,Read for this unit; pages in unit_sources
+2483,451,1043,Alsharhan2006,,Read for this unit; pages in unit_sources
+2484,451,1062,Maurer2009,,Read for this unit; pages in unit_sources
+2485,452,1097,Searle2014,,Read for this unit; pages in unit_sources
+2486,452,1043,Alsharhan2006,,Read for this unit; pages in unit_sources
+2487,452,1062,Maurer2009,,Read for this unit; pages in unit_sources
+2488,453,1097,Searle2014,,Read for this unit; pages in unit_sources
+2489,453,1043,Alsharhan2006,,Read for this unit; pages in unit_sources
+2490,453,1062,Maurer2009,,Read for this unit; pages in unit_sources
+2491,454,1062,Maurer2009,,Read for this unit; pages in unit_sources
+2492,454,1097,Searle2014,,Read for this unit; pages in unit_sources
+2493,455,1062,Maurer2009,,Read for this unit; pages in unit_sources
+2494,455,1097,Searle2014,,Read for this unit; pages in unit_sources
+2495,456,1097,Searle2014,,Read for this unit; pages in unit_sources
+2496,456,1059,Searle2009,,Read for this unit; pages in unit_sources
+2497,457,672,Noweir1998,,Read for this unit; pages in unit_sources
+2498,457,1059,Searle2009,,Read for this unit; pages in unit_sources
+2499,458,1059,Searle2009,,Read for this unit; pages in unit_sources
+2500,458,672,Noweir1998,,Read for this unit; pages in unit_sources
+2501,459,1097,Searle2014,,Read for this unit; pages in unit_sources
+2502,459,1059,Searle2009,,Read for this unit; pages in unit_sources
+2503,460,1097,Searle2014,,Read for this unit; pages in unit_sources
+2504,460,1059,Searle2009,,Read for this unit; pages in unit_sources
+2505,461,1003,Macklin2012,,Read for this unit; pages in unit_sources
+2506,462,992,Bibi2006,,Read for this unit; pages in unit_sources
+2507,462,1003,Macklin2012,,Read for this unit; pages in unit_sources
+2508,463,1078,Nicholas2012,,Read for this unit; pages in unit_sources
+2509,463,1034,LeGuerroue2005,,Read for this unit; pages in unit_sources
+2510,463,1096,AlHusseini2014,,Read for this unit; pages in unit_sources
+2511,464,1078,Nicholas2012,,Read for this unit; pages in unit_sources
+2512,465,296,Droste1997,,Read for this unit; pages in unit_sources
+2513,465,678,Oterdoom1999,,Read for this unit; pages in unit_sources
+2514,465,1025,Konert2001,,Read for this unit; pages in unit_sources
+2515,465,1078,Nicholas2012,,Read for this unit; pages in unit_sources
+2516,466,1025,Konert2001,,Read for this unit; pages in unit_sources
+2517,466,296,Droste1997,,Read for this unit; pages in unit_sources
+2518,466,631,Milner1998,,Read for this unit; pages in unit_sources
+2519,466,1011,Pollastro1999,,Read for this unit; pages in unit_sources
+2520,466,1040,Molyneux2006,,Read for this unit; pages in unit_sources
+2521,467,296,Droste1997,,Read for this unit; pages in unit_sources
+2522,467,631,Milner1998,,Read for this unit; pages in unit_sources
+2523,467,1025,Konert2001,,Read for this unit; pages in unit_sources
+2524,468,1042,Angiolini2006,,Read for this unit; pages in unit_sources
+2525,468,1046,AlHusseini2006a,,Read for this unit; pages in unit_sources
+2526,469,1073,Poppelreiter2011,,Read for this unit; pages in unit_sources
+2527,469,631,Milner1998,,Read for this unit; pages in unit_sources
+2528,469,1039,Rousseau2006,,Read for this unit; pages in unit_sources
+2529,469,1081,Obermaier2012,,Read for this unit; pages in unit_sources
+2530,469,1090,Baud2013,,Read for this unit; pages in unit_sources
+2531,469,1091,Bendias2013,,Read for this unit; pages in unit_sources
+2532,470,1033,Immenhauser2004,,Read for this unit; pages in unit_sources
+2533,471,1033,Immenhauser2004,,Read for this unit; pages in unit_sources
+2534,471,1053,AlHusseini2008,,Read for this unit; pages in unit_sources
+2535,472,1097,Searle2014,,Read for this unit; pages in unit_sources
+2536,472,1059,Searle2009,,Read for this unit; pages in unit_sources
+2537,473,1044,Fournier2006,,Read for this unit; pages in unit_sources
+2538,473,672,Noweir1998,,Read for this unit; pages in unit_sources
+2539,473,1016,Sayed1998,,Read for this unit; pages in unit_sources
+2540,473,1020,Noweir2000,,Read for this unit; pages in unit_sources
+2541,473,1059,Searle2009,,Read for this unit; pages in unit_sources
+2542,474,1044,Fournier2006,,Read for this unit; pages in unit_sources
+2543,475,1044,Fournier2006,,Read for this unit; pages in unit_sources
+2544,476,1016,Sayed1998,,Read for this unit; pages in unit_sources
+2545,476,672,Noweir1998,,Read for this unit; pages in unit_sources
+2546,476,1059,Searle2009,,Read for this unit; pages in unit_sources
+2547,477,1044,Fournier2006,,Read for this unit; pages in unit_sources
+2548,477,631,Milner1998,,Read for this unit; pages in unit_sources
+2549,477,1059,Searle2009,,Read for this unit; pages in unit_sources
+2550,478,1044,Fournier2006,,Read for this unit; pages in unit_sources
+2551,479,1044,Fournier2006,,Read for this unit; pages in unit_sources
+2552,480,1044,Fournier2006,,Read for this unit; pages in unit_sources
+2553,481,1044,Fournier2006,,Read for this unit; pages in unit_sources
+2554,482,1044,Fournier2006,,Read for this unit; pages in unit_sources
+2555,483,1044,Fournier2006,,Read for this unit; pages in unit_sources
+2556,484,1044,Fournier2006,,Read for this unit; pages in unit_sources
+2557,485,1044,Fournier2006,,Read for this unit; pages in unit_sources
+2558,485,1003,Macklin2012,,Read for this unit; pages in unit_sources
+2559,486,973,MEGL,,Read for this unit; pages in unit_sources
+2560,487,1005,PEPA,,Read for this unit; pages in unit_sources
+2561,488,1075,Stephenson2011,,Read for this unit; pages in unit_sources
+2562,488,1066,Stephenson2010,,Read for this unit; pages in unit_sources
+2563,488,1005,PEPA,,Read for this unit; pages in unit_sources
+2564,489,214,Brannan1999,,Read for this unit; pages in unit_sources
+2565,489,164,Beydoun1966,,Read for this unit; pages in unit_sources
+2566,489,1008,Greenwood1967,,Read for this unit; pages in unit_sources
+2567,489,995,ElNakhal1996,,Read for this unit; pages in unit_sources
+2568,489,1009,Ahlbrandt2002,,Read for this unit; pages in unit_sources
+2569,489,1066,Stephenson2010,,Read for this unit; pages in unit_sources
+2570,489,1072,Hakimi2011,,Read for this unit; pages in unit_sources
+2571,489,1084,Sachsenhofer2012,,Read for this unit; pages in unit_sources
+2572,490,164,Beydoun1966,,Read for this unit; pages in unit_sources
+2573,490,1007,Geukens1966,,Read for this unit; pages in unit_sources
+2574,490,995,ElNakhal1996,,Read for this unit; pages in unit_sources
+2575,490,1009,Ahlbrandt2002,,Read for this unit; pages in unit_sources
+2576,490,1005,PEPA,,Read for this unit; pages in unit_sources
+2577,491,214,Brannan1999,,Read for this unit; pages in unit_sources
+2578,491,1007,Geukens1966,,Read for this unit; pages in unit_sources
+2579,491,996,ElNakhal1998,,Read for this unit; pages in unit_sources
+2580,491,1084,Sachsenhofer2012,,Read for this unit; pages in unit_sources
+2581,491,1005,PEPA,,Read for this unit; pages in unit_sources
+2582,492,1007,Geukens1966,,Read for this unit; pages in unit_sources
+2583,492,996,ElNakhal1998,,Read for this unit; pages in unit_sources
+2584,493,1005,PEPA,,Read for this unit; pages in unit_sources
+2585,493,1007,Geukens1966,,Read for this unit; pages in unit_sources
+2586,493,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+2587,494,1008,Greenwood1967,,Read for this unit; pages in unit_sources
+2588,494,1005,PEPA,,Read for this unit; pages in unit_sources
+2589,495,1005,PEPA,,Read for this unit; pages in unit_sources
+2590,496,1005,PEPA,,Read for this unit; pages in unit_sources
+2591,497,1005,PEPA,,Read for this unit; pages in unit_sources
+2592,497,996,ElNakhal1998,,Read for this unit; pages in unit_sources
+2593,498,1005,PEPA,,Read for this unit; pages in unit_sources
+2594,498,996,ElNakhal1998,,Read for this unit; pages in unit_sources
+2595,499,996,ElNakhal1998,,Read for this unit; pages in unit_sources
+2596,500,1005,PEPA,,Read for this unit; pages in unit_sources
+2597,501,1005,PEPA,,Read for this unit; pages in unit_sources
+2598,502,1005,PEPA,,Read for this unit; pages in unit_sources
+2599,503,1005,PEPA,,Read for this unit; pages in unit_sources
+2600,504,1005,PEPA,,Read for this unit; pages in unit_sources
+2601,505,1005,PEPA,,Read for this unit; pages in unit_sources
+2602,506,996,ElNakhal1998,,Read for this unit; pages in unit_sources
+2603,506,214,Brannan1999,,Read for this unit; pages in unit_sources
+2604,506,1072,Hakimi2011,,Read for this unit; pages in unit_sources
+2605,506,1084,Sachsenhofer2012,,Read for this unit; pages in unit_sources
+2606,506,1005,PEPA,,Read for this unit; pages in unit_sources
+2607,507,1005,PEPA,,Read for this unit; pages in unit_sources
+2608,508,1005,PEPA,,Read for this unit; pages in unit_sources
+2609,509,1005,PEPA,,Read for this unit; pages in unit_sources
+2610,510,1106,Mackertich2015,,Read for this unit; pages in unit_sources
+2611,511,119,Aqrawi1998a,,Read for this unit; pages in unit_sources
+2612,511,999,AlHadidy2007,,Read for this unit; pages in unit_sources
+2613,511,1106,Mackertich2015,,Read for this unit; pages in unit_sources
+2614,512,1106,Mackertich2015,,Read for this unit; pages in unit_sources
+2615,512,119,Aqrawi1998a,,Read for this unit; pages in unit_sources
+2616,512,999,AlHadidy2007,,Read for this unit; pages in unit_sources
+2617,513,1106,Mackertich2015,,Read for this unit; pages in unit_sources
+2618,513,119,Aqrawi1998a,,Read for this unit; pages in unit_sources
+2619,513,999,AlHadidy2007,,Read for this unit; pages in unit_sources
+2620,514,1106,Mackertich2015,,Read for this unit; pages in unit_sources
+2621,514,119,Aqrawi1998a,,Read for this unit; pages in unit_sources
+2622,514,999,AlHadidy2007,,Read for this unit; pages in unit_sources
+2623,515,1106,Mackertich2015,,Read for this unit; pages in unit_sources
+2624,515,999,AlHadidy2007,,Read for this unit; pages in unit_sources
+2625,516,1103,Zebari2015,,Read for this unit; pages in unit_sources
+2626,516,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+2627,516,1046,AlHusseini2006a,,Read for this unit; pages in unit_sources
+2628,516,1083,AlQayim2012,,Read for this unit; pages in unit_sources
+2629,516,1106,Mackertich2015,,Read for this unit; pages in unit_sources
+2630,517,1106,Mackertich2015,,Read for this unit; pages in unit_sources
+2631,517,1083,AlQayim2012,,Read for this unit; pages in unit_sources
+2632,517,1103,Zebari2015,,Read for this unit; pages in unit_sources
+2633,518,973,MEGL,,Read for this unit; pages in unit_sources
+2634,519,973,MEGL,,Read for this unit; pages in unit_sources
+2635,520,973,MEGL,,Read for this unit; pages in unit_sources
+2636,521,973,MEGL,,Read for this unit; pages in unit_sources
+2637,522,973,MEGL,,Read for this unit; pages in unit_sources
+2638,523,1106,Mackertich2015,,Read for this unit; pages in unit_sources
+2639,524,1106,Mackertich2015,,Read for this unit; pages in unit_sources
+2640,524,1045,Mohammed2006,,Read for this unit; pages in unit_sources
+2641,525,64,AlNaqib1967,,Read for this unit; pages in unit_sources
+2642,525,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+2643,525,973,MEGL,,Read for this unit; pages in unit_sources
+2644,526,973,MEGL,,Read for this unit; pages in unit_sources
+2645,527,1050,Haddad2007,,Read for this unit; pages in unit_sources
+2646,527,1083,AlQayim2012,,Read for this unit; pages in unit_sources
+2647,527,1106,Mackertich2015,,Read for this unit; pages in unit_sources
+2648,528,1050,Haddad2007,,Read for this unit; pages in unit_sources
+2649,528,1064,AlBanna2010,,Read for this unit; pages in unit_sources
+2650,529,1050,Haddad2007,,Read for this unit; pages in unit_sources
+2651,529,1064,AlBanna2010,,Read for this unit; pages in unit_sources
+2652,529,1103,Zebari2015,,Read for this unit; pages in unit_sources
+2653,529,1106,Mackertich2015,,Read for this unit; pages in unit_sources
+2654,530,1106,Mackertich2015,,Read for this unit; pages in unit_sources
+2655,530,1035,Dunnington2005,,Read for this unit; pages in unit_sources
+2656,530,1050,Haddad2007,,Read for this unit; pages in unit_sources
+2657,530,1083,AlQayim2012,,Read for this unit; pages in unit_sources
+2658,530,1103,Zebari2015,,Read for this unit; pages in unit_sources
+2659,531,1094,Jaff2014,,Read for this unit; pages in unit_sources
+2660,531,1064,AlBanna2010,,Read for this unit; pages in unit_sources
+2661,531,1083,AlQayim2012,,Read for this unit; pages in unit_sources
+2662,531,1103,Zebari2015,,Read for this unit; pages in unit_sources
+2663,531,1106,Mackertich2015,,Read for this unit; pages in unit_sources
+2664,532,973,MEGL,,Read for this unit; pages in unit_sources
+2665,532,1050,Haddad2007,,Read for this unit; pages in unit_sources
+2666,532,1064,AlBanna2010,,Read for this unit; pages in unit_sources
+2667,533,973,MEGL,,Read for this unit; pages in unit_sources
+2668,534,973,MEGL,,Read for this unit; pages in unit_sources
+2669,535,1103,Zebari2015,,Read for this unit; pages in unit_sources
+2670,535,1083,AlQayim2012,,Read for this unit; pages in unit_sources
+2671,535,1106,Mackertich2015,,Read for this unit; pages in unit_sources
+2672,536,1103,Zebari2015,,Read for this unit; pages in unit_sources
+2673,536,1083,AlQayim2012,,Read for this unit; pages in unit_sources
+2674,536,1106,Mackertich2015,,Read for this unit; pages in unit_sources
+2675,537,1064,AlBanna2010,,Read for this unit; pages in unit_sources
+2676,537,1083,AlQayim2012,,Read for this unit; pages in unit_sources
+2677,537,1106,Mackertich2015,,Read for this unit; pages in unit_sources
+2678,538,1063,AlAmeri2009,,Read for this unit; pages in unit_sources
+2679,538,1087,Abeed2013,,Read for this unit; pages in unit_sources
+2680,539,1106,Mackertich2015,,Read for this unit; pages in unit_sources
+2681,539,1083,AlQayim2012,,Read for this unit; pages in unit_sources
+2682,539,1103,Zebari2015,,Read for this unit; pages in unit_sources
+2683,540,1106,Mackertich2015,,Read for this unit; pages in unit_sources
+2684,540,1068,AlBanna2010a,,Read for this unit; pages in unit_sources
+2685,540,1083,AlQayim2012,,Read for this unit; pages in unit_sources
+2686,541,1106,Mackertich2015,,Read for this unit; pages in unit_sources
+2687,541,1056,AlJuboury2008,,Read for this unit; pages in unit_sources
+2688,541,1083,AlQayim2012,,Read for this unit; pages in unit_sources
+2689,541,1103,Zebari2015,,Read for this unit; pages in unit_sources
+2690,542,1056,AlJuboury2008,,Read for this unit; pages in unit_sources
+2691,542,1063,AlAmeri2009,,Read for this unit; pages in unit_sources
+2692,542,1087,Abeed2013,,Read for this unit; pages in unit_sources
+2693,543,1068,AlBanna2010a,,Read for this unit; pages in unit_sources
+2694,543,1055,AlBanna2008,,Read for this unit; pages in unit_sources
+2695,544,1068,AlBanna2010a,,Read for this unit; pages in unit_sources
+2696,544,1055,AlBanna2008,,Read for this unit; pages in unit_sources
+2697,545,1068,AlBanna2010a,,Read for this unit; pages in unit_sources
+2698,545,1055,AlBanna2008,,Read for this unit; pages in unit_sources
+2699,546,1068,AlBanna2010a,,Read for this unit; pages in unit_sources
+2700,546,1055,AlBanna2008,,Read for this unit; pages in unit_sources
+2701,546,1056,AlJuboury2008,,Read for this unit; pages in unit_sources
+2702,546,1106,Mackertich2015,,Read for this unit; pages in unit_sources
+2703,547,1063,AlAmeri2009,,Read for this unit; pages in unit_sources
+2704,547,1045,Mohammed2006,,Read for this unit; pages in unit_sources
+2705,547,1087,Abeed2013,,Read for this unit; pages in unit_sources
+2706,548,1045,Mohammed2006,,Read for this unit; pages in unit_sources
+2707,549,1056,AlJuboury2008,,Read for this unit; pages in unit_sources
+2708,549,1083,AlQayim2012,,Read for this unit; pages in unit_sources
+2709,550,1083,AlQayim2012,,Read for this unit; pages in unit_sources
+2710,550,1056,AlJuboury2008,,Read for this unit; pages in unit_sources
+2711,550,1103,Zebari2015,,Read for this unit; pages in unit_sources
+2712,550,1106,Mackertich2015,,Read for this unit; pages in unit_sources
+2713,551,515,Kent1997,,Read for this unit; pages in unit_sources
+2714,551,1019,Brew1999,,Read for this unit; pages in unit_sources
+2715,551,1025,Konert2001,,Read for this unit; pages in unit_sources
+2716,551,1027,Brew2001,,Read for this unit; pages in unit_sources
+2717,552,1027,Brew2001,,Read for this unit; pages in unit_sources
+2718,552,515,Kent1997,,Read for this unit; pages in unit_sources
+2719,552,1019,Brew1999,,Read for this unit; pages in unit_sources
+2720,552,1025,Konert2001,,Read for this unit; pages in unit_sources
+2721,553,1019,Brew1999,,Read for this unit; pages in unit_sources
+2722,553,515,Kent1997,,Read for this unit; pages in unit_sources
+2723,553,1027,Brew2001,,Read for this unit; pages in unit_sources
+2724,553,1049,Hips2007,,Read for this unit; pages in unit_sources
+2725,553,1098,Ghabra2014,,Read for this unit; pages in unit_sources
+2726,554,1027,Brew2001,,Read for this unit; pages in unit_sources
+2727,554,1019,Brew1999,,Read for this unit; pages in unit_sources
+2728,554,1048,Caron2007,,Read for this unit; pages in unit_sources
+2729,554,1098,Ghabra2014,,Read for this unit; pages in unit_sources
+2730,555,1048,Caron2007,,Read for this unit; pages in unit_sources
+2731,555,980,MoutyGout2010,,Read for this unit; pages in unit_sources
+2732,556,1098,Ghabra2014,,Read for this unit; pages in unit_sources
+2733,556,515,Kent1997,,Read for this unit; pages in unit_sources
+2734,556,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+2735,556,1049,Hips2007,,Read for this unit; pages in unit_sources
+2736,557,1048,Caron2007,,Read for this unit; pages in unit_sources
+2737,557,1080,Ghanem2012,,Read for this unit; pages in unit_sources
+2738,558,1048,Caron2007,,Read for this unit; pages in unit_sources
+2739,558,1080,Ghanem2012,,Read for this unit; pages in unit_sources
+2740,559,1093,Ghanem2013,,Read for this unit; pages in unit_sources
+2741,560,1093,Ghanem2013,,Read for this unit; pages in unit_sources
+2742,561,1093,Ghanem2013,,Read for this unit; pages in unit_sources
+2743,562,1093,Ghanem2013,,Read for this unit; pages in unit_sources
+2744,563,1093,Ghanem2013,,Read for this unit; pages in unit_sources
+2745,564,1093,Ghanem2013,,Read for this unit; pages in unit_sources
+2746,565,1093,Ghanem2013,,Read for this unit; pages in unit_sources
+2747,566,1048,Caron2007,,Read for this unit; pages in unit_sources
+2748,566,1027,Brew2001,,Read for this unit; pages in unit_sources
+2749,567,1048,Caron2007,,Read for this unit; pages in unit_sources
+2750,567,1019,Brew1999,,Read for this unit; pages in unit_sources
+2751,568,1027,Brew2001,,Read for this unit; pages in unit_sources
+2752,568,1048,Caron2007,,Read for this unit; pages in unit_sources
+2753,569,1048,Caron2007,,Read for this unit; pages in unit_sources
+2754,570,515,Kent1997,,Read for this unit; pages in unit_sources
+2755,570,1019,Brew1999,,Read for this unit; pages in unit_sources
+2756,570,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+2757,570,1098,Ghabra2014,,Read for this unit; pages in unit_sources
+2758,571,1098,Ghabra2014,,Read for this unit; pages in unit_sources
+2759,572,1027,Brew2001,,Read for this unit; pages in unit_sources
+2760,572,515,Kent1997,,Read for this unit; pages in unit_sources
+2761,572,1019,Brew1999,,Read for this unit; pages in unit_sources
+2762,573,515,Kent1997,,Read for this unit; pages in unit_sources
+2763,573,1019,Brew1999,,Read for this unit; pages in unit_sources
+2764,573,1098,Ghabra2014,,Read for this unit; pages in unit_sources
+2765,574,515,Kent1997,,Read for this unit; pages in unit_sources
+2766,574,1019,Brew1999,,Read for this unit; pages in unit_sources
+2767,574,1098,Ghabra2014,,Read for this unit; pages in unit_sources
+2768,575,973,MEGL,,Read for this unit; pages in unit_sources
+2769,576,991,Alavi2004,,Read for this unit; pages in unit_sources
+2770,577,991,Alavi2004,,Read for this unit; pages in unit_sources
+2771,577,1025,Konert2001,,Read for this unit; pages in unit_sources
+2772,577,973,MEGL,,Read for this unit; pages in unit_sources
+2773,578,991,Alavi2004,,Read for this unit; pages in unit_sources
+2774,578,1025,Konert2001,,Read for this unit; pages in unit_sources
+2775,578,973,MEGL,,Read for this unit; pages in unit_sources
+2776,579,973,MEGL,,Read for this unit; pages in unit_sources
+2777,580,973,MEGL,,Read for this unit; pages in unit_sources
+2778,581,973,MEGL,,Read for this unit; pages in unit_sources
+2779,582,973,MEGL,,Read for this unit; pages in unit_sources
+2780,583,973,MEGL,,Read for this unit; pages in unit_sources
+2781,584,973,MEGL,,Read for this unit; pages in unit_sources
+2782,585,973,MEGL,,Read for this unit; pages in unit_sources
+2783,586,973,MEGL,,Read for this unit; pages in unit_sources
+2784,587,973,MEGL,,Read for this unit; pages in unit_sources
+2785,588,991,Alavi2004,,Read for this unit; pages in unit_sources
+2786,588,973,MEGL,,Read for this unit; pages in unit_sources
+2787,589,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+2788,589,991,Alavi2004,,Read for this unit; pages in unit_sources
+2789,589,1092,Zohdi2013,,Read for this unit; pages in unit_sources
+2790,590,1000,Homke2009,,Read for this unit; pages in unit_sources
+2791,590,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+2792,590,991,Alavi2004,,Read for this unit; pages in unit_sources
+2793,591,1000,Homke2009,,Read for this unit; pages in unit_sources
+2794,591,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+2795,591,991,Alavi2004,,Read for this unit; pages in unit_sources
+2796,592,1000,Homke2009,,Read for this unit; pages in unit_sources
+2797,592,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+2798,592,991,Alavi2004,,Read for this unit; pages in unit_sources
+2799,593,991,Alavi2004,,Read for this unit; pages in unit_sources
+2800,593,1000,Homke2009,,Read for this unit; pages in unit_sources
+2801,594,991,Alavi2004,,Read for this unit; pages in unit_sources
+2802,594,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+2803,594,1092,Zohdi2013,,Read for this unit; pages in unit_sources
+2804,595,973,MEGL,,Read for this unit; pages in unit_sources
+2805,596,973,MEGL,,Read for this unit; pages in unit_sources
+2806,597,973,MEGL,,Read for this unit; pages in unit_sources
+2807,598,1092,Zohdi2013,,Read for this unit; pages in unit_sources
+2808,598,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+2809,598,991,Alavi2004,,Read for this unit; pages in unit_sources
+2810,598,1000,Homke2009,,Read for this unit; pages in unit_sources
+2811,598,973,MEGL,,Read for this unit; pages in unit_sources
+2812,599,991,Alavi2004,,Read for this unit; pages in unit_sources
+2813,599,1000,Homke2009,,Read for this unit; pages in unit_sources
+2814,599,1088,Davydov2013,,Read for this unit; pages in unit_sources
+2815,599,1092,Zohdi2013,,Read for this unit; pages in unit_sources
+2816,600,981,Powell2015,,Read for this unit; pages in unit_sources
+2817,601,981,Powell2015,,Read for this unit; pages in unit_sources
+2818,601,982,Powell2014,,Read for this unit; pages in unit_sources
+2819,602,981,Powell2015,,Read for this unit; pages in unit_sources
+2820,602,1025,Konert2001,,Read for this unit; pages in unit_sources
+2821,602,982,Powell2014,,Read for this unit; pages in unit_sources
+2822,603,982,Powell2014,,Read for this unit; pages in unit_sources
+2823,604,973,MEGL,,Read for this unit; pages in unit_sources
+2824,605,973,MEGL,,Read for this unit; pages in unit_sources
+2825,605,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+2826,605,1089,Stephenson2013,,Read for this unit; pages in unit_sources
+2827,606,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+2828,606,1076,Powell2011,,Read for this unit; pages in unit_sources
+2829,607,1076,Powell2011,,Read for this unit; pages in unit_sources
+2830,608,1076,Powell2011,,Read for this unit; pages in unit_sources
+2831,609,1076,Powell2011,,Read for this unit; pages in unit_sources
+2832,609,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+2833,610,152,Bender1975,,Read for this unit; pages in unit_sources
+2834,611,1112,Walley1997,,Read for this unit; pages in unit_sources
+2835,611,1108,Roberts2007,,Read for this unit; pages in unit_sources
+2836,612,1112,Walley1997,,Read for this unit; pages in unit_sources
+2837,613,1112,Walley1997,,Read for this unit; pages in unit_sources
+2838,613,1108,Roberts2007,,Read for this unit; pages in unit_sources
+2839,614,1112,Walley1997,,Read for this unit; pages in unit_sources
+2840,614,1108,Roberts2007,,Read for this unit; pages in unit_sources
+2841,615,1110,Senalp2024,,Read for this unit; pages in unit_sources
+2842,615,1025,Konert2001,,Read for this unit; pages in unit_sources
+2843,615,1001,Kent2010,,Read for this unit; pages in unit_sources
+2844,616,1110,Senalp2024,,Read for this unit; pages in unit_sources
+2845,617,1110,Senalp2024,,Read for this unit; pages in unit_sources
+2846,618,1025,Konert2001,,Read for this unit; pages in unit_sources
+2847,618,1110,Senalp2024,,Read for this unit; pages in unit_sources
+2848,619,973,MEGL,,Read for this unit; pages in unit_sources
+2849,619,1001,Kent2010,,Read for this unit; pages in unit_sources
+2850,620,1110,Senalp2024,,Read for this unit; pages in unit_sources
+2851,621,1025,Konert2001,,Read for this unit; pages in unit_sources
+2852,621,1110,Senalp2024,,Read for this unit; pages in unit_sources
+2853,622,1109,Sahbaz2018,,Read for this unit; pages in unit_sources
+2854,622,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+2855,623,1014,Mulayim2016,,Read for this unit; pages in unit_sources
+2856,623,243,Christian1997,,Read for this unit; pages in unit_sources
+2857,623,1109,Sahbaz2018,,Read for this unit; pages in unit_sources
+2858,624,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+2859,625,1109,Sahbaz2018,,Read for this unit; pages in unit_sources
+2860,626,1109,Sahbaz2018,,Read for this unit; pages in unit_sources
+2861,627,1014,Mulayim2016,,Read for this unit; pages in unit_sources
+2862,627,1109,Sahbaz2018,,Read for this unit; pages in unit_sources
+2863,628,1109,Sahbaz2018,,Read for this unit; pages in unit_sources
+2864,629,1109,Sahbaz2018,,Read for this unit; pages in unit_sources
+2865,630,1109,Sahbaz2018,,Read for this unit; pages in unit_sources
+2866,631,1109,Sahbaz2018,,Read for this unit; pages in unit_sources
+2867,631,1026,Ziegler2001,,Read for this unit; pages in unit_sources
+2868,632,1109,Sahbaz2018,,Read for this unit; pages in unit_sources

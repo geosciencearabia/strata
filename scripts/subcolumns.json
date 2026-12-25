@@ -130,6 +130,10 @@
     "Belqa Group": [
      1,
      2
+    ],
+    "Northern subsurface": [
+     2,
+     2
     ]
    }
   },
@@ -301,6 +305,10 @@
     "Southeast and west": [
      1,
      3
+    ],
+    "Coastal Range outcrop": [
+     1,
+     1
     ]
    }
   },
@@ -519,6 +527,10 @@
     "Foreland": [
      2,
      4
+    ],
+    "South and central Iraq": [
+     2,
+     3
     ]
    }
   },
@@ -705,6 +717,14 @@
     "Fars": [
      3,
      3
+    ],
+    "Lurestan": [
+     1,
+     1
+    ],
+    "Interior Fars": [
+     3,
+     3
     ]
    }
   },
@@ -879,11 +899,53 @@
     "Oman Mountains foredeep": [
      4,
      4
+    ],
+    "Haushi-Huqf outcrop": [
+     2,
+     2
+    ],
+    "Eastern Oman outcrop": [
+     4,
+     4
     ]
    }
   },
   "YEM": {
    "subs": [
+    {
+     "code": "WH",
+     "name": "Western highlands",
+     "basis": "Western highlands, the Tihamah plain and the Aden volcanics",
+     "added": 2,
+     "source": "PEPA",
+     "pages": "Geological settings",
+     "ring": [
+      [
+       42.7,
+       16.4
+      ],
+      [
+       43.3,
+       13.0
+      ],
+      [
+       45.0,
+       12.8
+      ],
+      [
+       44.9,
+       15.1
+      ],
+      [
+       44.3,
+       17.3
+      ],
+      [
+       43.2,
+       17.2
+      ]
+     ]
+    },
     {
      "code": "W",
      "name": "Marib and Sab'atayn",
@@ -945,36 +1007,82 @@
        16.2
       ]
      ]
+    },
+    {
+     "code": "RK",
+     "name": "Rub’ Al-Khali",
+     "basis": "Southern edge of the Rub’ Al-Khali basin in north and northeast Yemen",
+     "added": 2,
+     "source": "PEPA",
+     "pages": "Geological settings",
+     "ring": [
+      [
+       47.0,
+       17.4
+      ],
+      [
+       52.0,
+       17.4
+      ],
+      [
+       52.0,
+       19.0
+      ],
+      [
+       49.1,
+       18.6
+      ],
+      [
+       47.0,
+       17.0
+      ]
+     ]
     }
    ],
    "regions": {
     "South Yemen": [
-     1,
-     2
+     2,
+     3
     ],
     "Sab’atayn and Marib basins": [
-     1,
-     1
+     2,
+     2
     ],
     "Sab’atayn basin": [
+     2,
+     2
+    ],
+    "Sab’atayn and Masila basins": [
+     2,
+     3
+    ],
+    "Masila basin": [
+     3,
+     3
+    ],
+    "Eastern Yemen": [
+     3,
+     3
+    ],
+    "Shihr Group": [
+     3,
+     3
+    ],
+    "Western highlands": [
      1,
      1
     ],
-    "Sab’atayn and Masila basins": [
+    "Tihamah": [
      1,
-     2
+     1
     ],
-    "Masila basin": [
-     2,
-     2
+    "Western highlands to Masila": [
+     1,
+     3
     ],
-    "Eastern Yemen": [
-     2,
-     2
-    ],
-    "Shihr Group": [
-     2,
-     2
+    "Rub’ Al-Khali": [
+     4,
+     4
     ]
    }
   },
@@ -1114,6 +1222,10 @@
     "Onshore and outcrop": [
      1,
      3
+    ],
+    "Dibba Zone outcrop": [
+     3,
+     3
     ]
    }
   },
@@ -1163,8 +1275,35 @@
     {
      "code": "B",
      "name": "Bahrain",
-     "basis": "Not covered by the source",
-     "ring": null
+     "basis": "The island and its oil field",
+     "ring": [
+      [
+       50.44,
+       26.24
+      ],
+      [
+       50.6,
+       26.29
+      ],
+      [
+       50.67,
+       26.25
+      ],
+      [
+       50.63,
+       25.95
+      ],
+      [
+       50.57,
+       25.79
+      ],
+      [
+       50.46,
+       25.97
+      ]
+     ],
+     "added": 2,
+     "source": "Christian1997"
     }
    ],
    "regions": {}
@@ -1270,6 +1409,40 @@
      ]
     },
     {
+     "code": "WJ",
+     "name": "Southwest (Wajid)",
+     "basis": "Wajid outcrop belt in southwest Saudi Arabia",
+     "added": 2,
+     "source": "AlAjmi2015",
+     "pages": "49, 58",
+     "ring": [
+      [
+       44.0,
+       17.6
+      ],
+      [
+       45.6,
+       17.4
+      ],
+      [
+       46.2,
+       18.6
+      ],
+      [
+       45.8,
+       20.4
+      ],
+      [
+       44.4,
+       20.6
+      ],
+      [
+       43.7,
+       19.2
+      ]
+     ]
+    },
+    {
      "code": "N",
      "name": "North",
      "basis": "North Arabia and the northwest Arabian Shield",
@@ -1365,32 +1538,32 @@
    ],
    "regions": {
     "NW Arabian Shield": [
-     3,
-     3
-    ],
-    "Central Arabian Shield": [
      4,
      4
     ],
-    "Interior": [
-     3,
+    "Central Arabian Shield": [
+     5,
      5
+    ],
+    "Interior": [
+     4,
+     6
     ],
     "North Arabia": [
-     3,
-     3
+     4,
+     4
     ],
     "Eastern Province": [
-     5,
-     5
+     6,
+     6
     ],
     "Interior and Eastern Province": [
-     4,
-     5
+     5,
+     6
     ],
     "Southeast (Shaybah)": [
-     5,
-     5
+     6,
+     6
     ],
     "NW Red Sea": [
      1,
@@ -1403,6 +1576,18 @@
     "Red Sea coast": [
      1,
      2
+    ],
+    "Southwest (Wajid outcrop)": [
+     3,
+     3
+    ],
+    "North and Central Arabia": [
+     4,
+     5
+    ],
+    "Central Arabia outcrop": [
+     5,
+     5
     ]
    }
   },
@@ -1565,6 +1750,10 @@
     "Southeast Turkey": [
      1,
      2
+    ],
+    "Adiyaman and Gaziantep": [
+     1,
+     1
     ]
    }
   }

@@ -1,0 +1,236 @@
+# Units added in the December 2026 review, from works beyond Sharland et al. (2001).
+# Ages in Ma on the chart's Gradstein & Ogg (1996) scale, placed by the stage the source gives. Where a unit sits between two
+# units already drawn, its box is kept inside the source's age and between them.
+# ISO | name | rank | region | base_ma | top_ma | main rock | second rock | flag (lens = drawn over the longer unit) | note on the age drawn
+SAU | Shammar Group | Group | NW Arabian Shield | 620 | 585 | VOL | CGL |  |
+SAU | Thalbah Group | Group | NW Arabian Shield | 605 | 575 | CGL | SST |  |
+SAU | Siq Sandstone | Formation | North Arabia | 545 | 520 | SST | CGL |  | 
+SAU | Burj Formation | Formation | North Arabia | 520 | 515 | DOL | LST |  | Known in Saudi Arabia from the subsurface of the northwest and the Khursaniyah-81 well
+SAU | Zarqa Formation | Formation | North and Central Arabia | 446 | 445 | DMT | SST | lens |
+SAU | Dibsiyah Formation | Formation | Southwest (Wajid outcrop) | 518 | 470 | SST | CGL |  | 
+SAU | Sanamah Formation | Formation | Southwest (Wajid outcrop) | 445 | 443 | SST | CGL |  | Al-Ajmi et al. (2015) give Hirnantian, the last part of the Ordovician; the scale of this chart has no such stage, so only the last 2 Myr of the period are used
+SAU | Khusayyayn Formation | Formation | Southwest (Wajid outcrop) | 417 | 391 | SST | CGL |  | 
+SAU | Juwayl Formation | Formation | Southwest (Wajid outcrop) | 281.5 | 268.8 | SST | DMT |  | 
+SAU | Sallah Formation | Formation | Central Arabia outcrop | 120.5 | 110.9 | SH | SST |  | 
+SAU | Huraysan Formation | Formation | Central Arabia outcrop | 110.9 | 103.3 | SST | SH |  |
+SAU | Majma Formation | Formation | Central Arabia outcrop | 103.3 | 97.1 | SST | SH |  |
+SAU | Qibah Formation | Formation | Central Arabia outcrop | 97.1 | 94.3 | SH | LST |  |
+SAU | Malihah Formation | Formation | Central Arabia outcrop | 94.3 | 92.0 | SH | SST |  |
+SAU | Usfan Formation | Formation | SW Red Sea | 71.3 | 37 | SST | LST |  | 
+SAU | Matiyah Formation | Formation | SW Red Sea | 33.7 | 32.0 | SLT | SST |  |
+SAU | Hofuf Formation | Formation | Eastern Province | 11.2 | 1.8 | SST | MRL |  | 
+SAU | Kharj Formation | Formation | Central Arabia outcrop | 23.8 | 1.8 | LST | CGL |  | 
+KWT | Unayzah Formation | Formation | Subsurface | 256.1 | 255 | SST | SH |  | 
+KWT | Qurna Formation | Formation | Subsurface | 71.3 | 69.2 |  |  |  | 
+QAT | Hamlah Formation | Formation | Subsurface | 189.6 | 180.1 | DOL | SH |  |
+QAT | Hofuf Formation | Formation | Outcrop | 11.2 | 3.58 | SST | CGL |  |
+BHR | Khuff Formation | Formation | Subsurface | 256.1 | 245.8 | LST | ANH |  | Rock types as in the same units of Qatar and eastern Saudi Arabia. LeBlanc (2021) gives Late Permian; the top is drawn at 245.8 Ma, as for the Khuff of Qatar and Saudi Arabia, because Al-Husseini (2006, p. 100) places the Sudair/Khuff boundary of Bahrain, Qatar and Saudi Arabia at one level in the Early Triassic
+BHR | Sudair Formation | Formation | Subsurface | 245.8 | 241 | SH | DOL |  | Rock types as in the same units of Qatar and eastern Saudi Arabia. The works read give no stage for Bahrain; drawn at the age of the Sudair of Qatar and Saudi Arabia on this chart
+BHR | Jilh Formation | Formation | Subsurface | 241 | 221 | LST | ANH |  | Rock types as in the same units of Qatar and eastern Saudi Arabia. The works read give no stage for Bahrain; drawn at the age of the Jilh of Saudi Arabia on this chart
+BHR | Minjur Formation | Formation | Subsurface | 221 | 205.7 | SST | SH |  | Rock types as in the same units of Qatar and eastern Saudi Arabia
+BHR | Marrat Formation | Formation | Subsurface | 189.6 | 176.5 | DOL |  |  | Rock types from Al-Husseini (1997, p. 371)
+BHR | Dhruma Formation | Formation | Subsurface | 176.5 | 162.7 | LST | SH |  | Rock types from Al-Husseini (1997, p. 373)
+BHR | Tuwaiq Mountain Formation | Formation | Subsurface | 162.7 | 159.4 | LST |  |  | Rock types as in the same units of Qatar and eastern Saudi Arabia
+BHR | Hanifa Formation | Formation | Subsurface | 159.4 | 154.1 | LST | SH |  | Rock types as in the same units of Qatar and eastern Saudi Arabia
+BHR | Jubaila Formation | Formation | Subsurface | 154.1 | 152 | LST |  |  | Rock types as in the same units of Qatar and eastern Saudi Arabia
+BHR | Arab Formation | Formation | Subsurface | 152 | 150.7 | LST | ANH |  | Rock types as in the same units of Qatar and eastern Saudi Arabia
+BHR | Hith Formation | Formation | Subsurface | 150.7 | 144.2 | ANH |  |  | Rock types as in the same units of Qatar and eastern Saudi Arabia
+BHR | Sulaiy Formation | Formation | Subsurface | 144.2 | 137 | LST |  |  | Rock types from the Bahrain column of Christian (1997, p. 242)
+BHR | Yamama Formation | Formation | Subsurface | 137 | 132 | LST | DOL |  | Rock types from the Bahrain column of Christian (1997, p. 242)
+BHR | Ratawi Formation | Formation | Subsurface | 132 | 125 | LST |  |  | Rock types from the Bahrain column of Christian (1997, p. 242)
+BHR | Kharaib Formation | Formation | Subsurface | 125 | 123 | LST |  |  | Rock types from the Bahrain column of Christian (1997, p. 242)
+BHR | Hawar Formation | Formation | Subsurface | 123 | 121 | SH |  |  | Rock types from the Bahrain column of Christian (1997, p. 242)
+BHR | Shu’aiba Formation | Formation | Subsurface | 121 | 112.2 | LST | DOL |  | Rock types from the Bahrain column of Christian (1997, p. 242)
+BHR | Nahr Umr Formation | Formation | Subsurface | 112.2 | 103.3 | SH |  |  | Rock types from the Bahrain column of Christian (1997, p. 242)
+BHR | Mauddud Formation | Formation | Subsurface | 103.3 | 98.9 | LST |  |  | Rock types from the Bahrain column of Christian (1997, p. 242)
+BHR | Wara Formation | Formation | Subsurface | 98.9 | 96.2 | SST |  |  | Rock types from the Bahrain column of Christian (1997, p. 242)
+BHR | Ahmadi Formation | Formation | Subsurface | 96.2 | 93.5 | SH |  |  | Rock types from the Bahrain column of Christian (1997, p. 242)
+BHR | Rumaila Formation | Formation | Subsurface | 93.5 | 92 | SH |  |  | Rock types from the Bahrain column of Christian (1997, p. 242)
+BHR | Mishrif Formation | Formation | Subsurface | 92 | 89 | LST |  |  | Rock types from the Bahrain column of Christian (1997, p. 242)
+BHR | Aruma Formation | Formation | Subsurface | 89 | 65 | LST | SH |  | Rock types from the Bahrain column of Christian (1997, p. 242)
+BHR | Umm Er Radhuma Formation | Formation | Subsurface | 59 | 52 | DOL | LST |  | Drawn at the age of the same unit in Qatar and eastern Saudi Arabia on this chart
+BHR | Rus Formation | Formation | Outcrop and subsurface | 52 | 49.5 | DOL | LST |  | 
+BHR | Dammam Formation | Formation | Outcrop and subsurface | 49.5 | 37 | LST | MRL |  | 
+ARE | Rann Formation | Formation | Dibba Zone outcrop | 478 | 449 | SST | LST |  | Blocks in the Dibba Zone, not in their original place
+ARE | Bih Formation | Formation | Musandam outcrop | 256.1 | 243.9 | DOL | LST |  | 
+ARE | Hagil Formation | Formation | Musandam outcrop | 243.9 | 241.7 | DOL | LST |  |
+ARE | Ghail Formation | Formation | Musandam outcrop | 241.7 | 227.4 | DOL | LST |  |
+ARE | Milaha Formation | Formation | Musandam outcrop | 213.3 | 210.5 | LST | DOL |  | 
+ARE | Ghalilah Formation | Formation | Musandam outcrop | 210.5 | 190 | SST | LST |  |
+ARE | Juweiza Formation | Formation | Dubai and north | 78 | 71.3 | SH | CGL |  |
+ARE | Qahlah Formation | Formation | East UAE | 71.3 | 69 | CGL | SST |  |
+ARE | Muthaymimah Formation | Formation | East UAE | 65 | 54.8 | LST | MRL |  | 
+ARE | Pabdeh Formation | Formation | Dubai and north | 65 | 33.7 | MRL | SH |  | 
+ARE | Fars Formation | Formation | Dubai and north | 16.4 | 5.3 | ANH | MRL |  | 
+ARE | Barzaman Formation | Formation | East UAE | 11.2 | 1.8 | CGL | DOL |  | 
+ARE | Baynunah Formation | Formation | Abu Dhabi | 8 | 6 | SST | CGL |  |
+OMN | Fara Formation | Formation | Oman Mountains | 543 | 535 | SST | VOL |  | Nicholas and Gold (2012, p. 50) match it in time with the Ara Group; drawn at the age of the Ara on this chart
+OMN | Sirab Formation | Formation | Haushi-Huqf outcrop | 543 | 535 | LST | ANH |  | Nicholas and Gold (2012) place it at the level of the Ara Group; drawn at the age of the Ara on this chart
+OMN | Nimr Group | Group | South Oman Salt Basin | 535 | 530 | SST | SH |  |
+OMN | Miqrat Formation | Formation | Interior | 518 | 514 | SST | SH |  |
+OMN | Mahwis Formation | Formation | South Oman Salt Basin | 518 | 514 | SST |  |  |
+OMN | Saiwan Formation | Formation | Haushi-Huqf outcrop | 282 | 269 | LST | SST |  |
+OMN | Mahil Formation | Formation | Oman Mountains | 245 | 221.5 | DOL |  |  | The top is kept near that of the Jilh, which Obermaier et al. (2012, p. 86) match with the upper Mahil
+OMN | Jurf Formation | Formation | Haushi-Huqf outcrop | 144.2 | 125 | DOL | MRL |  | 
+OMN | Qishn Formation | Formation | Haushi-Huqf outcrop | 125 | 119 | LST |  |  | 
+OMN | Juweiza Formation | Formation | Oman Mountains foredeep | 80 | 74 | SH | CGL |  |
+OMN | Qahlah Formation | Formation | Oman Mountains | 74 | 69 | CGL | SST |  |
+OMN | Fayah Formation | Formation | Eastern Oman outcrop | 69 | 65 |  |  |  |
+OMN | Murka Formation | Formation | Eastern Oman outcrop | 65 | 61 | LST |  |  |
+OMN | Muthaymimah Formation | Formation | Oman Mountains foredeep | 63 | 50 | LST | MRL |  |
+OMN | Jafnayn Formation | Formation | Eastern Oman outcrop | 57.9 | 52.5 | LST | CGL |  |
+OMN | Abat Formation | Formation | Eastern Oman outcrop | 57.9 | 49 | MRL |  |  |
+OMN | Rusayl Formation | Formation | Eastern Oman outcrop | 52.5 | 49.5 |  |  |  |
+OMN | Musawa Formation | Formation | Eastern Oman outcrop | 49 | 37 | SST | LST |  |
+OMN | Shama Formation | Formation | Eastern Oman outcrop | 37 | 33.7 | LST |  |  |
+OMN | Tahwah Formation | Formation | Eastern Oman outcrop | 37 | 23.8 |  |  |  |
+OMN | Sur Formation | Formation | Eastern Oman outcrop | 20.5 | 16.4 | CGL | SST |  |
+OMN | Salmiyah Formation | Formation | Eastern Oman outcrop | 16.4 | 11.2 | CGL | SST |  |
+OMN | Barzaman Formation | Formation | Oman Mountains | 11.2 | 1.8 | CGL | DOL |  |
+OMN | Dhulaima Formation | Formation | North Oman | 33.7 | 1.8 | DOL | LST |  | 
+YEM | Wajid Formation | Formation | Western highlands | 545 | 327 | SST | SH |  | 
+YEM | Akbarah Formation | Formation | Western highlands | 327 | 290 | DMT | SH |  | 
+YEM | Kuhlan Formation | Formation | Western highlands to Masila | 180.1 | 164.4 | SST | CGL |  | 
+YEM | Amran Group | Group | Western highlands | 164.4 | 144.2 | LST | MRL |  |
+YEM | Tawilah Group | Group | Western highlands | 127 | 65 | SST | CGL |  |
+YEM | Medj-zir Formation | Formation | Western highlands | 65 | 54.8 | SST | SH |  |
+YEM | Yemen Volcanic Group | Group | Western highlands | 33.7 | 15 | VOL |  |  | 
+YEM | Aden Volcanic Series | Formation | Western highlands | 10 | 0 | VOL |  |  |
+YEM | Zaydiyah Formation | Formation | Tihamah | 23.8 | 19 |  |  |  |
+YEM | Maqna Formation | Formation | Tihamah | 19 | 14 |  |  |  |
+YEM | Salif Formation | Formation | Tihamah | 14 | 6 |  |  |  |
+YEM | Abbas Formation | Formation | Tihamah | 5.3 | 1.2 |  |  |  |
+YEM | Kamaran Formation | Formation | Tihamah | 1.2 | 0 | LST |  |  |
+YEM | Dibsiyah Formation | Formation | Rub’ Al-Khali | 545 | 470 | SST |  |  | 
+YEM | Qalibah Formation | Formation | Rub’ Al-Khali | 443 | 422 | SH | SST |  |
+YEM | Khusayyayn Formation | Formation | Rub’ Al-Khali | 370 | 327 | SST |  |  |
+YEM | Juwayl Formation | Formation | Rub’ Al-Khali | 320 | 256.1 | SST | SH |  | 
+YEM | Sudair Formation | Formation | Rub’ Al-Khali | 248.2 | 241.7 | SH |  |  | The source gives Triassic; drawn as the Sudair of Saudi Arabia, the Early Triassic, on this chart
+YEM | Dabut Formation | Formation | Eastern Yemen | 83.5 | 69.2 |  |  |  |
+YEM | Rus Formation | Formation | Eastern Yemen | 52 | 49.5 | ANH | LST |  |
+YEM | Ghaydah Formation | Formation | Eastern Yemen | 33.7 | 18 |  |  |  |
+YEM | Fuwwah Formation | Formation | Eastern Yemen | 18 | 12 |  |  |  |
+YEM | Irqah Formation | Formation | Eastern Yemen | 10 | 1.8 |  |  |  | 
+IRQ | Burj Formation | Formation | North Iraq | 518 | 505 | LST | DOL |  | The source gives Cambrian; drawn at the age of the Burj of Jordan on this chart
+IRQ | Pirispiki Formation | Formation | North Iraq outcrop | 370 | 364 | SST | SH |  |
+IRQ | Chalki Volcanics | Formation | North Iraq outcrop | 364 | 360 | VOL |  |  |
+IRQ | Kaista Formation | Formation | North Iraq outcrop | 360 | 355.5 | SST | LST |  |
+IRQ | Harur Formation | Formation | North Iraq outcrop | 348 | 342 | LST | SH |  |
+IRQ | Raha Formation | Formation | Western Desert | 342 | 320 | SST | SH |  | 
+IRQ | Beduh Formation | Formation | North Iraq outcrop | 243.2 | 241.7 | SH | MRL |  |
+IRQ | Baluti Formation | Formation | North Iraq outcrop | 215.5 | 209.6 | SH | DOL |  |
+IRQ | Mulussa Formation | Formation | Western Desert | 227.4 | 212 | LST | DOL |  |
+IRQ | Zor Hauran Formation | Formation | Western Desert | 212 | 205.7 | MRL | LST |  |
+IRQ | Ubaid Formation | Formation | Western Desert | 200 | 190 | DOL | LST |  |
+IRQ | Hussainiyat Formation | Formation | Western Desert | 190 | 183.3 | LST | SST |  | 
+IRQ | Amij Formation | Formation | Western Desert | 183.3 | 180.1 | LST | SST |  | 
+IRQ | Adaiyah Formation | Formation | South and central Iraq | 195 | 189.6 | ANH |  |  |
+IRQ | Alan Formation | Formation | South and central Iraq | 182 | 180.1 | ANH |  |  |
+IRQ | Rutbah Formation | Formation | Western Desert | 98.9 | 96 | SST |  |  |
+IRQ | Ms’ad Formation | Formation | Western Desert | 96 | 89 | LST | MRL |  | 
+IRQ | Dokan Formation | Formation | North Iraq | 98.9 | 93.5 | LST |  |  |
+IRQ | Mushorah Formation | Formation | North Iraq | 83.5 | 79.4 | LST | MRL |  | 
+IRQ | Bekhme Formation | Formation | North Iraq outcrop | 79.4 | 71.3 | LST | DOL |  | 
+IRQ | Aqra Formation | Formation | North Iraq outcrop | 71.3 | 65 | LST | DOL |  |
+IRQ | Tanjero Formation | Formation | Northeast basin | 67.1 | 65 | SST | SH |  | 
+IRQ | Digma Formation | Formation | Western Desert | 71.3 | 65 | MRL | PHS |  |
+IRQ | Akashat Formation | Formation | Western Desert | 65 | 54.8 | LST | PHS |  | 
+IRQ | Ratga Formation | Formation | Western Desert | 54.8 | 37 | LST | CHT |  |
+IRQ | Kolosh Formation | Formation | North Iraq outcrop | 65 | 54.8 | SH | SST |  | 
+IRQ | Khurmala Formation | Formation | North Iraq outcrop | 59 | 54.8 | LST | DOL |  |
+IRQ | Sinjar Formation | Formation | North Iraq outcrop | 58 | 49.5 | LST |  |  | 
+IRQ | Rus Formation | Formation | South Iraq | 52 | 49.5 | ANH | LST |  |
+IRQ | Gercus Formation | Formation | North Iraq outcrop | 49 | 43 | SH | SST |  |
+IRQ | Avanah Formation | Formation | Kirkuk embayment | 45 | 33.7 | LST | DOL |  | 
+IRQ | Pila Spi Formation | Formation | North Iraq outcrop | 43 | 33.7 | LST | DOL |  | 
+IRQ | Ghar Formation | Formation | South Iraq | 23.8 | 16.4 | SST | CGL |  | 
+IRQ | Ibrahim Formation | Formation | Central Iraq | 23.8 | 21.5 | LST | MRL |  |
+IRQ | Azkand Formation | Formation | Kirkuk embayment | 23.8 | 21.5 | LST | DOL |  |
+IRQ | Anah Formation | Formation | Western Iraq | 23.8 | 21.5 | LST |  |  |
+IRQ | Dhiban Formation | Formation | Central Iraq | 19.5 | 16.4 | ANH | HAL |  |
+IRQ | Dibdibba Formation | Formation | South Iraq | 5.3 | 1.8 | SST | CGL |  |
+IRQ | Habbariya Formation | Formation | South Iraq | 1.8 | 0.01 | SST | CGL |  |
+IRQ | Mukdadiyah Formation | Formation | Central and north Iraq | 5.3 | 3.58 | SST | SH |  |
+IRQ | Bai Hassan Formation | Formation | Central and north Iraq | 3.58 | 0.01 | CGL | SST |  | 
+SYR | Zabuk Formation | Formation | Subsurface | 545 | 518 | SST | SH |  | 
+SYR | Burj Formation | Formation | Subsurface | 518 | 511 | LST | SH |  |
+SYR | Amanous Sandstone | Formation | Palmyra and Euphrates | 256.1 | 248.4 | SST | SH |  | 
+SYR | Serjelu Formation | Formation | Palmyra and Euphrates | 212 | 205.7 | SH | LST |  |
+SYR | Satih Formation | Formation | Palmyra | 205.7 | 154.1 | LST | DOL |  | 
+SYR | Qamchuqa Formation | Formation | Northeast Syria | 180.1 | 160 | LST | DOL |  |
+SYR | Palmyra Sandstone | Formation | Palmyra | 132 | 112.2 | SST |  |  | 
+SYR | Zbeideh Formation | Formation | Palmyra | 112.2 | 98.9 | LST | MRL |  | 
+SYR | Bab Janneh Formation | Formation | Coastal Range outcrop | 121 | 112.2 | MRL | LST |  |
+SYR | Ain Elbeida Formation | Formation | Coastal Range outcrop | 112.2 | 100.2 | LST | MRL |  | 
+SYR | Blaatah Formation | Formation | Coastal Range outcrop | 112.2 | 100.2 | DOL | LST |  | 
+SYR | Slenfeh Formation | Formation | Coastal Range outcrop | 100.2 | 96 | LST | DOL |  | 
+SYR | Bab Abdallah Formation | Formation | Coastal Range outcrop | 96 | 93.5 | LST | MRL |  |
+SYR | Hannafiyah Formation | Formation | Coastal Range outcrop | 96 | 93 | LST | MRL |  |
+SYR | Aramo Formation | Formation | Coastal Range outcrop | 93 | 89 | LST |  |  |
+SYR | Hallabat Formation | Formation | Palmyra | 93.5 | 89 | LST |  |  | 
+SYR | Derro Formation | Formation | Southeast subsurface | 93.5 | 89 | VOL |  |  | 
+SYR | Sawaneh Formation | Formation | Palmyra | 85 | 71.3 | MRL | PHS |  |
+SYR | Bardeh Formation | Formation | Palmyra | 71.3 | 65 | LST | MRL |  |
+SYR | Aaliji Formation | Formation | Northeast Syria | 65 | 54.8 | MRL |  |  |
+SYR | Midyat Formation | Formation | Northeast Syria | 49 | 33.7 | LST |  |  | 
+SYR | Dibbane Formation | Formation | East Syria | 19.5 | 15.5 | ANH | HAL |  |
+SYR | Upper Fars Formation | Formation | East Syria | 11 | 5.3 | SST | SH |  |
+SYR | Bakhtiari Formation | Formation | East Syria | 5.3 | 0.01 | CGL | SST |  |
+IRN | Kahar Formation | Formation | Alborz | 610 | 572 | SLT | SH |  | Cut at 610 Ma, the base of the Vendian and the oldest stage age on this chart; the source gives Cryogenian to Ediacaran, so the unit starts earlier
+IRN | Barut Formation | Formation | Alborz and Zagros | 535 | 528 | DOL | SH |  |
+IRN | Zaigun Formation | Formation | Alborz and Zagros | 528 | 522 | SH | SST |  |
+IRN | Lalun Formation | Formation | Alborz and Zagros | 522 | 515 | SST | SH |  | Alavi (2004) gives late Early Cambrian (527–518 Ma); the top is drawn up to the Mila Formation, which starts at 515 Ma on this chart
+IRN | Derenjal Formation | Formation | Central Iran | 502 | 495 | LST | SH |  |
+IRN | Shirgesht Formation | Formation | Central Iran | 495 | 458 | LST | SLT |  | 
+IRN | Seyahou Formation | Formation | Zagros | 460 | 443 | SST |  |  |
+IRN | Niur Formation | Formation | Central Iran | 443 | 411 | LST | SH |  | 
+IRN | Soltan Meidan Volcanics | Formation | Alborz | 428 | 417 | VOL |  |  |
+IRN | Zakeen Formation | Formation | Zagros | 417 | 354 | SST |  |  |
+IRN | Padeha Formation | Formation | Alborz | 411 | 396 | SST | DOL |  | 
+IRN | Mobarak Formation | Formation | Alborz | 354 | 327 | LST |  |  |
+IRN | Ghezel Ghale Formation | Formation | Alborz | 327 | 303 | SST | LST |  |
+IRN | Khaneh Kat Formation | Formation | Interior Fars | 245 | 221 | DOL | LST |  | Drawn at the Triassic age of Alavi (2004); the Middle East Lexicon gives Early Jurassic
+IRN | Sachun Formation | Formation | Interior Fars | 65 | 54.8 | ANH | DOL |  |
+IRN | Amiran Formation | Formation | Lurestan | 62 | 57.9 | SST | SH |  | Drawn at the dated sections of Homke et al. (2009); Alavi (2004) gives Maastrichtian
+IRN | Taleh Zang Formation | Formation | Lurestan | 59.5 | 55.8 | LST |  |  | Drawn at the dated sections of Homke et al. (2009); Alavi (2004) gives Eocene
+IRN | Kashkan Formation | Formation | Lurestan | 55.8 | 49 | CGL | SST |  | 
+IRN | Shahbazan Formation | Formation | Lurestan | 49 | 33.7 | DOL | LST |  | 
+IRN | Razak Formation | Formation | Interior Fars | 33.7 | 16.4 | SST | MRL |  |
+IRN | Lower Red Formation | Formation | Central Iran | 41.3 | 30 | SH | ANH |  | 
+IRN | Qom Formation | Formation | Central Iran | 30 | 18 | LST | MRL |  |
+IRN | Upper Red Formation | Formation | Central Iran | 18 | 7.1 | MRL | ANH |  | 
+IRN | Agha Jari Formation | Formation | Zagros | 8 | 3.58 | SST | MRL |  |
+IRN | Bakhtiari Formation | Formation | Zagros | 3.58 | 0.01 | CGL | SST |  |
+JOR | Haiyala Volcaniclastic Formation | Formation | Southwest outcrop | 598 | 595 | VOL |  |  |
+JOR | Umm Ghaddah Formation | Formation | Southwest outcrop | 569.5 | 545 | CGL | SST |  | 
+JOR | Salib Formation | Formation | Widespread | 545 | 518 | SST | CGL |  | 
+JOR | Abu Khusheiba Formation | Formation | Southwest outcrop | 514 | 508 | SST | SLT |  | Powell et al. (2014) give early mid-Cambrian and match it with the middle and upper Burj Formation; drawn beside that part of the Burj, which ends at 505 Ma on this chart
+JOR | Trebeel Formation | Formation | South Jordan | 445 | 443 | SST |  |  |
+JOR | Hudayb Group | Group | Northern subsurface | 252.5 | 248.3 | SST |  |  |
+JOR | Aarda Formation | Formation | Western outcrop | 132 | 121 | SST | SH |  | 
+JOR | Khureij Formation | Formation | Southwest outcrop | 89 | 86.5 | LST |  |  |
+JOR | Fassua Formation | Formation | South Jordan | 87.5 | 83.5 | SST | CHT |  |
+JOR | Qirma Formation | Formation | Northern subsurface | 23.8 | 5.3 |  |  |  | 
+JOR | Shagur Formation | Formation | Southwest outcrop | 3.58 | 1.2 |  |  |  | 
+LBN | Bikfaya Formation | Formation | Mount Lebanon | 149.3 | 148.5 | LST |  |  | 
+LBN | Nahr el Kalb Formation | Formation | Lebanese coast | 14.8 | 5.3 | LST | CGL |  |
+LBN | Jebel Terbol Formation | Formation | Lebanese coast | 12.9 | 11.2 | LST |  |  | 
+LBN | Zahle Formation | Formation | Bekaa | 11.2 | 5.3 | CGL | MRL |  |
+TUR | Zabuk Formation | Formation | Derik-Mardin | 527 | 518 | SST | SH |  | 
+TUR | Konur Formation | Formation | Derik-Mardin | 478.3 | 470 | SST | SH |  | 
+TUR | Yurteri Formation | Formation | Derik-Mardin | 445 | 443 | DMT | SST |  |
+TUR | Kayayolu Formation | Formation | Hazro area | 385 | 354 | SH | DOL |  | 
+TUR | Yiginli Formation | Formation | Hakkari | 391 | 370 | SST |  |  | 
+TUR | Kusdami Formation | Formation | Hazro area | 290 | 258 | SH | ANH |  | 
+TUR | Kas Formation | Formation | Hazro area | 258 | 248.2 | SST | SH |  | 
+TUR | Areban Formation | Formation | Mardin high | 121 | 111.4 | SST | SH |  |
+TUR | Karabogaz Formation | Formation | Southeast Turkey | 83 | 78.4 | LST | CHT |  |
+TUR | Kastel Formation | Formation | Adiyaman and Gaziantep | 78.4 | 72 | SH |  |  | Ziegler (2001) gives no stage; drawn beside the Sayindere Formation, which the same page links to the same foredeep
+TUR | Terbuzek Formation | Formation | Adiyaman and Gaziantep | 74 | 72 | CGL | SST |  |
+TUR | Sinan Formation | Formation | Adiyaman and Gaziantep | 69 | 65 | LST |  |  |
+TUR | Hoya Formation | Formation | Adiyaman and Gaziantep | 45 | 35 | LST | DOL |  |
+TUR | Gaziantep Formation | Formation | Adiyaman and Gaziantep | 40 | 28.5 | LST | MRL |  | 
+TUR | Firat Formation | Formation | Adiyaman and Gaziantep | 23.8 | 18 | LST | DOL |  |
+TUR | Lice Formation | Formation | Adiyaman and Gaziantep | 20.5 | 16.4 | SST | SH |  |
+TUR | Selmo Formation | Formation | Adiyaman and Gaziantep | 11.2 | 3.58 | SST | CGL |  |
+TUR | Yavuzeli Basalt | Formation | Adiyaman and Gaziantep | 11.2 | 7.1 | VOL |  |  |

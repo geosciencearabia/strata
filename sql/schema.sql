@@ -90,13 +90,15 @@ CREATE TABLE formations (
   region          text,
   base_ma         numeric(7,3) NOT NULL,
   top_ma          numeric(7,3) NOT NULL,
-  lith_primary    text NOT NULL REFERENCES lithologies(code),
+  lith_primary    text REFERENCES lithologies(code),   -- empty: the works read give no rock type
   lith_secondary  text REFERENCES lithologies(code),
-  age_quality     text NOT NULL CHECK (age_quality IN ('bracketed','one-mfs','estimated','uncertain','published')),  -- published: ages from the unit's own references
+  age_quality     text NOT NULL CHECK (age_quality IN ('bracketed','one-mfs','estimated','uncertain','published','approximate')),  -- published: the age its source gives; approximate: placed between neighbours, its source gives a wider age or none
   tms             text REFERENCES megasequences(code),
   source_pages    text,
   source          text NOT NULL REFERENCES sources(code),
   rock_type       text NOT NULL DEFAULT 'sedimentary' CHECK (rock_type IN ('sedimentary','hard')),  -- hard rocks are planned
+  setting         text CHECK (setting IN ('O','S','OS')),  -- outcrop, subsurface or both; empty: not known
+  note            text,
   CHECK (top_ma < base_ma),
   UNIQUE (country_iso3, name, region)
 );
@@ -110,7 +112,7 @@ CREATE TABLE bibliography (                            -- every work in the book
   pub_year        text NOT NULL,                       -- text: keeps suffixes (1998a) and 'in press'
   reference       text NOT NULL,                       -- the full reference as listed
   doi             text CHECK (doi ~ '^10\.[0-9]{4,}/\S+$'),   -- from Crossref, matched on journal, volume, first page and year; NULL when none found
-  list            text NOT NULL CHECK (list IN ('source','cited','other relevant','added')),  -- added: works used for units the book does not give (Red Sea areas)
+  list            text NOT NULL CHECK (list IN ('source','cited','other relevant','added')),  -- added: works used for units the book does not give and to compare sources
   source          text NOT NULL REFERENCES sources(code),
   source_page     int
 );
@@ -125,6 +127,23 @@ CREATE TABLE formation_citations (                     -- link table: works cite
   UNIQUE (formation_id, bibliography_id)
 );
 CREATE INDEX formation_citations_bib_idx ON formation_citations (bibliography_id);
+
+CREATE TABLE unit_sources (                            -- what each work says of a unit, side by side
+  id              int PRIMARY KEY,
+  formation_id    int NOT NULL REFERENCES formations(id) ON DELETE CASCADE,
+  bibliography_id int NOT NULL REFERENCES bibliography(id),
+  name_in_source  text,
+  rank_in_source  text,
+  age_text        text,                                -- the work's own words for the age
+  base_ma         numeric(7,3),                        -- the same age on the GO1996 scale
+  top_ma          numeric(7,3),
+  setting         text CHECK (setting IN ('O','S','OS')),
+  pages           text,
+  drawn           boolean NOT NULL DEFAULT false,      -- the work the chart follows
+  differs         text,                                -- what differs from the chart: age;name;rank
+  CHECK (top_ma IS NULL OR top_ma < base_ma)
+);
+CREATE INDEX unit_sources_formation_idx ON unit_sources (formation_id);
 
 CREATE TABLE members (
   id            int PRIMARY KEY,
@@ -188,6 +207,9 @@ CREATE TABLE hiatuses (
   name          text,
   tms           text,
   note          text,
+  status        text CHECK (status IN ('gap','no break','unnamed','not known')),  -- what the work read says of the interval
+  bibliography_id int REFERENCES bibliography(id),
+  pages         text,
   CHECK (top_ma < base_ma)
 );
 
@@ -268,9 +290,9 @@ CREATE TABLE unit_occurrences (
   top_right_ma    numeric(7,3) NOT NULL,
   base_left_ma    numeric(7,3) NOT NULL,
   base_right_ma   numeric(7,3) NOT NULL,
-  lith_primary    text NOT NULL REFERENCES lithologies(code),
+  lith_primary    text REFERENCES lithologies(code),
   lith_secondary  text REFERENCES lithologies(code),
-  age_quality     text NOT NULL CHECK (age_quality IN ('bracketed','one-mfs','estimated','uncertain','published')),  -- published: ages from the unit's own references
+  age_quality     text NOT NULL CHECK (age_quality IN ('bracketed','one-mfs','estimated','uncertain','published','approximate')),  -- published: the age its source gives; approximate: placed between neighbours, its source gives a wider age or none
   draw_order      int  NOT NULL DEFAULT 0,             -- higher draws on top (lenses)
   approximate     boolean NOT NULL DEFAULT false,
   basis           text,

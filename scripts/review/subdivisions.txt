@@ -1,0 +1,21 @@
+# Named parts of a drawn unit that have no own box: formations or members of a group or formation, added in the December 2026 review.
+# ISO | parent unit | name | base_ma | top_ma | age in the source | reference key | pages | note
+SAU | Jubaylah Group | Rubtayn Formation | | | | REF204 | 69 |
+SAU | Jubaylah Group | Badayi Formation | | | | REF204 | 69 |
+SAU | Jubaylah Group | Umm Al ’Aisah Formation | | | | REF204 | 69 |
+SAU | Jubaylah Group | Jifn Formation | | | | REF204 | 69 |
+SAU | Thalbah Group | Hashim Formation | | | Not older than 596 ± 10 Ma (youngest detrital zircons) | REF258 | 17 | A limit on the age, not an age, so it is not drawn.
+SAU | Thalbah Group | Zhufar Formation | | | Not older than 612 ± 7 Ma (youngest detrital zircons) | REF258 | 17 | A limit on the age, not an age, so it is not drawn.
+SAU | Thalbah Group | Ridam Formation | | | Younger than the Hashim and Zhufar formations | REF258 | 17 |
+OMN | Abu Mahara Group | Ghubrah Formation | | | 723 +16/-10 Ma | REF124 | 17 | Older than the oldest age on the chart, so it is not drawn.
+OMN | Abu Mahara Group | Saqlah Formation | | | | REF124 | 17 | Volcaniclastic; between the Ghubrah and Fiq formations.
+OMN | Abu Mahara Group | Fiq Formation | | | | REF124 | 17 |
+OMN | Nimr Group | Karim Formation | | | | REF068 | 438 |
+OMN | Nimr Group | Haradh Formation | | | | REF068 | 438 |
+IRQ | Kirkuk Group | Sheikh Alas Formation | | | | REF193 | 17 |
+IRQ | Kirkuk Group | Shurau Formation | | | | REF193 | 17 |
+IRQ | Kirkuk Group | Tarjil Formation | | | | REF193 | 17 |
+IRQ | Kirkuk Group | Baba Formation | | | | REF193 | 17 |
+IRQ | Kirkuk Group | Bajwan Formation | | | | REF193 | 17 |
+IRN | Faraghan Formation | Chal-e Shah Formation | 280 | 268.8 | Sakmarian to Artinskian | MideastLex | Chal-e Shah Fm | The lexicon lists it as a formation below the Faraghan; Al-Husseini (2006) gives it as the lower part of the Faraghan.
+IRN | Agha Jari Formation | Lahbari Member | | | Late Miocene to Pliocene | Alavi2004 | 16 |

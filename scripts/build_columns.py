@@ -3,7 +3,8 @@
 
 Usage: python3 -I scripts/build_columns.py <data_dir> <subcolumns.json> <contacts_src.json>
 
-Reads   data/formations.csv, data/hiatuses.csv, data/countries.csv
+Reads   data/formations.csv, data/countries.csv, and beside subcolumns.json review/unconformities.csv (the named
+        unconformities of the book) and review/units_added.txt (units flagged 'lens' may be drawn over a longer unit)
 Writes  data/sub_columns.csv, data/unit_occurrences.csv, data/contacts.csv,
         data/lateral_links.csv, data/change_history.csv (header only)
 
@@ -65,10 +66,14 @@ def relation(a, b):
     ov = overlap(a, b)
     if ov <= 0:
         return None
+    # units from other works than the book are set beside the units they overlap, never drawn over them
+    side = a.get('beside') or b.get('beside')
     la, lb = length(a), length(b)
     short = min(la, lb)
     if ov < MINOR * short:
         return 'minor'
+    if side:
+        return 'conflict'
     if la <= lb and ov >= LENS_IN * la and la <= LENS_LEN * lb:
         return 'lens-a'
     if lb < la and ov >= LENS_IN * lb and lb <= LENS_LEN * la:
@@ -149,7 +154,14 @@ def staircase(units, k, span):
 
 def main(data_dir, sub_json, contacts_json):
     F = rd(os.path.join(data_dir, 'formations.csv'))
-    H = rd(os.path.join(data_dir, 'hiatuses.csv'))
+    rev = os.path.join(os.path.dirname(os.path.abspath(sub_json)), 'review')
+    H = rd(os.path.join(rev, 'unconformities.csv'))
+    beside = set()
+    for line in open(os.path.join(rev, 'units_added.txt'), encoding='utf-8'):
+        x = [y.strip() for y in line.split('|')]
+        if len(x) > 7 and line[0] != '#' and (x[8:9] or [''])[0] != 'lens':
+            beside.add((x[0], x[1]))
+    late = min((int(f['id']) for f in rd(os.path.join(data_dir, 'formations.csv')) if (f['country_iso3'], f['name']) in beside), default=10 ** 6)
     C = rd(os.path.join(data_dir, 'countries.csv'))
     SUB = json.load(open(sub_json, encoding='utf-8'))['countries']
     CON = json.load(open(contacts_json, encoding='utf-8'))
@@ -160,7 +172,7 @@ def main(data_dir, sub_json, contacts_json):
     # ids: the book's sub-columns first, then those added from other works, so earlier ids stay the same
     subs, sub_id = [], {}
     order = [(c['iso3'], i, s) for c in sorted(C, key=lambda r: int(r['display_order'])) for i, s in enumerate(SUB[c['iso3']]['subs'], 1)]
-    order = [x for x in order if not x[2].get('added')] + [x for x in order if x[2].get('added')]
+    order.sort(key=lambda x: int(x[2].get('added') or 0))   # 0 the book's, 1 and 2 the later rounds
     for iso, i, s in order:
         ring = s.get('ring')
         wkt = None
@@ -208,7 +220,8 @@ def main(data_dir, sub_json, contacts_json):
                 a, b = sub_range(f)
                 if a <= s <= b:
                     here.append(dict(id=int(f['id']), top=float(f['top_ma']), base=float(f['base_ma']),
-                                     L=a < s, R=b > s, f=f))
+                                     L=a < s, R=b > s, f=f,
+                                     beside=(iso, f['name']) in beside))
             # lens detection
             ids_here = {u['id'] for u in here}
             forced = {u['id'] for u in here if any(p in ids_here and side_link.get((u['id'], p)) for p in linked[u['id']])}
@@ -274,11 +287,22 @@ def main(data_dir, sub_json, contacts_json):
                 else:
                     plist = pieces[u['id']]
                     draw = 0
+                    # an added unit whose lowest or highest step only overlaps its neighbour a little keeps to its own side there
+                    if f['source'] != SRC and len(plist) > 1:
+                        for i_, j_ in ((-1, -2), (0, 1)):
+                            q, w = plist[i_], plist[j_]
+                            if q[1] - q[0] <= 2 + 1e-9 and q[3] - q[2] > w[3] - w[2] and any(
+                                    v['id'] != u['id'] and v['id'] not in lens_host and any(
+                                        z[0] <= q[0] + 1e-9 and z[1] >= q[1] - 1e-9 and z[2] < q[3] and z[3] > q[2]
+                                        for z in pieces.get(v['id'], [])) for v in here):
+                                plist = [(min(q[0], w[0]), max(q[1], w[1]), w[2], w[3]) if x is w else x for x in plist if x is not q]
+                                if len(plist) < 2:
+                                    break
                 for n_, (t0, t1, x0, x1) in enumerate(plist, 1):
                     o = dict(id=len(occ) + 1, formation_id=u['id'], country_iso3=iso, sub_column_id=sub_id[(iso, s)],
                              sub_order=s, piece=n_, x_tl=x0, x_tr=x1, x_bl=x0, x_br=x1,
                              top_left_ma=t0, top_right_ma=t0, base_left_ma=t1, base_right_ma=t1,
-                             lith_primary=f['lith_primary'], lith_secondary=f['lith_secondary'] or None,
+                             lith_primary=f['lith_primary'] or None, lith_secondary=f['lith_secondary'] or None,
                              age_quality=f['age_quality'], draw_order=draw,
                              approximate=(x0, x1) != (0.0, 1.0) or draw > 0 or len(plist) > 1,
                              basis=basis + ('; drawn in %d steps beside overlapping units' % len(plist) if len(plist) > 1 else ''),
@@ -288,7 +312,7 @@ def main(data_dir, sub_json, contacts_json):
                     occ_at.setdefault((u['id'], s), []).append(o)
 
     # ids: occurrences of the book's units first, then those of units added from other works (stable ids)
-    added = lambda o: fby[o['formation_id']]['source'] != SRC
+    added = lambda o: fby[o['formation_id']]['source'] != SRC and (2 if o['formation_id'] >= late else 1)
     occ.sort(key=lambda o: (added(o), o['id']))
     for i, o in enumerate(occ, 1):
         o['id'] = i
@@ -321,6 +345,9 @@ def main(data_dir, sub_json, contacts_json):
             if (a['x_tl'], a['x_tr']) != (b['x_bl'], b['x_br']):
                 continue
             l, r = age(s - 1 + a['x_tl']), age(s - 1 + a['x_tr'])
+            lim = a['base_left_ma'] - 0.05             # a thin step keeps some thickness at its thin end
+            l, r = min(l, lim), min(r, lim)
+            assert min(l, r) > b['top_left_ma'], (d['lower'], s)
             a['top_left_ma'], a['top_right_ma'] = l, r
             b['base_left_ma'], b['base_right_ma'] = l, r
             for o in (a, b):
@@ -451,8 +478,7 @@ def main(data_dir, sub_json, contacts_json):
     # ---- unconformities: a base resting on a gap that matches a named unconformity (the book's units)
     unc = defaultdict(list)
     for h in H:
-        if h['kind'] == 'unconformity':
-            unc[h['country_iso3']].append((float(h['top_ma']), float(h['base_ma']), h['name']))
+        unc[h['country_iso3']].append((float(h['top_ma']), float(h['base_ma']), h['name']))
     by_sub = defaultdict(list)
     for o in occ:
         by_sub[(o['country_iso3'], o['sub_order'])].append(o)
@@ -472,6 +498,9 @@ def main(data_dir, sub_json, contacts_json):
                     add_contact(o, 'base', 'unconformity', [[o['x_bl'], o['base_left_ma']], [o['x_br'], o['base_right_ma']]],
                                 teeth=None, amp=0.05, pages='', note=name)
                     break
+
+    bad = [o for o in occ if o['top_left_ma'] >= o['base_left_ma'] or o['top_right_ma'] >= o['base_right_ma']]
+    assert not bad, bad[:2]
 
     # contacts of the book's units first, then those of added units (stable ids)
     occ_by = {o['id']: o for o in occ}

@@ -1,0 +1,1022 @@
+{
+ "existing": {
+  "HJ2005": 958,
+  "MideastLex": 973,
+  "PP560H": 164,
+  "QatarLex": 974,
+  "REF004": 711,
+  "REF032": 152,
+  "REF034": 64,
+  "REF042": 100,
+  "REF043": 566,
+  "REF045": 289,
+  "REF046": 235,
+  "REF048": 28,
+  "REF050": 966,
+  "REF057": 877,
+  "REF058": 951,
+  "REF059": 4,
+  "REF061": 128,
+  "REF062": 243,
+  "REF065": 515,
+  "REF066": 45,
+  "REF068": 296,
+  "REF071": 119,
+  "REF072": 127,
+  "REF073": 931,
+  "REF074": 631,
+  "REF075": 672,
+  "REF080": 32,
+  "REF081": 214,
+  "REF082": 38,
+  "REF085": 883,
+  "REF088": 7,
+  "REF091": 678,
+  "REF092": 959,
+  "REF099": 46,
+  "REF100": 451,
+  "REF103": 346,
+  "REF131": 962,
+  "REF185": 980,
+  "REF252": 982,
+  "REF260": 981
+ },
+ "new": [
+  {
+   "key": "Alavi2004",
+   "authors": "Alavi, M.",
+   "pub_year": "2004",
+   "short_citation": "Alavi (2004)",
+   "reference": "Alavi, M. (2004). Regional Stratigraphy of the Zagros Fold-Thrust Belt of Iran and Its Proforeland Evolution. American Journal of Science, v. 304, p. 1-20.",
+   "doi": ""
+  },
+  {
+   "key": "Bibi2006",
+   "authors": "Bibi, F., A.B. Shabel, B.P. Kraatz and T.A. Stidham",
+   "pub_year": "2006",
+   "short_citation": "Bibi et al. (2006)",
+   "reference": "Bibi, F., A.B. Shabel, B.P. Kraatz and T.A. Stidham (2006). New fossil ratite (Aves: Palaeognathae) eggshell discoveries from the Late Miocene Baynunah Formation of the United Arab Emirates, Arabian Peninsula. Palaeontologia Electronica, v. 9, no. 1, 2A, 13 p.",
+   "doi": ""
+  },
+  {
+   "key": "ESCWA2013",
+   "authors": "UN-ESCWA and BGR",
+   "pub_year": "2013",
+   "short_citation": "UN-ESCWA and BGR (2013)",
+   "reference": "UN-ESCWA and BGR (2013). Inventory of Shared Water Resources in Western Asia, chapter 15, Umm er Radhuma-Dammam Aquifer System (Centre). United Nations Economic and Social Commission for Western Asia and Bundesanstalt für Geowissenschaften und Rohstoffe, Beirut, p. 386-403.",
+   "doi": ""
+  },
+  {
+   "key": "ElAlfy2019",
+   "authors": "El Alfy, M., A. Lashin, T. Faraj and others",
+   "pub_year": "2019",
+   "short_citation": "El Alfy et al. (2019)",
+   "reference": "El Alfy, M., A. Lashin, T. Faraj and others (2019). Quantitative hydro-geophysical analysis of a complex structural karst aquifer in Eastern Saudi Arabia. Scientific Reports, v. 9, article 2825.",
+   "doi": "10.1038/s41598-019-39192-4"
+  },
+  {
+   "key": "ElNakhal1996",
+   "authors": "El-Nakhal, H.A.",
+   "pub_year": "1996",
+   "short_citation": "El-Nakhal (1996)",
+   "reference": "El-Nakhal, H.A. (1996). Preliminary Review of the Stratigraphy of the Outcropping Mesozoic Erathem in the Republic of Yemen. Arab Gulf Journal of Scientific Research, v. 14, no. 1, p. 33-61.",
+   "doi": ""
+  },
+  {
+   "key": "ElNakhal1998",
+   "authors": "El-Nakhal, H.A.",
+   "pub_year": "1998",
+   "short_citation": "El-Nakhal (1998)",
+   "reference": "El-Nakhal, H.A. (1998). Review of and Contribution to the Stratigraphy of the Cenozoic Sedimentary Rocks in the Republic of Yemen. Arab Gulf Journal of Scientific Research, v. 16, no. 1, p. 29-43.",
+   "doi": ""
+  },
+  {
+   "key": "Granier2016",
+   "authors": "Granier, B., C. Toland, R. Gèze, D. Azar and S. Maksoud",
+   "pub_year": "2016",
+   "short_citation": "Granier et al. (2016)",
+   "reference": "Granier, B., C. Toland, R. Gèze, D. Azar and S. Maksoud (2016). Some steps toward a new story for the Jurassic - Cretaceous transition in Mount Lebanon. Carnets de Géologie, v. 16, no. 8, p. 247-269.",
+   "doi": ""
+  },
+  {
+   "key": "HUS",
+   "authors": "Al-Husseini, M.I.",
+   "pub_year": "2007",
+   "short_citation": "Al-Husseini (2007)",
+   "reference": "Al-Husseini, M.I. (2007). Iran’s crude oil reserves and production. GeoArabia, v. 12, no. 2, p. 69-94.",
+   "doi": ""
+  },
+  {
+   "key": "Hadidy2007",
+   "authors": "Al-Hadidy, A.H.",
+   "pub_year": "2007",
+   "short_citation": "Al-Hadidy (2007)",
+   "reference": "Al-Hadidy, A.H. (2007). Paleozoic stratigraphic lexicon and hydrocarbon habitat of Iraq. GeoArabia, v. 12, no. 1, p. 63-130.",
+   "doi": ""
+  },
+  {
+   "key": "Homke2009",
+   "authors": "Homke, S., J. Vergés, P. van der Beek, M. Fernàndez, E. Saura, L. Barbero, B. Badics and E. Labrin",
+   "pub_year": "2009",
+   "short_citation": "Homke et al. (2009)",
+   "reference": "Homke, S., J. Vergés, P. van der Beek, M. Fernàndez, E. Saura, L. Barbero, B. Badics and E. Labrin (2009). Insights in the exhumation history of the NW Zagros from bedrock and detrital apatite fission-track analysis: evidence for a long-lived orogeny. Basin Research, doi 10.1111/j.1365-2117.2009.00431.x (pages of the online copy).",
+   "doi": "10.1111/j.1365-2117.2009.00431.x"
+  },
+  {
+   "key": "Kent2010",
+   "authors": "Kent, W.N.",
+   "pub_year": "2010",
+   "short_citation": "Kent (2010)",
+   "reference": "Kent, W.N. (2010). Structures of the Kirkuk Embayment, northern Iraq: Foreland structures or Zagros Fold Belt structures? GeoArabia, v. 15, no. 4, p. 147-188.",
+   "doi": ""
+  },
+  {
+   "key": "Kiarostami2025",
+   "authors": "Kiarostami, K., M. Aleali and A. Aghanabati",
+   "pub_year": "2025",
+   "short_citation": "Kiarostami et al. (2025)",
+   "reference": "Kiarostami, K., M. Aleali and A. Aghanabati (2025). The middle cretaceous shallow to deep carbonates of the Sarvak Formation, Zagros Basin, southwest Iran: paleoenvironmental reconstruction and sequence stratigraphy. Anuário do Instituto de Geociências, v. 48, article e65648.",
+   "doi": "10.11137/1982-3908_2025_48_65648"
+  },
+  {
+   "key": "Macklin2012",
+   "authors": "Macklin, S., R. Ellison, J. Manning, A. Farrant and L. Lorenti",
+   "pub_year": "2012",
+   "short_citation": "Macklin et al. (2012)",
+   "reference": "Macklin, S., R. Ellison, J. Manning, A. Farrant and L. Lorenti (2012). Engineering geological characterisation of the Barzaman Formation, with reference to coastal Dubai, UAE. Bulletin of Engineering Geology and the Environment, v. 71, no. 1, p. 1-19 (pages of the open manuscript).",
+   "doi": "10.1007/s10064-011-0369-4"
+  },
+  {
+   "key": "Ozdemir2013",
+   "authors": "Özdemir, F. and U.C. Ünlügenç",
+   "pub_year": "2013",
+   "short_citation": "Özdemir and Ünlügenç (2013)",
+   "reference": "Özdemir, F. and U.C. Ünlügenç (2013). Gökiçi (Diyarbakır) Yapısının Stratigrafisi ve Hidrokarbon Potansiyeli Açısından İncelenmesi. Çukurova Üniversitesi Mühendislik Mimarlık Fakültesi Dergisi, v. 28, no. 1, p. 127-141.",
+   "doi": ""
+  },
+  {
+   "key": "PEPA",
+   "authors": "PEPA",
+   "pub_year": "",
+   "short_citation": "PEPA (no date)",
+   "reference": "Petroleum Exploration and Production Authority of Yemen (no date). Geological & Stratigraphic Settings of Yemen. pepa.com.ye, read 25 December 2026.",
+   "doi": ""
+  },
+  {
+   "key": "REF012",
+   "authors": "Pollastro, R.M.",
+   "pub_year": "2003",
+   "short_citation": "Pollastro (2003)",
+   "reference": "Pollastro, R.M. (2003). Total petroleum systems of the Paleozoic and Jurassic, Greater Ghawar Uplift and adjoining provinces of central Saudi Arabia and northern Arabian-Persian Gulf (version 1.0). U.S. Geological Survey Bulletin 2202-H, 100 p.",
+   "doi": "10.3133/b2202H"
+  },
+  {
+   "key": "REF013",
+   "authors": "Geukens, F.",
+   "pub_year": "1966",
+   "short_citation": "Geukens (1966)",
+   "reference": "Geukens, F. (1966). Geology of the Arabian Peninsula: Yemen (translated from the French by S.D. Bowers). U.S. Geological Survey Professional Paper 560-B, p. B1-B23.",
+   "doi": "10.3133/pp560B"
+  },
+  {
+   "key": "REF014",
+   "authors": "Greenwood, J.E.G.W. and D. Bleackley",
+   "pub_year": "1967",
+   "short_citation": "Greenwood and Bleackley (1967)",
+   "reference": "Greenwood, J.E.G.W. and D. Bleackley (1967). Geology of the Arabian Peninsula: Aden Protectorate. U.S. Geological Survey Professional Paper 560-C, p. C1-C95.",
+   "doi": "10.3133/pp560C"
+  },
+  {
+   "key": "REF015",
+   "authors": "Ahlbrandt, T.S.",
+   "pub_year": "2002",
+   "short_citation": "Ahlbrandt (2002)",
+   "reference": "Ahlbrandt, T.S. (2002). Madbi Amran/Qishn total petroleum system of the Ma'Rib-Al Jawf/Shabwah, and Masila-Jeza basins, Yemen (version 1.0). U.S. Geological Survey Bulletin 2202-G, 28 p.",
+   "doi": "10.3133/b2202G"
+  },
+  {
+   "key": "REF016",
+   "authors": "Schenk, C.J., T.J. Mercier, P.A. Le, A.D. Cicero, S.E. Gelman, J.S. Hearon, B.G. Johnson, J.H. Lagesse and H.M. Leathers-Miller",
+   "pub_year": "2025",
+   "short_citation": "Schenk et al. (2025)",
+   "reference": "Schenk, C.J., T.J. Mercier, P.A. Le, A.D. Cicero, S.E. Gelman, J.S. Hearon, B.G. Johnson, J.H. Lagesse and H.M. Leathers-Miller (2025). Assessment of undiscovered conventional oil and gas resources of Yemen, 2024. U.S. Geological Survey Fact Sheet 2025-3047, 4 p.",
+   "doi": "10.3133/fs20253047"
+  },
+  {
+   "key": "REF018",
+   "authors": "Pollastro, R.M.",
+   "pub_year": "1999",
+   "short_citation": "Pollastro (1999)",
+   "reference": "Pollastro, R.M. (1999). Ghaba Salt Basin Province and Fahud Salt Basin Province, Oman: Geological overview and total petroleum systems. U.S. Geological Survey Open-File Report 99-50-D, 25 p.",
+   "doi": ""
+  },
+  {
+   "key": "REF028",
+   "authors": "Willis, R.",
+   "pub_year": "1967",
+   "short_citation": "Willis (1967)",
+   "reference": "Willis, R. (1967). Geology of the Arabian Peninsula: Bahrain. U.S. Geological Survey Professional Paper 560-E, p. E1-E4.",
+   "doi": "10.3133/pp560E"
+  },
+  {
+   "key": "REF030",
+   "authors": "Milton, D.I.",
+   "pub_year": "1967",
+   "short_citation": "Milton (1967)",
+   "reference": "Milton, D.I. (1967). Geology of the Arabian Peninsula: Kuwait. U.S. Geological Survey Professional Paper 560-F, p. F1-F7.",
+   "doi": "10.3133/pp560F"
+  },
+  {
+   "key": "REF040",
+   "authors": "Mülayim, O., E. Mancini, İ. Çemen and İ.Ö. Yılmaz",
+   "pub_year": "2016",
+   "short_citation": "Mülayim et al. (2016)",
+   "reference": "Mülayim, O., E. Mancini, İ. Çemen and İ.Ö. Yılmaz (2016). Upper Cenomanian-Lower Campanian Derdere and Karababa formations in the Çemberlitaş oil field, southeastern Turkey: their microfacies analyses, depositional environments, and sequence stratigraphy. Turkish Journal of Earth Sciences, v. 25, no. 1, p. 46-63.",
+   "doi": "10.3906/yer-1501-7"
+  },
+  {
+   "key": "REF052",
+   "authors": "Al Lamki, M.S.S. and J.J.M. Terken",
+   "pub_year": "1996",
+   "short_citation": "Al Lamki and Terken (1996)",
+   "reference": "Al Lamki, M.S.S. and J.J.M. Terken (1996). The Role of Hydrogeology in Petroleum Development Oman. GeoArabia, v. 1, no. 4, p. 495-510.",
+   "doi": "10.2113/geoarabia0104495"
+  },
+  {
+   "key": "REF076",
+   "authors": "Sayed, M.G.S.A. and M.A. Mersal",
+   "pub_year": "1998",
+   "short_citation": "Sayed and Mersal (1998)",
+   "reference": "Sayed, M.G.S.A. and M.A. Mersal (1998). Surface Geology of Jebel Rawdah, Oman Mountains. GeoArabia, v. 3, no. 3, p. 401-414.",
+   "doi": "10.2113/geoarabia0303401"
+  },
+  {
+   "key": "REF077",
+   "authors": "Mount, V.S., R.I.S. Crawford and S.C. Bergman",
+   "pub_year": "1998",
+   "short_citation": "Mount et al. (1998)",
+   "reference": "Mount, V.S., R.I.S. Crawford and S.C. Bergman (1998). Regional Structural Style of the Central and Southern Oman Mountains: Jebel Akhdar, Saih Hatat, and the Northern Ghaba Basin. GeoArabia, v. 3, no. 4, p. 475-490.",
+   "doi": "10.2113/geoarabia0304475"
+  },
+  {
+   "key": "REF086",
+   "authors": "Weijermars, R.",
+   "pub_year": "1999",
+   "short_citation": "Weijermars (1999)",
+   "reference": "Weijermars, R. (1999). Surface Geology, Lithostratigraphy and Tertiary Growth of the Dammam Dome, Saudi Arabia: A New Field Guide. GeoArabia, v. 4, no. 2, p. 199-226.",
+   "doi": "10.2113/geoarabia0402199"
+  },
+  {
+   "key": "REF087",
+   "authors": "Brew, G., R. Litak, M. Barazangi and T. Sawaf",
+   "pub_year": "1999",
+   "short_citation": "Brew et al. (1999)",
+   "reference": "Brew, G., R. Litak, M. Barazangi and T. Sawaf (1999). Tectonic Evolution of Northeast Syria: Regional Implications and Hydrocarbon Prospects. GeoArabia, v. 4, no. 3, p. 289-318.",
+   "doi": "10.2113/geoarabia0403289"
+  },
+  {
+   "key": "REF096",
+   "authors": "Noweir, M.A. and A.S. Alsharhan",
+   "pub_year": "2000",
+   "short_citation": "Noweir and Alsharhan (2000)",
+   "reference": "Noweir, M.A. and A.S. Alsharhan (2000). Structural Style and Stratigraphy of the Huwayyah Anticline: an Example of an Al-Ain Tertiary Fold, Northern Oman Mountains. GeoArabia, v. 5, no. 3, p. 387-402.",
+   "doi": "10.2113/geoarabia0503387"
+  },
+  {
+   "key": "REF097",
+   "authors": "Ibrahim, M.I.A., H.H.A. Al-Hitmi and S.E. Kholeif",
+   "pub_year": "2000",
+   "short_citation": "Ibrahim et al. (2000)",
+   "reference": "Ibrahim, M.I.A., H.H.A. Al-Hitmi and S.E. Kholeif (2000). Albian-Cenomanian Palynology, Paleoecology and Organic Thermal Maturity of Well DK-B in the Dukhan Oil Field of Western Qatar. GeoArabia, v. 5, no. 4, p. 483-508.",
+   "doi": "10.2113/geoarabia0504483"
+  },
+  {
+   "key": "REF104",
+   "authors": "Blood, M.F.",
+   "pub_year": "2001",
+   "short_citation": "Blood (2001)",
+   "reference": "Blood, M.F. (2001). Exploration for a Frontier Salt Basin in Southwest Oman. GeoArabia, v. 6, no. 2, p. 159-176.",
+   "doi": "10.2113/geoarabia0602159"
+  },
+  {
+   "key": "REF105",
+   "authors": "Al-Eidan, A.J., W.B. Wethington and R.B. Davies",
+   "pub_year": "2001",
+   "short_citation": "Al-Eidan et al. (2001)",
+   "reference": "Al-Eidan, A.J., W.B. Wethington and R.B. Davies (2001). Upper Burgan Reservoir Description, Northern Kuwait: Impact on Reservoir Development. GeoArabia, v. 6, no. 2, p. 179-208.",
+   "doi": "10.2113/geoarabia0602179"
+  },
+  {
+   "key": "REF106",
+   "authors": "Senalp, M. and A.A. Al-Duaiji",
+   "pub_year": "2001",
+   "short_citation": "Senalp and Al-Duaiji (2001)",
+   "reference": "Senalp, M. and A.A. Al-Duaiji (2001). Qasim Formation: Ordovician storm- and tide-dominated shallow-marine siliciclastic sequences, central Saudi Arabia. GeoArabia, v. 6, no. 2, p. 233-268.",
+   "doi": "10.2113/geoarabia0602233"
+  },
+  {
+   "key": "REF108",
+   "authors": "Konert, G., A.M. Afifi, S.A. Al-Hajri and H.J. Droste",
+   "pub_year": "2001",
+   "short_citation": "Konert et al. (2001)",
+   "reference": "Konert, G., A.M. Afifi, S.A. Al-Hajri and H.J. Droste (2001). Paleozoic Stratigraphy and Hydrocarbon Habitat of the Arabian Plate. GeoArabia, v. 6, no. 3, p. 407-442.",
+   "doi": "10.2113/geoarabia0603407"
+  },
+  {
+   "key": "REF109",
+   "authors": "Ziegler, M.A.",
+   "pub_year": "2001",
+   "short_citation": "Ziegler (2001)",
+   "reference": "Ziegler, M.A. (2001). Late Permian to Holocene Paleofacies Evolution of the Arabian Plate and its Hydrocarbon Occurrences. GeoArabia, v. 6, no. 3, p. 445-504.",
+   "doi": "10.2113/geoarabia0603445"
+  },
+  {
+   "key": "REF110",
+   "authors": "Brew, G., M. Barazangi, A.K. Al-Maleh and T. Sawaf",
+   "pub_year": "2001",
+   "short_citation": "Brew et al. (2001)",
+   "reference": "Brew, G., M. Barazangi, A.K. Al-Maleh and T. Sawaf (2001). Tectonic and Geologic Evolution of Syria. GeoArabia, v. 6, no. 4, p. 573-616.",
+   "doi": "10.2113/geoarabia0604573a"
+  },
+  {
+   "key": "REF111",
+   "authors": "Al-Saad, H. and M.I. Ibrahim",
+   "pub_year": "2002",
+   "short_citation": "Al-Saad and Ibrahim (2002)",
+   "reference": "Al-Saad, H. and M.I. Ibrahim (2002). Stratigraphy, micropaleontology, and paleoecology of the Miocene Dam Formation, Qatar. GeoArabia, v. 7, no. 1, p. 9-28.",
+   "doi": "10.2113/geoarabia070109"
+  },
+  {
+   "key": "REF112",
+   "authors": "Al-Suwaidi, A.S. and S.K. Aziz",
+   "pub_year": "2002",
+   "short_citation": "Al-Suwaidi and Aziz (2002)",
+   "reference": "Al-Suwaidi, A.S. and S.K. Aziz (2002). Sequence stratigraphy of Oxfordian and Kimmeridgian shelf carbonate reservoirs, offshore Abu Dhabi. GeoArabia, v. 7, no. 1, p. 31-44.",
+   "doi": "10.2113/geoarabia070131"
+  },
+  {
+   "key": "REF117",
+   "authors": "van Buchem, F.S.P., B. Pittet, H. Hillgärtner, J. Grötsch, A.I. Al Mansouri, I.M. Billing, H.H.J. Droste, W.H. Oterdoom and M. van Steenwinkel",
+   "pub_year": "2002",
+   "short_citation": "van Buchem et al. (2002)",
+   "reference": "van Buchem, F.S.P., B. Pittet, H. Hillgärtner, J. Grötsch, A.I. Al Mansouri, I.M. Billing, H.H.J. Droste, W.H. Oterdoom and M. van Steenwinkel (2002). High-resolution sequence stratigraphic architecture of Barremian/Aptian carbonate systems in northern Oman and the United Arab Emirates (Kharaib and Shu'aiba Formations). GeoArabia, v. 7, no. 3, p. 461-500.",
+   "doi": "10.2113/geoarabia0703461"
+  },
+  {
+   "key": "REF119",
+   "authors": "Ibrahim, M.I.A., H. Al-Saad and S.E. Kholeif",
+   "pub_year": "2002",
+   "short_citation": "Ibrahim et al. (2002)",
+   "reference": "Ibrahim, M.I.A., H. Al-Saad and S.E. Kholeif (2002). Chronostratigraphy, palynofacies, source-rock potential, and organic thermal maturity of Jurassic rocks from Qatar. GeoArabia, v. 7, no. 4, p. 675-696.",
+   "doi": "10.2113/geoarabia0704675"
+  },
+  {
+   "key": "REF120",
+   "authors": "Philip, J.M., J. Roger, D. Vaslet, F. Cecca, S. Gardin and A.M.S. Memesh",
+   "pub_year": "2002",
+   "short_citation": "Philip et al. (2002)",
+   "reference": "Philip, J.M., J. Roger, D. Vaslet, F. Cecca, S. Gardin and A.M.S. Memesh (2002). Sequence stratigraphy, biostratigraphy and paleontology of the Maastrichtian-Paleocene Aruma Formation in outcrop in Saudi Arabia. GeoArabia, v. 7, no. 4, p. 699-718.",
+   "doi": "10.2113/geoarabia0704699"
+  },
+  {
+   "key": "REF122",
+   "authors": "Immenhauser, A., H. Hillgärtner, U. Sattler, G. Bertotti, P. Schoepfer, P. Homewood, V. Vahrenkamp, T. Steuber, J.-P. Masse, H. Droste, J.T.-V. Koppen, B. van der Kooij, E. van Bentum, K. Verwer, E.H. Strating, W. Swinkels, J. Peters, I. Immenhauser-Potthast and S. Al Maskery",
+   "pub_year": "2004",
+   "short_citation": "Immenhauser et al. (2004)",
+   "reference": "Immenhauser, A., H. Hillgärtner, U. Sattler, G. Bertotti, P. Schoepfer, P. Homewood, V. Vahrenkamp, T. Steuber, J.-P. Masse, H. Droste, J.T.-V. Koppen, B. van der Kooij, E. van Bentum, K. Verwer, E.H. Strating, W. Swinkels, J. Peters, I. Immenhauser-Potthast and S. Al Maskery (2004). Barremian-lower Aptian Qishn Formation, Haushi-Huqf area, Oman: a new outcrop analogue for the Kharaib/Shu’aiba reservoirs. GeoArabia, v. 9, no. 1, p. 153-194.",
+   "doi": "10.2113/geoarabia0901153"
+  },
+  {
+   "key": "REF124",
+   "authors": "Le Guerroué, E., P. Allen and A. Cozzi",
+   "pub_year": "2005",
+   "short_citation": "Le Guerroué et al. (2005)",
+   "reference": "Le Guerroué, E., P. Allen and A. Cozzi (2005). Two distinct glacial successions in the Neoproterozoic of Oman. GeoArabia, v. 10, no. 2, p. 17-34.",
+   "doi": "10.2113/geoarabia100217"
+  },
+  {
+   "key": "REF125",
+   "authors": "Dunnington, H.V.",
+   "pub_year": "2005",
+   "short_citation": "Dunnington (2005)",
+   "reference": "Dunnington, H.V. (2005). Generation, migration, accumulation, and dissipation of oil in Northern Iraq. GeoArabia, v. 10, no. 2, p. 39-84.",
+   "doi": "10.2113/geoarabia100239"
+  },
+  {
+   "key": "REF126",
+   "authors": "Amthor, J.E., K. Ramseyer, T. Faulkner and P. Lucas",
+   "pub_year": "2005",
+   "short_citation": "Amthor et al. (2005)",
+   "reference": "Amthor, J.E., K. Ramseyer, T. Faulkner and P. Lucas (2005). Stratigraphy and sedimentology of a chert reservoir at the Precambrian-Cambrian Boundary: the Al Shomou Silicilyte, South Oman Salt Basin. GeoArabia, v. 10, no. 2, p. 89-122.",
+   "doi": "10.2113/geoarabia100289"
+  },
+  {
+   "key": "REF127",
+   "authors": "Haq, B.U. and A.M. Al-Qahtani",
+   "pub_year": "2005",
+   "short_citation": "Haq and Al-Qahtani (2005)",
+   "reference": "Haq, B.U. and A.M. Al-Qahtani (2005). Phanerozoic cycles of sea-level change on the Arabian Platform. GeoArabia, v. 10, no. 2, p. 127-160.",
+   "doi": "10.2113/geoarabia1002127"
+  },
+  {
+   "key": "REF130",
+   "authors": "Abdullah, F.H., B. Carpentier, I. Kowalewski, F. van Buchem and A.-Y. Huc",
+   "pub_year": "2005",
+   "short_citation": "Abdullah et al. (2005)",
+   "reference": "Abdullah, F.H., B. Carpentier, I. Kowalewski, F. van Buchem and A.-Y. Huc (2005). Organic matter identification in source and reservoir carbonate in the Lower Cretaceous Mauddud Formation in Kuwait. GeoArabia, v. 10, no. 4, p. 17-34.",
+   "doi": "10.2113/geoarabia100417"
+  },
+  {
+   "key": "REF133",
+   "authors": "Rousseau, M., G. Dromart, H. Droste and P. Homewood",
+   "pub_year": "2006",
+   "short_citation": "Rousseau et al. (2006)",
+   "reference": "Rousseau, M., G. Dromart, H. Droste and P. Homewood (2006). Stratigraphic organisation of the Jurassic sequence in Interior Oman, Arabian Peninsula. GeoArabia, v. 11, no. 1, p. 17-50.",
+   "doi": "10.2113/geoarabia110117"
+  },
+  {
+   "key": "REF137",
+   "authors": "Molyneux, S., P. Osterloff, R. Penney and P. Spaak",
+   "pub_year": "2006",
+   "short_citation": "Molyneux et al. (2006)",
+   "reference": "Molyneux, S., P. Osterloff, R. Penney and P. Spaak (2006). Biostratigraphy of the Lower Palaeozoic Haima Supergroup, Oman; its application in sequence stratigraphy and hydrocarbon exploration. GeoArabia, v. 11, no. 2, p. 17-48.",
+   "doi": "10.2113/geoarabia110217"
+  },
+  {
+   "key": "REF138",
+   "authors": "Al-Husseini, M. and R.K. Matthews",
+   "pub_year": "2006",
+   "short_citation": "Al-Husseini and Matthews (2006)",
+   "reference": "Al-Husseini, M. and R.K. Matthews (2006). Devonian Jauf Formation, Saudi Arabia: Orbital Second-order Depositional Sequence 28. GeoArabia, v. 11, no. 2, p. 53-70.",
+   "doi": "10.2113/geoarabia110253"
+  },
+  {
+   "key": "REF139",
+   "authors": "Angiolini, L., M.H. Stephenson and E.J. Leven",
+   "pub_year": "2006",
+   "short_citation": "Angiolini et al. (2006)",
+   "reference": "Angiolini, L., M.H. Stephenson and E.J. Leven (2006). Correlation of the Lower Permian surface Saiwan Formation and subsurface Haushi limestone, Central Oman. GeoArabia, v. 11, no. 3, p. 17-38.",
+   "doi": "10.2113/geoarabia110317"
+  },
+  {
+   "key": "REF141",
+   "authors": "Alsharhan, A.S.",
+   "pub_year": "2006",
+   "short_citation": "Alsharhan (2006)",
+   "reference": "Alsharhan, A.S. (2006). Sedimentological character and hydrocarbon parameters of the Middle Permian to Early Triassic Khuff Formation, United Arab Emirates. GeoArabia, v. 11, no. 3, p. 121-158.",
+   "doi": "10.2113/geoarabia1103121"
+  },
+  {
+   "key": "REF144",
+   "authors": "Fournier, M., C. Lepvrier, P. Razin and L. Jolivet",
+   "pub_year": "2006",
+   "short_citation": "Fournier et al. (2006)",
+   "reference": "Fournier, M., C. Lepvrier, P. Razin and L. Jolivet (2006). Late Cretaceous to Paleogene post-obduction extension and subsequent Neogene compression in the Oman Mountains. GeoArabia, v. 11, no. 4, p. 17-40.",
+   "doi": "10.2113/geoarabia110417"
+  },
+  {
+   "key": "REF146",
+   "authors": "Mohammed, S.A.G.",
+   "pub_year": "2006",
+   "short_citation": "Mohammed (2006)",
+   "reference": "Mohammed, S.A.G. (2006). Megaseismic section across the northeastern slope of the Arabian Plate, Iraq. GeoArabia, v. 11, no. 4, p. 77-90.",
+   "doi": "10.2113/geoarabia110477"
+  },
+  {
+   "key": "REF147",
+   "authors": "Al-Husseini, M.",
+   "pub_year": "2006",
+   "short_citation": "Al-Husseini (2006)",
+   "reference": "Al-Husseini, M. (2006). Permian Arabian Tectono-Stratigraphy Chart. GeoArabia, v. 11, no. 4, p. 95-102.",
+   "doi": "10.2113/geoarabia110495"
+  },
+  {
+   "key": "REF148",
+   "authors": "Raven, M.J. and T. Dickson",
+   "pub_year": "2007",
+   "short_citation": "Raven and Dickson (2007)",
+   "reference": "Raven, M.J. and T. Dickson (2007). Methanogenesis during Shu'aiba diagenesis: examples from Al Shaheen Field, Block 5, offshore Qatar. GeoArabia, v. 12, no. 1, p. 37-58.",
+   "doi": "10.2113/geoarabia120137"
+  },
+  {
+   "key": "REF149",
+   "authors": "Caron, C. and M. Mouty",
+   "pub_year": "2007",
+   "short_citation": "Caron and Mouty (2007)",
+   "reference": "Caron, C. and M. Mouty (2007). Key elements to clarify the 110 million year hiatus in the Mesozoic of eastern Syria. GeoArabia, v. 12, no. 2, p. 15-36.",
+   "doi": "10.2113/geoarabia120215"
+  },
+  {
+   "key": "REF150",
+   "authors": "Hips, K. and G.B. Árgyelán",
+   "pub_year": "2007",
+   "short_citation": "Hips and Árgyelán (2007)",
+   "reference": "Hips, K. and G.B. Árgyelán (2007). Controls on diagenesis of the Triassic Kurrachine Dolomite, Syria. GeoArabia, v. 12, no. 2, p. 41-64.",
+   "doi": "10.2113/geoarabia120241"
+  },
+  {
+   "key": "REF152",
+   "authors": "Haddad, S.N.S. and M.A. Amin",
+   "pub_year": "2007",
+   "short_citation": "Haddad and Amin (2007)",
+   "reference": "Haddad, S.N.S. and M.A. Amin (2007). Mid-Turonian–early Campanian sequence stratigraphy of northeast Iraq. GeoArabia, v. 12, no. 2, p. 135-176.",
+   "doi": "10.2113/geoarabia1202135"
+  },
+  {
+   "key": "REF156",
+   "authors": "Knox, R.W.O., S.G. Franks and J.D. Cocker",
+   "pub_year": "2007",
+   "short_citation": "Knox et al. (2007)",
+   "reference": "Knox, R.W.O., S.G. Franks and J.D. Cocker (2007). Stratigraphic evolution of heavy-mineral provenance signatures in the sandstones of the Wajid Group (Cambrian to Permian), southwestern Saudi Arabia. GeoArabia, v. 12, no. 4, p. 65-96.",
+   "doi": "10.2113/geoarabia120465"
+  },
+  {
+   "key": "REF157",
+   "authors": "Simmons, M.D., P.R. Sharland, D.M. Casey, R.B. Davies and O.E. Sutcliffe",
+   "pub_year": "2007",
+   "short_citation": "Simmons et al. (2007)",
+   "reference": "Simmons, M.D., P.R. Sharland, D.M. Casey, R.B. Davies and O.E. Sutcliffe (2007). Arabian Plate sequence stratigraphy: Potential implications for global chronostratigraphy. GeoArabia, v. 12, no. 4, p. 101-130.",
+   "doi": "10.2113/geoarabia1204101"
+  },
+  {
+   "key": "REF159",
+   "authors": "Al-Husseini, M. and R.K. Matthews",
+   "pub_year": "2008",
+   "short_citation": "Al-Husseini and Matthews (2008)",
+   "reference": "Al-Husseini, M. and R.K. Matthews (2008). Stratigraphic Note: Jurassic-Cretaceous Arabian orbital stratigraphy: The AROS-JK Chart. GeoArabia, v. 13, no. 1, p. 89-94.",
+   "doi": "10.2113/geoarabia130189"
+  },
+  {
+   "key": "REF161",
+   "authors": "Le Nindre, Y.-M., D. Vaslet, S.S. Maddah and M.I. Al-Husseini",
+   "pub_year": "2008",
+   "short_citation": "Le Nindre et al. (2008)",
+   "reference": "Le Nindre, Y.-M., D. Vaslet, S.S. Maddah and M.I. Al-Husseini (2008). Stratigraphy of the Valanginian? to Early Paleocene succession in central Saudi Arabia outcrops: Implications for regional Arabian sequence stratigraphy. GeoArabia, v. 13, no. 2, p. 51-86.",
+   "doi": "10.2113/geoarabia130251"
+  },
+  {
+   "key": "REF162",
+   "authors": "Al-Banna, N.Y.",
+   "pub_year": "2008",
+   "short_citation": "Al-Banna (2008)",
+   "reference": "Al-Banna, N.Y. (2008). Stratigraphic Note: Oligocene / Miocene boundary in northern Iraq. GeoArabia, v. 13, no. 2, p. 187-190.",
+   "doi": "10.2113/geoarabia1302187"
+  },
+  {
+   "key": "REF164",
+   "authors": "Al-Juboury, A.I. and T. McCann",
+   "pub_year": "2008",
+   "short_citation": "Al-Juboury and McCann (2008)",
+   "reference": "Al-Juboury, A.I. and T. McCann (2008). The Middle Miocene Fatha (Lower Fars) Formation, Iraq. GeoArabia, v. 13, no. 3, p. 141-174.",
+   "doi": "10.2113/geoarabia1303141"
+  },
+  {
+   "key": "REF165",
+   "authors": "Tanoli, S.K., R. Husain and A.A. Sajer",
+   "pub_year": "2008",
+   "short_citation": "Tanoli et al. (2008)",
+   "reference": "Tanoli, S.K., R. Husain and A.A. Sajer (2008). Facies in the Unayzah Formation and the Basal Khuff Clastics in subsurface, northern Kuwait. GeoArabia, v. 13, no. 4, p. 15-40.",
+   "doi": "10.2113/geoarabia130415"
+  },
+  {
+   "key": "REF166",
+   "authors": "Rieu, R. and P.A. Allen",
+   "pub_year": "2008",
+   "short_citation": "Rieu and Allen (2008)",
+   "reference": "Rieu, R. and P.A. Allen (2008). Siliciclastic sedimentation in the interlude between two Neoproterozoic glaciations, Mirbat area, southern Oman: A missing link in the Huqf Supergroup?. GeoArabia, v. 13, no. 4, p. 45-72.",
+   "doi": "10.2113/geoarabia130445"
+  },
+  {
+   "key": "REF170",
+   "authors": "Searle, M.P. and M.Y. Ali",
+   "pub_year": "2009",
+   "short_citation": "Searle and Ali (2009)",
+   "reference": "Searle, M.P. and M.Y. Ali (2009). Structural and tectonic evolution of the Jabal Sumeini – Al Ain – Buraimi region, northern Oman and eastern United Arab Emirates. GeoArabia, v. 14, no. 1, p. 115-142.",
+   "doi": "10.2113/geoarabia1401115"
+  },
+  {
+   "key": "REF174",
+   "authors": "Al-Husseini, M.",
+   "pub_year": "2009",
+   "short_citation": "Al-Husseini (2009)",
+   "reference": "Al-Husseini, M. (2009). Update to Late Triassic – Jurassic stratigraphy of Saudi Arabia for the Middle East Geologic Time Scale. GeoArabia, v. 14, no. 2, p. 145-186.",
+   "doi": "10.2113/geoarabia1402145"
+  },
+  {
+   "key": "REF175",
+   "authors": "Knaust, D.",
+   "pub_year": "2009",
+   "short_citation": "Knaust (2009)",
+   "reference": "Knaust, D. (2009). Ichnology as a tool in carbonate reservoir characterization: A case study from the Permian – Triassic Khuff Formation in the Middle East. GeoArabia, v. 14, no. 3, p. 17-38.",
+   "doi": "10.2113/geoarabia140317"
+  },
+  {
+   "key": "REF178",
+   "authors": "Maurer, F., R. Martini, R. Rettori, H. Hillgärtner and S. Cirilli",
+   "pub_year": "2009",
+   "short_citation": "Maurer et al. (2009)",
+   "reference": "Maurer, F., R. Martini, R. Rettori, H. Hillgärtner and S. Cirilli (2009). The geology of Khuff outcrop analogues in the Musandam Peninsula, United Arab Emirates and Oman. GeoArabia, v. 14, no. 3, p. 125-158.",
+   "doi": "10.2113/geoarabia1403125"
+  },
+  {
+   "key": "REF182",
+   "authors": "Al-Ameri, T.K., A.J. Al-Khafaji and J. Zumberge",
+   "pub_year": "2009",
+   "short_citation": "Al-Ameri et al. (2009)",
+   "reference": "Al-Ameri, T.K., A.J. Al-Khafaji and J. Zumberge (2009). Petroleum system analysis of the Mishrif reservoir in the Ratawi, Zubair, North and South Rumaila oil fields, southern Iraq. GeoArabia, v. 14, no. 4, p. 91-108.",
+   "doi": "10.2113/geoarabia140491"
+  },
+  {
+   "key": "REF184",
+   "authors": "Al-Banna, N.Y.",
+   "pub_year": "2010",
+   "short_citation": "Al-Banna (2010)",
+   "reference": "Al-Banna, N.Y. (2010). Sequence stratigraphy of the Late Campanian – Early Maastrichtian Shiranish Formation, Jabal Sinjar, northwestern Iraq. GeoArabia, v. 15, no. 1, p. 31-44.",
+   "doi": "10.2113/geoarabia150131"
+  },
+  {
+   "key": "REF187",
+   "authors": "Cross, N., I. Goodall, C. Hollis, T. Burchette, H.Z.D. Al-Ajmi, I.G. Johnson, R. Mukherjee, M. Simmons and R. Davies",
+   "pub_year": "2010",
+   "short_citation": "Cross et al. (2010)",
+   "reference": "Cross, N., I. Goodall, C. Hollis, T. Burchette, H.Z.D. Al-Ajmi, I.G. Johnson, R. Mukherjee, M. Simmons and R. Davies (2010). Reservoir description of a mid-Cretaceous siliciclastic-carbonate ramp reservoir: Mauddud Formation in the Raudhatain and Sabiriyah fields, North Kuwait. GeoArabia, v. 15, no. 2, p. 17-50.",
+   "doi": "10.2113/geoarabia150217"
+  },
+  {
+   "key": "REF189",
+   "authors": "Stephenson, M.H. and S.Z.A.K. Al-Mashaikie",
+   "pub_year": "2010",
+   "short_citation": "Stephenson and Al-Mashaikie (2010)",
+   "reference": "Stephenson, M.H. and S.Z.A.K. Al-Mashaikie (2010). New age for the lower part of the Kuhlan Formation, northwest Yemen. GeoArabia, v. 15, no. 2, p. 161-170.",
+   "doi": "10.2113/geoarabia1502161"
+  },
+  {
+   "key": "REF190",
+   "authors": "Knox, R.W.O., J.D. Cocker and J. Filatoff",
+   "pub_year": "2010",
+   "short_citation": "Knox et al. (2010)",
+   "reference": "Knox, R.W.O., J.D. Cocker and J. Filatoff (2010). Heavy mineral stratigraphy of the Unayzah Formation and Basal Khuff Clastics (Carboniferous to Permian) of Central Saudi Arabia. GeoArabia, v. 15, no. 3, p. 17-80.",
+   "doi": "10.2113/geoarabia150317"
+  },
+  {
+   "key": "REF193",
+   "authors": "Al-Banna, N.Y., M.M. Al-Mutwali and N.R. Ismail",
+   "pub_year": "2010",
+   "short_citation": "Al-Banna et al. (2010)",
+   "reference": "Al-Banna, N.Y., M.M. Al-Mutwali and N.R. Ismail (2010). Oligocene stratigraphy in the Sinjar Basin, northwestern Iraq. GeoArabia, v. 15, no. 4, p. 17-44.",
+   "doi": "10.2113/geoarabia150417"
+  },
+  {
+   "key": "REF194",
+   "authors": "Al-Qayim, B., F.M. Qadir and F. Albeyati",
+   "pub_year": "2010",
+   "short_citation": "Al-Qayim et al. (2010)",
+   "reference": "Al-Qayim, B., F.M. Qadir and F. Albeyati (2010). Dolomitization and porosity evaluation of the Cretaceous Upper Qamchuqa (Mauddud) Formation, Khabbaz oil field, Kirkuk area, northern Iraq. GeoArabia, v. 15, no. 4, p. 49-76.",
+   "doi": "10.2113/geoarabia150449"
+  },
+  {
+   "key": "REF195",
+   "authors": "Rickards, B.R., G.A. Booth, F. Paris and A.P. Heward",
+   "pub_year": "2010",
+   "short_citation": "Rickards et al. (2010)",
+   "reference": "Rickards, B.R., G.A. Booth, F. Paris and A.P. Heward (2010). Marine flooding events of the Early and Middle Ordovician of Oman and the United Arab Emirates and their graptolite, acritarch and chitinozoan associations. GeoArabia, v. 15, no. 4, p. 81-120.",
+   "doi": "10.2113/geoarabia150481"
+  },
+  {
+   "key": "REF196",
+   "authors": "Al-Husseini, M.I.",
+   "pub_year": "2010",
+   "short_citation": "Al-Husseini (2010)",
+   "reference": "Al-Husseini, M.I. (2010). Middle East Geologic Time Scale 2010: Late Albian, Cenomanian and Turonian Natih Supersequence of Oman: Type section for Orbiton 7 (103.6–89.0 Ma). GeoArabia, v. 15, no. 4, p. 125-142.",
+   "doi": "10.2113/geoarabia1504125"
+  },
+  {
+   "key": "REF198",
+   "authors": "Hakimi, M.H., W.H. Abdullah and M.R. Shalaby",
+   "pub_year": "2011",
+   "short_citation": "Hakimi et al. (2011)",
+   "reference": "Hakimi, M.H., W.H. Abdullah and M.R. Shalaby (2011). Organic geochemical characteristics and depositional environments of the Jurassic shales in the Masila Basin of Eastern Yemen. GeoArabia, v. 16, no. 1, p. 47-64.",
+   "doi": "10.2113/geoarabia160147"
+  },
+  {
+   "key": "REF199",
+   "authors": "Pöppelreiter, M.C., C.J. Schneider, M. Obermaier, H.C. Forke, B. Koehrer and T. Aigner",
+   "pub_year": "2011",
+   "short_citation": "Pöppelreiter et al. (2011)",
+   "reference": "Pöppelreiter, M.C., C.J. Schneider, M. Obermaier, H.C. Forke, B. Koehrer and T. Aigner (2011). Seal turns into reservoir: Sudair equivalents in outcrops, Al Jabal al-Akhdar, Sultanate of Oman. GeoArabia, v. 16, no. 1, p. 69-108.",
+   "doi": "10.2113/geoarabia160169"
+  },
+  {
+   "key": "REF204",
+   "authors": "Al-Husseini, M.",
+   "pub_year": "2011",
+   "short_citation": "Al-Husseini (2011)",
+   "reference": "Al-Husseini, M. (2011). Middle East Geologic Time Scale 2011: Late Ediacaran to early Cambrian (Infracambrian) Jibalah Group of Saudi Arabia. GeoArabia, v. 16, no. 3, p. 69-90.",
+   "doi": "10.2113/geoarabia160369"
+  },
+  {
+   "key": "REF206",
+   "authors": "Stephenson, M.H. and S.Z.A.K. Al-Mashaikie",
+   "pub_year": "2011",
+   "short_citation": "Stephenson and Al-Mashaikie (2011)",
+   "reference": "Stephenson, M.H. and S.Z.A.K. Al-Mashaikie (2011). Stratigraphic Note: Update on the palynology of the Akbarah and Kuhlan formations, northwest Yemen. GeoArabia, v. 16, no. 4, p. 17-24.",
+   "doi": "10.2113/geoarabia160417"
+  },
+  {
+   "key": "REF207",
+   "authors": "Powell, J.H. and B.K. Moh'd",
+   "pub_year": "2011",
+   "short_citation": "Powell and Moh'd (2011)",
+   "reference": "Powell, J.H. and B.K. Moh'd (2011). Evolution of Cretaceous to Eocene alluvial and carbonate platform sequences in central and south Jordan. GeoArabia, v. 16, no. 4, p. 29-82.",
+   "doi": "10.2113/geoarabia160429"
+  },
+  {
+   "key": "REF209",
+   "authors": "Fortey, R.A., A.P. Heward and C.G. Miller",
+   "pub_year": "2011",
+   "short_citation": "Fortey et al. (2011)",
+   "reference": "Fortey, R.A., A.P. Heward and C.G. Miller (2011). Sedimentary facies and trilobite and conodont faunas of the Ordovician Rann Formation, Ras Al Khaimah, United Arab Emirates. GeoArabia, v. 16, no. 4, p. 127-152.",
+   "doi": "10.2113/geoarabia1604127"
+  },
+  {
+   "key": "REF210",
+   "authors": "Nicholas, C.J. and S.E.P. Gold",
+   "pub_year": "2012",
+   "short_citation": "Nicholas and Gold (2012)",
+   "reference": "Nicholas, C.J. and S.E.P. Gold (2012). Ediacaran–Cambrian Sirab Formation of the Al Huqf region, Sultanate of Oman. GeoArabia, v. 17, no. 1, p. 49-98.",
+   "doi": "10.2113/geoarabia170149"
+  },
+  {
+   "key": "REF211",
+   "authors": "Issautier, B., Y.-M. Le Nindre, A. Memesh, S. Dini and S. Viseur",
+   "pub_year": "2012",
+   "short_citation": "Issautier et al. (2012)",
+   "reference": "Issautier, B., Y.-M. Le Nindre, A. Memesh, S. Dini and S. Viseur (2012). Managing clastic reservoir heterogeneity I: Sedimentology and sequence stratigraphy of the Late Triassic Minjur Sandstone at the Khashm al Khalta type locality, Central Saudi Arabia. GeoArabia, v. 17, no. 2, p. 17-56.",
+   "doi": "10.2113/geoarabia170217"
+  },
+  {
+   "key": "REF214",
+   "authors": "Ghanem, H., M. Mouty and J. Kuss",
+   "pub_year": "2012",
+   "short_citation": "Ghanem et al. (2012)",
+   "reference": "Ghanem, H., M. Mouty and J. Kuss (2012). Biostratigraphy and carbon-isotope stratigraphy of the uppermost Aptian to Upper Cenomanian strata of the South Palmyrides, Syria. GeoArabia, v. 17, no. 2, p. 155-184.",
+   "doi": "10.2113/geoarabia1702155"
+  },
+  {
+   "key": "REF217",
+   "authors": "Obermaier, M., T. Aigner and H.C. Forke",
+   "pub_year": "2012",
+   "short_citation": "Obermaier et al. (2012)",
+   "reference": "Obermaier, M., T. Aigner and H.C. Forke (2012). Facies, sequence stratigraphy and reservoir/seal potential of a Jilh Formation outcrop equivalent (Wadi Sahtan, Triassic, Upper Mahil Member, Sultanate of Oman). GeoArabia, v. 17, no. 3, p. 85-128.",
+   "doi": "10.2113/geoarabia170385"
+  },
+  {
+   "key": "REF218",
+   "authors": "Powell, J.H. and B.K. Moh'd",
+   "pub_year": "2012",
+   "short_citation": "Powell and Moh'd (2012)",
+   "reference": "Powell, J.H. and B.K. Moh'd (2012). Early diagenesis of Late Cretaceous chalk-chert-phosphorite hardgrounds in Jordan: Implications for sedimentation on a Coniacian–Campanian pelagic ramp. GeoArabia, v. 17, no. 4, p. 17-38.",
+   "doi": "10.2113/geoarabia170417"
+  },
+  {
+   "key": "REF220",
+   "authors": "Al-Qayim, B., A. Omer and H. Koyi",
+   "pub_year": "2012",
+   "short_citation": "Al-Qayim et al. (2012)",
+   "reference": "Al-Qayim, B., A. Omer and H. Koyi (2012). Tectonostratigraphic overview of the Zagros Suture Zone, Kurdistan Region, Northeast Iraq. GeoArabia, v. 17, no. 4, p. 109-156.",
+   "doi": "10.2113/geoarabia1704109"
+  },
+  {
+   "key": "REF221",
+   "authors": "Sachsenhofer, R.F., A. Bechtel, R.W. Dellmour, A.F. Mobarakabad, R. Gratzer and A. Salman",
+   "pub_year": "2012",
+   "short_citation": "Sachsenhofer et al. (2012)",
+   "reference": "Sachsenhofer, R.F., A. Bechtel, R.W. Dellmour, A.F. Mobarakabad, R. Gratzer and A. Salman (2012). Upper Jurassic source rocks in the Sab'atayn Basin, Yemen: Depositional environment, source potential and hydrocarbon generation. GeoArabia, v. 17, no. 4, p. 161-186.",
+   "doi": "10.2113/geoarabia1704161"
+  },
+  {
+   "key": "REF224",
+   "authors": "Melvin, J. and A.K. Norton",
+   "pub_year": "2013",
+   "short_citation": "Melvin and Norton (2013)",
+   "reference": "Melvin, J. and A.K. Norton (2013). Advances in Arabian stratigraphy: Comparative studies of glaciogenic Juwayl and lower Unayzah strata (Carboniferous–Permian) of Saudi Arabia. GeoArabia, v. 18, no. 1, p. 97-134.",
+   "doi": "10.2113/geoarabia180197"
+  },
+  {
+   "key": "REF225",
+   "authors": "Mahdi, T.A., A.A.M. Aqrawi, A.D. Horbury and G.H. Sherwani",
+   "pub_year": "2013",
+   "short_citation": "Mahdi et al. (2013)",
+   "reference": "Mahdi, T.A., A.A.M. Aqrawi, A.D. Horbury and G.H. Sherwani (2013). Sedimentological characterization of the mid-Cretaceous Mishrif reservoir in southern Mesopotamian Basin, Iraq. GeoArabia, v. 18, no. 1, p. 139-174.",
+   "doi": "10.2113/geoarabia1801139"
+  },
+  {
+   "key": "REF226",
+   "authors": "Abeed, Q., R. Littke, F. Strozyk and A.K. Uffmann",
+   "pub_year": "2013",
+   "short_citation": "Abeed et al. (2013)",
+   "reference": "Abeed, Q., R. Littke, F. Strozyk and A.K. Uffmann (2013). The Upper Jurassic–Cretaceous petroleum system of southern Iraq: A 3-D basin modelling study. GeoArabia, v. 18, no. 1, p. 179-200.",
+   "doi": "10.2113/geoarabia1801179"
+  },
+  {
+   "key": "REF227",
+   "authors": "Davydov, V.I. and S. Arefifard",
+   "pub_year": "2013",
+   "short_citation": "Davydov and Arefifard (2013)",
+   "reference": "Davydov, V.I. and S. Arefifard (2013). Middle Permian (Guadalupian) fusulinid taxonomy and biostratigraphy of the mid-latitude Dalan Basin, Zagros, Iran and their applications in paleoclimate dynamics and paleogeography. GeoArabia, v. 18, no. 2, p. 17-62.",
+   "doi": "10.2113/geoarabia180217"
+  },
+  {
+   "key": "REF231",
+   "authors": "Stephenson, M.H. and J.H. Powell",
+   "pub_year": "2013",
+   "short_citation": "Stephenson and Powell (2013)",
+   "reference": "Stephenson, M.H. and J.H. Powell (2013). Palynology and alluvial architecture in the Permian Umm Irna Formation, Dead Sea, Jordan. GeoArabia, v. 18, no. 3, p. 17-60.",
+   "doi": "10.2113/geoarabia180317"
+  },
+  {
+   "key": "REF233",
+   "authors": "Baud, A. and S. Richoz",
+   "pub_year": "2013",
+   "short_citation": "Baud and Richoz (2013)",
+   "reference": "Baud, A. and S. Richoz (2013). Stratigraphic Note: Permian–Triassic Transition and the Saiq/Mahil Boundary in the Oman Mountains: Proposed correction for lithostratigraphic nomenclature. GeoArabia, v. 18, no. 3, p. 87-98.",
+   "doi": "10.2113/geoarabia180387"
+  },
+  {
+   "key": "REF235",
+   "authors": "Bendias, D., B. Koehrer, M. Obermaier and T. Aigner",
+   "pub_year": "2013",
+   "short_citation": "Bendias et al. (2013)",
+   "reference": "Bendias, D., B. Koehrer, M. Obermaier and T. Aigner (2013). Mid-Permian Khuff Sequence KS6: Paleorelief-influenced facies and sequence patterns in the Lower Khuff time-equivalent strata, Oman Mountains, Sultanate of Oman. GeoArabia, v. 18, no. 3, p. 135-178.",
+   "doi": "10.2113/geoarabia1803135"
+  },
+  {
+   "key": "REF237",
+   "authors": "Zohdi, A., R. Mousavi-Harami, S.A. Moallemi, A. Mahboubi and A. Immenhauser",
+   "pub_year": "2013",
+   "short_citation": "Zohdi et al. (2013)",
+   "reference": "Zohdi, A., R. Mousavi-Harami, S.A. Moallemi, A. Mahboubi and A. Immenhauser (2013). Evolution, paleoecology and sequence architecture of an Eocene carbonate ramp, southeast Zagros Basin, Iran. GeoArabia, v. 18, no. 4, p. 49-80.",
+   "doi": "10.2113/geoarabia180449"
+  },
+  {
+   "key": "REF238",
+   "authors": "Ghanem, H. and J. Kuss",
+   "pub_year": "2013",
+   "short_citation": "Ghanem and Kuss (2013)",
+   "reference": "Ghanem, H. and J. Kuss (2013). Stratigraphic control of the Aptian–Early Turonian sequences of the Levant Platform, Coastal Range, northwest Syria. GeoArabia, v. 18, no. 4, p. 85-132.",
+   "doi": "10.2113/geoarabia180485"
+  },
+  {
+   "key": "REF244",
+   "authors": "Jaff, R.B.N., M. Williams, I.P. Wilkinson, F. Lawa, S. Lee and J. Zalasiewicz",
+   "pub_year": "2014",
+   "short_citation": "Jaff et al. (2014)",
+   "reference": "Jaff, R.B.N., M. Williams, I.P. Wilkinson, F. Lawa, S. Lee and J. Zalasiewicz (2014). A refined foraminiferal biostratigraphy for the Late Campanian–Early Maastrichtian succession of northeast Iraq. GeoArabia, v. 19, no. 1, p. 161-180.",
+   "doi": "10.2113/geoarabia1901161"
+  },
+  {
+   "key": "REF247",
+   "authors": "Beiranvand, B., E. Ghasemi-Nejad, M.R. Kamali and A. Ahmadi",
+   "pub_year": "2014",
+   "short_citation": "Beiranvand et al. (2014)",
+   "reference": "Beiranvand, B., E. Ghasemi-Nejad, M.R. Kamali and A. Ahmadi (2014). Sequence stratigraphy of the Late Cretaceous–Paleocene Gurpi Formation in southwest Iran. GeoArabia, v. 19, no. 2, p. 89-102.",
+   "doi": "10.2113/geoarabia190289"
+  },
+  {
+   "key": "REF248",
+   "authors": "Al-Husseini, M.I.",
+   "pub_year": "2014",
+   "short_citation": "Al-Husseini (2014)",
+   "reference": "Al-Husseini, M.I. (2014). Ediacaran–Cambrian Middle East Geologic Time Scale 2014: Proposed correlation of Oman's Abu Mahara Supergroup and Saudi Arabia's Jibalah Group. GeoArabia, v. 19, no. 2, p. 107-132.",
+   "doi": "10.2113/geoarabia190217"
+  },
+  {
+   "key": "REF249",
+   "authors": "Searle, M.P., A.G. Cherry, M.Y. Ali and D.J.W. Cooper",
+   "pub_year": "2014",
+   "short_citation": "Searle et al. (2014)",
+   "reference": "Searle, M.P., A.G. Cherry, M.Y. Ali and D.J.W. Cooper (2014). Tectonics of the Musandam Peninsula and northern Oman Mountains: From ophiolite obduction to continental collision. GeoArabia, v. 19, no. 2, p. 135-174.",
+   "doi": "10.2113/geoarabia1902137"
+  },
+  {
+   "key": "REF250",
+   "authors": "Ghabra, A., D. Tatum, A. Gardiner and D. Stow",
+   "pub_year": "2014",
+   "short_citation": "Ghabra et al. (2014)",
+   "reference": "Ghabra, A., D. Tatum, A. Gardiner and D. Stow (2014). Carbonate reservoir characteristics and porosity distribution in Souedih Oilfield, northeast Syria. GeoArabia, v. 19, no. 2, p. 177-192.",
+   "doi": "10.2113/geoarabia1902177"
+  },
+  {
+   "key": "REF254",
+   "authors": "Tubbs, R.E., H.G.A. Fouda, A.M. Afifi, N.S. Raterman, G.W. Hughes and Y.K. Fadolalkarem",
+   "pub_year": "2014",
+   "short_citation": "Tubbs et al. (2014)",
+   "reference": "Tubbs, R.E., H.G.A. Fouda, A.M. Afifi, N.S. Raterman, G.W. Hughes and Y.K. Fadolalkarem (2014). Midyan Peninsula, northern Red Sea, Saudi Arabia: Seismic imaging and regional interpretation. GeoArabia, v. 19, no. 3, p. 165-184.",
+   "doi": "10.2113/geoarabia1903165"
+  },
+  {
+   "key": "REF256",
+   "authors": "Hughes, G.W.",
+   "pub_year": "2014",
+   "short_citation": "Hughes (2014)",
+   "reference": "Hughes, G.W. (2014). Micropalaeontology and palaeoenvironments of the Miocene Wadi Waqb carbonate of the northern Saudi Arabian Red Sea. GeoArabia, v. 19, no. 4, p. 59-108.",
+   "doi": "10.2113/geoarabia190459"
+  },
+  {
+   "key": "REF258",
+   "authors": "Al-Husseini, M.",
+   "pub_year": "2015",
+   "short_citation": "Al-Husseini (2015)",
+   "reference": "Al-Husseini, M. (2015). Ediacaran–Cambrian Middle East Geologic Time Scale 2015: Spatio-temporal position of the Ediacaran Thalbah Basin in the Najd Fault System, Arabian Shield. GeoArabia, v. 20, no. 1, p. 17-44.",
+   "doi": "10.2113/geoarabia200117"
+  },
+  {
+   "key": "REF259",
+   "authors": "Al-Ajmi, H.F., M. Keller, M. Hinderer and C.M. Filomena",
+   "pub_year": "2015",
+   "short_citation": "Al-Ajmi et al. (2015)",
+   "reference": "Al-Ajmi, H.F., M. Keller, M. Hinderer and C.M. Filomena (2015). Lithofacies, depositional environments and stratigraphic architecture of the Wajid Group outcrops in southern Saudi Arabia. GeoArabia, v. 20, no. 1, p. 49-94.",
+   "doi": "10.2113/geoarabia200149"
+  },
+  {
+   "key": "REF261",
+   "authors": "Zebari, M.M. and C.M. Burberry",
+   "pub_year": "2015",
+   "short_citation": "Zebari and Burberry (2015)",
+   "reference": "Zebari, M.M. and C.M. Burberry (2015). 4-D evolution of anticlines and implications for hydrocarbon exploration within the Zagros Fold-Thrust Belt, Kurdistan Region, Iraq. GeoArabia, v. 20, no. 1, p. 161-188.",
+   "doi": "10.2113/geoarabia2001161"
+  },
+  {
+   "key": "REF262",
+   "authors": "Hussein, M.A., M. Alqudah, M. Blessenohl, O.G. Podlaha and J. Mutterlose",
+   "pub_year": "2015",
+   "short_citation": "Hussein et al. (2015)",
+   "reference": "Hussein, M.A., M. Alqudah, M. Blessenohl, O.G. Podlaha and J. Mutterlose (2015). Depositional environment of Late Cretaceous to Eocene organic-rich marls from Jordan. GeoArabia, v. 20, no. 1, p. 191-210.",
+   "doi": "10.2113/geoarabia2001191"
+  },
+  {
+   "key": "REF265",
+   "authors": "Obermaier, M., N. Ritzmann and T. Aigner",
+   "pub_year": "2015",
+   "short_citation": "Obermaier et al. (2015)",
+   "reference": "Obermaier, M., N. Ritzmann and T. Aigner (2015). Multi-level stratigraphic heterogeneities in a Triassic shoal grainstone, Oman Mountains, Sultanate of Oman: Layer-cake or shingles?. GeoArabia, v. 20, no. 2, p. 115-142.",
+   "doi": "10.2113/geoarabia2002115"
+  },
+  {
+   "key": "REF267",
+   "authors": "Mackertich, D.S. and A.I. Samarrai",
+   "pub_year": "2015",
+   "short_citation": "Mackertich and Samarrai (2015)",
+   "reference": "Mackertich, D.S. and A.I. Samarrai (2015). History of hydrocarbon exploration in the Kurdistan Region of Iraq. GeoArabia, v. 20, no. 2, p. 181-220.",
+   "doi": "10.2113/geoarabia2002181"
+  },
+  {
+   "key": "REF268",
+   "authors": "Amer, A., P. Skyttä, A. Ojala and E. Heilimo",
+   "pub_year": "2023",
+   "short_citation": "Amer et al. (2023)",
+   "reference": "Amer, A., P. Skyttä, A. Ojala and E. Heilimo (2023). New insights into the depositional facies of the Early Eocene Rus Formation, Bahrain. Marine and Petroleum Geology, v. 154, article 106338.",
+   "doi": "10.1016/j.marpetgeo.2023.106338"
+  },
+  {
+   "key": "RobertsPeace2007",
+   "authors": "Roberts, G. and D. Peace",
+   "pub_year": "2007",
+   "short_citation": "Roberts and Peace (2007)",
+   "reference": "Roberts, G. and D. Peace (2007). Hydrocarbon plays and prospectivity of the Levantine Basin, offshore Lebanon and Syria from modern seismic data. GeoArabia, v. 12, no. 3, p. 99-124.",
+   "doi": ""
+  },
+  {
+   "key": "Sahbaz2018",
+   "authors": "Şahbaz, N. and G. Seyitoğlu",
+   "pub_year": "2018",
+   "short_citation": "Şahbaz and Seyitoğlu (2018)",
+   "reference": "Şahbaz, N. and G. Seyitoğlu (2018). The neotectonics of NE Gaziantep: The Bozova and Halfeti strike-slip faults and their relationships with blind thrusts, Turkey. Bulletin of the Mineral Research and Exploration, no. 156, p. 17-40.",
+   "doi": "10.19111/bulletinofmre.401216"
+  },
+  {
+   "key": "Senalp2024",
+   "authors": "Şenalp, M. and S. Tetiker",
+   "pub_year": "2024",
+   "short_citation": "Şenalp and Tetiker (2024)",
+   "reference": "Şenalp, M. and S. Tetiker (2024). Sequence stratigraphy and hydrocarbon potential of the Paleozoic successions on the Arabian Platform and southeast Türkiye. Turkish Journal of Earth Sciences, v. 33, no. 6, p. 592-624.",
+   "doi": "10.55730/1300-0985.1932"
+  },
+  {
+   "key": "Taheri2017",
+   "authors": "Taheri, M.R., H. Vaziri-Moghaddam, A. Taheri and A. Ghabeishavi",
+   "pub_year": "2017",
+   "short_citation": "Taheri et al. (2017)",
+   "reference": "Taheri, M.R., H. Vaziri-Moghaddam, A. Taheri and A. Ghabeishavi (2017). Biostratigraphy and paleoecology of the Oligo-Miocene Asmari Formation in the Izeh zone (Zagros Basin, SW Iran). Boletín de la Sociedad Geológica Mexicana, v. 69, no. 1, p. 59-85.",
+   "doi": ""
+  },
+  {
+   "key": "Walley1997",
+   "authors": "Walley, C.D.",
+   "pub_year": "1997",
+   "short_citation": "Walley (1997)",
+   "reference": "Walley, C.D. (1997). The Lithostratigraphy of Lebanon: A Review. Lebanese Science Bulletin, v. 10, no. 1 (pages of the author’s copy).",
+   "doi": ""
+  }
+ ]
+}

@@ -11,13 +11,14 @@ NUM = {'base_ma', 'top_ma', 'age_ma', 'centroid_lon', 'centroid_lat', 'x_tl', 'x
 INT = {'id', 'display_order', 'column_order', 'formation_id', 'preservation', 'source_page', 'year', 'sub_order',
        'sub_column_id', 'occurrence_id', 'neighbour_occurrence_id', 'teeth', 'draw_order', 'from_formation_id',
        'to_formation_id', 'row_id', 'bibliography_id', 'unit_id', 'list_bibliography_id'}
-BOOL = {'approximate', 'is_preferred'}
+BOOL = {'approximate', 'is_preferred', 'drawn'}
 JSONC = {'points', 'old_value', 'new_value'}
 TABLES = ['sources', 'countries', 'column_locations', 'time_scale', 'lithologies', 'megasequences', 'mfs',
           'formations', 'members', 'mfs_occurrences', 'hiatuses', 'sub_columns', 'unit_occurrences', 'contacts',
-          'lateral_links', 'change_history', 'bibliography', 'formation_citations', 'type_localities']
+          'lateral_links', 'change_history', 'bibliography', 'formation_citations', 'type_localities',
+          'unit_sources']
 DROP = {'sub_columns': {'wkt'}, 'contacts': {'wkt'}, 'formation_citations': {'basis', 'source', 'id'},
-        'bibliography': {'authors', 'source'}}
+        'bibliography': {'authors', 'source'}, 'unit_sources': {'id'}}
 
 
 def conv(k, v):

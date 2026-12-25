@@ -1,401 +1,633 @@
-id,country_iso3,name,rank,region,base_ma,top_ma,lith_primary,lith_secondary,age_quality,tms,source_pages,source,rock_type
-1,SAU,Jubaylah Group,Group,NW Arabian Shield,610.0,568.0,LST,SST,uncertain,AP1,62;127,Sharland2001,sedimentary
-2,SAU,Fatima Group,Group,Central Arabian Shield,562.0,530.0,SH,LST,uncertain,AP1,67;130;132,Sharland2001,sedimentary
-3,SAU,Saq Formation,Formation,Interior,515.0,478.0,SST,,bracketed,AP2,62;134;142;143,Sharland2001,sedimentary
-4,SAU,Qasim Formation,Formation,Interior,472.0,446.0,SH,SST,bracketed,AP2,50;144;148,Sharland2001,sedimentary
-5,SAU,Sarah Formation,Formation,Interior,446.0,443.5,DMT,SST,estimated,AP3,57,Sharland2001,sedimentary
-6,SAU,Qalibah Formation,Formation,Interior,443.0,424.0,SH,SLT,one-mfs,AP3,45;150,Sharland2001,sedimentary
-7,SAU,Tawil Formation,Formation,Interior,418.5,409.0,SST,,one-mfs,AP3,48;158,Sharland2001,sedimentary
-8,SAU,Jauf Formation,Formation,North Arabia,408.0,391.0,SST,LST,bracketed,AP3,48;161;163,Sharland2001,sedimentary
-9,SAU,Jubah Formation,Formation,North Arabia,391.0,354.5,SST,,one-mfs,AP3,48;165,Sharland2001,sedimentary
-10,SAU,Berwath Formation,Formation,North Arabia,350.0,326.0,SH,LST,one-mfs,AP4,48;167,Sharland2001,sedimentary
-11,SAU,Unayzah Formation,Formation,Interior,305.0,262.0,SST,SH,one-mfs,AP5,51;169,Sharland2001,sedimentary
-12,SAU,Khuff Formation,Formation,Interior,255.0,245.8,LST,ANH,bracketed,AP6,49;174;179;183;184;186,Sharland2001,sedimentary
-13,SAU,Sudair Formation,Formation,Interior,245.8,241.0,SH,DOL,one-mfs,AP6,91;188,Sharland2001,sedimentary
-14,SAU,Jilh Formation,Formation,Interior,241.0,221.0,LST,SST,bracketed,AP6,91;194;195,Sharland2001,sedimentary
-15,SAU,Minjur Formation,Formation,Interior,221.0,205.7,SST,SH,estimated,AP6,91,Sharland2001,sedimentary
-16,SAU,Marrat Formation,Formation,Interior,193.0,180.1,LST,SH,one-mfs,AP6,90;199,Sharland2001,sedimentary
-17,SAU,Dhruma Formation,Formation,Interior,176.5,161.5,LST,SH,bracketed,AP7,50;205;207;210,Sharland2001,sedimentary
-18,SAU,Tuwaiq Mountain Formation,Formation,Interior,161.5,157.0,LST,,estimated,AP7,97,Sharland2001,sedimentary
-19,SAU,Hanifa Formation,Formation,Interior,157.0,153.5,LST,SH,bracketed,AP7,45;216;218,Sharland2001,sedimentary
-20,SAU,Jubaila Formation,Formation,Interior,153.5,152.0,LST,,one-mfs,AP7,97;220,Sharland2001,sedimentary
-21,SAU,Arab Formation,Formation,Eastern Province,152.0,150.5,LST,ANH,bracketed,AP7,100;222;226;228,Sharland2001,sedimentary
-22,SAU,Hith Formation,Formation,Eastern Province,150.5,146.0,ANH,,estimated,AP8,54;230,Sharland2001,sedimentary
-23,SAU,Sulaiy Formation,Formation,Interior,146.0,137.5,LST,,bracketed,AP8,54;237;240,Sharland2001,sedimentary
-24,SAU,Yamama Formation,Formation,Interior,137.5,130.0,LST,,one-mfs,AP8,100;241,Sharland2001,sedimentary
-25,SAU,Buwaib Formation,Formation,Interior,130.0,125.5,LST,SH,bracketed,AP8,103;246;248,Sharland2001,sedimentary
-26,SAU,Biyadh Formation,Formation,Interior,125.5,120.5,SST,SH,one-mfs,AP8,103;249,Sharland2001,sedimentary
-27,SAU,Shu’aiba Formation,Formation,Eastern Province,120.5,114.0,LST,,one-mfs,AP8,42;250,Sharland2001,sedimentary
-28,SAU,Wasia Formation,Formation,Interior and Eastern Province,111.5,92.0,SST,LST,bracketed,AP8,54;256;259;263;271;273,Sharland2001,sedimentary
-29,SAU,Shilaif Formation,Formation,Southeast (Shaybah),98.3,95.4,SH,LST,one-mfs,AP8,54;265,Sharland2001,sedimentary
-30,SAU,Aruma Formation,Formation,Interior,88.6,65.0,LST,MRL,bracketed,AP9,54;276;278;280;282,Sharland2001,sedimentary
-31,SAU,Umm Er Radhuma Formation,Formation,Interior,58.5,52.0,DOL,LST,one-mfs,AP10,54;286,Sharland2001,sedimentary
-32,SAU,Rus Formation,Formation,Interior,52.0,49.5,ANH,DOL,estimated,AP10,55,Sharland2001,sedimentary
-33,SAU,Dammam Formation,Formation,Interior,49.5,39.0,LST,MRL,one-mfs,AP10,50;290,Sharland2001,sedimentary
-34,SAU,Hadrukh Formation,Formation,Eastern Province,23.4,19.0,SST,MRL,one-mfs,AP11,54;295,Sharland2001,sedimentary
-35,SAU,Dam Formation,Formation,Eastern Province,19.0,15.0,LST,MRL,one-mfs,AP11,103;298,Sharland2001,sedimentary
-36,KWT,Jauf Formation,Formation,Subsurface,408.0,391.0,SST,LST,bracketed,AP3,48;161;163,Sharland2001,sedimentary
-37,KWT,Khuff Formation,Formation,Subsurface,255.0,248.3,LST,ANH,bracketed,AP6,49;179;183,Sharland2001,sedimentary
-38,KWT,Sudair Formation,Formation,Subsurface,248.3,241.0,SH,DOL,one-mfs,AP6,91;184,Sharland2001,sedimentary
-39,KWT,Jilh Formation,Formation,Subsurface,241.0,222.0,LST,ANH,estimated,AP6,91,Sharland2001,sedimentary
-40,KWT,Minjur Formation,Formation,Subsurface,222.0,205.7,SST,DOL,one-mfs,AP6,91;197,Sharland2001,sedimentary
-41,KWT,Marrat Formation,Formation,Subsurface,192.0,180.1,LST,SH,one-mfs,AP6,90;199,Sharland2001,sedimentary
-42,KWT,Dhruma Formation,Formation,Subsurface,180.1,169.2,SH,LST,one-mfs,AP7,50;205,Sharland2001,sedimentary
-43,KWT,Sargelu Formation,Formation,Subsurface,169.2,161.6,LST,,bracketed,AP7,97;207;210,Sharland2001,sedimentary
-44,KWT,Najmah Formation,Formation,Subsurface,162.2,152.0,LST,SH,bracketed,AP7,97;210;216;218;220,Sharland2001,sedimentary
-45,KWT,Gotnia Formation,Formation,Subsurface,152.0,149.5,ANH,HAL,bracketed,AP7,54;222;226;228,Sharland2001,sedimentary
-46,KWT,Hith Formation,Formation,Subsurface,149.5,147.3,ANH,,estimated,AP8,54,Sharland2001,sedimentary
-47,KWT,Makhul Formation,Formation,Subsurface,147.3,142.0,LST,SH,bracketed,AP8,54;230;237,Sharland2001,sedimentary
-48,KWT,Minagish Formation,Formation,Subsurface,142.0,136.5,LST,,one-mfs,AP8,54;240,Sharland2001,sedimentary
-49,KWT,Ratawi Formation,Formation,Subsurface,136.5,130.0,LST,SH,one-mfs,AP8,54;241,Sharland2001,sedimentary
-50,KWT,Zubair Formation,Formation,Subsurface,130.0,120.3,SST,SH,bracketed,AP8,49;246;248;249,Sharland2001,sedimentary
-51,KWT,Shu’aiba Formation,Formation,Subsurface,120.3,114.0,LST,,bracketed,AP8,42;250;254,Sharland2001,sedimentary
-52,KWT,Burgan Formation,Formation,Subsurface,111.5,101.4,SST,SH,one-mfs,AP8,49;259,Sharland2001,sedimentary
-53,KWT,Mauddud Formation,Formation,Subsurface,101.4,99.3,LST,,one-mfs,AP8,54;263,Sharland2001,sedimentary
-54,KWT,Wara Formation,Formation,Subsurface,99.3,98.3,SST,SH,estimated,AP8,54,Sharland2001,sedimentary
-55,KWT,Ahmadi Formation,Formation,Subsurface,98.3,95.6,SH,LST,one-mfs,AP8,54;265,Sharland2001,sedimentary
-56,KWT,Rumaila Formation,Formation,Subsurface,95.6,94.2,LST,,one-mfs,AP8,54;271,Sharland2001,sedimentary
-57,KWT,Mishrif Formation,Formation,Subsurface,94.2,92.0,LST,,one-mfs,AP8,54;273,Sharland2001,sedimentary
-58,KWT,Khasib Formation,Formation,Subsurface,88.5,86.5,LST,,one-mfs,AP9,54;276,Sharland2001,sedimentary
-59,KWT,Tanuma Formation,Formation,Subsurface,86.5,85.6,SH,,estimated,AP9,54,Sharland2001,sedimentary
-60,KWT,Gudair Formation,Formation,Subsurface,85.6,78.5,LST,MRL,one-mfs,AP9,103;278,Sharland2001,sedimentary
-61,KWT,Hartha Formation,Formation,Subsurface,78.5,72.0,LST,,one-mfs,AP9,54;280,Sharland2001,sedimentary
-62,KWT,Tayarat Formation,Formation,Subsurface,72.0,65.0,LST,DOL,one-mfs,AP9,54;282,Sharland2001,sedimentary
-63,KWT,Umm Er Radhuma Formation,Formation,Subsurface,59.0,52.0,DOL,ANH,one-mfs,AP10,54;286,Sharland2001,sedimentary
-64,KWT,Rus Formation,Formation,Subsurface,52.0,49.5,ANH,,estimated,AP10,55,Sharland2001,sedimentary
-65,KWT,Dammam Formation,Formation,Subsurface,49.5,40.0,LST,,one-mfs,AP10,50;290,Sharland2001,sedimentary
-66,KWT,Ghar Formation,Formation,Subsurface,23.4,19.0,SST,,uncertain,AP11,54;295,Sharland2001,sedimentary
-67,KWT,Fars Formation,Formation,Subsurface,19.0,11.5,SH,ANH,one-mfs,AP11,54;301,Sharland2001,sedimentary
-68,KWT,Dibdibba Formation,Formation,Subsurface,11.5,1.8,CGL,SST,estimated,AP11,55,Sharland2001,sedimentary
-69,QAT,Qalibah Formation,Formation,Subsurface,443.0,425.0,SH,,one-mfs,AP3,45;150,Sharland2001,sedimentary
-70,QAT,Tawil Formation,Formation,Subsurface,418.5,409.0,SST,,one-mfs,AP3,48;158,Sharland2001,sedimentary
-71,QAT,Khuff Formation,Formation,Subsurface,255.0,245.8,LST,ANH,bracketed,AP6,49;179;183,Sharland2001,sedimentary
-72,QAT,Suwei Formation,Formation,Subsurface,245.8,241.0,SH,DOL,one-mfs,AP6,103;188,Sharland2001,sedimentary
-73,QAT,Gulailah Formation,Formation,Subsurface,241.0,222.0,LST,ANH,bracketed,AP6,91;194;195,Sharland2001,sedimentary
-74,QAT,Minjur Formation,Formation,Subsurface,222.0,205.7,SST,,estimated,AP6,91,Sharland2001,sedimentary
-75,QAT,Izhara Formation,Formation,Subsurface,176.5,169.5,SH,LST,one-mfs,AP7,97;205,Sharland2001,sedimentary
-76,QAT,Araej Formation,Formation,Subsurface,169.5,158.0,LST,,bracketed,AP7,97;207;210,Sharland2001,sedimentary
-77,QAT,Hanifa Formation,Formation,Subsurface,158.0,153.4,LST,SH,bracketed,AP7,45;216;218,Sharland2001,sedimentary
-78,QAT,Jubaila Formation,Formation,Subsurface,153.4,152.0,LST,,one-mfs,AP7,97;220,Sharland2001,sedimentary
-79,QAT,Arab Formation,Formation,Subsurface,152.0,150.5,LST,ANH,bracketed,AP7,100;222;226;228,Sharland2001,sedimentary
-80,QAT,Hith Formation,Formation,Subsurface,150.5,146.0,ANH,,estimated,AP8,54;230,Sharland2001,sedimentary
-81,QAT,Sulaiy Formation,Formation,Subsurface,146.0,137.0,LST,,one-mfs,AP8,54;237,Sharland2001,sedimentary
-82,QAT,Yamama Formation,Formation,Subsurface,137.0,130.0,LST,,estimated,AP8,100,Sharland2001,sedimentary
-83,QAT,Buwaib Formation,Formation,Subsurface,130.0,125.0,LST,SH,estimated,AP8,103,Sharland2001,sedimentary
-84,QAT,Kharaib Formation,Formation,Subsurface,125.0,120.6,LST,,one-mfs,AP8,50;249,Sharland2001,sedimentary
-85,QAT,Hawar Formation,Formation,Subsurface,120.6,119.5,SH,LST,one-mfs,AP8,50;250,Sharland2001,sedimentary
-86,QAT,Shu’aiba Formation,Formation,Subsurface,119.5,113.0,LST,,estimated,AP8,42,Sharland2001,sedimentary
-87,QAT,Nahr Umr Formation,Formation,Subsurface,111.5,101.3,SH,SST,one-mfs,AP8,54;256,Sharland2001,sedimentary
-88,QAT,Mauddud Formation,Formation,Subsurface,101.3,99.3,LST,,one-mfs,AP8,54;263,Sharland2001,sedimentary
-89,QAT,Ahmadi Formation,Formation,Subsurface,99.3,96.0,SH,LST,one-mfs,AP8,54;265,Sharland2001,sedimentary
-90,QAT,Mishrif Formation,Formation,Subsurface,96.0,92.0,LST,,estimated,AP8,54,Sharland2001,sedimentary
-91,QAT,Laffan Formation,Formation,Subsurface,88.6,87.0,SH,,one-mfs,AP9,45;276,Sharland2001,sedimentary
-92,QAT,Halul Formation,Formation,Subsurface,87.0,83.5,LST,MRL,one-mfs,AP9,54;278,Sharland2001,sedimentary
-93,QAT,Fiqa Formation,Formation,Subsurface,83.5,72.0,SH,MRL,estimated,AP9,45,Sharland2001,sedimentary
-94,QAT,Simsima Formation,Formation,Subsurface,72.0,65.0,LST,,estimated,AP9,54,Sharland2001,sedimentary
-95,QAT,Umm Er Radhuma Formation,Formation,Subsurface,59.0,52.0,DOL,LST,one-mfs,AP10,54;286,Sharland2001,sedimentary
-96,QAT,Rus Formation,Formation,Subsurface,52.0,49.5,ANH,,estimated,AP10,55,Sharland2001,sedimentary
-97,QAT,Dammam Formation,Formation,Subsurface,49.5,40.0,LST,,one-mfs,AP10,50;290,Sharland2001,sedimentary
-98,QAT,Dam Formation,Formation,Outcrop and subsurface,19.0,15.0,LST,MRL,one-mfs,AP11,103;298,Sharland2001,sedimentary
-99,ARE,Hormuz Series,Series,Subsurface,575.0,530.0,HAL,ANH,uncertain,AP1,54;127;130,Sharland2001,sedimentary
-100,ARE,Gharif Formation,Formation,Subsurface,285.0,258.0,SST,SH,uncertain,AP5,84;169,Sharland2001,sedimentary
-101,ARE,Khuff Formation,Formation,Subsurface,255.0,245.8,LST,ANH,bracketed,AP6,49;174;179;184;186,Sharland2001,sedimentary
-102,ARE,Sudair Formation,Formation,Subsurface,245.8,241.0,SH,DOL,one-mfs,AP6,91;188,Sharland2001,sedimentary
-103,ARE,Gulailah Formation,Formation,Subsurface,241.0,221.5,LST,ANH,bracketed,AP6,91;194;195;196,Sharland2001,sedimentary
-104,ARE,Minjur Formation,Formation,Subsurface,221.5,184.5,SST,SH,uncertain,AP6,91;197;199,Sharland2001,sedimentary
-105,ARE,Marrat Formation,Formation,Subsurface,184.5,174.0,LST,SH,one-mfs,AP7,90;205,Sharland2001,sedimentary
-106,ARE,Izhara Formation,Formation,Subsurface,176.0,169.5,SH,LST,one-mfs,AP7,97;205,Sharland2001,sedimentary
-107,ARE,Musandam Group,Group,Musandam outcrop,190.0,150.0,LST,DOL,bracketed,AP7,43;199;205;207,Sharland2001,sedimentary
-108,ARE,Araej Formation,Formation,Subsurface,169.5,158.5,LST,,bracketed,AP7,97;207;210,Sharland2001,sedimentary
-109,ARE,Diyab Formation,Formation,Subsurface,158.5,152.0,SH,LST,bracketed,AP7,97;216;220,Sharland2001,sedimentary
-110,ARE,Hanifa Formation,Formation,Subsurface (west),158.5,153.4,LST,SH,bracketed,AP7,45;216;218,Sharland2001,sedimentary
-111,ARE,Jubaila Formation,Formation,Subsurface (west),153.4,152.0,LST,,one-mfs,AP7,97;220,Sharland2001,sedimentary
-112,ARE,Arab Formation,Formation,Subsurface,152.0,150.5,LST,ANH,bracketed,AP7,100;222;226;228,Sharland2001,sedimentary
-113,ARE,Hith Formation,Formation,Subsurface,150.5,146.0,ANH,,uncertain,AP8,54;230,Sharland2001,sedimentary
-114,ARE,Habshan Formation,Formation,Subsurface,146.0,135.0,LST,,bracketed,AP8,54;237;240;241,Sharland2001,sedimentary
-115,ARE,Rayda Formation,Formation,East UAE,143.5,141.0,LST,MRL,one-mfs,AP8,54;237,Sharland2001,sedimentary
-116,ARE,Lekhwair Formation,Formation,Subsurface,135.0,130.0,LST,SH,estimated,AP8,54,Sharland2001,sedimentary
-117,ARE,Zakum Formation,Formation,Subsurface,130.0,126.5,LST,,one-mfs,AP8,97;246,Sharland2001,sedimentary
-118,ARE,Nasr Formation,Formation,Subsurface,126.5,124.5,LST,,one-mfs,AP8,103;248,Sharland2001,sedimentary
-119,ARE,Kharaib Formation,Formation,Subsurface,124.5,120.5,LST,,one-mfs,AP8,50;249,Sharland2001,sedimentary
-120,ARE,Hawar Formation,Formation,Subsurface,120.5,119.5,SH,LST,one-mfs,AP8,50;250,Sharland2001,sedimentary
-121,ARE,Shu’aiba Formation,Formation,Subsurface,119.5,113.0,LST,,one-mfs,AP8,42;254,Sharland2001,sedimentary
-122,ARE,Nahr Umr Formation,Formation,Subsurface,111.5,101.3,SH,LST,bracketed,AP8,54;256;259,Sharland2001,sedimentary
-123,ARE,Mauddud Formation,Formation,Subsurface,101.3,98.6,LST,,one-mfs,AP8,54;263,Sharland2001,sedimentary
-124,ARE,Shilaif Formation,Formation,Subsurface,98.6,94.8,SH,LST,bracketed,AP8,54;265;271,Sharland2001,sedimentary
-125,ARE,Tuwayil Formation,Formation,Abu Dhabi,95.6,94.4,SH,SST,one-mfs,AP8,54;271,Sharland2001,sedimentary
-126,ARE,Mishrif Formation,Formation,Subsurface,94.4,92.0,LST,,one-mfs,AP8,54;273,Sharland2001,sedimentary
-127,ARE,Ruwaydha Formation,Formation,Bab basin,94.4,92.0,LST,SH,one-mfs,AP8,54;273,Sharland2001,sedimentary
-128,ARE,Laffan Formation,Formation,Subsurface,88.6,87.0,SH,,one-mfs,AP9,45;276,Sharland2001,sedimentary
-129,ARE,Halul Formation,Formation,Subsurface,87.0,84.0,LST,MRL,one-mfs,AP9,54;278,Sharland2001,sedimentary
-130,ARE,Ilam Formation,Formation,Dubai and north,85.5,80.0,LST,,uncertain,AP9,54;278,Sharland2001,sedimentary
-131,ARE,Fiqa Formation,Formation,Foredeep,84.0,66.0,SH,MRL,bracketed,AP9,45;280;282,Sharland2001,sedimentary
-132,ARE,Simsima Formation,Formation,Onshore and outcrop,72.0,65.0,LST,,one-mfs,AP9,54;282,Sharland2001,sedimentary
-133,ARE,Umm Er Radhuma Formation,Formation,Subsurface,59.0,52.0,DOL,LST,one-mfs,AP10,54;286,Sharland2001,sedimentary
-134,ARE,Rus Formation,Formation,Subsurface,52.0,49.5,ANH,,estimated,AP10,55,Sharland2001,sedimentary
-135,ARE,Dammam Formation,Formation,Subsurface,49.5,40.0,LST,,one-mfs,AP10,50;290,Sharland2001,sedimentary
-136,ARE,Asmari Formation,Formation,North UAE,33.5,23.8,LST,,one-mfs,AP11,54;293,Sharland2001,sedimentary
-137,ARE,Ghar Formation,Formation,Subsurface,23.4,19.0,SST,,uncertain,AP11,54;295,Sharland2001,sedimentary
-138,ARE,Dam Formation,Formation,Subsurface,19.0,14.5,LST,MRL,one-mfs,AP11,103;298,Sharland2001,sedimentary
-139,ARE,Mishan Formation,Formation,North UAE,12.5,8.0,MRL,LST,one-mfs,AP11,55;301,Sharland2001,sedimentary
-140,OMN,Abu Mahara Group,Group,Interior,600.0,566.0,DMT,SH,one-mfs,AP1,65;127,Sharland2001,sedimentary
-141,OMN,Mistal Formation,Formation,Oman Mountains,590.0,565.0,SH,DMT,one-mfs,AP1,103;127,Sharland2001,sedimentary
-142,OMN,Khufai Formation,Formation,Interior,566.0,552.0,DOL,LST,estimated,AP1,63,Sharland2001,sedimentary
-143,OMN,Shuram Formation,Formation,Interior,552.0,546.0,SH,SLT,one-mfs,AP1,63;130,Sharland2001,sedimentary
-144,OMN,Buah Formation,Formation,Interior,546.0,543.0,DOL,,estimated,AP1,63,Sharland2001,sedimentary
-145,OMN,Ara Formation,Formation,South Oman Salt Basin,543.0,535.0,HAL,DOL,one-mfs,AP1,66;132,Sharland2001,sedimentary
-146,OMN,Amin Formation,Formation,Interior,530.0,518.0,SST,CGL,estimated,AP1,62,Sharland2001,sedimentary
-147,OMN,Andam Formation,Formation,Interior,514.0,486.0,SST,SH,bracketed,AP2,55;140;142;143,Sharland2001,sedimentary
-148,OMN,Amdeh Formation,Formation,Oman Mountains,496.0,450.0,SST,SH,bracketed,AP2,103;143;144;148,Sharland2001,sedimentary
-149,OMN,Ghudun Formation,Formation,Interior,486.0,466.0,SST,,estimated,AP2,69,Sharland2001,sedimentary
-150,OMN,Saih Nihayda Formation,Formation,Interior,466.0,458.0,SH,SST,one-mfs,AP2,69;144,Sharland2001,sedimentary
-151,OMN,Hasirah Formation,Formation,Interior,458.0,448.0,SST,SH,one-mfs,AP2,68;148,Sharland2001,sedimentary
-152,OMN,Sahmah Formation,Formation,Interior,441.0,430.0,SH,,one-mfs,AP3,69;150,Sharland2001,sedimentary
-153,OMN,Misfar Formation,Formation,Interior,405.0,390.0,SH,SST,uncertain,AP3,74;161;163,Sharland2001,sedimentary
-154,OMN,Al Khlata Formation,Formation,Interior,305.0,285.0,DMT,SST,estimated,AP4,80,Sharland2001,sedimentary
-155,OMN,Gharif Formation,Formation,Interior,285.0,262.0,SST,SH,one-mfs,AP5,54;169,Sharland2001,sedimentary
-156,OMN,Saiq Formation,Formation,Oman Mountains,258.0,245.0,DOL,LST,bracketed,AP6,86;174;179,Sharland2001,sedimentary
-157,OMN,Khuff Formation,Formation,Interior,258.0,247.5,LST,ANH,bracketed,AP6,49;174;179;183;184,Sharland2001,sedimentary
-158,OMN,Sudair Formation,Formation,Interior,247.5,241.0,SH,DOL,bracketed,AP6,91;186;188,Sharland2001,sedimentary
-159,OMN,Jilh Formation,Formation,Interior,241.0,221.5,LST,SST,bracketed,AP6,91;194;195;196,Sharland2001,sedimentary
-160,OMN,Mafraq Formation,Formation,Interior,190.0,180.1,SST,SH,one-mfs,AP6,90;199,Sharland2001,sedimentary
-161,OMN,Sahtan Group,Group,Oman Mountains,188.0,157.0,LST,SH,bracketed,AP7,86;199;210,Sharland2001,sedimentary
-162,OMN,Dhruma Formation,Formation,Interior,177.0,161.6,LST,SH,bracketed,AP7,50;205;207;210,Sharland2001,sedimentary
-163,OMN,Tuwaiq Mountain Formation,Formation,Interior,162.2,156.5,LST,,uncertain,AP7,97;210,Sharland2001,sedimentary
-164,OMN,Hanifa Formation,Formation,Interior,156.5,152.5,LST,,one-mfs,AP7,45;216,Sharland2001,sedimentary
-165,OMN,Jubaila Formation,Formation,Interior,152.5,151.0,LST,,one-mfs,AP7,97;220,Sharland2001,sedimentary
-166,OMN,Rayda Formation,Formation,North Oman,143.5,138.5,LST,MRL,one-mfs,AP8,54;237,Sharland2001,sedimentary
-167,OMN,Salil Formation,Formation,North Oman,138.5,134.0,LST,MRL,bracketed,AP8,103;240;241,Sharland2001,sedimentary
-168,OMN,Habshan Formation,Formation,North Oman,134.0,129.5,LST,,estimated,AP8,54,Sharland2001,sedimentary
-169,OMN,Lekhwair Formation,Formation,North Oman,129.5,124.5,LST,,bracketed,AP8,54;246;248,Sharland2001,sedimentary
-170,OMN,Kharaib Formation,Formation,North Oman,124.5,119.8,LST,,bracketed,AP8,50;249;250,Sharland2001,sedimentary
-171,OMN,Shu’aiba Formation,Formation,North Oman,119.8,113.0,LST,,one-mfs,AP8,42;254,Sharland2001,sedimentary
-172,OMN,Nahr Umr Formation,Formation,North Oman,111.5,101.3,SH,LST,bracketed,AP8,54;256;259,Sharland2001,sedimentary
-173,OMN,Natih Formation,Formation,North Oman,101.3,92.0,LST,SH,bracketed,AP8,54;263;265;271;273,Sharland2001,sedimentary
-174,OMN,Muti Formation,Formation,Oman Mountains foredeep,89.0,83.0,SH,CGL,one-mfs,AP9,54;276,Sharland2001,sedimentary
-175,OMN,Fiqa Formation,Formation,Interior and foredeep,88.6,70.0,SH,MRL,bracketed,AP9,45;276;278;280,Sharland2001,sedimentary
-176,OMN,Simsima Formation,Formation,North Oman,70.0,65.0,LST,,one-mfs,AP9,54;282,Sharland2001,sedimentary
-177,OMN,Umm Er Radhuma Formation,Formation,Interior,59.0,52.0,LST,DOL,one-mfs,AP10,54;286,Sharland2001,sedimentary
-178,OMN,Rus Formation,Formation,Interior,52.0,49.5,ANH,,estimated,AP10,55,Sharland2001,sedimentary
-179,OMN,Dammam Formation,Formation,Interior,49.5,40.0,LST,,one-mfs,AP10,50;290,Sharland2001,sedimentary
-180,OMN,Seeb Formation,Formation,North Oman outcrop,49.5,40.0,LST,,one-mfs,AP10,103;290,Sharland2001,sedimentary
-181,OMN,Taqa Formation,Formation,Dhofar,33.5,17.5,LST,,bracketed,AP11,54;293;298,Sharland2001,sedimentary
-182,OMN,Mughsayl Formation,Formation,Dhofar (basinal),33.5,17.0,SH,LST,bracketed,AP11,103;293;298,Sharland2001,sedimentary
-183,YEM,Shabb Limestone,Formation,South Yemen,572.0,562.0,LST,,uncertain,AP1,67;127,Sharland2001,sedimentary
-184,YEM,Khablah Formation,Formation,South Yemen,555.0,540.0,SH,LST,uncertain,AP1,103;130,Sharland2001,sedimentary
-185,YEM,Shuqra Formation,Formation,Sab’atayn and Marib basins,162.5,156.5,LST,,one-mfs,AP7,103;210,Sharland2001,sedimentary
-186,YEM,Madbi Formation,Formation,Sab’atayn and Marib basins,156.5,150.3,SH,LST,bracketed,AP7,101;216;220;222;226;228,Sharland2001,sedimentary
-187,YEM,Sab’atayn Formation,Formation,Sab’atayn basin,150.3,146.8,HAL,ANH,one-mfs,AP8,103;230,Sharland2001,sedimentary
-188,YEM,Naifa Formation,Formation,Sab’atayn and Masila basins,147.5,137.5,LST,MRL,bracketed,AP8,54;230;237;240,Sharland2001,sedimentary
-189,YEM,Sa’ar Formation,Formation,Masila basin,137.5,130.0,LST,,one-mfs,AP8,103;241,Sharland2001,sedimentary
-190,YEM,Furt Formation,Formation,Masila basin,130.0,124.5,SH,LST,bracketed,AP8,47;246;248,Sharland2001,sedimentary
-191,YEM,Qishn Formation,Formation,Masila basin,124.5,111.5,SST,LST,bracketed,AP8,54;249;250;254,Sharland2001,sedimentary
-192,YEM,Harshiyat Formation,Formation,Masila basin,111.5,94.0,SST,SH,bracketed,AP8,54;256;259;263;265,Sharland2001,sedimentary
-193,YEM,Fartaq Formation,Formation,Eastern Yemen,111.5,92.5,LST,,bracketed,AP8,103;256;259;263;265;271;273,Sharland2001,sedimentary
-194,YEM,Mukalla Formation,Formation,Eastern Yemen,88.6,72.0,SST,,bracketed,AP9,60;276;280,Sharland2001,sedimentary
-195,YEM,Sharwayn Formation,Formation,Eastern Yemen,72.0,65.0,LST,MRL,one-mfs,AP9,54;282,Sharland2001,sedimentary
-196,YEM,Umm Er Radhuma Formation,Formation,Eastern Yemen,59.0,52.0,LST,,one-mfs,AP10,54;286,Sharland2001,sedimentary
-197,YEM,Jeza Formation,Formation,Eastern Yemen,52.0,49.5,SH,MRL,estimated,AP10,54,Sharland2001,sedimentary
-198,YEM,Habshiyah Formation,Formation,Eastern Yemen,49.5,40.0,LST,,one-mfs,AP10,103;290,Sharland2001,sedimentary
-199,YEM,Taqa Formation,Formation,Shihr Group,33.5,21.0,LST,,bracketed,AP11,54;293;295,Sharland2001,sedimentary
-200,YEM,Hami Formation,Formation,Shihr Group,23.4,18.0,SH,,one-mfs,AP11,103;295,Sharland2001,sedimentary
-201,YEM,Sarar Formation,Formation,Shihr Group,15.3,10.0,SH,SST,uncertain,AP11,103;299,Sharland2001,sedimentary
-202,IRQ,Khabour Formation,Formation,Western Desert and north,475.0,446.0,SST,SH,bracketed,AP2,68;144;148,Sharland2001,sedimentary
-203,IRQ,Akkas Formation,Formation,Western Desert,440.5,425.0,SH,SST,one-mfs,AP3,79;150,Sharland2001,sedimentary
-204,IRQ,Ora Formation,Formation,North Iraq,355.5,348.0,SH,LST,one-mfs,AP4,45;165,Sharland2001,sedimentary
-205,IRQ,Ga’ara Formation,Formation,Western Desert,300.0,260.0,SST,SH,one-mfs,AP5,80;169,Sharland2001,sedimentary
-206,IRQ,Chia Zairi Formation,Formation,North Iraq,256.0,245.4,LST,DOL,bracketed,AP6,84;174;179;183;184;186,Sharland2001,sedimentary
-207,IRQ,Mirga Mir Formation,Formation,North Iraq,245.4,238.5,SH,LST,one-mfs,AP6,95;188,Sharland2001,sedimentary
-208,IRQ,Geli Khana Formation,Formation,North Iraq,238.5,232.6,LST,SH,bracketed,AP6,91;192;194,Sharland2001,sedimentary
-209,IRQ,Kurra Chine Formation,Formation,North Iraq,232.6,215.5,DOL,ANH,bracketed,AP6,91;195;196,Sharland2001,sedimentary
-210,IRQ,Sarki Formation,Formation,North Iraq outcrop,215.5,195.0,DOL,,one-mfs,AP6,103;197,Sharland2001,sedimentary
-211,IRQ,Butmah Formation,Formation,Subsurface,215.5,195.0,LST,ANH,one-mfs,AP6,91;197,Sharland2001,sedimentary
-212,IRQ,Sehkaniyan Formation,Formation,North Iraq,195.0,180.0,DOL,ANH,one-mfs,AP6,103;199,Sharland2001,sedimentary
-213,IRQ,Mus Formation,Formation,Subsurface,187.0,182.0,LST,,one-mfs,AP6,90;199,Sharland2001,sedimentary
-214,IRQ,Sargelu Formation,Formation,Basin,175.5,162.3,LST,SH,bracketed,AP7,97;205;207,Sharland2001,sedimentary
-215,IRQ,Muhaiwir Formation,Formation,Western shelf,168.5,162.3,SST,LST,one-mfs,AP7,103;207,Sharland2001,sedimentary
-216,IRQ,Najmah Formation,Formation,Shelf,162.3,152.1,LST,DOL,bracketed,AP7,97;210;216;218;220,Sharland2001,sedimentary
-217,IRQ,Naokelekan Formation,Formation,Basin,162.3,152.0,SH,LST,bracketed,AP7,54;210;216;218;220,Sharland2001,sedimentary
-218,IRQ,Gotnia Formation,Formation,Shelf,152.1,149.0,ANH,HAL,bracketed,AP7,54;222;226;228,Sharland2001,sedimentary
-219,IRQ,Barsarin Formation,Formation,North Iraq,152.0,149.0,ANH,LST,bracketed,AP7,100;222;226;228,Sharland2001,sedimentary
-220,IRQ,Chia Gara Formation,Formation,North Iraq,147.3,137.5,SH,LST,bracketed,AP8,54;230;240,Sharland2001,sedimentary
-221,IRQ,Makhul Formation,Formation,Central Iraq,147.3,142.0,LST,,one-mfs,AP8,54;237,Sharland2001,sedimentary
-222,IRQ,Sulaiy Formation,Formation,South Iraq,147.3,138.4,LST,,one-mfs,AP8,54;237,Sharland2001,sedimentary
-223,IRQ,Yamama Formation,Formation,South Iraq,138.4,132.0,LST,,one-mfs,AP8,100;240,Sharland2001,sedimentary
-224,IRQ,Ratawi Formation,Formation,South Iraq,132.0,130.0,SH,LST,estimated,AP8,54,Sharland2001,sedimentary
-225,IRQ,Zangura Formation,Formation,Central Iraq,138.5,134.0,LST,,one-mfs,AP8,103;240,Sharland2001,sedimentary
-226,IRQ,Garagu Formation,Formation,Central and north Iraq,138.0,130.0,LST,SST,one-mfs,AP8,103;241,Sharland2001,sedimentary
-227,IRQ,Balambo Formation,Formation,Northeast basin,136.5,92.0,LST,MRL,bracketed,AP8,54;241;246;248;249;250;254;256;259;263;265;271,Sharland2001,sedimentary
-228,IRQ,Sarmord Formation,Formation,North Iraq,138.5,112.0,MRL,LST,bracketed,AP8,103;240;246;248;249;254;256,Sharland2001,sedimentary
-229,IRQ,Zubair Formation,Formation,South Iraq,130.0,120.3,SST,SH,bracketed,AP8,49;246;248;249,Sharland2001,sedimentary
-230,IRQ,Qamchuqa Formation,Formation,North Iraq,127.0,100.5,LST,DOL,bracketed,AP8,54;248;249;250;254;256;259;263,Sharland2001,sedimentary
-231,IRQ,Shu’aiba Formation,Formation,South Iraq,120.3,114.0,LST,MRL,one-mfs,AP8,42;250;254,Sharland2001,sedimentary
-232,IRQ,Nahr Umr Formation,Formation,South Iraq,113.0,101.3,SST,SH,one-mfs,AP8,54;256;259,Sharland2001,sedimentary
-233,IRQ,Mauddud Formation,Formation,South Iraq,101.3,99.0,LST,,one-mfs,AP8,54;263,Sharland2001,sedimentary
-234,IRQ,Wara Formation,Formation,South Iraq,99.0,98.3,SST,SH,estimated,AP8,54,Sharland2001,sedimentary
-235,IRQ,Ahmadi Formation,Formation,South Iraq,98.3,95.3,SH,LST,one-mfs,AP8,54;265,Sharland2001,sedimentary
-236,IRQ,Rumaila Formation,Formation,South Iraq,95.3,94.0,LST,,one-mfs,AP8,54;271,Sharland2001,sedimentary
-237,IRQ,Mishrif Formation,Formation,South Iraq,94.0,92.0,LST,,one-mfs,AP8,54;273,Sharland2001,sedimentary
-238,IRQ,Gulneri Formation,Formation,North Iraq,93.5,92.0,SH,,one-mfs,AP8,54;273,Sharland2001,sedimentary
-239,IRQ,Khasib Formation,Formation,South Iraq,88.5,86.5,LST,,one-mfs,AP9,54;276,Sharland2001,sedimentary
-240,IRQ,Kometan Formation,Formation,North Iraq,93.3,83.5,LST,,bracketed,AP9,54;273;276;278,Sharland2001,sedimentary
-241,IRQ,Tanuma Formation,Formation,South Iraq,86.5,85.6,SH,,estimated,AP9,54,Sharland2001,sedimentary
-242,IRQ,Sadi Formation,Formation,South Iraq,85.6,78.4,LST,MRL,one-mfs,AP9,103;278,Sharland2001,sedimentary
-243,IRQ,Hartha Formation,Formation,South Iraq,78.4,72.0,LST,,one-mfs,AP9,54;280,Sharland2001,sedimentary
-244,IRQ,Shiranish Formation,Formation,North and central Iraq,78.5,65.0,MRL,,bracketed,AP9,54;280;282,Sharland2001,sedimentary
-245,IRQ,Tayarat Formation,Formation,Western Iraq,72.0,65.0,LST,DOL,one-mfs,AP9,54;282,Sharland2001,sedimentary
-246,IRQ,Aaliji Formation,Formation,Basin,62.0,54.0,MRL,,one-mfs,AP10,54;286,Sharland2001,sedimentary
-247,IRQ,Umm Er Radhuma Formation,Formation,South Iraq,58.5,52.0,DOL,ANH,estimated,AP10,54,Sharland2001,sedimentary
-248,IRQ,Jaddala Formation,Formation,Basin,49.5,37.0,MRL,,one-mfs,AP10,55;290,Sharland2001,sedimentary
-249,IRQ,Dammam Formation,Formation,South Iraq,49.5,37.0,LST,,one-mfs,AP10,50;290,Sharland2001,sedimentary
-250,IRQ,Kirkuk Group,Group,Kirkuk embayment,33.5,24.0,LST,,one-mfs,AP11,55;293,Sharland2001,sedimentary
-251,IRQ,Euphrates Formation,Formation,Platform,23.5,19.5,LST,,one-mfs,AP11,103;295,Sharland2001,sedimentary
-252,IRQ,Serikagni Formation,Formation,Basin,23.5,20.0,LST,MRL,one-mfs,AP11,55;295,Sharland2001,sedimentary
-253,IRQ,Jeribe Formation,Formation,Platform,15.6,14.9,LST,DOL,one-mfs,AP11,55;299,Sharland2001,sedimentary
-254,IRQ,Fars Formation,Formation,Foreland,15.1,11.0,ANH,MRL,one-mfs,AP11,54;299,Sharland2001,sedimentary
-255,IRQ,Injana Formation,Formation,Foreland,11.0,5.3,SST,SH,estimated,AP11,55,Sharland2001,sedimentary
-256,IRN,Hormuz Series,Series,Zagros,575.0,530.0,HAL,ANH,uncertain,AP1,54,Sharland2001,sedimentary
-257,IRN,Soltanieh Formation,Formation,Alborz and central Iran,572.0,535.0,DOL,SH,bracketed,AP1,62;127;130;132,Sharland2001,sedimentary
-258,IRN,Mila Formation,Formation,Alborz and Zagros,515.0,497.0,LST,DOL,bracketed,AP2,94;134;140,Sharland2001,sedimentary
-259,IRN,Ilebeyk Formation,Formation,Zagros,497.0,487.5,SH,,one-mfs,AP2,103;142,Sharland2001,sedimentary
-260,IRN,Lashkarak Formation,Formation,Alborz,497.0,485.0,SH,,one-mfs,AP2,103;142,Sharland2001,sedimentary
-261,IRN,Zard Kuh Formation,Formation,Zagros,487.5,460.0,SH,SST,bracketed,AP2,103;143;144,Sharland2001,sedimentary
-262,IRN,Sarchahan Formation,Formation,Zagros,441.0,428.0,SH,,one-mfs,AP3,103;150,Sharland2001,sedimentary
-263,IRN,Khush-Yeilagh Formation,Formation,Alborz,396.0,385.0,LST,SH,one-mfs,AP3,103;163,Sharland2001,sedimentary
-264,IRN,Geirud Formation,Formation,Alborz,362.0,348.0,SST,SH,uncertain,AP4,103;165,Sharland2001,sedimentary
-265,IRN,Faraghan Formation,Formation,Zagros,280.0,262.0,SST,SH,one-mfs,AP5,51;169,Sharland2001,sedimentary
-266,IRN,Dalan Formation,Formation,Zagros,262.0,248.3,LST,ANH,bracketed,AP5,51;174;179;183,Sharland2001,sedimentary
-267,IRN,Kangan Formation,Formation,Zagros,248.3,244.8,LST,DOL,bracketed,AP6,51;184;186;188,Sharland2001,sedimentary
-268,IRN,Dashtak Formation,Formation,Zagros,244.8,208.0,DOL,ANH,bracketed,AP6,45;194;195;196;197,Sharland2001,sedimentary
-269,IRN,Neyriz Formation,Formation,Zagros,208.0,190.0,DOL,SH,estimated,AP6,103,Sharland2001,sedimentary
-270,IRN,Surmeh Formation,Formation,Zagros,185.5,150.5,LST,DOL,bracketed,AP7,94;199;205;207;210;216;218;220,Sharland2001,sedimentary
-271,IRN,Badamu Formation,Formation,Central Iran,186.0,170.0,LST,SH,uncertain,AP7,103;199;205,Sharland2001,sedimentary
-272,IRN,Hith Formation,Formation,Coastal Fars,150.5,145.0,ANH,,uncertain,AP8,54;230,Sharland2001,sedimentary
-273,IRN,Fahliyan Formation,Formation,Fars and Khuzestan,145.0,129.5,LST,,bracketed,AP8,54;237;240;241,Sharland2001,sedimentary
-274,IRN,Garau Formation,Formation,Lurestan (Garau basin),145.0,125.0,SH,MRL,bracketed,AP8,54;237;240;241;246,Sharland2001,sedimentary
-275,IRN,Gadvan Formation,Formation,Fars and Khuzestan,129.5,120.5,SH,LST,bracketed,AP8,54;246;248;249,Sharland2001,sedimentary
-276,IRN,Dariyan Formation,Formation,Fars and Khuzestan,120.5,113.5,LST,,bracketed,AP8,54;250;254,Sharland2001,sedimentary
-277,IRN,Kazhdumi Formation,Formation,Khuzestan,111.5,101.5,SH,LST,bracketed,AP8,54;256;259,Sharland2001,sedimentary
-278,IRN,Sarvak Formation,Formation,Zagros,101.5,92.0,LST,,bracketed,AP8,54;263;265;271;273,Sharland2001,sedimentary
-279,IRN,Surgah Formation,Formation,Zagros,88.5,84.8,SH,,bracketed,AP9,54;276;278,Sharland2001,sedimentary
-280,IRN,Ilam Formation,Formation,Zagros,85.3,78.4,LST,,one-mfs,AP9,54;278,Sharland2001,sedimentary
-281,IRN,Gurpi Formation,Formation,Zagros,78.4,63.0,MRL,SH,bracketed,AP9,54;280;282,Sharland2001,sedimentary
-282,IRN,Tarbur Formation,Formation,Fars,72.0,65.0,LST,,one-mfs,AP9,103;282,Sharland2001,sedimentary
-283,IRN,Pabdeh Formation,Formation,Zagros foredeep,63.0,30.0,SH,MRL,bracketed,AP10,54;286;290;293,Sharland2001,sedimentary
-284,IRN,Jahrum Formation,Formation,Fars,52.0,40.0,LST,DOL,one-mfs,AP10,55;290,Sharland2001,sedimentary
-285,IRN,Asmari Formation,Formation,Zagros,33.5,14.9,LST,,bracketed,AP11,54;293;295;298;299,Sharland2001,sedimentary
-286,IRN,Gachsaran Formation,Formation,Zagros,14.9,13.0,ANH,HAL,estimated,AP11,55,Sharland2001,sedimentary
-287,IRN,Mishan Formation,Formation,Zagros,13.0,8.0,MRL,LST,one-mfs,AP11,55;301,Sharland2001,sedimentary
-288,SYR,Sosink Formation,Formation,West Syria,511.0,494.5,SH,LST,bracketed,AP2,63;134;140,Sharland2001,sedimentary
-289,SYR,Khanaser Formation,Formation,West Syria,494.5,465.5,SST,SH,bracketed,AP2,72;142;143,Sharland2001,sedimentary
-290,SYR,Swab Formation,Formation,Subsurface,465.5,453.5,SH,,one-mfs,AP2,73;144,Sharland2001,sedimentary
-291,SYR,Afendi Formation,Formation,Subsurface,453.5,445.0,SST,SH,one-mfs,AP2,103;148,Sharland2001,sedimentary
-292,SYR,Abba Formation,Formation,East Syria (Tanf Group),440.5,425.0,SH,,one-mfs,AP3,79;150,Sharland2001,sedimentary
-293,SYR,Athar Formation,Formation,East Syria,355.5,345.0,SH,SST,one-mfs,AP4,84;165,Sharland2001,sedimentary
-294,SYR,Doubayat Formation,Formation,East Syria,345.0,318.0,SH,SST,one-mfs,AP4,81;167,Sharland2001,sedimentary
-295,SYR,Dolaa Formation,Formation,Palmyra-Sinjar basins,253.0,248.4,LST,DOL,bracketed,AP6,103;174;179;183,Sharland2001,sedimentary
-296,SYR,Amanus Shale Formation,Formation,Palmyra,248.4,238.5,SH,LST,bracketed,AP6,91;184;186;188,Sharland2001,sedimentary
-297,SYR,Kurrachine Dolomite Formation,Formation,Palmyra and Euphrates,238.5,226.3,DOL,LST,bracketed,AP6,91;192;194,Sharland2001,sedimentary
-298,SYR,Kurrachine Anhydrite Formation,Formation,Palmyra and Euphrates,226.3,215.5,ANH,DOL,one-mfs,AP6,91;195;196,Sharland2001,sedimentary
-299,SYR,Mulussa D Formation,Formation,Palmyra-Sinjar,215.5,205.7,DOL,SH,one-mfs,AP6,91;197,Sharland2001,sedimentary
-300,SYR,Mulussa H Formation,Formation,Palmyra-Sinjar,186.0,176.5,LST,,one-mfs,AP7,97;199,Sharland2001,sedimentary
-301,SYR,Sargelu Formation,Formation,East Syria,185.5,160.0,LST,SH,bracketed,AP7,97;199;207;210,Sharland2001,sedimentary
-302,SYR,Mughanniyya Formation,Formation,East Syria,162.4,156.0,SH,LST,one-mfs,AP7,103;210,Sharland2001,sedimentary
-303,SYR,Cherrife Shale Formation,Formation,Palmyra,126.5,121.0,SH,SST,uncertain,AP8,103;248;249,Sharland2001,sedimentary
-304,SYR,Rutbah Formation,Formation,Southeast subsurface,112.0,104.0,SST,,bracketed,AP8,92;256;259,Sharland2001,sedimentary
-305,SYR,Hayyan Formation,Formation,Sinjar and Palmyra,111.5,100.8,LST,DOL,uncertain,AP8,103;256;259;263,Sharland2001,sedimentary
-306,SYR,Judea Formation,Formation,Southeast subsurface and Palmyra,100.8,94.0,LST,DOL,bracketed,AP8,103;265;271,Sharland2001,sedimentary
-307,SYR,Abtar Formation,Formation,Western outcrop,94.0,92.0,MRL,LST,one-mfs,AP8,103;273,Sharland2001,sedimentary
-308,SYR,R’mah Formation,Formation,West and Euphrates graben,88.5,86.0,CHT,LST,one-mfs,AP9,54;276,Sharland2001,sedimentary
-309,SYR,Soukhne Formation,Formation,Northeast Syria,85.5,80.0,LST,MRL,one-mfs,AP9,54;278,Sharland2001,sedimentary
-310,SYR,Erek Formation,Formation,Southeast and west,85.5,76.0,MRL,,bracketed,AP9,54;278;280,Sharland2001,sedimentary
-311,SYR,Shiranish Formation,Formation,East Syria,76.0,65.0,MRL,,one-mfs,AP9,54;282,Sharland2001,sedimentary
-312,SYR,Jaddala Formation,Formation,East Syria,49.5,37.0,MRL,CHT,one-mfs,AP10,55;290,Sharland2001,sedimentary
-313,SYR,Chilou Formation,Formation,East Syria,33.5,28.0,LST,,one-mfs,AP11,55;293,Sharland2001,sedimentary
-314,SYR,Euphrates Formation,Formation,East Syria,23.5,19.5,LST,,one-mfs,AP11,103;295,Sharland2001,sedimentary
-315,SYR,Jeribe Formation,Formation,East Syria,15.5,14.5,LST,,one-mfs,AP11,55;299,Sharland2001,sedimentary
-316,SYR,Fars Formation,Formation,East Syria,14.5,11.0,ANH,MRL,estimated,AP11,54,Sharland2001,sedimentary
-317,JOR,Saramuj Group,Group,Southwest outcrop,600.0,569.5,CGL,LST,one-mfs,AP1,62;127,Sharland2001,sedimentary
-318,JOR,Burj Formation,Formation,Southwest outcrop,518.0,505.0,DOL,LST,estimated,AP2,50,Sharland2001,sedimentary
-319,JOR,Umm Ishrin Formation,Formation,Southwest outcrop,505.0,494.5,SST,,estimated,AP2,63,Sharland2001,sedimentary
-320,JOR,Disi Formation,Formation,South Jordan,494.5,487.4,SST,,one-mfs,AP2,72;142,Sharland2001,sedimentary
-321,JOR,Umm Sahm Formation,Formation,South Jordan,487.4,470.0,SST,,one-mfs,AP2,103;143,Sharland2001,sedimentary
-322,JOR,Hiswah Formation,Formation,South Jordan,470.0,460.0,SH,,one-mfs,AP2,103;144,Sharland2001,sedimentary
-323,JOR,Dubaydib Formation,Formation,South Jordan,460.0,453.5,SST,,estimated,AP2,103,Sharland2001,sedimentary
-324,JOR,Tubeiliyat Formation,Formation,South Jordan,453.5,447.0,SH,SST,one-mfs,AP2,103;148,Sharland2001,sedimentary
-325,JOR,Mudawwara Formation,Formation,South Jordan,440.8,430.0,SH,,one-mfs,AP3,79;150,Sharland2001,sedimentary
-326,JOR,Khushsha Formation,Formation,South Jordan,430.0,417.8,SST,LST,one-mfs,AP3,103;158,Sharland2001,sedimentary
-327,JOR,Umm Irna Formation,Formation,Dead Sea outcrop,256.0,250.0,SST,,uncertain,AP6,103;174,Sharland2001,sedimentary
-328,JOR,Ma’in Formation,Formation,Western outcrop,248.3,246.3,MRL,LST,one-mfs,AP6,103;184,Sharland2001,sedimentary
-329,JOR,Suwayma Formation,Formation,Subsurface,248.3,241.7,LST,SH,bracketed,AP6,103;184;186;188,Sharland2001,sedimentary
-330,JOR,Dardur Formation,Formation,Western outcrop,246.3,245.3,LST,,one-mfs,AP6,103;186,Sharland2001,sedimentary
-331,JOR,Ain Musa Formation,Formation,Western outcrop,245.3,241.7,LST,,one-mfs,AP6,103;188,Sharland2001,sedimentary
-332,JOR,Hisban Formation,Formation,Western outcrop and subsurface,241.7,236.0,LST,DOL,one-mfs,AP6,103;192,Sharland2001,sedimentary
-333,JOR,Iraq Al Amir Formation,Formation,Western outcrop,236.0,222.5,LST,SH,one-mfs,AP6,103;194,Sharland2001,sedimentary
-334,JOR,Salit Formation,Formation,Northern highlands subsurface,234.0,226.0,DOL,LST,bracketed,AP6,103;194;195,Sharland2001,sedimentary
-335,JOR,Abu Ruweis Formation,Formation,Western outcrop and subsurface,222.5,210.0,ANH,SH,bracketed,AP6,103;196;197,Sharland2001,sedimentary
-336,JOR,Nimr Formation,Formation,Subsurface,185.5,180.0,LST,,one-mfs,AP6,63;199,Sharland2001,sedimentary
-337,JOR,Dhahab Formation,Formation,Subsurface,175.4,170.0,LST,SH,uncertain,AP7,63;205,Sharland2001,sedimentary
-338,JOR,Hamam Formation,Formation,Northeast highlands,168.4,162.4,LST,,one-mfs,AP7,103;207,Sharland2001,sedimentary
-339,JOR,Mughanniyya Formation,Formation,Subsurface,162.4,155.8,LST,,bracketed,AP7,103;210;216,Sharland2001,sedimentary
-340,JOR,Muaddi Formation,Formation,Western Jordan,162.4,153.8,MRL,LST,bracketed,AP7,103;210;216;218,Sharland2001,sedimentary
-341,JOR,Kurnub Sandstone,Formation,Widespread,126.0,101.3,SST,,bracketed,AP8,103;250;254;259,Sharland2001,sedimentary
-342,JOR,Subeihi Formation,Formation,Western outcrop,111.5,101.3,SST,SH,uncertain,AP8,103;256;259,Sharland2001,sedimentary
-343,JOR,Naur Formation,Formation,Ajlun Group,101.3,98.3,LST,,one-mfs,AP8,103;263,Sharland2001,sedimentary
-344,JOR,Fuheis Formation,Formation,Ajlun Group,98.3,96.0,MRL,SH,one-mfs,AP8,103;265,Sharland2001,sedimentary
-345,JOR,Hummar Formation,Formation,Ajlun Group,96.0,93.3,LST,DOL,one-mfs,AP8,103;271,Sharland2001,sedimentary
-346,JOR,Shuayb Formation,Formation,Ajlun Group,93.3,92.3,MRL,LST,one-mfs,AP8,103;273,Sharland2001,sedimentary
-347,JOR,Wadi As Sir Formation,Formation,Ajlun Group,92.3,89.0,LST,DOL,estimated,AP9,103,Sharland2001,sedimentary
-348,JOR,Wadi Umm Ghudran Formation,Formation,Belqa Group,89.0,83.5,CHK,,bracketed,AP9,103;276;278,Sharland2001,sedimentary
-349,JOR,Amman Formation,Formation,Belqa Group,83.5,72.0,CHT,LST,one-mfs,AP9,103;280,Sharland2001,sedimentary
-350,JOR,Al Hisa Formation,Formation,Belqa Group,72.0,67.8,PHS,CHK,one-mfs,AP9,103;282,Sharland2001,sedimentary
-351,JOR,Muwaqqar Formation,Formation,Belqa Group,68.3,58.0,MRL,CHK,one-mfs,AP9,54;282,Sharland2001,sedimentary
-352,JOR,Umm Rijam Formation,Formation,Belqa Group,58.0,49.3,CHT,CHK,estimated,AP10,103,Sharland2001,sedimentary
-353,JOR,Wadi Shallala Formation,Formation,Belqa Group,49.3,40.0,MRL,CHK,one-mfs,AP10,103;290,Sharland2001,sedimentary
-354,JOR,Dahahkie Formation,Formation,Subsurface,34.0,28.0,CHK,,uncertain,AP11,103;293,Sharland2001,sedimentary
-355,JOR,Dana Formation,Formation,Southwest,17.0,14.0,CGL,MRL,one-mfs,AP11,103;299,Sharland2001,sedimentary
-356,LBN,Kesrouane Limestone,Formation,Mount Lebanon,176.0,150.5,LST,DOL,bracketed,AP7,103;205;207;210;216;218;220;222;226;228,Sharland2001,sedimentary
-357,LBN,Bhannes Formation,Formation,Mount Lebanon,150.5,148.0,VOL,MRL,estimated,AP7,103,Sharland2001,sedimentary
-358,LBN,Salima Limestone,Formation,Mount Lebanon,148.0,145.0,LST,MRL,uncertain,AP8,103;230,Sharland2001,sedimentary
-359,LBN,Grès de base,Formation,Mount Lebanon,126.5,120.3,SST,,bracketed,AP8,103;248;249,Sharland2001,sedimentary
-360,LBN,Orbitolina Beds,Formation,Mount Lebanon,120.3,116.3,SST,LST,one-mfs,AP8,103;250,Sharland2001,sedimentary
-361,LBN,Jezzine Limestone,Formation,Mount Lebanon,116.3,113.0,LST,,one-mfs,AP8,103;254,Sharland2001,sedimentary
-362,LBN,Cardium Beds,Formation,Mount Lebanon,112.0,107.0,MRL,LST,one-mfs,AP8,103;256,Sharland2001,sedimentary
-363,LBN,Knemiceras Beds,Formation,Mount Lebanon,107.0,101.3,MRL,LST,one-mfs,AP8,103;259,Sharland2001,sedimentary
-364,LBN,Sannine Limestone,Formation,Mount Lebanon,101.3,93.6,LST,DOL,bracketed,AP8,103;263;265;271,Sharland2001,sedimentary
-365,LBN,Hippurites Limestone,Formation,Mount Lebanon,93.6,89.0,LST,,one-mfs,AP9,103;273,Sharland2001,sedimentary
-366,LBN,Chekka Marl Formation,Formation,Mount Lebanon,88.4,65.0,MRL,CHK,one-mfs,AP9,103;276,Sharland2001,sedimentary
-367,TUR,Derik Formation,Formation,Derik-Mardin,590.0,569.5,MET,LST,one-mfs,AP1,103;127,Sharland2001,sedimentary
-368,TUR,Sadan Formation,Formation,Derik-Mardin,550.5,528.0,SST,,bracketed,AP1,103;130;132,Sharland2001,sedimentary
-369,TUR,Koruk Formation,Formation,Derik-Mardin,528.0,509.5,DOL,LST,one-mfs,AP2,103;134,Sharland2001,sedimentary
-370,TUR,Sosink Formation,Formation,Derik-Mardin,510.5,494.5,SH,SST,bracketed,AP2,63;134;140,Sharland2001,sedimentary
-371,TUR,Seydisehir Formation,Formation,Hakkari,511.0,484.5,SH,SST,bracketed,AP2,63;134;140;142;143,Sharland2001,sedimentary
-372,TUR,Bedinan Formation,Formation,Derik-Mardin,453.5,444.0,SST,SH,one-mfs,AP2,69;148,Sharland2001,sedimentary
-373,TUR,Sort Dere Formation,Formation,Hakkari,441.0,425.0,SH,,one-mfs,AP3,103;150,Sharland2001,sedimentary
-374,TUR,Dadas Formation,Formation,Hazro area,418.5,395.0,SH,LST,one-mfs,AP3,74;158,Sharland2001,sedimentary
-375,TUR,Hazro Formation,Formation,Hazro area,395.0,385.0,SST,,estimated,AP3,103,Sharland2001,sedimentary
-376,TUR,Koprulu Formation,Formation,Hakkari,355.5,330.0,LST,SH,bracketed,AP4,81;165;167,Sharland2001,sedimentary
-377,TUR,Inbirik Formation,Formation,Hakkari,253.0,250.3,LST,,one-mfs,AP6,103;174,Sharland2001,sedimentary
-378,TUR,Gomaniibrik Formation,Formation,Hakkari,250.3,247.8,LST,DOL,bracketed,AP6,103;179;184,Sharland2001,sedimentary
-379,TUR,Goyan Formation,Formation,Hakkari,245.5,237.8,LST,SH,uncertain,AP6,103;188;192,Sharland2001,sedimentary
-380,TUR,Uludere Formation,Formation,Hakkari,237.8,228.0,SH,LST,one-mfs,AP6,103;194,Sharland2001,sedimentary
-381,TUR,Bakuk Formation,Formation,Southeast Turkey,226.5,210.0,ANH,DOL,uncertain,AP6,103;195;196;197,Sharland2001,sedimentary
-382,TUR,Gimeli Formation,Formation,Southeast Turkey,185.5,163.0,DOL,LST,uncertain,AP7,103;199,Sharland2001,sedimentary
-383,TUR,Kozluca Formation,Formation,Southeast Turkey,162.5,150.0,LST,DOL,uncertain,AP7,103;210,Sharland2001,sedimentary
-384,TUR,Sabunsuyu Formation,Formation,Mardin high,111.4,98.3,DOL,LST,bracketed,AP8,103;256;259;263,Sharland2001,sedimentary
-385,TUR,Derdere Formation,Formation,Mardin high,98.3,92.8,LST,DOL,bracketed,AP8,103;265;271;273,Sharland2001,sedimentary
-386,TUR,Karababa Formation,Formation,Southeast Turkey,86.0,83.0,LST,MRL,one-mfs,AP9,103;278,Sharland2001,sedimentary
-387,TUR,Sayindere Formation,Formation,Southeast Turkey,78.4,72.0,MRL,LST,one-mfs,AP9,103;280,Sharland2001,sedimentary
-388,TUR,Besni Formation,Formation,Southeast Turkey,72.0,65.0,LST,,one-mfs,AP9,103;282,Sharland2001,sedimentary
-389,TUR,Germav Formation,Formation,Southeast Turkey,72.0,60.0,MRL,SH,one-mfs,AP9,54;282,Sharland2001,sedimentary
-390,TUR,Gercus Formation,Formation,Southeast Turkey,55.0,45.0,SST,CGL,estimated,AP10,103,Sharland2001,sedimentary
-391,TUR,Midyat Formation,Formation,Southeast Turkey,45.0,37.0,LST,,estimated,AP10,103,Sharland2001,sedimentary
-392,SAU,Adaffa Formation,Formation,NW Red Sea,101.2,76.0,SST,SH,published,AP9,,Hughes1999,sedimentary
-393,SAU,Tayran Group,Group,NW Red Sea,25.5,21.5,CGL,LST,published,AP11,,HughesJohnson2005,sedimentary
-394,SAU,Burqan Formation,Formation,Red Sea coast,21.5,18.5,SST,SH,published,AP11,,HughesJohnson2005,sedimentary
-395,SAU,Jabal Kibrit Formation,Formation,NW Red Sea,18.5,15.4,LST,MRL,published,AP11,,HughesJohnson2005,sedimentary
-396,SAU,Kial Formation,Formation,Red Sea coast,15.4,10.8,SH,ANH,published,AP11,,HughesJohnson2005,sedimentary
-397,SAU,Mansiyah Formation,Formation,Red Sea coast,10.8,9.2,HAL,ANH,published,AP11,,HughesJohnson2005,sedimentary
-398,SAU,Ghawwas Formation,Formation,Red Sea coast,9.2,6.2,SST,CGL,published,AP11,,HughesJohnson2005,sedimentary
-399,SAU,Lisan Group,Group,NW Red Sea,4.4,0.0,SST,LST,published,AP11,,HughesJohnson2005,sedimentary
-400,SAU,Jizan Group,Group,SW Red Sea,30.0,21.0,VOL,SH,published,AP11,,Fedorik2023,sedimentary
+id,country_iso3,name,rank,region,base_ma,top_ma,lith_primary,lith_secondary,age_quality,tms,source_pages,source,rock_type,setting,note
+1,SAU,Jubaylah Group,Group,NW Arabian Shield,610.0,568.0,LST,SST,uncertain,AP1,62;127,Sharland2001,sedimentary,O,
+2,SAU,Fatima Group,Group,Central Arabian Shield,562.0,530.0,SH,LST,uncertain,AP1,67;130;132,Sharland2001,sedimentary,O,
+3,SAU,Saq Formation,Formation,Interior,515.0,478.0,SST,,bracketed,AP2,62;134;142;143,Sharland2001,sedimentary,OS,
+4,SAU,Qasim Formation,Formation,Interior,472.0,446.0,SH,SST,bracketed,AP2,50;144;148,Sharland2001,sedimentary,OS,
+5,SAU,Sarah Formation,Formation,Interior,446.0,443.5,DMT,SST,estimated,AP3,57,Sharland2001,sedimentary,OS,
+6,SAU,Qalibah Formation,Formation,Interior,443.0,424.0,SH,SLT,one-mfs,AP3,45;150,Sharland2001,sedimentary,OS,
+7,SAU,Tawil Formation,Formation,Interior,418.5,409.0,SST,,one-mfs,AP3,48;158,Sharland2001,sedimentary,OS,
+8,SAU,Jauf Formation,Formation,North Arabia,408.0,391.0,SST,LST,bracketed,AP3,48;161;163,Sharland2001,sedimentary,OS,
+9,SAU,Jubah Formation,Formation,North Arabia,391.0,354.5,SST,,one-mfs,AP3,48;165,Sharland2001,sedimentary,OS,
+10,SAU,Berwath Formation,Formation,North Arabia,350.0,326.0,SH,LST,one-mfs,AP4,48;167,Sharland2001,sedimentary,S,
+11,SAU,Unayzah Formation,Formation,Interior,305.0,262.0,SST,SH,one-mfs,AP5,51;169,Sharland2001,sedimentary,OS,
+12,SAU,Khuff Formation,Formation,Interior,255.0,245.8,LST,ANH,bracketed,AP6,49;174;179;183;184;186,Sharland2001,sedimentary,OS,
+13,SAU,Sudair Formation,Formation,Interior,245.8,241.0,SH,DOL,one-mfs,AP6,91;188,Sharland2001,sedimentary,OS,
+14,SAU,Jilh Formation,Formation,Interior,241.0,221.0,LST,SST,bracketed,AP6,91;194;195,Sharland2001,sedimentary,OS,
+15,SAU,Minjur Formation,Formation,Interior,221.0,205.7,SST,SH,estimated,AP6,91,Sharland2001,sedimentary,OS,
+16,SAU,Marrat Formation,Formation,Interior,193.0,180.1,LST,SH,one-mfs,AP6,90;199,Sharland2001,sedimentary,OS,
+17,SAU,Dhruma Formation,Formation,Interior,176.5,161.5,LST,SH,bracketed,AP7,50;205;207;210,Sharland2001,sedimentary,OS,
+18,SAU,Tuwaiq Mountain Formation,Formation,Interior,161.5,157.0,LST,,estimated,AP7,97,Sharland2001,sedimentary,OS,
+19,SAU,Hanifa Formation,Formation,Interior,157.0,153.5,LST,SH,bracketed,AP7,45;216;218,Sharland2001,sedimentary,OS,
+20,SAU,Jubaila Formation,Formation,Interior,153.5,152.0,LST,,one-mfs,AP7,97;220,Sharland2001,sedimentary,OS,
+21,SAU,Arab Formation,Formation,Eastern Province,152.0,150.5,LST,ANH,bracketed,AP7,100;222;226;228,Sharland2001,sedimentary,OS,
+22,SAU,Hith Formation,Formation,Eastern Province,150.5,146.0,ANH,,estimated,AP8,54;230,Sharland2001,sedimentary,OS,
+23,SAU,Sulaiy Formation,Formation,Interior,146.0,137.5,LST,,bracketed,AP8,54;237;240,Sharland2001,sedimentary,OS,
+24,SAU,Yamama Formation,Formation,Interior,137.5,130.0,LST,,one-mfs,AP8,100;241,Sharland2001,sedimentary,OS,
+25,SAU,Buwaib Formation,Formation,Interior,130.0,125.5,LST,SH,bracketed,AP8,103;246;248,Sharland2001,sedimentary,O,
+26,SAU,Biyadh Formation,Formation,Interior,125.5,120.5,SST,SH,one-mfs,AP8,103;249,Sharland2001,sedimentary,OS,
+27,SAU,Shu’aiba Formation,Formation,Eastern Province,120.5,114.0,LST,,one-mfs,AP8,42;250,Sharland2001,sedimentary,S,
+28,SAU,Wasia Formation,Formation,Interior and Eastern Province,111.5,92.0,SST,LST,bracketed,AP8,54;256;259;263;271;273,Sharland2001,sedimentary,OS,
+29,SAU,Shilaif Formation,Formation,Southeast (Shaybah),98.3,95.4,SH,LST,one-mfs,AP8,54;265,Sharland2001,sedimentary,S,
+30,SAU,Aruma Formation,Formation,Interior,88.6,65.0,LST,MRL,bracketed,AP9,54;276;278;280;282,Sharland2001,sedimentary,OS,
+31,SAU,Umm Er Radhuma Formation,Formation,Interior,58.5,52.0,DOL,LST,one-mfs,AP10,54;286,Sharland2001,sedimentary,OS,
+32,SAU,Rus Formation,Formation,Interior,52.0,49.5,ANH,DOL,estimated,AP10,55,Sharland2001,sedimentary,OS,
+33,SAU,Dammam Formation,Formation,Interior,49.5,39.0,LST,MRL,one-mfs,AP10,50;290,Sharland2001,sedimentary,OS,
+34,SAU,Hadrukh Formation,Formation,Eastern Province,23.4,19.0,SST,MRL,one-mfs,AP11,54;295,Sharland2001,sedimentary,O,
+35,SAU,Dam Formation,Formation,Eastern Province,19.0,15.0,LST,MRL,one-mfs,AP11,103;298,Sharland2001,sedimentary,O,
+36,KWT,Jauf Formation,Formation,Subsurface,408.0,391.0,SST,LST,bracketed,AP3,48;161;163,Sharland2001,sedimentary,S,
+37,KWT,Khuff Formation,Formation,Subsurface,255.0,248.3,LST,ANH,bracketed,AP6,49;179;183,Sharland2001,sedimentary,S,
+38,KWT,Sudair Formation,Formation,Subsurface,248.3,241.0,SH,DOL,one-mfs,AP6,91;184,Sharland2001,sedimentary,S,
+39,KWT,Jilh Formation,Formation,Subsurface,241.0,222.0,LST,ANH,estimated,AP6,91,Sharland2001,sedimentary,S,
+40,KWT,Minjur Formation,Formation,Subsurface,222.0,205.7,SST,DOL,one-mfs,AP6,91;197,Sharland2001,sedimentary,S,
+41,KWT,Marrat Formation,Formation,Subsurface,192.0,180.1,LST,SH,one-mfs,AP6,90;199,Sharland2001,sedimentary,S,
+42,KWT,Dhruma Formation,Formation,Subsurface,180.1,169.2,SH,LST,one-mfs,AP7,50;205,Sharland2001,sedimentary,S,
+43,KWT,Sargelu Formation,Formation,Subsurface,169.2,161.6,LST,,bracketed,AP7,97;207;210,Sharland2001,sedimentary,S,
+44,KWT,Najmah Formation,Formation,Subsurface,162.2,152.0,LST,SH,bracketed,AP7,97;210;216;218;220,Sharland2001,sedimentary,S,
+45,KWT,Gotnia Formation,Formation,Subsurface,152.0,149.5,ANH,HAL,bracketed,AP7,54;222;226;228,Sharland2001,sedimentary,S,
+46,KWT,Hith Formation,Formation,Subsurface,149.5,147.3,ANH,,estimated,AP8,54,Sharland2001,sedimentary,S,
+47,KWT,Makhul Formation,Formation,Subsurface,147.3,142.0,LST,SH,bracketed,AP8,54;230;237,Sharland2001,sedimentary,S,
+48,KWT,Minagish Formation,Formation,Subsurface,142.0,136.5,LST,,one-mfs,AP8,54;240,Sharland2001,sedimentary,S,
+49,KWT,Ratawi Formation,Formation,Subsurface,136.5,130.0,LST,SH,one-mfs,AP8,54;241,Sharland2001,sedimentary,S,
+50,KWT,Zubair Formation,Formation,Subsurface,130.0,120.3,SST,SH,bracketed,AP8,49;246;248;249,Sharland2001,sedimentary,S,
+51,KWT,Shu’aiba Formation,Formation,Subsurface,120.3,114.0,LST,,bracketed,AP8,42;250;254,Sharland2001,sedimentary,S,
+52,KWT,Burgan Formation,Formation,Subsurface,111.5,101.4,SST,SH,one-mfs,AP8,49;259,Sharland2001,sedimentary,S,
+53,KWT,Mauddud Formation,Formation,Subsurface,101.4,99.3,LST,,one-mfs,AP8,54;263,Sharland2001,sedimentary,S,
+54,KWT,Wara Formation,Formation,Subsurface,99.3,98.3,SST,SH,estimated,AP8,54,Sharland2001,sedimentary,S,
+55,KWT,Ahmadi Formation,Formation,Subsurface,98.3,95.6,SH,LST,one-mfs,AP8,54;265,Sharland2001,sedimentary,S,
+56,KWT,Rumaila Formation,Formation,Subsurface,95.6,94.2,LST,,one-mfs,AP8,54;271,Sharland2001,sedimentary,S,
+57,KWT,Mishrif Formation,Formation,Subsurface,94.2,92.0,LST,,one-mfs,AP8,54;273,Sharland2001,sedimentary,S,
+58,KWT,Khasib Formation,Formation,Subsurface,88.5,86.5,LST,,one-mfs,AP9,54;276,Sharland2001,sedimentary,S,
+59,KWT,Tanuma Formation,Formation,Subsurface,86.5,85.6,SH,,estimated,AP9,54,Sharland2001,sedimentary,S,
+60,KWT,Gudair Formation,Formation,Subsurface,85.6,78.5,LST,MRL,one-mfs,AP9,103;278,Sharland2001,sedimentary,S,
+61,KWT,Hartha Formation,Formation,Subsurface,78.5,72.0,LST,,one-mfs,AP9,54;280,Sharland2001,sedimentary,S,
+62,KWT,Tayarat Formation,Formation,Subsurface,72.0,65.0,LST,DOL,one-mfs,AP9,54;282,Sharland2001,sedimentary,S,
+63,KWT,Umm Er Radhuma Formation,Formation,Subsurface,59.0,52.0,DOL,ANH,one-mfs,AP10,54;286,Sharland2001,sedimentary,S,
+64,KWT,Rus Formation,Formation,Subsurface,52.0,49.5,ANH,,estimated,AP10,55,Sharland2001,sedimentary,S,
+65,KWT,Dammam Formation,Formation,Subsurface,49.5,40.0,LST,,one-mfs,AP10,50;290,Sharland2001,sedimentary,OS,
+66,KWT,Ghar Formation,Formation,Subsurface,23.4,19.0,SST,,uncertain,AP11,54;295,Sharland2001,sedimentary,S,
+67,KWT,Fars Formation,Formation,Subsurface,19.0,11.5,SH,ANH,one-mfs,AP11,54;301,Sharland2001,sedimentary,OS,
+68,KWT,Dibdibba Formation,Formation,Subsurface,11.5,1.8,CGL,SST,estimated,AP11,55,Sharland2001,sedimentary,S,
+69,QAT,Qalibah Formation,Formation,Subsurface,443.0,425.0,SH,,one-mfs,AP3,45;150,Sharland2001,sedimentary,S,
+70,QAT,Tawil Formation,Formation,Subsurface,418.5,409.0,SST,,one-mfs,AP3,48;158,Sharland2001,sedimentary,S,
+71,QAT,Khuff Formation,Formation,Subsurface,255.0,245.8,LST,ANH,bracketed,AP6,49;179;183,Sharland2001,sedimentary,S,
+72,QAT,Suwei Formation,Formation,Subsurface,245.8,241.0,SH,DOL,one-mfs,AP6,103;188,Sharland2001,sedimentary,S,
+73,QAT,Gulailah Formation,Formation,Subsurface,241.0,222.0,LST,ANH,bracketed,AP6,91;194;195,Sharland2001,sedimentary,S,
+74,QAT,Minjur Formation,Formation,Subsurface,222.0,205.7,SST,,estimated,AP6,91,Sharland2001,sedimentary,S,
+75,QAT,Izhara Formation,Formation,Subsurface,176.5,169.5,SH,LST,one-mfs,AP7,97;205,Sharland2001,sedimentary,S,
+76,QAT,Araej Formation,Formation,Subsurface,169.5,158.0,LST,,bracketed,AP7,97;207;210,Sharland2001,sedimentary,S,
+77,QAT,Hanifa Formation,Formation,Subsurface,158.0,153.4,LST,SH,bracketed,AP7,45;216;218,Sharland2001,sedimentary,S,
+78,QAT,Jubaila Formation,Formation,Subsurface,153.4,152.0,LST,,one-mfs,AP7,97;220,Sharland2001,sedimentary,S,
+79,QAT,Arab Formation,Formation,Subsurface,152.0,150.5,LST,ANH,bracketed,AP7,100;222;226;228,Sharland2001,sedimentary,S,
+80,QAT,Hith Formation,Formation,Subsurface,150.5,146.0,ANH,,estimated,AP8,54;230,Sharland2001,sedimentary,S,
+81,QAT,Sulaiy Formation,Formation,Subsurface,146.0,137.0,LST,,one-mfs,AP8,54;237,Sharland2001,sedimentary,S,
+82,QAT,Yamama Formation,Formation,Subsurface,137.0,130.0,LST,,estimated,AP8,100,Sharland2001,sedimentary,S,
+83,QAT,Buwaib Formation,Formation,Subsurface,130.0,125.0,LST,SH,estimated,AP8,103,Sharland2001,sedimentary,S,
+84,QAT,Kharaib Formation,Formation,Subsurface,125.0,120.6,LST,,one-mfs,AP8,50;249,Sharland2001,sedimentary,S,
+85,QAT,Hawar Formation,Formation,Subsurface,120.6,119.5,SH,LST,one-mfs,AP8,50;250,Sharland2001,sedimentary,S,
+86,QAT,Shu’aiba Formation,Formation,Subsurface,119.5,113.0,LST,,estimated,AP8,42,Sharland2001,sedimentary,S,
+87,QAT,Nahr Umr Formation,Formation,Subsurface,111.5,101.3,SH,SST,one-mfs,AP8,54;256,Sharland2001,sedimentary,S,
+88,QAT,Mauddud Formation,Formation,Subsurface,101.3,99.3,LST,,one-mfs,AP8,54;263,Sharland2001,sedimentary,S,
+89,QAT,Ahmadi Formation,Formation,Subsurface,99.3,96.0,SH,LST,one-mfs,AP8,54;265,Sharland2001,sedimentary,S,
+90,QAT,Mishrif Formation,Formation,Subsurface,96.0,92.0,LST,,estimated,AP8,54,Sharland2001,sedimentary,S,
+91,QAT,Laffan Formation,Formation,Subsurface,88.6,87.0,SH,,one-mfs,AP9,45;276,Sharland2001,sedimentary,S,
+92,QAT,Halul Formation,Formation,Subsurface,87.0,83.5,LST,MRL,one-mfs,AP9,54;278,Sharland2001,sedimentary,S,
+93,QAT,Fiqa Formation,Formation,Subsurface,83.5,72.0,SH,MRL,estimated,AP9,45,Sharland2001,sedimentary,S,
+94,QAT,Simsima Formation,Formation,Subsurface,72.0,65.0,LST,,estimated,AP9,54,Sharland2001,sedimentary,S,
+95,QAT,Umm Er Radhuma Formation,Formation,Subsurface,59.0,52.0,DOL,LST,one-mfs,AP10,54;286,Sharland2001,sedimentary,S,
+96,QAT,Rus Formation,Formation,Subsurface,52.0,49.5,ANH,,estimated,AP10,55,Sharland2001,sedimentary,OS,
+97,QAT,Dammam Formation,Formation,Subsurface,49.5,40.0,LST,,one-mfs,AP10,50;290,Sharland2001,sedimentary,OS,
+98,QAT,Dam Formation,Formation,Outcrop and subsurface,19.0,15.0,LST,MRL,one-mfs,AP11,103;298,Sharland2001,sedimentary,OS,
+99,ARE,Hormuz Series,Series,Subsurface,575.0,530.0,HAL,ANH,uncertain,AP1,54;127;130,Sharland2001,sedimentary,S,
+100,ARE,Gharif Formation,Formation,Subsurface,285.0,258.0,SST,SH,uncertain,AP5,84;169,Sharland2001,sedimentary,S,
+101,ARE,Khuff Formation,Formation,Subsurface,255.0,245.8,LST,ANH,bracketed,AP6,49;174;179;184;186,Sharland2001,sedimentary,S,
+102,ARE,Sudair Formation,Formation,Subsurface,245.8,241.0,SH,DOL,one-mfs,AP6,91;188,Sharland2001,sedimentary,S,
+103,ARE,Gulailah Formation,Formation,Subsurface,241.0,221.5,LST,ANH,bracketed,AP6,91;194;195;196,Sharland2001,sedimentary,S,
+104,ARE,Minjur Formation,Formation,Subsurface,221.5,184.5,SST,SH,uncertain,AP6,91;197;199,Sharland2001,sedimentary,S,
+105,ARE,Marrat Formation,Formation,Subsurface,184.5,174.0,LST,SH,one-mfs,AP7,90;205,Sharland2001,sedimentary,S,
+106,ARE,Izhara Formation,Formation,Subsurface,176.0,169.5,SH,LST,one-mfs,AP7,97;205,Sharland2001,sedimentary,S,
+107,ARE,Musandam Group,Group,Musandam outcrop,190.0,150.0,LST,DOL,bracketed,AP7,43;199;205;207,Sharland2001,sedimentary,O,
+108,ARE,Araej Formation,Formation,Subsurface,169.5,158.5,LST,,bracketed,AP7,97;207;210,Sharland2001,sedimentary,S,
+109,ARE,Diyab Formation,Formation,Subsurface,158.5,152.0,SH,LST,bracketed,AP7,97;216;220,Sharland2001,sedimentary,S,
+110,ARE,Hanifa Formation,Formation,Subsurface (west),158.5,153.4,LST,SH,bracketed,AP7,45;216;218,Sharland2001,sedimentary,S,
+111,ARE,Jubaila Formation,Formation,Subsurface (west),153.4,152.0,LST,,one-mfs,AP7,97;220,Sharland2001,sedimentary,S,
+112,ARE,Arab Formation,Formation,Subsurface,152.0,150.5,LST,ANH,bracketed,AP7,100;222;226;228,Sharland2001,sedimentary,S,
+113,ARE,Hith Formation,Formation,Subsurface,150.5,146.0,ANH,,uncertain,AP8,54;230,Sharland2001,sedimentary,S,
+114,ARE,Habshan Formation,Formation,Subsurface,146.0,135.0,LST,,bracketed,AP8,54;237;240;241,Sharland2001,sedimentary,S,
+115,ARE,Rayda Formation,Formation,East UAE,143.5,141.0,LST,MRL,one-mfs,AP8,54;237,Sharland2001,sedimentary,OS,
+116,ARE,Lekhwair Formation,Formation,Subsurface,135.0,130.0,LST,SH,estimated,AP8,54,Sharland2001,sedimentary,S,
+117,ARE,Zakum Formation,Formation,Subsurface,130.0,126.5,LST,,one-mfs,AP8,97;246,Sharland2001,sedimentary,S,
+118,ARE,Nasr Formation,Formation,Subsurface,126.5,124.5,LST,,one-mfs,AP8,103;248,Sharland2001,sedimentary,S,
+119,ARE,Kharaib Formation,Formation,Subsurface,124.5,120.5,LST,,one-mfs,AP8,50;249,Sharland2001,sedimentary,S,
+120,ARE,Hawar Formation,Formation,Subsurface,120.5,119.5,SH,LST,one-mfs,AP8,50;250,Sharland2001,sedimentary,S,
+121,ARE,Shu’aiba Formation,Formation,Subsurface,119.5,113.0,LST,,one-mfs,AP8,42;254,Sharland2001,sedimentary,OS,
+122,ARE,Nahr Umr Formation,Formation,Subsurface,111.5,101.3,SH,LST,bracketed,AP8,54;256;259,Sharland2001,sedimentary,OS,
+123,ARE,Mauddud Formation,Formation,Subsurface,101.3,98.6,LST,,one-mfs,AP8,54;263,Sharland2001,sedimentary,OS,
+124,ARE,Shilaif Formation,Formation,Subsurface,98.6,94.8,SH,LST,bracketed,AP8,54;265;271,Sharland2001,sedimentary,S,
+125,ARE,Tuwayil Formation,Formation,Abu Dhabi,95.6,94.4,SH,SST,one-mfs,AP8,54;271,Sharland2001,sedimentary,S,
+126,ARE,Mishrif Formation,Formation,Subsurface,94.4,92.0,LST,,one-mfs,AP8,54;273,Sharland2001,sedimentary,S,
+127,ARE,Ruwaydha Formation,Formation,Bab basin,94.4,92.0,LST,SH,one-mfs,AP8,54;273,Sharland2001,sedimentary,,
+128,ARE,Laffan Formation,Formation,Subsurface,88.6,87.0,SH,,one-mfs,AP9,45;276,Sharland2001,sedimentary,S,
+129,ARE,Halul Formation,Formation,Subsurface,87.0,84.0,LST,MRL,one-mfs,AP9,54;278,Sharland2001,sedimentary,S,
+130,ARE,Ilam Formation,Formation,Dubai and north,85.5,80.0,LST,,uncertain,AP9,54;278,Sharland2001,sedimentary,OS,
+131,ARE,Fiqa Formation,Formation,Foredeep,84.0,66.0,SH,MRL,bracketed,AP9,45;280;282,Sharland2001,sedimentary,S,
+132,ARE,Simsima Formation,Formation,Onshore and outcrop,72.0,65.0,LST,,one-mfs,AP9,54;282,Sharland2001,sedimentary,OS,
+133,ARE,Umm Er Radhuma Formation,Formation,Subsurface,59.0,52.0,DOL,LST,one-mfs,AP10,54;286,Sharland2001,sedimentary,OS,
+134,ARE,Rus Formation,Formation,Subsurface,52.0,49.5,ANH,,estimated,AP10,55,Sharland2001,sedimentary,OS,
+135,ARE,Dammam Formation,Formation,Subsurface,49.5,40.0,LST,,one-mfs,AP10,50;290,Sharland2001,sedimentary,OS,
+136,ARE,Asmari Formation,Formation,North UAE,33.5,23.8,LST,,one-mfs,AP11,54;293,Sharland2001,sedimentary,O,
+137,ARE,Ghar Formation,Formation,Subsurface,23.4,19.0,SST,,uncertain,AP11,54;295,Sharland2001,sedimentary,S,
+138,ARE,Dam Formation,Formation,Subsurface,19.0,14.5,LST,MRL,one-mfs,AP11,103;298,Sharland2001,sedimentary,S,
+139,ARE,Mishan Formation,Formation,North UAE,12.5,8.0,MRL,LST,one-mfs,AP11,55;301,Sharland2001,sedimentary,OS,
+140,OMN,Abu Mahara Group,Group,Interior,600.0,566.0,DMT,SH,one-mfs,AP1,65;127,Sharland2001,sedimentary,OS,
+141,OMN,Mistal Formation,Formation,Oman Mountains,590.0,565.0,SH,DMT,one-mfs,AP1,103;127,Sharland2001,sedimentary,O,
+142,OMN,Khufai Formation,Formation,Interior,566.0,552.0,DOL,LST,estimated,AP1,63,Sharland2001,sedimentary,OS,
+143,OMN,Shuram Formation,Formation,Interior,552.0,546.0,SH,SLT,one-mfs,AP1,63;130,Sharland2001,sedimentary,OS,
+144,OMN,Buah Formation,Formation,Interior,546.0,543.0,DOL,,estimated,AP1,63,Sharland2001,sedimentary,OS,
+145,OMN,Ara Formation,Formation,South Oman Salt Basin,543.0,535.0,HAL,DOL,one-mfs,AP1,66;132,Sharland2001,sedimentary,S,
+146,OMN,Amin Formation,Formation,Interior,530.0,518.0,SST,CGL,estimated,AP1,62,Sharland2001,sedimentary,OS,
+147,OMN,Andam Formation,Formation,Interior,514.0,486.0,SST,SH,bracketed,AP2,55;140;142;143,Sharland2001,sedimentary,OS,
+148,OMN,Amdeh Formation,Formation,Oman Mountains,496.0,450.0,SST,SH,bracketed,AP2,103;143;144;148,Sharland2001,sedimentary,O,
+149,OMN,Ghudun Formation,Formation,Interior,486.0,466.0,SST,,estimated,AP2,69,Sharland2001,sedimentary,S,
+150,OMN,Saih Nihayda Formation,Formation,Interior,466.0,458.0,SH,SST,one-mfs,AP2,69;144,Sharland2001,sedimentary,S,
+151,OMN,Hasirah Formation,Formation,Interior,458.0,448.0,SST,SH,one-mfs,AP2,68;148,Sharland2001,sedimentary,S,
+152,OMN,Sahmah Formation,Formation,Interior,441.0,430.0,SH,,one-mfs,AP3,69;150,Sharland2001,sedimentary,S,
+153,OMN,Misfar Formation,Formation,Interior,405.0,390.0,SH,SST,uncertain,AP3,74;161;163,Sharland2001,sedimentary,S,
+154,OMN,Al Khlata Formation,Formation,Interior,305.0,285.0,DMT,SST,estimated,AP4,80,Sharland2001,sedimentary,OS,
+155,OMN,Gharif Formation,Formation,Interior,285.0,262.0,SST,SH,one-mfs,AP5,54;169,Sharland2001,sedimentary,S,
+156,OMN,Saiq Formation,Formation,Oman Mountains,258.0,245.0,DOL,LST,bracketed,AP6,86;174;179,Sharland2001,sedimentary,O,
+157,OMN,Khuff Formation,Formation,Interior,258.0,247.5,LST,ANH,bracketed,AP6,49;174;179;183;184,Sharland2001,sedimentary,S,
+158,OMN,Sudair Formation,Formation,Interior,247.5,241.0,SH,DOL,bracketed,AP6,91;186;188,Sharland2001,sedimentary,S,
+159,OMN,Jilh Formation,Formation,Interior,241.0,221.5,LST,SST,bracketed,AP6,91;194;195;196,Sharland2001,sedimentary,S,
+160,OMN,Mafraq Formation,Formation,Interior,190.0,180.1,SST,SH,one-mfs,AP6,90;199,Sharland2001,sedimentary,OS,
+161,OMN,Sahtan Group,Group,Oman Mountains,188.0,157.0,LST,SH,bracketed,AP7,86;199;210,Sharland2001,sedimentary,O,
+162,OMN,Dhruma Formation,Formation,Interior,177.0,161.6,LST,SH,bracketed,AP7,50;205;207;210,Sharland2001,sedimentary,OS,
+163,OMN,Tuwaiq Mountain Formation,Formation,Interior,162.2,156.5,LST,,uncertain,AP7,97;210,Sharland2001,sedimentary,S,
+164,OMN,Hanifa Formation,Formation,Interior,156.5,152.5,LST,,one-mfs,AP7,45;216,Sharland2001,sedimentary,S,
+165,OMN,Jubaila Formation,Formation,Interior,152.5,151.0,LST,,one-mfs,AP7,97;220,Sharland2001,sedimentary,S,
+166,OMN,Rayda Formation,Formation,North Oman,143.5,138.5,LST,MRL,one-mfs,AP8,54;237,Sharland2001,sedimentary,OS,
+167,OMN,Salil Formation,Formation,North Oman,138.5,134.0,LST,MRL,bracketed,AP8,103;240;241,Sharland2001,sedimentary,O,
+168,OMN,Habshan Formation,Formation,North Oman,134.0,129.5,LST,,estimated,AP8,54,Sharland2001,sedimentary,O,
+169,OMN,Lekhwair Formation,Formation,North Oman,129.5,124.5,LST,,bracketed,AP8,54;246;248,Sharland2001,sedimentary,OS,
+170,OMN,Kharaib Formation,Formation,North Oman,124.5,119.8,LST,,bracketed,AP8,50;249;250,Sharland2001,sedimentary,OS,
+171,OMN,Shu’aiba Formation,Formation,North Oman,119.8,113.0,LST,,one-mfs,AP8,42;254,Sharland2001,sedimentary,OS,
+172,OMN,Nahr Umr Formation,Formation,North Oman,111.5,101.3,SH,LST,bracketed,AP8,54;256;259,Sharland2001,sedimentary,OS,
+173,OMN,Natih Formation,Formation,North Oman,101.3,92.0,LST,SH,bracketed,AP8,54;263;265;271;273,Sharland2001,sedimentary,OS,
+174,OMN,Muti Formation,Formation,Oman Mountains foredeep,89.0,83.0,SH,CGL,one-mfs,AP9,54;276,Sharland2001,sedimentary,OS,
+175,OMN,Fiqa Formation,Formation,Interior and foredeep,88.6,70.0,SH,MRL,bracketed,AP9,45;276;278;280,Sharland2001,sedimentary,S,
+176,OMN,Simsima Formation,Formation,North Oman,70.0,65.0,LST,,one-mfs,AP9,54;282,Sharland2001,sedimentary,OS,
+177,OMN,Umm Er Radhuma Formation,Formation,Interior,59.0,52.0,LST,DOL,one-mfs,AP10,54;286,Sharland2001,sedimentary,OS,
+178,OMN,Rus Formation,Formation,Interior,52.0,49.5,ANH,,estimated,AP10,55,Sharland2001,sedimentary,OS,
+179,OMN,Dammam Formation,Formation,Interior,49.5,40.0,LST,,one-mfs,AP10,50;290,Sharland2001,sedimentary,OS,
+180,OMN,Seeb Formation,Formation,North Oman outcrop,49.5,40.0,LST,,one-mfs,AP10,103;290,Sharland2001,sedimentary,O,
+181,OMN,Taqa Formation,Formation,Dhofar,33.5,17.5,LST,,bracketed,AP11,54;293;298,Sharland2001,sedimentary,O,
+182,OMN,Mughsayl Formation,Formation,Dhofar (basinal),33.5,17.0,SH,LST,bracketed,AP11,103;293;298,Sharland2001,sedimentary,O,
+183,YEM,Shabb Limestone,Formation,South Yemen,572.0,562.0,LST,,uncertain,AP1,67;127,Sharland2001,sedimentary,O,
+184,YEM,Khablah Formation,Formation,South Yemen,555.0,540.0,SH,LST,uncertain,AP1,103;130,Sharland2001,sedimentary,O,
+185,YEM,Shuqra Formation,Formation,Sab’atayn and Marib basins,162.5,156.5,LST,,one-mfs,AP7,103;210,Sharland2001,sedimentary,OS,
+186,YEM,Madbi Formation,Formation,Sab’atayn and Marib basins,156.5,150.3,SH,LST,bracketed,AP7,101;216;220;222;226;228,Sharland2001,sedimentary,OS,
+187,YEM,Sab’atayn Formation,Formation,Sab’atayn basin,150.3,146.8,HAL,ANH,one-mfs,AP8,103;230,Sharland2001,sedimentary,OS,
+188,YEM,Naifa Formation,Formation,Sab’atayn and Masila basins,147.5,137.5,LST,MRL,bracketed,AP8,54;230;237;240,Sharland2001,sedimentary,OS,
+189,YEM,Sa’ar Formation,Formation,Masila basin,137.5,130.0,LST,,one-mfs,AP8,103;241,Sharland2001,sedimentary,S,
+190,YEM,Furt Formation,Formation,Masila basin,130.0,124.5,SH,LST,bracketed,AP8,47;246;248,Sharland2001,sedimentary,S,
+191,YEM,Qishn Formation,Formation,Masila basin,124.5,111.5,SST,LST,bracketed,AP8,54;249;250;254,Sharland2001,sedimentary,OS,
+192,YEM,Harshiyat Formation,Formation,Masila basin,111.5,94.0,SST,SH,bracketed,AP8,54;256;259;263;265,Sharland2001,sedimentary,OS,
+193,YEM,Fartaq Formation,Formation,Eastern Yemen,111.5,92.5,LST,,bracketed,AP8,103;256;259;263;265;271;273,Sharland2001,sedimentary,OS,
+194,YEM,Mukalla Formation,Formation,Eastern Yemen,88.6,72.0,SST,,bracketed,AP9,60;276;280,Sharland2001,sedimentary,OS,
+195,YEM,Sharwayn Formation,Formation,Eastern Yemen,72.0,65.0,LST,MRL,one-mfs,AP9,54;282,Sharland2001,sedimentary,OS,
+196,YEM,Umm Er Radhuma Formation,Formation,Eastern Yemen,59.0,52.0,LST,,one-mfs,AP10,54;286,Sharland2001,sedimentary,OS,
+197,YEM,Jeza Formation,Formation,Eastern Yemen,52.0,49.5,SH,MRL,estimated,AP10,54,Sharland2001,sedimentary,OS,
+198,YEM,Habshiyah Formation,Formation,Eastern Yemen,49.5,40.0,LST,,one-mfs,AP10,103;290,Sharland2001,sedimentary,O,
+199,YEM,Taqa Formation,Formation,Shihr Group,33.5,21.0,LST,,bracketed,AP11,54;293;295,Sharland2001,sedimentary,S,
+200,YEM,Hami Formation,Formation,Shihr Group,23.4,18.0,SH,,one-mfs,AP11,103;295,Sharland2001,sedimentary,S,
+201,YEM,Sarar Formation,Formation,Shihr Group,15.3,10.0,SH,SST,uncertain,AP11,103;299,Sharland2001,sedimentary,S,
+202,IRQ,Khabour Formation,Formation,Western Desert and north,475.0,446.0,SST,SH,bracketed,AP2,68;144;148,Sharland2001,sedimentary,OS,
+203,IRQ,Akkas Formation,Formation,Western Desert,440.5,425.0,SH,SST,one-mfs,AP3,79;150,Sharland2001,sedimentary,S,
+204,IRQ,Ora Formation,Formation,North Iraq,355.5,348.0,SH,LST,one-mfs,AP4,45;165,Sharland2001,sedimentary,OS,
+205,IRQ,Ga’ara Formation,Formation,Western Desert,300.0,260.0,SST,SH,one-mfs,AP5,80;169,Sharland2001,sedimentary,OS,
+206,IRQ,Chia Zairi Formation,Formation,North Iraq,256.0,245.4,LST,DOL,bracketed,AP6,84;174;179;183;184;186,Sharland2001,sedimentary,OS,
+207,IRQ,Mirga Mir Formation,Formation,North Iraq,245.4,238.5,SH,LST,one-mfs,AP6,95;188,Sharland2001,sedimentary,OS,
+208,IRQ,Geli Khana Formation,Formation,North Iraq,238.5,232.6,LST,SH,bracketed,AP6,91;192;194,Sharland2001,sedimentary,O,
+209,IRQ,Kurra Chine Formation,Formation,North Iraq,232.6,215.5,DOL,ANH,bracketed,AP6,91;195;196,Sharland2001,sedimentary,S,
+210,IRQ,Sarki Formation,Formation,North Iraq outcrop,215.5,195.0,DOL,,one-mfs,AP6,103;197,Sharland2001,sedimentary,O,
+211,IRQ,Butmah Formation,Formation,Subsurface,215.5,195.0,LST,ANH,one-mfs,AP6,91;197,Sharland2001,sedimentary,S,
+212,IRQ,Sehkaniyan Formation,Formation,North Iraq,195.0,180.0,DOL,ANH,one-mfs,AP6,103;199,Sharland2001,sedimentary,O,
+213,IRQ,Mus Formation,Formation,Subsurface,187.0,182.0,LST,,one-mfs,AP6,90;199,Sharland2001,sedimentary,S,
+214,IRQ,Sargelu Formation,Formation,Basin,175.5,162.3,LST,SH,bracketed,AP7,97;205;207,Sharland2001,sedimentary,OS,
+215,IRQ,Muhaiwir Formation,Formation,Western shelf,168.5,162.3,SST,LST,one-mfs,AP7,103;207,Sharland2001,sedimentary,,
+216,IRQ,Najmah Formation,Formation,Shelf,162.3,152.1,LST,DOL,bracketed,AP7,97;210;216;218;220,Sharland2001,sedimentary,S,
+217,IRQ,Naokelekan Formation,Formation,Basin,162.3,152.0,SH,LST,bracketed,AP7,54;210;216;218;220,Sharland2001,sedimentary,OS,
+218,IRQ,Gotnia Formation,Formation,Shelf,152.1,149.0,ANH,HAL,bracketed,AP7,54;222;226;228,Sharland2001,sedimentary,S,
+219,IRQ,Barsarin Formation,Formation,North Iraq,152.0,149.0,ANH,LST,bracketed,AP7,100;222;226;228,Sharland2001,sedimentary,OS,
+220,IRQ,Chia Gara Formation,Formation,North Iraq,147.3,137.5,SH,LST,bracketed,AP8,54;230;240,Sharland2001,sedimentary,OS,
+221,IRQ,Makhul Formation,Formation,Central Iraq,147.3,142.0,LST,,one-mfs,AP8,54;237,Sharland2001,sedimentary,,
+222,IRQ,Sulaiy Formation,Formation,South Iraq,147.3,138.4,LST,,one-mfs,AP8,54;237,Sharland2001,sedimentary,S,
+223,IRQ,Yamama Formation,Formation,South Iraq,138.4,132.0,LST,,one-mfs,AP8,100;240,Sharland2001,sedimentary,S,
+224,IRQ,Ratawi Formation,Formation,South Iraq,132.0,130.0,SH,LST,estimated,AP8,54,Sharland2001,sedimentary,S,
+225,IRQ,Zangura Formation,Formation,Central Iraq,138.5,134.0,LST,,one-mfs,AP8,103;240,Sharland2001,sedimentary,,
+226,IRQ,Garagu Formation,Formation,Central and north Iraq,138.0,130.0,LST,SST,one-mfs,AP8,103;241,Sharland2001,sedimentary,O,
+227,IRQ,Balambo Formation,Formation,Northeast basin,136.5,92.0,LST,MRL,bracketed,AP8,54;241;246;248;249;250;254;256;259;263;265;271,Sharland2001,sedimentary,O,
+228,IRQ,Sarmord Formation,Formation,North Iraq,138.5,112.0,MRL,LST,bracketed,AP8,103;240;246;248;249;254;256,Sharland2001,sedimentary,OS,
+229,IRQ,Zubair Formation,Formation,South Iraq,130.0,120.3,SST,SH,bracketed,AP8,49;246;248;249,Sharland2001,sedimentary,S,
+230,IRQ,Qamchuqa Formation,Formation,North Iraq,127.0,100.5,LST,DOL,bracketed,AP8,54;248;249;250;254;256;259;263,Sharland2001,sedimentary,OS,
+231,IRQ,Shu’aiba Formation,Formation,South Iraq,120.3,114.0,LST,MRL,one-mfs,AP8,42;250;254,Sharland2001,sedimentary,S,
+232,IRQ,Nahr Umr Formation,Formation,South Iraq,113.0,101.3,SST,SH,one-mfs,AP8,54;256;259,Sharland2001,sedimentary,S,
+233,IRQ,Mauddud Formation,Formation,South Iraq,101.3,99.0,LST,,one-mfs,AP8,54;263,Sharland2001,sedimentary,S,
+234,IRQ,Wara Formation,Formation,South Iraq,99.0,98.3,SST,SH,estimated,AP8,54,Sharland2001,sedimentary,,
+235,IRQ,Ahmadi Formation,Formation,South Iraq,98.3,95.3,SH,LST,one-mfs,AP8,54;265,Sharland2001,sedimentary,S,
+236,IRQ,Rumaila Formation,Formation,South Iraq,95.3,94.0,LST,,one-mfs,AP8,54;271,Sharland2001,sedimentary,S,
+237,IRQ,Mishrif Formation,Formation,South Iraq,94.0,92.0,LST,,one-mfs,AP8,54;273,Sharland2001,sedimentary,S,
+238,IRQ,Gulneri Formation,Formation,North Iraq,93.5,92.0,SH,,one-mfs,AP8,54;273,Sharland2001,sedimentary,OS,
+239,IRQ,Khasib Formation,Formation,South Iraq,88.5,86.5,LST,,one-mfs,AP9,54;276,Sharland2001,sedimentary,S,
+240,IRQ,Kometan Formation,Formation,North Iraq,93.3,83.5,LST,,bracketed,AP9,54;273;276;278,Sharland2001,sedimentary,OS,
+241,IRQ,Tanuma Formation,Formation,South Iraq,86.5,85.6,SH,,estimated,AP9,54,Sharland2001,sedimentary,S,
+242,IRQ,Sadi Formation,Formation,South Iraq,85.6,78.4,LST,MRL,one-mfs,AP9,103;278,Sharland2001,sedimentary,S,
+243,IRQ,Hartha Formation,Formation,South Iraq,78.4,72.0,LST,,one-mfs,AP9,54;280,Sharland2001,sedimentary,S,
+244,IRQ,Shiranish Formation,Formation,North and central Iraq,78.5,65.0,MRL,,bracketed,AP9,54;280;282,Sharland2001,sedimentary,OS,
+245,IRQ,Tayarat Formation,Formation,Western Iraq,72.0,65.0,LST,DOL,one-mfs,AP9,54;282,Sharland2001,sedimentary,S,
+246,IRQ,Aaliji Formation,Formation,Basin,62.0,54.0,MRL,,one-mfs,AP10,54;286,Sharland2001,sedimentary,O,
+247,IRQ,Umm Er Radhuma Formation,Formation,South Iraq,58.5,52.0,DOL,ANH,estimated,AP10,54,Sharland2001,sedimentary,S,
+248,IRQ,Jaddala Formation,Formation,Basin,49.5,37.0,MRL,,one-mfs,AP10,55;290,Sharland2001,sedimentary,OS,
+249,IRQ,Dammam Formation,Formation,South Iraq,49.5,37.0,LST,,one-mfs,AP10,50;290,Sharland2001,sedimentary,OS,
+250,IRQ,Kirkuk Group,Group,Kirkuk embayment,33.5,24.0,LST,,one-mfs,AP11,55;293,Sharland2001,sedimentary,OS,
+251,IRQ,Euphrates Formation,Formation,Platform,23.5,19.5,LST,,one-mfs,AP11,103;295,Sharland2001,sedimentary,OS,
+252,IRQ,Serikagni Formation,Formation,Basin,23.5,20.0,LST,MRL,one-mfs,AP11,55;295,Sharland2001,sedimentary,O,
+253,IRQ,Jeribe Formation,Formation,Platform,15.6,14.9,LST,DOL,one-mfs,AP11,55;299,Sharland2001,sedimentary,S,
+254,IRQ,Fars Formation,Formation,Foreland,15.1,11.0,ANH,MRL,one-mfs,AP11,54;299,Sharland2001,sedimentary,OS,
+255,IRQ,Injana Formation,Formation,Foreland,11.0,5.3,SST,SH,estimated,AP11,55,Sharland2001,sedimentary,O,
+256,IRN,Hormuz Series,Series,Zagros,575.0,530.0,HAL,ANH,uncertain,AP1,54,Sharland2001,sedimentary,OS,
+257,IRN,Soltanieh Formation,Formation,Alborz and central Iran,572.0,535.0,DOL,SH,bracketed,AP1,62;127;130;132,Sharland2001,sedimentary,O,
+258,IRN,Mila Formation,Formation,Alborz and Zagros,515.0,497.0,LST,DOL,bracketed,AP2,94;134;140,Sharland2001,sedimentary,O,
+259,IRN,Ilebeyk Formation,Formation,Zagros,497.0,487.5,SH,,one-mfs,AP2,103;142,Sharland2001,sedimentary,O,
+260,IRN,Lashkarak Formation,Formation,Alborz,497.0,485.0,SH,,one-mfs,AP2,103;142,Sharland2001,sedimentary,,
+261,IRN,Zard Kuh Formation,Formation,Zagros,487.5,460.0,SH,SST,bracketed,AP2,103;143;144,Sharland2001,sedimentary,O,
+262,IRN,Sarchahan Formation,Formation,Zagros,441.0,428.0,SH,,one-mfs,AP3,103;150,Sharland2001,sedimentary,,
+263,IRN,Khush-Yeilagh Formation,Formation,Alborz,396.0,385.0,LST,SH,one-mfs,AP3,103;163,Sharland2001,sedimentary,,
+264,IRN,Geirud Formation,Formation,Alborz,362.0,348.0,SST,SH,uncertain,AP4,103;165,Sharland2001,sedimentary,,
+265,IRN,Faraghan Formation,Formation,Zagros,280.0,262.0,SST,SH,one-mfs,AP5,51;169,Sharland2001,sedimentary,OS,
+266,IRN,Dalan Formation,Formation,Zagros,262.0,248.3,LST,ANH,bracketed,AP5,51;174;179;183,Sharland2001,sedimentary,OS,
+267,IRN,Kangan Formation,Formation,Zagros,248.3,244.8,LST,DOL,bracketed,AP6,51;184;186;188,Sharland2001,sedimentary,OS,
+268,IRN,Dashtak Formation,Formation,Zagros,244.8,208.0,DOL,ANH,bracketed,AP6,45;194;195;196;197,Sharland2001,sedimentary,S,
+269,IRN,Neyriz Formation,Formation,Zagros,208.0,190.0,DOL,SH,estimated,AP6,103,Sharland2001,sedimentary,,
+270,IRN,Surmeh Formation,Formation,Zagros,185.5,150.5,LST,DOL,bracketed,AP7,94;199;205;207;210;216;218;220,Sharland2001,sedimentary,S,
+271,IRN,Badamu Formation,Formation,Central Iran,186.0,170.0,LST,SH,uncertain,AP7,103;199;205,Sharland2001,sedimentary,,
+272,IRN,Hith Formation,Formation,Coastal Fars,150.5,145.0,ANH,,uncertain,AP8,54;230,Sharland2001,sedimentary,S,
+273,IRN,Fahliyan Formation,Formation,Fars and Khuzestan,145.0,129.5,LST,,bracketed,AP8,54;237;240;241,Sharland2001,sedimentary,S,
+274,IRN,Garau Formation,Formation,Lurestan (Garau basin),145.0,125.0,SH,MRL,bracketed,AP8,54;237;240;241;246,Sharland2001,sedimentary,,
+275,IRN,Gadvan Formation,Formation,Fars and Khuzestan,129.5,120.5,SH,LST,bracketed,AP8,54;246;248;249,Sharland2001,sedimentary,S,
+276,IRN,Dariyan Formation,Formation,Fars and Khuzestan,120.5,113.5,LST,,bracketed,AP8,54;250;254,Sharland2001,sedimentary,S,
+277,IRN,Kazhdumi Formation,Formation,Khuzestan,111.5,101.5,SH,LST,bracketed,AP8,54;256;259,Sharland2001,sedimentary,S,
+278,IRN,Sarvak Formation,Formation,Zagros,101.5,92.0,LST,,bracketed,AP8,54;263;265;271;273,Sharland2001,sedimentary,S,
+279,IRN,Surgah Formation,Formation,Zagros,88.5,84.8,SH,,bracketed,AP9,54;276;278,Sharland2001,sedimentary,S,
+280,IRN,Ilam Formation,Formation,Zagros,85.3,78.4,LST,,one-mfs,AP9,54;278,Sharland2001,sedimentary,OS,
+281,IRN,Gurpi Formation,Formation,Zagros,78.4,63.0,MRL,SH,bracketed,AP9,54;280;282,Sharland2001,sedimentary,OS,
+282,IRN,Tarbur Formation,Formation,Fars,72.0,65.0,LST,,one-mfs,AP9,103;282,Sharland2001,sedimentary,,
+283,IRN,Pabdeh Formation,Formation,Zagros foredeep,63.0,30.0,SH,MRL,bracketed,AP10,54;286;290;293,Sharland2001,sedimentary,O,
+284,IRN,Jahrum Formation,Formation,Fars,52.0,40.0,LST,DOL,one-mfs,AP10,55;290,Sharland2001,sedimentary,O,
+285,IRN,Asmari Formation,Formation,Zagros,33.5,14.9,LST,,bracketed,AP11,54;293;295;298;299,Sharland2001,sedimentary,OS,
+286,IRN,Gachsaran Formation,Formation,Zagros,14.9,13.0,ANH,HAL,estimated,AP11,55,Sharland2001,sedimentary,,
+287,IRN,Mishan Formation,Formation,Zagros,13.0,8.0,MRL,LST,one-mfs,AP11,55;301,Sharland2001,sedimentary,OS,
+288,SYR,Sosink Formation,Formation,West Syria,511.0,494.5,SH,LST,bracketed,AP2,63;134;140,Sharland2001,sedimentary,S,
+289,SYR,Khanaser Formation,Formation,West Syria,494.5,465.5,SST,SH,bracketed,AP2,72;142;143,Sharland2001,sedimentary,S,
+290,SYR,Swab Formation,Formation,Subsurface,465.5,453.5,SH,,one-mfs,AP2,73;144,Sharland2001,sedimentary,S,
+291,SYR,Afendi Formation,Formation,Subsurface,453.5,445.0,SST,SH,one-mfs,AP2,103;148,Sharland2001,sedimentary,S,
+292,SYR,Abba Formation,Formation,East Syria (Tanf Group),440.5,425.0,SH,,one-mfs,AP3,79;150,Sharland2001,sedimentary,S,
+293,SYR,Athar Formation,Formation,East Syria,355.5,345.0,SH,SST,one-mfs,AP4,84;165,Sharland2001,sedimentary,,
+294,SYR,Doubayat Formation,Formation,East Syria,345.0,318.0,SH,SST,one-mfs,AP4,81;167,Sharland2001,sedimentary,S,
+295,SYR,Dolaa Formation,Formation,Palmyra-Sinjar basins,253.0,248.4,LST,DOL,bracketed,AP6,103;174;179;183,Sharland2001,sedimentary,OS,
+296,SYR,Amanus Shale Formation,Formation,Palmyra,248.4,238.5,SH,LST,bracketed,AP6,91;184;186;188,Sharland2001,sedimentary,S,
+297,SYR,Kurrachine Dolomite Formation,Formation,Palmyra and Euphrates,238.5,226.3,DOL,LST,bracketed,AP6,91;192;194,Sharland2001,sedimentary,OS,
+298,SYR,Kurrachine Anhydrite Formation,Formation,Palmyra and Euphrates,226.3,215.5,ANH,DOL,one-mfs,AP6,91;195;196,Sharland2001,sedimentary,OS,
+299,SYR,Mulussa D Formation,Formation,Palmyra-Sinjar,215.5,205.7,DOL,SH,one-mfs,AP6,91;197,Sharland2001,sedimentary,OS,
+300,SYR,Mulussa H Formation,Formation,Palmyra-Sinjar,186.0,176.5,LST,,one-mfs,AP7,97;199,Sharland2001,sedimentary,S,
+301,SYR,Sargelu Formation,Formation,East Syria,185.5,160.0,LST,SH,bracketed,AP7,97;199;207;210,Sharland2001,sedimentary,,
+302,SYR,Mughanniyya Formation,Formation,East Syria,162.4,156.0,SH,LST,one-mfs,AP7,103;210,Sharland2001,sedimentary,,
+303,SYR,Cherrife Shale Formation,Formation,Palmyra,126.5,121.0,SH,SST,uncertain,AP8,103;248;249,Sharland2001,sedimentary,S,
+304,SYR,Rutbah Formation,Formation,Southeast subsurface,112.0,104.0,SST,,bracketed,AP8,92;256;259,Sharland2001,sedimentary,OS,
+305,SYR,Hayyan Formation,Formation,Sinjar and Palmyra,111.5,100.8,LST,DOL,uncertain,AP8,103;256;259;263,Sharland2001,sedimentary,S,
+306,SYR,Judea Formation,Formation,Southeast subsurface and Palmyra,100.8,94.0,LST,DOL,bracketed,AP8,103;265;271,Sharland2001,sedimentary,S,
+307,SYR,Abtar Formation,Formation,Western outcrop,94.0,92.0,MRL,LST,one-mfs,AP8,103;273,Sharland2001,sedimentary,O,
+308,SYR,R’mah Formation,Formation,West and Euphrates graben,88.5,86.0,CHT,LST,one-mfs,AP9,54;276,Sharland2001,sedimentary,S,
+309,SYR,Soukhne Formation,Formation,Northeast Syria,85.5,80.0,LST,MRL,one-mfs,AP9,54;278,Sharland2001,sedimentary,S,
+310,SYR,Erek Formation,Formation,Southeast and west,85.5,76.0,MRL,,bracketed,AP9,54;278;280,Sharland2001,sedimentary,S,
+311,SYR,Shiranish Formation,Formation,East Syria,76.0,65.0,MRL,,one-mfs,AP9,54;282,Sharland2001,sedimentary,OS,
+312,SYR,Jaddala Formation,Formation,East Syria,49.5,37.0,MRL,CHT,one-mfs,AP10,55;290,Sharland2001,sedimentary,OS,
+313,SYR,Chilou Formation,Formation,East Syria,33.5,28.0,LST,,one-mfs,AP11,55;293,Sharland2001,sedimentary,OS,
+314,SYR,Euphrates Formation,Formation,East Syria,23.5,19.5,LST,,one-mfs,AP11,103;295,Sharland2001,sedimentary,O,
+315,SYR,Jeribe Formation,Formation,East Syria,15.5,14.5,LST,,one-mfs,AP11,55;299,Sharland2001,sedimentary,OS,
+316,SYR,Fars Formation,Formation,East Syria,14.5,11.0,ANH,MRL,estimated,AP11,54,Sharland2001,sedimentary,OS,
+317,JOR,Saramuj Group,Group,Southwest outcrop,600.0,569.5,CGL,LST,one-mfs,AP1,62;127,Sharland2001,sedimentary,O,
+318,JOR,Burj Formation,Formation,Southwest outcrop,518.0,505.0,DOL,LST,estimated,AP2,50,Sharland2001,sedimentary,OS,
+319,JOR,Umm Ishrin Formation,Formation,Southwest outcrop,505.0,494.5,SST,,estimated,AP2,63,Sharland2001,sedimentary,OS,
+320,JOR,Disi Formation,Formation,South Jordan,494.5,487.4,SST,,one-mfs,AP2,72;142,Sharland2001,sedimentary,OS,
+321,JOR,Umm Sahm Formation,Formation,South Jordan,487.4,470.0,SST,,one-mfs,AP2,103;143,Sharland2001,sedimentary,OS,
+322,JOR,Hiswah Formation,Formation,South Jordan,470.0,460.0,SH,,one-mfs,AP2,103;144,Sharland2001,sedimentary,O,
+323,JOR,Dubaydib Formation,Formation,South Jordan,460.0,453.5,SST,,estimated,AP2,103,Sharland2001,sedimentary,,
+324,JOR,Tubeiliyat Formation,Formation,South Jordan,453.5,447.0,SH,SST,one-mfs,AP2,103;148,Sharland2001,sedimentary,,
+325,JOR,Mudawwara Formation,Formation,South Jordan,440.8,430.0,SH,,one-mfs,AP3,79;150,Sharland2001,sedimentary,,
+326,JOR,Khushsha Formation,Formation,South Jordan,430.0,417.8,SST,LST,one-mfs,AP3,103;158,Sharland2001,sedimentary,,
+327,JOR,Umm Irna Formation,Formation,Dead Sea outcrop,256.0,250.0,SST,,uncertain,AP6,103;174,Sharland2001,sedimentary,O,
+328,JOR,Ma’in Formation,Formation,Western outcrop,248.3,246.3,MRL,LST,one-mfs,AP6,103;184,Sharland2001,sedimentary,O,
+329,JOR,Suwayma Formation,Formation,Subsurface,248.3,241.7,LST,SH,bracketed,AP6,103;184;186;188,Sharland2001,sedimentary,S,
+330,JOR,Dardur Formation,Formation,Western outcrop,246.3,245.3,LST,,one-mfs,AP6,103;186,Sharland2001,sedimentary,O,
+331,JOR,Ain Musa Formation,Formation,Western outcrop,245.3,241.7,LST,,one-mfs,AP6,103;188,Sharland2001,sedimentary,O,
+332,JOR,Hisban Formation,Formation,Western outcrop and subsurface,241.7,236.0,LST,DOL,one-mfs,AP6,103;192,Sharland2001,sedimentary,OS,
+333,JOR,Iraq Al Amir Formation,Formation,Western outcrop,236.0,222.5,LST,SH,one-mfs,AP6,103;194,Sharland2001,sedimentary,O,
+334,JOR,Salit Formation,Formation,Northern highlands subsurface,234.0,226.0,DOL,LST,bracketed,AP6,103;194;195,Sharland2001,sedimentary,S,
+335,JOR,Abu Ruweis Formation,Formation,Western outcrop and subsurface,222.5,210.0,ANH,SH,bracketed,AP6,103;196;197,Sharland2001,sedimentary,OS,
+336,JOR,Nimr Formation,Formation,Subsurface,185.5,180.0,LST,,one-mfs,AP6,63;199,Sharland2001,sedimentary,S,
+337,JOR,Dhahab Formation,Formation,Subsurface,175.4,170.0,LST,SH,uncertain,AP7,63;205,Sharland2001,sedimentary,S,
+338,JOR,Hamam Formation,Formation,Northeast highlands,168.4,162.4,LST,,one-mfs,AP7,103;207,Sharland2001,sedimentary,,
+339,JOR,Mughanniyya Formation,Formation,Subsurface,162.4,155.8,LST,,bracketed,AP7,103;210;216,Sharland2001,sedimentary,S,
+340,JOR,Muaddi Formation,Formation,Western Jordan,162.4,153.8,MRL,LST,bracketed,AP7,103;210;216;218,Sharland2001,sedimentary,,
+341,JOR,Kurnub Sandstone,Formation,Widespread,126.0,101.3,SST,,bracketed,AP8,103;250;254;259,Sharland2001,sedimentary,OS,
+342,JOR,Subeihi Formation,Formation,Western outcrop,111.5,101.3,SST,SH,uncertain,AP8,103;256;259,Sharland2001,sedimentary,O,
+343,JOR,Naur Formation,Formation,Ajlun Group,101.3,98.3,LST,,one-mfs,AP8,103;263,Sharland2001,sedimentary,O,
+344,JOR,Fuheis Formation,Formation,Ajlun Group,98.3,96.0,MRL,SH,one-mfs,AP8,103;265,Sharland2001,sedimentary,O,
+345,JOR,Hummar Formation,Formation,Ajlun Group,96.0,93.3,LST,DOL,one-mfs,AP8,103;271,Sharland2001,sedimentary,O,
+346,JOR,Shuayb Formation,Formation,Ajlun Group,93.3,92.3,MRL,LST,one-mfs,AP8,103;273,Sharland2001,sedimentary,O,
+347,JOR,Wadi As Sir Formation,Formation,Ajlun Group,92.3,89.0,LST,DOL,estimated,AP9,103,Sharland2001,sedimentary,OS,
+348,JOR,Wadi Umm Ghudran Formation,Formation,Belqa Group,89.0,83.5,CHK,,bracketed,AP9,103;276;278,Sharland2001,sedimentary,O,
+349,JOR,Amman Formation,Formation,Belqa Group,83.5,72.0,CHT,LST,one-mfs,AP9,103;280,Sharland2001,sedimentary,O,
+350,JOR,Al Hisa Formation,Formation,Belqa Group,72.0,67.8,PHS,CHK,one-mfs,AP9,103;282,Sharland2001,sedimentary,O,
+351,JOR,Muwaqqar Formation,Formation,Belqa Group,68.3,58.0,MRL,CHK,one-mfs,AP9,54;282,Sharland2001,sedimentary,S,
+352,JOR,Umm Rijam Formation,Formation,Belqa Group,58.0,49.3,CHT,CHK,estimated,AP10,103,Sharland2001,sedimentary,S,
+353,JOR,Wadi Shallala Formation,Formation,Belqa Group,49.3,40.0,MRL,CHK,one-mfs,AP10,103;290,Sharland2001,sedimentary,O,
+354,JOR,Dahahkie Formation,Formation,Subsurface,34.0,28.0,CHK,,uncertain,AP11,103;293,Sharland2001,sedimentary,S,
+355,JOR,Dana Formation,Formation,Southwest,17.0,14.0,CGL,MRL,one-mfs,AP11,103;299,Sharland2001,sedimentary,O,
+356,LBN,Kesrouane Limestone,Formation,Mount Lebanon,176.0,150.5,LST,DOL,bracketed,AP7,103;205;207;210;216;218;220;222;226;228,Sharland2001,sedimentary,O,
+357,LBN,Bhannes Formation,Formation,Mount Lebanon,150.5,148.0,VOL,MRL,estimated,AP7,103,Sharland2001,sedimentary,O,
+358,LBN,Salima Limestone,Formation,Mount Lebanon,148.0,145.0,LST,MRL,uncertain,AP8,103;230,Sharland2001,sedimentary,O,
+359,LBN,Grès de base,Formation,Mount Lebanon,126.5,120.3,SST,,bracketed,AP8,103;248;249,Sharland2001,sedimentary,O,
+360,LBN,Orbitolina Beds,Formation,Mount Lebanon,120.3,116.3,SST,LST,one-mfs,AP8,103;250,Sharland2001,sedimentary,O,
+361,LBN,Jezzine Limestone,Formation,Mount Lebanon,116.3,113.0,LST,,one-mfs,AP8,103;254,Sharland2001,sedimentary,O,
+362,LBN,Cardium Beds,Formation,Mount Lebanon,112.0,107.0,MRL,LST,one-mfs,AP8,103;256,Sharland2001,sedimentary,O,
+363,LBN,Knemiceras Beds,Formation,Mount Lebanon,107.0,101.3,MRL,LST,one-mfs,AP8,103;259,Sharland2001,sedimentary,O,
+364,LBN,Sannine Limestone,Formation,Mount Lebanon,101.3,93.6,LST,DOL,bracketed,AP8,103;263;265;271,Sharland2001,sedimentary,O,
+365,LBN,Hippurites Limestone,Formation,Mount Lebanon,93.6,89.0,LST,,one-mfs,AP9,103;273,Sharland2001,sedimentary,O,
+366,LBN,Chekka Marl Formation,Formation,Mount Lebanon,88.4,65.0,MRL,CHK,one-mfs,AP9,103;276,Sharland2001,sedimentary,O,
+367,TUR,Derik Formation,Formation,Derik-Mardin,590.0,569.5,MET,LST,one-mfs,AP1,103;127,Sharland2001,sedimentary,O,
+368,TUR,Sadan Formation,Formation,Derik-Mardin,550.5,528.0,SST,,bracketed,AP1,103;130;132,Sharland2001,sedimentary,O,
+369,TUR,Koruk Formation,Formation,Derik-Mardin,528.0,509.5,DOL,LST,one-mfs,AP2,103;134,Sharland2001,sedimentary,O,
+370,TUR,Sosink Formation,Formation,Derik-Mardin,510.5,494.5,SH,SST,bracketed,AP2,63;134;140,Sharland2001,sedimentary,O,
+371,TUR,Seydisehir Formation,Formation,Hakkari,511.0,484.5,SH,SST,bracketed,AP2,63;134;140;142;143,Sharland2001,sedimentary,,
+372,TUR,Bedinan Formation,Formation,Derik-Mardin,453.5,444.0,SST,SH,one-mfs,AP2,69;148,Sharland2001,sedimentary,OS,
+373,TUR,Sort Dere Formation,Formation,Hakkari,441.0,425.0,SH,,one-mfs,AP3,103;150,Sharland2001,sedimentary,,
+374,TUR,Dadas Formation,Formation,Hazro area,418.5,395.0,SH,LST,one-mfs,AP3,74;158,Sharland2001,sedimentary,OS,
+375,TUR,Hazro Formation,Formation,Hazro area,395.0,385.0,SST,,estimated,AP3,103,Sharland2001,sedimentary,,
+376,TUR,Koprulu Formation,Formation,Hakkari,355.5,330.0,LST,SH,bracketed,AP4,81;165;167,Sharland2001,sedimentary,,
+377,TUR,Inbirik Formation,Formation,Hakkari,253.0,250.3,LST,,one-mfs,AP6,103;174,Sharland2001,sedimentary,,
+378,TUR,Gomaniibrik Formation,Formation,Hakkari,250.3,247.8,LST,DOL,bracketed,AP6,103;179;184,Sharland2001,sedimentary,OS,
+379,TUR,Goyan Formation,Formation,Hakkari,245.5,237.8,LST,SH,uncertain,AP6,103;188;192,Sharland2001,sedimentary,,
+380,TUR,Uludere Formation,Formation,Hakkari,237.8,228.0,SH,LST,one-mfs,AP6,103;194,Sharland2001,sedimentary,,
+381,TUR,Bakuk Formation,Formation,Southeast Turkey,226.5,210.0,ANH,DOL,uncertain,AP6,103;195;196;197,Sharland2001,sedimentary,,
+382,TUR,Gimeli Formation,Formation,Southeast Turkey,185.5,163.0,DOL,LST,uncertain,AP7,103;199,Sharland2001,sedimentary,,
+383,TUR,Kozluca Formation,Formation,Southeast Turkey,162.5,150.0,LST,DOL,uncertain,AP7,103;210,Sharland2001,sedimentary,,
+384,TUR,Sabunsuyu Formation,Formation,Mardin high,111.4,98.3,DOL,LST,bracketed,AP8,103;256;259;263,Sharland2001,sedimentary,S,
+385,TUR,Derdere Formation,Formation,Mardin high,98.3,92.8,LST,DOL,bracketed,AP8,103;265;271;273,Sharland2001,sedimentary,OS,
+386,TUR,Karababa Formation,Formation,Southeast Turkey,86.0,83.0,LST,MRL,one-mfs,AP9,103;278,Sharland2001,sedimentary,OS,
+387,TUR,Sayindere Formation,Formation,Southeast Turkey,78.4,72.0,MRL,LST,one-mfs,AP9,103;280,Sharland2001,sedimentary,OS,
+388,TUR,Besni Formation,Formation,Southeast Turkey,72.0,65.0,LST,,one-mfs,AP9,103;282,Sharland2001,sedimentary,,
+389,TUR,Germav Formation,Formation,Southeast Turkey,72.0,60.0,MRL,SH,one-mfs,AP9,54;282,Sharland2001,sedimentary,,
+390,TUR,Gercus Formation,Formation,Southeast Turkey,55.0,45.0,SST,CGL,estimated,AP10,103,Sharland2001,sedimentary,,
+391,TUR,Midyat Formation,Formation,Southeast Turkey,45.0,37.0,LST,,estimated,AP10,103,Sharland2001,sedimentary,O,
+392,SAU,Adaffa Formation,Formation,NW Red Sea,101.2,76.0,SST,SH,published,AP9,,Hughes1999,sedimentary,OS,
+393,SAU,Tayran Group,Group,NW Red Sea,25.5,21.5,CGL,LST,published,AP11,,HughesJohnson2005,sedimentary,OS,
+394,SAU,Burqan Formation,Formation,Red Sea coast,21.5,18.5,SST,SH,published,AP11,,HughesJohnson2005,sedimentary,OS,
+395,SAU,Jabal Kibrit Formation,Formation,NW Red Sea,18.5,15.4,LST,MRL,published,AP11,,HughesJohnson2005,sedimentary,OS,
+396,SAU,Kial Formation,Formation,Red Sea coast,15.4,10.8,SH,ANH,published,AP11,,HughesJohnson2005,sedimentary,OS,
+397,SAU,Mansiyah Formation,Formation,Red Sea coast,10.8,9.2,HAL,ANH,published,AP11,,HughesJohnson2005,sedimentary,S,
+398,SAU,Ghawwas Formation,Formation,Red Sea coast,9.2,6.2,SST,CGL,published,AP11,,HughesJohnson2005,sedimentary,OS,
+399,SAU,Lisan Group,Group,NW Red Sea,4.4,0.0,SST,LST,published,AP11,,HughesJohnson2005,sedimentary,OS,
+400,SAU,Jizan Group,Group,SW Red Sea,30.0,21.0,VOL,SH,published,AP11,,Fedorik2023,sedimentary,OS,
+401,SAU,Shammar Group,Group,NW Arabian Shield,620.0,585.0,VOL,CGL,published,AP1,69,AlHusseini2011,sedimentary,O,
+402,SAU,Thalbah Group,Group,NW Arabian Shield,605.0,575.0,CGL,SST,approximate,AP1,17,AlHusseini2015,sedimentary,O,
+403,SAU,Siq Sandstone,Formation,North Arabia,545.0,520.0,SST,CGL,approximate,AP1,69,AlHusseini2011,sedimentary,OS,
+404,SAU,Burj Formation,Formation,North Arabia,520.0,515.0,DOL,LST,approximate,AP2,535,AlHusseini2000,sedimentary,S,Known in Saudi Arabia from the subsurface of the northwest and the Khursaniyah-81 well
+405,SAU,Zarqa Formation,Formation,North and Central Arabia,446.0,445.0,DMT,SST,approximate,AP2,"233, 236",Senalp2001,sedimentary,OS,
+406,SAU,Dibsiyah Formation,Formation,Southwest (Wajid outcrop),518.0,470.0,SST,CGL,published,AP2,67,Knox2007,sedimentary,O,
+407,SAU,Sanamah Formation,Formation,Southwest (Wajid outcrop),445.0,443.0,SST,CGL,approximate,AP3,49,AlAjmi2015,sedimentary,O,"Al-Ajmi et al. (2015) give Hirnantian, the last part of the Ordovician; the scale of this chart has no such stage, so only the last 2 Myr of the period are used"
+408,SAU,Khusayyayn Formation,Formation,Southwest (Wajid outcrop),417.0,391.0,SST,CGL,published,AP3,"49, 64",AlAjmi2015,sedimentary,O,
+409,SAU,Juwayl Formation,Formation,Southwest (Wajid outcrop),281.5,268.8,SST,DMT,published,AP5,"49, 64",AlAjmi2015,sedimentary,O,
+410,SAU,Sallah Formation,Formation,Central Arabia outcrop,120.5,110.9,SH,SST,approximate,AP8,51,LeNindre2008,sedimentary,O,
+411,SAU,Huraysan Formation,Formation,Central Arabia outcrop,110.9,103.3,SST,SH,approximate,AP8,51,LeNindre2008,sedimentary,O,
+412,SAU,Majma Formation,Formation,Central Arabia outcrop,103.3,97.1,SST,SH,approximate,AP8,51,LeNindre2008,sedimentary,O,
+413,SAU,Qibah Formation,Formation,Central Arabia outcrop,97.1,94.3,SH,LST,approximate,AP8,51,LeNindre2008,sedimentary,O,
+414,SAU,Malihah Formation,Formation,Central Arabia outcrop,94.3,92.0,SH,SST,approximate,AP8,51,LeNindre2008,sedimentary,O,
+415,SAU,Usfan Formation,Formation,SW Red Sea,71.3,37.0,SST,LST,published,AP10,"56, 65",HughesJohnson2005,sedimentary,OS,
+416,SAU,Matiyah Formation,Formation,SW Red Sea,33.7,32.0,SLT,SST,approximate,AP11,67,HughesJohnson2005,sedimentary,S,
+417,SAU,Hofuf Formation,Formation,Eastern Province,11.2,1.8,SST,MRL,approximate,AP11,"D91, D7, D13",Powers1966,sedimentary,O,
+418,SAU,Kharj Formation,Formation,Central Arabia outcrop,23.8,1.8,LST,CGL,published,AP11,"D91, D7, D13",Powers1966,sedimentary,O,
+419,KWT,Unayzah Formation,Formation,Subsurface,256.1,255.0,SST,SH,approximate,AP5,"15, 37",Tanoli2008,sedimentary,S,
+420,KWT,Qurna Formation,Formation,Subsurface,71.3,69.2,,,published,AP9,19,Abdullah2005,sedimentary,,
+421,QAT,Hamlah Formation,Formation,Subsurface,189.6,180.1,DOL,SH,published,AP6,Hamlah Fm,LeBlanc2021,sedimentary,S,
+422,QAT,Hofuf Formation,Formation,Outcrop,11.2,3.58,SST,CGL,published,AP11,"9, 10, 24",AlSaad2002,sedimentary,O,
+423,BHR,Khuff Formation,Formation,Subsurface,256.1,245.8,LST,ANH,approximate,AP6,Khuff Fm,LeBlanc2021,sedimentary,S,"Rock types as in the same units of Qatar and eastern Saudi Arabia. LeBlanc (2021) gives Late Permian; the top is drawn at 245.8 Ma, as for the Khuff of Qatar and Saudi Arabia, because Al-Husseini (2006, p. 100) places the Sudair/Khuff boundary of Bahrain, Qatar and Saudi Arabia at one level in the Early Triassic"
+424,BHR,Sudair Formation,Formation,Subsurface,245.8,241.0,SH,DOL,approximate,AP6,100,AlHusseini2006a,sedimentary,S,Rock types as in the same units of Qatar and eastern Saudi Arabia. The works read give no stage for Bahrain; drawn at the age of the Sudair of Qatar and Saudi Arabia on this chart
+425,BHR,Jilh Formation,Formation,Subsurface,241.0,221.0,LST,ANH,approximate,AP6,86,Obermaier2012,sedimentary,S,Rock types as in the same units of Qatar and eastern Saudi Arabia. The works read give no stage for Bahrain; drawn at the age of the Jilh of Saudi Arabia on this chart
+426,BHR,Minjur Formation,Formation,Subsurface,221.0,205.7,SST,SH,approximate,AP6,"366, 367",AlHusseini1997,sedimentary,S,Rock types as in the same units of Qatar and eastern Saudi Arabia
+427,BHR,Marrat Formation,Formation,Subsurface,189.6,176.5,DOL,,published,AP6,"366, 371",AlHusseini1997,sedimentary,S,"Rock types from Al-Husseini (1997, p. 371)"
+428,BHR,Dhruma Formation,Formation,Subsurface,176.5,162.7,LST,SH,approximate,AP7,"366, 372",AlHusseini1997,sedimentary,S,"Rock types from Al-Husseini (1997, p. 373)"
+429,BHR,Tuwaiq Mountain Formation,Formation,Subsurface,162.7,159.4,LST,,approximate,AP7,366,AlHusseini1997,sedimentary,S,Rock types as in the same units of Qatar and eastern Saudi Arabia
+430,BHR,Hanifa Formation,Formation,Subsurface,159.4,154.1,LST,SH,published,AP7,"366, 378",AlHusseini1997,sedimentary,S,Rock types as in the same units of Qatar and eastern Saudi Arabia
+431,BHR,Jubaila Formation,Formation,Subsurface,154.1,152.0,LST,,approximate,AP7,"366, 379",AlHusseini1997,sedimentary,S,Rock types as in the same units of Qatar and eastern Saudi Arabia
+432,BHR,Arab Formation,Formation,Subsurface,152.0,150.7,LST,ANH,approximate,AP7,"366, 378",AlHusseini1997,sedimentary,S,Rock types as in the same units of Qatar and eastern Saudi Arabia
+433,BHR,Hith Formation,Formation,Subsurface,150.7,144.2,ANH,,published,AP8,366,AlHusseini1997,sedimentary,S,Rock types as in the same units of Qatar and eastern Saudi Arabia
+434,BHR,Sulaiy Formation,Formation,Subsurface,144.2,137.0,LST,,published,AP8,242,Christian1997,sedimentary,S,"Rock types from the Bahrain column of Christian (1997, p. 242)"
+435,BHR,Yamama Formation,Formation,Subsurface,137.0,132.0,LST,DOL,published,AP8,242,Christian1997,sedimentary,S,"Rock types from the Bahrain column of Christian (1997, p. 242)"
+436,BHR,Ratawi Formation,Formation,Subsurface,132.0,125.0,LST,,published,AP8,242,Christian1997,sedimentary,S,"Rock types from the Bahrain column of Christian (1997, p. 242)"
+437,BHR,Kharaib Formation,Formation,Subsurface,125.0,123.0,LST,,approximate,AP8,242,Christian1997,sedimentary,S,"Rock types from the Bahrain column of Christian (1997, p. 242)"
+438,BHR,Hawar Formation,Formation,Subsurface,123.0,121.0,SH,,published,AP8,242,Christian1997,sedimentary,S,"Rock types from the Bahrain column of Christian (1997, p. 242)"
+439,BHR,Shu’aiba Formation,Formation,Subsurface,121.0,112.2,LST,DOL,published,AP8,242,Christian1997,sedimentary,S,"Rock types from the Bahrain column of Christian (1997, p. 242)"
+440,BHR,Nahr Umr Formation,Formation,Subsurface,112.2,103.3,SH,,published,AP8,242,Christian1997,sedimentary,S,"Rock types from the Bahrain column of Christian (1997, p. 242)"
+441,BHR,Mauddud Formation,Formation,Subsurface,103.3,98.9,LST,,published,AP8,242,Christian1997,sedimentary,S,"Rock types from the Bahrain column of Christian (1997, p. 242)"
+442,BHR,Wara Formation,Formation,Subsurface,98.9,96.2,SST,,published,AP8,242,Christian1997,sedimentary,S,"Rock types from the Bahrain column of Christian (1997, p. 242)"
+443,BHR,Ahmadi Formation,Formation,Subsurface,96.2,93.5,SH,,published,AP8,242,Christian1997,sedimentary,S,"Rock types from the Bahrain column of Christian (1997, p. 242)"
+444,BHR,Rumaila Formation,Formation,Subsurface,93.5,92.0,SH,,published,AP8,242,Christian1997,sedimentary,S,"Rock types from the Bahrain column of Christian (1997, p. 242)"
+445,BHR,Mishrif Formation,Formation,Subsurface,92.0,89.0,LST,,published,AP9,242,Christian1997,sedimentary,S,"Rock types from the Bahrain column of Christian (1997, p. 242)"
+446,BHR,Aruma Formation,Formation,Subsurface,89.0,65.0,LST,SH,published,AP9,242,Christian1997,sedimentary,S,"Rock types from the Bahrain column of Christian (1997, p. 242)"
+447,BHR,Umm Er Radhuma Formation,Formation,Subsurface,59.0,52.0,DOL,LST,approximate,AP10,"391, 393",UNESCWA2013,sedimentary,S,Drawn at the age of the same unit in Qatar and eastern Saudi Arabia on this chart
+448,BHR,Rus Formation,Formation,Outcrop and subsurface,52.0,49.5,DOL,LST,approximate,AP10,"accepted manuscript, 1, 3",Amer2023,sedimentary,OS,
+449,BHR,Dammam Formation,Formation,Outcrop and subsurface,49.5,37.0,LST,MRL,approximate,AP10,E3,Willis1967,sedimentary,OS,
+450,ARE,Rann Formation,Formation,Dibba Zone outcrop,478.0,449.0,SST,LST,published,AP2,127,Fortey2011,sedimentary,O,"Blocks in the Dibba Zone, not in their original place"
+451,ARE,Bih Formation,Formation,Musandam outcrop,256.1,243.9,DOL,LST,approximate,AP6,152,Searle2014,sedimentary,O,
+452,ARE,Hagil Formation,Formation,Musandam outcrop,243.9,241.7,DOL,LST,approximate,AP6,"152, 161",Searle2014,sedimentary,O,
+453,ARE,Ghail Formation,Formation,Musandam outcrop,241.7,227.4,DOL,LST,published,AP6,152,Searle2014,sedimentary,O,
+454,ARE,Milaha Formation,Formation,Musandam outcrop,213.3,210.5,LST,DOL,approximate,AP6,127,Maurer2009,sedimentary,O,
+455,ARE,Ghalilah Formation,Formation,Musandam outcrop,210.5,190.0,SST,LST,approximate,AP6,127,Maurer2009,sedimentary,O,
+456,ARE,Juweiza Formation,Formation,Dubai and north,78.0,71.3,SH,CGL,approximate,AP9,"141, 152, 153",Searle2014,sedimentary,S,
+457,ARE,Qahlah Formation,Formation,East UAE,71.3,69.0,CGL,SST,approximate,AP9,"387, 392, 395",Noweir1998,sedimentary,O,
+458,ARE,Muthaymimah Formation,Formation,East UAE,65.0,54.8,LST,MRL,published,AP10,121,Searle2009,sedimentary,O,
+459,ARE,Pabdeh Formation,Formation,Dubai and north,65.0,33.7,MRL,SH,published,AP10,"141, 152, 161",Searle2014,sedimentary,S,
+460,ARE,Fars Formation,Formation,Dubai and north,16.4,5.3,ANH,MRL,approximate,AP11,"152, 160, 161",Searle2014,sedimentary,OS,
+461,ARE,Barzaman Formation,Formation,East UAE,11.2,1.8,CGL,DOL,approximate,AP11,"4, 7",Macklin2012,sedimentary,O,
+462,ARE,Baynunah Formation,Formation,Abu Dhabi,8.0,6.0,SST,CGL,published,AP11,2A,Bibi2006,sedimentary,O,
+463,OMN,Fara Formation,Formation,Oman Mountains,543.0,535.0,SST,VOL,approximate,AP1,"50, 51",Nicholas2012,sedimentary,O,"Nicholas and Gold (2012, p. 50) match it in time with the Ara Group; drawn at the age of the Ara on this chart"
+464,OMN,Sirab Formation,Formation,Haushi-Huqf outcrop,543.0,535.0,LST,ANH,approximate,AP1,"49, 55, 69",Nicholas2012,sedimentary,O,Nicholas and Gold (2012) place it at the level of the Ara Group; drawn at the age of the Ara on this chart
+465,OMN,Nimr Group,Group,South Oman Salt Basin,535.0,530.0,SST,SH,approximate,AP1,"436, 424, 438, 452",Droste1997,sedimentary,OS,
+466,OMN,Miqrat Formation,Formation,Interior,518.0,514.0,SST,SH,approximate,AP2,"418, 414",Konert2001,sedimentary,OS,
+467,OMN,Mahwis Formation,Formation,South Oman Salt Basin,518.0,514.0,SST,,approximate,AP2,"438, 441, 427, 447",Droste1997,sedimentary,S,
+468,OMN,Saiwan Formation,Formation,Haushi-Huqf outcrop,282.0,269.0,LST,SST,approximate,AP5,17,Angiolini2006,sedimentary,O,
+469,OMN,Mahil Formation,Formation,Oman Mountains,245.0,221.5,DOL,,approximate,AP6,"69, 72",Poppelreiter2011,sedimentary,O,"The top is kept near that of the Jilh, which Obermaier et al. (2012, p. 86) match with the upper Mahil"
+470,OMN,Jurf Formation,Formation,Haushi-Huqf outcrop,144.2,125.0,DOL,MRL,approximate,AP8,"153, 154, 157",Immenhauser2004,sedimentary,O,
+471,OMN,Qishn Formation,Formation,Haushi-Huqf outcrop,125.0,119.0,LST,,published,AP8,"153, 157",Immenhauser2004,sedimentary,O,
+472,OMN,Juweiza Formation,Formation,Oman Mountains foredeep,80.0,74.0,SH,CGL,approximate,AP9,153,Searle2014,sedimentary,OS,
+473,OMN,Qahlah Formation,Formation,Oman Mountains,74.0,69.0,CGL,SST,approximate,AP9,"20, 22",Fournier2006,sedimentary,O,
+474,OMN,Fayah Formation,Formation,Eastern Oman outcrop,69.0,65.0,,,approximate,AP9,"19, 20, 22",Fournier2006,sedimentary,O,
+475,OMN,Murka Formation,Formation,Eastern Oman outcrop,65.0,61.0,LST,,published,AP9,"20, 22",Fournier2006,sedimentary,O,
+476,OMN,Muthaymimah Formation,Formation,Oman Mountains foredeep,63.0,50.0,LST,MRL,approximate,AP10,"401, 402",Sayed1998,sedimentary,O,
+477,OMN,Jafnayn Formation,Formation,Eastern Oman outcrop,57.9,52.5,LST,CGL,approximate,AP10,"20, 22",Fournier2006,sedimentary,O,
+478,OMN,Abat Formation,Formation,Eastern Oman outcrop,57.9,49.0,MRL,,published,AP10,"20, 23",Fournier2006,sedimentary,O,
+479,OMN,Rusayl Formation,Formation,Eastern Oman outcrop,52.5,49.5,,,approximate,AP10,"20, 22",Fournier2006,sedimentary,O,
+480,OMN,Musawa Formation,Formation,Eastern Oman outcrop,49.0,37.0,SST,LST,published,AP10,"20, 23",Fournier2006,sedimentary,O,
+481,OMN,Shama Formation,Formation,Eastern Oman outcrop,37.0,33.7,LST,,published,AP10,"20, 23",Fournier2006,sedimentary,O,
+482,OMN,Tahwah Formation,Formation,Eastern Oman outcrop,37.0,23.8,,,published,AP11,"20, 23",Fournier2006,sedimentary,O,
+483,OMN,Sur Formation,Formation,Eastern Oman outcrop,20.5,16.4,CGL,SST,published,AP11,"20, 23",Fournier2006,sedimentary,O,
+484,OMN,Salmiyah Formation,Formation,Eastern Oman outcrop,16.4,11.2,CGL,SST,published,AP11,"20, 23",Fournier2006,sedimentary,O,
+485,OMN,Barzaman Formation,Formation,Oman Mountains,11.2,1.8,CGL,DOL,approximate,AP11,"21, 23",Fournier2006,sedimentary,O,
+486,OMN,Dhulaima Formation,Formation,North Oman,33.7,1.8,DOL,LST,published,AP11,Dhulaima Fm,MEGL,sedimentary,S,
+487,YEM,Wajid Formation,Formation,Western highlands,545.0,327.0,SST,SH,approximate,AP3,Geological settings,PEPA,sedimentary,OS,
+488,YEM,Akbarah Formation,Formation,Western highlands,327.0,290.0,DMT,SH,published,AP4,17,Stephenson2011,sedimentary,OS,
+489,YEM,Kuhlan Formation,Formation,Western highlands to Masila,180.1,164.4,SST,CGL,approximate,AP7,"9, 20",Brannan1999,sedimentary,OS,
+490,YEM,Amran Group,Group,Western highlands,164.4,144.2,LST,MRL,published,AP7,H18,Beydoun1966,sedimentary,O,
+491,YEM,Tawilah Group,Group,Western highlands,127.0,65.0,SST,CGL,published,AP8,30,Brannan1999,sedimentary,OS,
+492,YEM,Medj-zir Formation,Formation,Western highlands,65.0,54.8,SST,SH,published,AP10,B13-B14,Geukens1966,sedimentary,O,
+493,YEM,Yemen Volcanic Group,Group,Western highlands,33.7,15.0,VOL,,approximate,AP11,Geological settings,PEPA,sedimentary,O,
+494,YEM,Aden Volcanic Series,Formation,Western highlands,10.0,0.0,VOL,,approximate,AP11,C53; abstract,Greenwood1967,sedimentary,O,
+495,YEM,Zaydiyah Formation,Formation,Tihamah,23.8,19.0,,,approximate,AP11,Geological settings,PEPA,sedimentary,,
+496,YEM,Maqna Formation,Formation,Tihamah,19.0,14.0,,,approximate,AP11,Geological settings,PEPA,sedimentary,,
+497,YEM,Salif Formation,Formation,Tihamah,14.0,6.0,,,approximate,AP11,Geological settings,PEPA,sedimentary,O,
+498,YEM,Abbas Formation,Formation,Tihamah,5.3,1.2,,,approximate,AP11,Geological settings,PEPA,sedimentary,OS,
+499,YEM,Kamaran Formation,Formation,Tihamah,1.2,0.0,LST,,approximate,AP11,"38, 39",ElNakhal1998,sedimentary,O,
+500,YEM,Dibsiyah Formation,Formation,Rub’ Al-Khali,545.0,470.0,SST,,published,AP2,Geological settings,PEPA,sedimentary,S,
+501,YEM,Qalibah Formation,Formation,Rub’ Al-Khali,443.0,422.0,SH,SST,published,AP3,Geological settings,PEPA,sedimentary,S,
+502,YEM,Khusayyayn Formation,Formation,Rub’ Al-Khali,370.0,327.0,SST,,published,AP4,Geological settings,PEPA,sedimentary,S,
+503,YEM,Juwayl Formation,Formation,Rub’ Al-Khali,320.0,256.1,SST,SH,published,AP5,Geological settings,PEPA,sedimentary,S,
+504,YEM,Sudair Formation,Formation,Rub’ Al-Khali,248.2,241.7,SH,,approximate,AP6,Geological settings,PEPA,sedimentary,S,"The source gives Triassic; drawn as the Sudair of Saudi Arabia, the Early Triassic, on this chart"
+505,YEM,Dabut Formation,Formation,Eastern Yemen,83.5,69.2,,,published,AP9,Geological settings,PEPA,sedimentary,S,
+506,YEM,Rus Formation,Formation,Eastern Yemen,52.0,49.5,ANH,LST,approximate,AP10,35,ElNakhal1998,sedimentary,OS,
+507,YEM,Ghaydah Formation,Formation,Eastern Yemen,33.7,18.0,,,approximate,AP11,Geological settings,PEPA,sedimentary,S,
+508,YEM,Fuwwah Formation,Formation,Eastern Yemen,18.0,12.0,,,approximate,AP11,Geological settings,PEPA,sedimentary,O,
+509,YEM,Irqah Formation,Formation,Eastern Yemen,10.0,1.8,,,approximate,AP11,Geological settings,PEPA,sedimentary,O,
+510,IRQ,Burj Formation,Formation,North Iraq,518.0,505.0,LST,DOL,approximate,AP2,187,Mackertich2015,sedimentary,,The source gives Cambrian; drawn at the age of the Burj of Jordan on this chart
+511,IRQ,Pirispiki Formation,Formation,North Iraq outcrop,370.0,364.0,SST,SH,published,AP3,"232, 235, 237",Aqrawi1998a,sedimentary,OS,
+512,IRQ,Chalki Volcanics,Formation,North Iraq outcrop,364.0,360.0,VOL,,approximate,AP4,187,Mackertich2015,sedimentary,O,
+513,IRQ,Kaista Formation,Formation,North Iraq outcrop,360.0,355.5,SST,LST,approximate,AP4,187,Mackertich2015,sedimentary,OS,
+514,IRQ,Harur Formation,Formation,North Iraq outcrop,348.0,342.0,LST,SH,approximate,AP4,"187, 200",Mackertich2015,sedimentary,OS,
+515,IRQ,Raha Formation,Formation,Western Desert,342.0,320.0,SST,SH,published,AP4,187,Mackertich2015,sedimentary,S,
+516,IRQ,Beduh Formation,Formation,North Iraq outcrop,243.2,241.7,SH,MRL,approximate,AP6,"164, 165",Zebari2015,sedimentary,,
+517,IRQ,Baluti Formation,Formation,North Iraq outcrop,215.5,209.6,SH,DOL,approximate,AP6,187,Mackertich2015,sedimentary,S,
+518,IRQ,Mulussa Formation,Formation,Western Desert,227.4,212.0,LST,DOL,approximate,AP6,Mulussa Fm,MEGL,sedimentary,,
+519,IRQ,Zor Hauran Formation,Formation,Western Desert,212.0,205.7,MRL,LST,approximate,AP6,Zor Hauran Fm,MEGL,sedimentary,,
+520,IRQ,Ubaid Formation,Formation,Western Desert,200.0,190.0,DOL,LST,approximate,AP6,Ubaid Fm,MEGL,sedimentary,,
+521,IRQ,Hussainiyat Formation,Formation,Western Desert,190.0,183.3,LST,SST,approximate,AP6,Hussainiyat Fm,MEGL,sedimentary,,
+522,IRQ,Amij Formation,Formation,Western Desert,183.3,180.1,LST,SST,published,AP7,Amij Fm,MEGL,sedimentary,,
+523,IRQ,Adaiyah Formation,Formation,South and central Iraq,195.0,189.6,ANH,,approximate,AP6,"187, 200",Mackertich2015,sedimentary,S,
+524,IRQ,Alan Formation,Formation,South and central Iraq,182.0,180.1,ANH,,approximate,AP7,"187, 200",Mackertich2015,sedimentary,S,
+525,IRQ,Rutbah Formation,Formation,Western Desert,98.9,96.0,SST,,approximate,AP8,G21,AlNaqib1967,sedimentary,O,
+526,IRQ,Ms’ad Formation,Formation,Western Desert,96.0,89.0,LST,MRL,approximate,AP8,Msʼad Fm,MEGL,sedimentary,,
+527,IRQ,Dokan Formation,Formation,North Iraq,98.9,93.5,LST,,published,AP8,140,Haddad2007,sedimentary,O,
+528,IRQ,Mushorah Formation,Formation,North Iraq,83.5,79.4,LST,MRL,published,AP9,"135, 140",Haddad2007,sedimentary,S,
+529,IRQ,Bekhme Formation,Formation,North Iraq outcrop,79.4,71.3,LST,DOL,approximate,AP9,140,Haddad2007,sedimentary,O,
+530,IRQ,Aqra Formation,Formation,North Iraq outcrop,71.3,65.0,LST,DOL,published,AP9,187,Mackertich2015,sedimentary,OS,
+531,IRQ,Tanjero Formation,Formation,Northeast basin,67.1,65.0,SST,SH,published,AP9,"162, 163",Jaff2014,sedimentary,OS,
+532,IRQ,Digma Formation,Formation,Western Desert,71.3,65.0,MRL,PHS,published,AP9,Digma Fm,MEGL,sedimentary,,
+533,IRQ,Akashat Formation,Formation,Western Desert,65.0,54.8,LST,PHS,published,AP10,Akashat Fm,MEGL,sedimentary,,
+534,IRQ,Ratga Formation,Formation,Western Desert,54.8,37.0,LST,CHT,published,AP10,Ratga Fm,MEGL,sedimentary,,
+535,IRQ,Kolosh Formation,Formation,North Iraq outcrop,65.0,54.8,SH,SST,published,AP10,"164, 165, 169",Zebari2015,sedimentary,O,
+536,IRQ,Khurmala Formation,Formation,North Iraq outcrop,59.0,54.8,LST,DOL,approximate,AP10,"165, 173",Zebari2015,sedimentary,O,
+537,IRQ,Sinjar Formation,Formation,North Iraq outcrop,58.0,49.5,LST,,approximate,AP10,"31, 35",AlBanna2010,sedimentary,O,
+538,IRQ,Rus Formation,Formation,South Iraq,52.0,49.5,ANH,LST,approximate,AP10,"92, 105",AlAmeri2009,sedimentary,S,
+539,IRQ,Gercus Formation,Formation,North Iraq outcrop,49.0,43.0,SH,SST,approximate,AP10,187,Mackertich2015,sedimentary,O,
+540,IRQ,Avanah Formation,Formation,Kirkuk embayment,45.0,33.7,LST,DOL,approximate,AP10,"187, 202",Mackertich2015,sedimentary,S,
+541,IRQ,Pila Spi Formation,Formation,North Iraq outcrop,43.0,33.7,LST,DOL,approximate,AP10,"182, 187, 202",Mackertich2015,sedimentary,OS,
+542,IRQ,Ghar Formation,Formation,South Iraq,23.8,16.4,SST,CGL,published,AP11,168,AlJuboury2008,sedimentary,S,
+543,IRQ,Ibrahim Formation,Formation,Central Iraq,23.8,21.5,LST,MRL,approximate,AP11,"18, 19",AlBanna2010a,sedimentary,OS,
+544,IRQ,Azkand Formation,Formation,Kirkuk embayment,23.8,21.5,LST,DOL,approximate,AP11,"17, 19",AlBanna2010a,sedimentary,,
+545,IRQ,Anah Formation,Formation,Western Iraq,23.8,21.5,LST,,approximate,AP11,"17, 19, 30",AlBanna2010a,sedimentary,O,
+546,IRQ,Dhiban Formation,Formation,Central Iraq,19.5,16.4,ANH,HAL,approximate,AP11,19,AlBanna2010a,sedimentary,S,
+547,IRQ,Dibdibba Formation,Formation,South Iraq,5.3,1.8,SST,CGL,published,AP11,92,AlAmeri2009,sedimentary,OS,
+548,IRQ,Habbariya Formation,Formation,South Iraq,1.8,0.01,SST,CGL,published,AP11,80,Mohammed2006,sedimentary,O,
+549,IRQ,Mukdadiyah Formation,Formation,Central and north Iraq,5.3,3.58,SST,SH,approximate,AP11,168,AlJuboury2008,sedimentary,,
+550,IRQ,Bai Hassan Formation,Formation,Central and north Iraq,3.58,0.01,CGL,SST,approximate,AP11,118,AlQayim2012,sedimentary,O,
+551,SYR,Zabuk Formation,Formation,Subsurface,545.0,518.0,SST,SH,approximate,AP1,314,Kent1997,sedimentary,S,
+552,SYR,Burj Formation,Formation,Subsurface,518.0,511.0,LST,SH,approximate,AP2,"582, 595",Brew2001,sedimentary,S,
+553,SYR,Amanous Sandstone,Formation,Palmyra and Euphrates,256.1,248.4,SST,SH,approximate,AP6,"292, 296",Brew1999,sedimentary,S,
+554,SYR,Serjelu Formation,Formation,Palmyra and Euphrates,212.0,205.7,SH,LST,approximate,AP6,"589, 600",Brew2001,sedimentary,S,
+555,SYR,Satih Formation,Formation,Palmyra,205.7,154.1,LST,DOL,published,AP7,18,Caron2007,sedimentary,OS,
+556,SYR,Qamchuqa Formation,Formation,Northeast Syria,180.1,160.0,LST,DOL,approximate,AP7,180,Ghabra2014,sedimentary,S,
+557,SYR,Palmyra Sandstone,Formation,Palmyra,132.0,112.2,SST,,published,AP8,18,Caron2007,sedimentary,O,
+558,SYR,Zbeideh Formation,Formation,Palmyra,112.2,98.9,LST,MRL,published,AP8,18,Caron2007,sedimentary,O,
+559,SYR,Bab Janneh Formation,Formation,Coastal Range outcrop,121.0,112.2,MRL,LST,published,AP8,"87, 92",Ghanem2013,sedimentary,O,
+560,SYR,Ain Elbeida Formation,Formation,Coastal Range outcrop,112.2,100.2,LST,MRL,approximate,AP8,"92, 94",Ghanem2013,sedimentary,O,
+561,SYR,Blaatah Formation,Formation,Coastal Range outcrop,112.2,100.2,DOL,LST,approximate,AP8,"92, 94, 120",Ghanem2013,sedimentary,O,
+562,SYR,Slenfeh Formation,Formation,Coastal Range outcrop,100.2,96.0,LST,DOL,approximate,AP8,"94, 96",Ghanem2013,sedimentary,O,
+563,SYR,Bab Abdallah Formation,Formation,Coastal Range outcrop,96.0,93.5,LST,MRL,approximate,AP8,96,Ghanem2013,sedimentary,O,
+564,SYR,Hannafiyah Formation,Formation,Coastal Range outcrop,96.0,93.0,LST,MRL,approximate,AP8,96,Ghanem2013,sedimentary,O,
+565,SYR,Aramo Formation,Formation,Coastal Range outcrop,93.0,89.0,LST,,approximate,AP9,"96, 115",Ghanem2013,sedimentary,O,
+566,SYR,Hallabat Formation,Formation,Palmyra,93.5,89.0,LST,,published,AP9,18,Caron2007,sedimentary,O,
+567,SYR,Derro Formation,Formation,Southeast subsurface,93.5,89.0,VOL,,published,AP9,18,Caron2007,sedimentary,S,
+568,SYR,Sawaneh Formation,Formation,Palmyra,85.0,71.3,MRL,PHS,approximate,AP9,602,Brew2001,sedimentary,O,
+569,SYR,Bardeh Formation,Formation,Palmyra,71.3,65.0,LST,MRL,published,AP9,18,Caron2007,sedimentary,O,
+570,SYR,Aaliji Formation,Formation,Northeast Syria,65.0,54.8,MRL,,published,AP10,314,Kent1997,sedimentary,S,
+571,SYR,Midyat Formation,Formation,Northeast Syria,49.0,33.7,LST,,approximate,AP10,180,Ghabra2014,sedimentary,S,
+572,SYR,Dibbane Formation,Formation,East Syria,19.5,15.5,ANH,HAL,approximate,AP11,582,Brew2001,sedimentary,S,
+573,SYR,Upper Fars Formation,Formation,East Syria,11.0,5.3,SST,SH,approximate,AP11,314,Kent1997,sedimentary,S,
+574,SYR,Bakhtiari Formation,Formation,East Syria,5.3,0.01,CGL,SST,published,AP11,314,Kent1997,sedimentary,S,
+575,IRN,Kahar Formation,Formation,Alborz,610.0,572.0,SLT,SH,approximate,AP1,Kahar Fm,MEGL,sedimentary,,"Cut at 610 Ma, the base of the Vendian and the oldest stage age on this chart; the source gives Cryogenian to Ediacaran, so the unit starts earlier"
+576,IRN,Barut Formation,Formation,Alborz and Zagros,535.0,528.0,DOL,SH,approximate,AP1,14,Alavi2004,sedimentary,,
+577,IRN,Zaigun Formation,Formation,Alborz and Zagros,528.0,522.0,SH,SST,approximate,AP1,14,Alavi2004,sedimentary,O,
+578,IRN,Lalun Formation,Formation,Alborz and Zagros,522.0,515.0,SST,SH,approximate,AP2,14,Alavi2004,sedimentary,O,"Alavi (2004) gives late Early Cambrian (527–518 Ma); the top is drawn up to the Mila Formation, which starts at 515 Ma on this chart"
+579,IRN,Derenjal Formation,Formation,Central Iran,502.0,495.0,LST,SH,approximate,AP2,Derenjal Fm,MEGL,sedimentary,,
+580,IRN,Shirgesht Formation,Formation,Central Iran,495.0,458.0,LST,SLT,approximate,AP2,Shirgesht Fm,MEGL,sedimentary,,
+581,IRN,Seyahou Formation,Formation,Zagros,460.0,443.0,SST,,approximate,AP2,Seyahou Fm,MEGL,sedimentary,,
+582,IRN,Niur Formation,Formation,Central Iran,443.0,411.0,LST,SH,published,AP3,Niur Fm,MEGL,sedimentary,,
+583,IRN,Soltan Meidan Volcanics,Formation,Alborz,428.0,417.0,VOL,,published,AP3,Soltan Meidan Volcanics Fm,MEGL,sedimentary,,
+584,IRN,Zakeen Formation,Formation,Zagros,417.0,354.0,SST,,published,AP3,Zakeen Fm,MEGL,sedimentary,,
+585,IRN,Padeha Formation,Formation,Alborz,411.0,396.0,SST,DOL,approximate,AP3,Padeha Fm,MEGL,sedimentary,,
+586,IRN,Mobarak Formation,Formation,Alborz,354.0,327.0,LST,,published,AP4,Mobarak Fm,MEGL,sedimentary,,
+587,IRN,Ghezel Ghale Formation,Formation,Alborz,327.0,303.0,SST,LST,published,AP4,Ghezel Ghale Fm,MEGL,sedimentary,,
+588,IRN,Khaneh Kat Formation,Formation,Interior Fars,245.0,221.0,DOL,LST,approximate,AP6,14,Alavi2004,sedimentary,,Drawn at the Triassic age of Alavi (2004); the Middle East Lexicon gives Early Jurassic
+589,IRN,Sachun Formation,Formation,Interior Fars,65.0,54.8,ANH,DOL,published,AP10,482,Ziegler2001,sedimentary,,
+590,IRN,Amiran Formation,Formation,Lurestan,62.0,57.9,SST,SH,approximate,AP10,"3, 5, 10",Homke2009,sedimentary,O,Drawn at the dated sections of Homke et al. (2009); Alavi (2004) gives Maastrichtian
+591,IRN,Taleh Zang Formation,Formation,Lurestan,59.5,55.8,LST,,approximate,AP10,"3, 5, 10",Homke2009,sedimentary,O,Drawn at the dated sections of Homke et al. (2009); Alavi (2004) gives Eocene
+592,IRN,Kashkan Formation,Formation,Lurestan,55.8,49.0,CGL,SST,approximate,AP10,"3, 5, 10, 15",Homke2009,sedimentary,O,
+593,IRN,Shahbazan Formation,Formation,Lurestan,49.0,33.7,DOL,LST,approximate,AP10,15,Alavi2004,sedimentary,O,
+594,IRN,Razak Formation,Formation,Interior Fars,33.7,16.4,SST,MRL,published,AP11,15,Alavi2004,sedimentary,O,
+595,IRN,Lower Red Formation,Formation,Central Iran,41.3,30.0,SH,ANH,approximate,AP10,Lower Red Fm,MEGL,sedimentary,,
+596,IRN,Qom Formation,Formation,Central Iran,30.0,18.0,LST,MRL,approximate,AP11,Qom Fm,MEGL,sedimentary,,
+597,IRN,Upper Red Formation,Formation,Central Iran,18.0,7.1,MRL,ANH,approximate,AP11,Upper Red Fm,MEGL,sedimentary,,
+598,IRN,Agha Jari Formation,Formation,Zagros,8.0,3.58,SST,MRL,approximate,AP11,"52, 54",Zohdi2013,sedimentary,O,
+599,IRN,Bakhtiari Formation,Formation,Zagros,3.58,0.01,CGL,SST,approximate,AP11,16,Alavi2004,sedimentary,O,
+600,JOR,Haiyala Volcaniclastic Formation,Formation,Southwest outcrop,598.0,595.0,VOL,,published,AP1,"99, 113, 129",Powell2015,sedimentary,O,
+601,JOR,Umm Ghaddah Formation,Formation,Southwest outcrop,569.5,545.0,CGL,SST,approximate,AP1,"130-131, 121, 137",Powell2015,sedimentary,OS,
+602,JOR,Salib Formation,Formation,Widespread,545.0,518.0,SST,CGL,published,AP1,"126, 137",Powell2015,sedimentary,OS,
+603,JOR,Abu Khusheiba Formation,Formation,Southwest outcrop,514.0,508.0,SST,SLT,approximate,AP2,"122, 124, 87, 98",Powell2014,sedimentary,O,"Powell et al. (2014) give early mid-Cambrian and match it with the middle and upper Burj Formation; drawn beside that part of the Burj, which ends at 505 Ma on this chart"
+604,JOR,Trebeel Formation,Formation,South Jordan,445.0,443.0,SST,,published,AP3,Traibeel Fm,MEGL,sedimentary,O,
+605,JOR,Hudayb Group,Group,Northern subsurface,252.5,248.3,SST,,published,AP6,Hudayb Fm,MEGL,sedimentary,S,
+606,JOR,Aarda Formation,Formation,Western outcrop,132.0,121.0,SST,SH,published,AP8,471,Ziegler2001,sedimentary,,
+607,JOR,Khureij Formation,Formation,Southwest outcrop,89.0,86.5,LST,,approximate,AP9,"37, 36",Powell2011,sedimentary,O,
+608,JOR,Fassua Formation,Formation,South Jordan,87.5,83.5,SST,CHT,approximate,AP9,"38, 59",Powell2011,sedimentary,O,
+609,JOR,Qirma Formation,Formation,Northern subsurface,23.8,5.3,,,published,AP11,73,Powell2011,sedimentary,,
+610,JOR,Shagur Formation,Formation,Southwest outcrop,3.58,1.2,,,published,AP11,121,Bender1975,sedimentary,,
+611,LBN,Bikfaya Formation,Formation,Mount Lebanon,149.3,148.5,LST,,approximate,AP8,"6, 7",Walley1997,sedimentary,O,
+612,LBN,Nahr el Kalb Formation,Formation,Lebanese coast,14.8,5.3,LST,CGL,published,AP11,14,Walley1997,sedimentary,O,
+613,LBN,Jebel Terbol Formation,Formation,Lebanese coast,12.9,11.2,LST,,published,AP11,14,Walley1997,sedimentary,O,
+614,LBN,Zahle Formation,Formation,Bekaa,11.2,5.3,CGL,MRL,approximate,AP11,14,Walley1997,sedimentary,O,
+615,TUR,Zabuk Formation,Formation,Derik-Mardin,527.0,518.0,SST,SH,published,AP1,598,Senalp2024,sedimentary,O,
+616,TUR,Konur Formation,Formation,Derik-Mardin,478.3,470.0,SST,SH,published,AP2,604,Senalp2024,sedimentary,O,
+617,TUR,Yurteri Formation,Formation,Derik-Mardin,445.0,443.0,DMT,SST,published,AP3,608,Senalp2024,sedimentary,O,
+618,TUR,Kayayolu Formation,Formation,Hazro area,385.0,354.0,SH,DOL,approximate,AP3,"422, 412",Konert2001,sedimentary,OS,
+619,TUR,Yiginli Formation,Formation,Hakkari,391.0,370.0,SST,,published,AP3,Yiginli Fm,MEGL,sedimentary,,
+620,TUR,Kusdami Formation,Formation,Hazro area,290.0,258.0,SH,ANH,approximate,AP5,621,Senalp2024,sedimentary,OS,
+621,TUR,Kas Formation,Formation,Hazro area,258.0,248.2,SST,SH,approximate,AP6,"412 (fig. 4a), 425",Konert2001,sedimentary,O,
+622,TUR,Areban Formation,Formation,Mardin high,121.0,111.4,SST,SH,approximate,AP8,20,Sahbaz2018,sedimentary,,
+623,TUR,Karabogaz Formation,Formation,Southeast Turkey,83.0,78.4,LST,CHT,approximate,AP9,49,Mulayim2016,sedimentary,S,
+624,TUR,Kastel Formation,Formation,Adiyaman and Gaziantep,78.4,72.0,SH,,approximate,AP9,479,Ziegler2001,sedimentary,,"Ziegler (2001) gives no stage; drawn beside the Sayindere Formation, which the same page links to the same foredeep"
+625,TUR,Terbuzek Formation,Formation,Adiyaman and Gaziantep,74.0,72.0,CGL,SST,approximate,AP9,"20, 21",Sahbaz2018,sedimentary,,
+626,TUR,Sinan Formation,Formation,Adiyaman and Gaziantep,69.0,65.0,LST,,approximate,AP9,"20, 21",Sahbaz2018,sedimentary,,
+627,TUR,Hoya Formation,Formation,Adiyaman and Gaziantep,45.0,35.0,LST,DOL,approximate,AP10,46,Mulayim2016,sedimentary,O,
+628,TUR,Gaziantep Formation,Formation,Adiyaman and Gaziantep,40.0,28.5,LST,MRL,approximate,AP10,20,Sahbaz2018,sedimentary,,
+629,TUR,Firat Formation,Formation,Adiyaman and Gaziantep,23.8,18.0,LST,DOL,approximate,AP11,20,Sahbaz2018,sedimentary,,
+630,TUR,Lice Formation,Formation,Adiyaman and Gaziantep,20.5,16.4,SST,SH,approximate,AP11,20,Sahbaz2018,sedimentary,,
+631,TUR,Selmo Formation,Formation,Adiyaman and Gaziantep,11.2,3.58,SST,CGL,published,AP11,"20, 26",Sahbaz2018,sedimentary,O,
+632,TUR,Yavuzeli Basalt,Formation,Adiyaman and Gaziantep,11.2,7.1,VOL,,approximate,AP11,"19, 20, 24",Sahbaz2018,sedimentary,OS,

@@ -340,3 +340,7 @@ mfsage|Palaeogene (early Oligocene, early Rupelian)|الباليوجين (الأ
 mfsage|Palaeogene (late Palaeocene)|الباليوجين (الباليوسين المتأخر)|R|no|
 mfsage|Precambrian, Late Vendian|ما قبل الكمبري، الفندي المتأخر|R|no|
 mfsage|Precambrian, Vendian|ما قبل الكمبري، الفندي|R|no|
+rank|Supergroup|مجموعة عظمى|R|no|
+rank|Member|عضو|E|no|
+rank|Informal unit|وحدة غير رسمية|R|no|
+rank|Not known|غير معروف|R|no|

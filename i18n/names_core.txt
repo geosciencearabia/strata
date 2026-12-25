@@ -284,3 +284,179 @@ Sayindere|صايندره|T|yes|Turkish name
 Seydisehir|سيدي شهير|T|yes|Turkish name
 Sort Dere|سورت دره|T|yes|Turkish name
 Uludere|أولودره|P|yes|Uludere, Hakkari
+# Units added in the December 2026 review (all to be checked)
+Aarda|العارضة|P|yes|
+Abat|أبات|T|yes|
+Abbas|عباس|P|yes|
+Abu Khusheiba|أبو خشيبة|P|yes|
+Adaiyah|عداية|P|yes|
+Aden|عدن|P|yes|
+Agha Jari|آغا جاري|P|yes|
+Ain Elbeida|عين البيضاء|P|yes|
+Akashat|عكاشات|P|yes|
+Akbarah|أكبرة|T|yes|
+Alan|علان|P|yes|
+Amanous|أمانوس|P|yes|
+Amij|عامج|P|yes|
+Amiran|أميران|T|yes|
+Amran|عمران|P|yes|Amran in Yemen
+Anah|عنه|P|yes|
+Aqra|عقرة|P|yes|
+Aramo|أرامو|P|yes|
+Areban|أريبان|T|yes|
+Avanah|أفانا|T|yes|
+Azkand|أزقند|T|yes|
+Bab Abdallah|باب عبد الله|P|yes|
+Bab Janneh|باب جنة|P|yes|
+Bai Hassan|باي حسن|P|yes|
+Bakhtiari|بختياري|P|yes|
+Baluti|بالوتي|P|yes|
+Bardeh|بردة|P|yes|
+Barut|باروت|T|yes|
+Barzaman|برزمان|P|yes|
+Baynunah|بينونة|P|yes|
+Beduh|بيدوه|P|yes|
+Bekhme|بخمة|P|yes|
+Bih|البيح|P|yes|
+Bikfaya|بكفيا|P|yes|
+Blaatah|بلعطة|T|yes|
+Chalki|جالكي|T|yes|
+Dabut|ضبوت|P|yes|
+Derenjal|درنجال|T|yes|
+Derro|ديرو|T|yes|
+Dhiban|ذيبان|P|yes|
+Dhulaima|ظليمة|P|yes|
+Dibbane|ديبان|T|yes|
+Dibsiyah|الدبسية|P|yes|
+Digma|دكمة|T|yes|
+Dokan|دوكان|P|yes|
+Fara|فرع|T|yes|
+Fassua|الفسوعة|T|yes|
+Fayah|الفاية|P|yes|
+Firat|فرات|P|yes|
+Fuwwah|فوة|P|yes|
+Gaziantep|غازي عنتاب|P|yes|
+Ghail|غيل|P|yes|
+Ghalilah|غليلة|P|yes|
+Ghaydah|الغيضة|P|yes|
+Ghezel Ghale|قزل قلعة|T|yes|
+Habbariya|الهبارية|P|yes|
+Hagil|حقيل|P|yes|
+Haiyala|هيالة|T|yes|
+Hallabat|حلابات|P|yes|
+Hamlah|حملة|P|yes|
+Hannafiyah|الحنفية|P|yes|
+Harur|هارور|P|yes|
+Hofuf|الهفوف|P|yes|
+Hoya|هويا|T|yes|
+Hudayb|الهديب|T|yes|
+Huraysan|حريسان|P|yes|
+Hussainiyat|الحسينيات|P|yes|
+Ibrahim|إبراهيم|P|yes|
+Irqah|عرقة|P|yes|
+Jafnayn|الجفنين|P|yes|
+Jebel Terbol|جبل تربل|P|yes|
+Jurf|الجرف|P|yes|
+Juwayl|الجويل|P|yes|
+Juweiza|الجويزة|P|yes|
+Kahar|كهر|T|yes|
+Kaista|كيستا|P|yes|
+Kamaran|كمران|P|yes|
+Karabogaz|كارابوغاز|T|yes|
+Kas|كاش|T|yes|
+Kashkan|كشكان|P|yes|
+Kastel|كاستل|T|yes|
+Kayayolu|كايايولو|T|yes|
+Khaneh Kat|خانه كت|P|yes|
+Kharj|الخرج|P|yes|
+Khureij|خريج|P|yes|
+Khurmala|خورمالة|P|yes|
+Khusayyayn|الخصيين|P|yes|
+Kolosh|كولوش|P|yes|
+Konur|كونور|T|yes|
+Kuhlan|كحلان|P|yes|
+Kusdami|كوشدامي|T|yes|
+Lalun|لالون|T|yes|
+Lice|ليجه|P|yes|
+Lower Red|الأحمر السفلي|R|yes|
+Mahil|محيل|P|yes|
+Mahwis|مهويس|T|yes|
+Majma|المجمعة|P|yes|
+Malihah|مليحة|P|yes|
+Maqna|مقنا|P|yes|
+Matiyah|متية|T|yes|
+Medj-zir|المجزر|P|yes|
+Milaha|ملاحة|P|yes|
+Miqrat|مقراط|T|yes|
+Mobarak|مبارك|P|yes|
+Ms’ad|مسعد|T|yes|
+Mukdadiyah|المقدادية|P|yes|
+Murka|مركا|T|yes|
+Musawa|المساوى|T|yes|
+Mushorah|مشورة|P|yes|
+Muthaymimah|المثيميمة|P|yes|
+Nahr el Kalb|نهر الكلب|P|yes|
+Niur|نيور|T|yes|
+Padeha|باده ها|T|yes|
+Palmyra|تدمر|P|yes|
+Pila Spi|بيلا سبي|P|yes|
+Pirispiki|بيرسبيكي|P|yes|
+Qahlah|القهلة|P|yes|
+Qibah|قبة|P|yes|
+Qirma|قرما|T|yes|
+Qom|قم|P|yes|
+Qurna|القرنة|P|yes|
+Raha|الراحة|T|yes|
+Rann|الران|P|yes|
+Ratga|الرتكة|P|yes|
+Razak|رازك|P|yes|
+Rusayl|الرسيل|P|yes|
+Sachun|ساجون|T|yes|
+Saiwan|سيوان|P|yes|
+Salib|صليب|P|yes|
+Salif|الصليف|P|yes|
+Sallah|صلاح|T|yes|
+Salmiyah|السالمية|P|yes|
+Sanamah|سنامة|P|yes|
+Satih|سطيح|T|yes|
+Sawaneh|الصوانة|P|yes|
+Selmo|شلمو|T|yes|
+Serjelu|ساركلو|P|yes|
+Seyahou|سياهو|T|yes|
+Shagur|الشاغور|P|yes|
+Shahbazan|شهبازان|T|yes|
+Shama|الشامة|T|yes|
+Shammar|شمر|P|yes|
+Shirgesht|شيركشت|T|yes|
+Sinan|سنان|P|yes|
+Sinjar|سنجار|P|yes|
+Siq|السيق|P|yes|
+Sirab|سراب|P|yes|
+Slenfeh|صلنفة|P|yes|
+Soltan Meidan|سلطان ميدان|P|yes|
+Sur|صور|P|yes|Sur in Oman
+Tahwah|طهوة|P|yes|
+Taleh Zang|تله زنك|P|yes|
+Tanjero|تانجيرو|P|yes|
+Tawilah|الطويلة|P|yes|
+Terbuzek|تربوزك|T|yes|
+Thalbah|ثلبة|P|yes|
+Trebeel|طريبيل|P|yes|
+Ubaid|عبيد|P|yes|
+Umm Ghaddah|أم غضا|P|yes|
+Upper Fars|فارس العلوي|R|yes|
+Upper Red|الأحمر العلوي|R|yes|
+Usfan|عسفان|P|yes|
+Wajid|الوجيد|P|yes|
+Yavuzeli|ياووزلي|P|yes|
+Yemen|اليمن|P|yes|
+Yiginli|يغينلي|T|yes|
+Yurteri|يورتيري|T|yes|
+Zabuk|زابوك|T|yes|
+Zahle|زحلة|P|yes|
+Zaigun|زايغون|T|yes|
+Zakeen|زاكين|T|yes|
+Zarqa|الزرقاء|P|yes|
+Zaydiyah|الزيدية|P|yes|
+Zbeideh|زبيدة|P|yes|
+Zor Hauran|زور حوران|P|yes|

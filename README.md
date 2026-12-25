@@ -1,10 +1,10 @@
 # Arabian Plate stratigraphic columns
 
-A Geoscience Arabia prototype: stratigraphic columns for the countries of the Arabian Plate, with formations, members, maximum flooding surfaces (MFS), megasequences AP1 to AP11, hiatuses, sub-columns and lateral contacts. All records come from Sharland et al. (2001), *Arabian Plate Sequence Stratigraphy*, GeoArabia Special Publication 2, and the works it cites. Ages are in Ma on the Gradstein and Ogg (1996) scale used by that book.
+A Geoscience Arabia prototype: stratigraphic columns for the countries of the Arabian Plate, with formations, members, maximum flooding surfaces (MFS), megasequences AP1 to AP11, hiatuses, sub-columns and lateral contacts. Records come from Sharland et al. (2001), *Arabian Plate Sequence Stratigraphy*, GeoArabia Special Publication 2, the works it cites, and other papers read in full; `data/unit_sources.csv` lists what each work says of a unit, with pages. Ages are in Ma on the Gradstein and Ogg (1996) scale used by that book.
 
 ## Folders
 
-- `data/` the master CSV tables (countries, time scale, lithologies, megasequences, MFS, formations, members, MFS occurrences, hiatuses, sub-columns, unit occurrences, contacts, lateral links, change history, bibliography, unit citations).
+- `data/` the master CSV tables (countries, time scale, lithologies, megasequences, MFS, formations, members, MFS occurrences, hiatuses, sub-columns, unit occurrences, contacts, lateral links, change history, bibliography, unit citations, what each work says of a unit).
 - `scripts/` the build scripts and their curated inputs (`formations_src.txt`, `subcolumns.json`, `contacts_src.json`, `column_areas.json`).
 - `sql/` the PostgreSQL + PostGIS schema, loader and checks.
 - `web/` the static web site: column chart, map, data table and SVG, PNG and PDF exports. It reads the bundled `web/data/strat.js`.
@@ -30,7 +30,9 @@ Run from the repository root:
    only when outlines or areas change. It needs world-atlas 2.0.2 and topojson-client 3.1.0 (for example with `npm pack`).
 4. `python3 -I scripts/build_refs.py <book text> data`
    builds `bibliography.csv` (every work in the book's bibliography, cited as Author (year) or Author et al. (year), with DOIs from `scripts/dois.csv` where Crossref has a matching record) and `formation_citations.csv` (units linked to the works cited for them).
-5. `python3 -I scripts/make_bundle.py data web/data/strat.js`, then `cp data/*.csv web/data/`.
+5. `python3 -I scripts/apply_review.py data scripts/review`
+   adds the December 2026 review (units, sources, settings, gaps) to the base tables. Run it once, on tables that do not hold the review yet, then run step 2 again.
+6. `python3 -I scripts/make_bundle.py data web/data/strat.js`, then `cp data/*.csv web/data/`.
 
 ## Load into PostgreSQL / PostGIS
 

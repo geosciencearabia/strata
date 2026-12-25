@@ -1,0 +1,1779 @@
+iso,formation_id,unit,ref,pages,age_text,base_ma,top_ma,setting,name,rank
+ARE,99,Hormuz Series,REF249,"136, 139",Proterozoic,2500,545,S,Hormuz salt,
+ARE,100,Gharif Formation,REF249,152,,,,S,Gharif/Hauschi,
+ARE,100,Gharif Formation,REF141,134,late Carboniferous to Early Permian,327.0,256.1,S,Unayzah Formation,Formation
+ARE,101,Khuff Formation,REF141,121,Middle Permian to Early Triassic,258,241.7,S,Khuff Formation,Formation
+ARE,101,Khuff Formation,REF249,152,,,,S,Khuff Formation,Formation
+ARE,101,Khuff Formation,REF178,125,Late Permian to Early Triassic,256.1,241.7,S,Khuff Formation,Formation
+ARE,101,Khuff Formation,REF170,118,,,,,Khuff Formation,Formation
+ARE,102,Sudair Formation,REF141,121,Early Triassic,248.2,241.7,S,Sudair Formation,Formation
+ARE,102,Sudair Formation,REF249,152,,,,S,Sudair Formation,Formation
+ARE,102,Sudair Formation,REF178,149,,,,S,Sudair Formation,Formation
+ARE,102,Sudair Formation,REF109,451,Early Triassic,248.2,241.7,,Sudair Formation,Formation
+ARE,103,Gulailah Formation,REF249,152,,,,S,Gulailah/Jilh,
+ARE,103,Gulailah Formation,REF109,454,,,,,Gulailah Formation,Formation
+ARE,104,Minjur Formation,REF249,152,,,,S,Lower and Upper Minjur,
+ARE,104,Minjur Formation,REF066,372,Triassic,248.2,205.7,,Minjur Sandstone,Formation
+ARE,104,Minjur Formation,REF109,459,Late Triassic,227.4,205.7,,Minjur Formation,Formation
+ARE,105,Marrat Formation,REF249,152,,,,S,Marrat Formation,Formation
+ARE,105,Marrat Formation,REF066,371,,,,,Marrat Formation,Formation
+ARE,106,Izhara Formation,REF066,"366, 372",Toarcian to Bajocian,189.6,169.2,S,Izhara Formation,Formation
+ARE,107,Musandam Group,REF249,"135, 152, 161",Jurassic,205.7,144.2,O,Musandam Group,Group
+ARE,108,Araej Formation,REF112,31,Callovian (upper part),164.4,159.4,S,Araej Formation,Formation
+ARE,108,Araej Formation,REF066,"366, 374",Bathonian to Callovian,169.2,159.4,S,Araej Formation,Formation
+ARE,108,Araej Formation,REF042,8,Callovian,164.4,159.4,S,Araej Formation,Formation
+ARE,108,Araej Formation,REF057,67,Jurassic,205.7,144.2,S,Araej Formation,Formation
+ARE,109,Diyab Formation,REF112,33,Oxfordian to middle Kimmeridgian,159.4,151.83,S,Diyab Formation,Formation
+ARE,109,Diyab Formation,REF066,"366, 378",Oxfordian to Kimmeridgian,159.4,150.7,S,Diyab Formation,Formation
+ARE,109,Diyab Formation,REF057,67,Upper Jurassic,159.4,144.2,S,Diyab Formation,Formation
+ARE,109,Diyab Formation,REF042,8,,,,S,Diyab Formation,Formation
+ARE,109,Diyab Formation,REF249,152,,,,S,Diyab Formation,Formation
+ARE,110,Hanifa Formation,REF061,182,Upper Jurassic,159.4,144.2,S,Hanifa Formation,Formation
+ARE,110,Hanifa Formation,REF066,379,Oxfordian to Kimmeridgian,159.4,150.7,,Hanifa Formation,Formation
+ARE,111,Jubaila Formation,REF112,"35, 41",late Kimmeridgian,151.83,150.7,S,Jubaila/Diyab Formation,Formation
+ARE,112,Arab Formation,REF042,6,Upper Jurassic,159.4,144.2,S,Arab Formation,Formation
+ARE,112,Arab Formation,REF072,251,Upper Jurassic,159.4,144.2,S,Arab Formation,Formation
+ARE,112,Arab Formation,REF066,366,Kimmeridgian to Tithonian,154.1,144.2,S,Arab/Asab,
+ARE,113,Hith Formation,REF072,251,Upper Jurassic,159.4,144.2,S,Hith Formation,Formation
+ARE,113,Hith Formation,REF066,366,Tithonian,150.7,144.2,S,Hith Anhydrite,Formation
+ARE,113,Hith Formation,REF042,"13, 24",Upper Jurassic,159.4,144.2,S,Hith Anhydrite,Formation
+ARE,113,Hith Formation,REF061,182,,,,S,Hith anhydrite,
+ARE,114,Habshan Formation,REF061,"179, 181",Lower Cretaceous (Berriasian to Valanginian),144.2,98.9,S,Habshan Formation,Formation
+ARE,114,Habshan Formation,REF057,66,Berriasian to Valanginian,144.2,132.0,S,Habshan Formation,Formation
+ARE,114,Habshan Formation,REF062,242,Berriasian to Valanginian,144.2,132.0,,Habshan Formation,Formation
+ARE,114,Habshan Formation,REF249,"152, 153",,,,S,Habshan,
+ARE,115,Rayda Formation,REF061,198,,,,OS,Rayda Formation,Formation
+ARE,115,Rayda Formation,REF249,"152, 153",latest Jurassic to Early Cretaceous,149.27,98.9,OS,Rayda Formation,Formation
+ARE,115,Rayda Formation,REF057,76,,,,S,Rayda Formation,Formation
+ARE,115,Rayda Formation,REF042,24,,,,S,Rayda Formation,Formation
+ARE,116,Lekhwair Formation,REF249,"152, 153",,,,S,Lekhwair Formation,Formation
+ARE,116,Lekhwair Formation,REF062,242,Hauterivian,132.0,127.0,,Lekhwair Formation,Formation
+ARE,116,Lekhwair Formation,REF109,495,,,,S,Lekhwair Formation,Formation
+ARE,117,Zakum Formation,REF061,"179, 181",Berriasian to Hauterivian,144.2,127.0,S,Zakum Formation,Formation
+ARE,117,Zakum Formation,REF057,"66, 78",Valanginian to Hauterivian,137.0,127.0,S,Zakum Formation,Formation
+ARE,117,Zakum Formation,REF062,242,Hauterivian,132.0,127.0,,Zakum Member (Lekhwair Formation),
+ARE,118,Nasr Formation,REF057,"65, 66",Hauterivian,132.0,127.0,S,Nasr Formation,Formation
+ARE,118,Nasr Formation,REF061,"179, 199",,,,S,Nasr Formation,Formation
+ARE,119,Kharaib Formation,REF117,"463, 464",Barremian to early Aptian,127.0,118.07,S,Kharaib Formation,Formation
+ARE,119,Kharaib Formation,REF057,66,Barremian,127.0,121.0,S,Kharaib Formation,Formation
+ARE,119,Kharaib Formation,REF062,242,Barremian,127.0,121.0,,Kharaib Formation,Formation
+ARE,119,Kharaib Formation,REF061,179,,,,S,Kharaib Formation,Formation
+ARE,119,Kharaib Formation,REF249,"152, 153",,,,S,Kharaib Formation,Formation
+ARE,120,Hawar Formation,REF117,"478, 489",early Aptian,121.0,118.07,S,Hawar Member,Member
+ARE,121,Shu’aiba Formation,REF057,65,Aptian,121.0,112.2,S,Shu'aiba Formation,Formation
+ARE,121,Shu’aiba Formation,REF117,"463, 478",Aptian,121.0,112.2,S,Shu’aiba Formation,Formation
+ARE,121,Shu’aiba Formation,REF057,66,Aptian,121.0,112.2,S,Shu’aiba Formation,Formation
+ARE,121,Shu’aiba Formation,REF062,242,Aptian,121.0,112.2,,Shu’aiba Formation,Formation
+ARE,121,Shu’aiba Formation,REF061,179,,,,S,Shu’aiba Formation,Formation
+ARE,121,Shu’aiba Formation,REF249,"152, 161",,,,OS,Shu’aiba Formation,Formation
+ARE,122,Nahr Umr Formation,REF249,"152, 153, 161",,,,OS,Nahr Umr Formation,Formation
+ARE,122,Nahr Umr Formation,REF057,"65, 66",Middle Cretaceous,112.2,89,S,Nahr Umr Formation,Formation
+ARE,122,Nahr Umr Formation,REF062,242,early to middle Albian,112.2,103.33,,Nahr Umr Formation,Formation
+ARE,122,Nahr Umr Formation,REF117,488,Albian,112.2,98.9,S,Nahr Umr Formation,Formation
+ARE,123,Mauddud Formation,REF249,"152, 161",Cenomanian,98.9,93.5,OS,Mauddud Formation,Formation
+ARE,123,Mauddud Formation,REF062,"242, 245",late Albian,103.33,98.9,S,Mauddud Formation,Formation
+ARE,124,Shilaif Formation,REF062,242,Cenomanian to Turonian,98.9,89.0,,Mishrif/Shilaif,
+ARE,124,Shilaif Formation,REF074,339,Middle Cretaceous,112.2,89,S,Shilaif Formation,Formation
+ARE,125,Tuwayil Formation,REF057,67,Middle Cretaceous,112.2,89,S,Tuwayil carbonate,
+ARE,125,Tuwayil Formation,REF109,498,Middle Cretaceous,112.2,89,S,Tuwayil Formation,Formation
+ARE,126,Mishrif Formation,REF062,"242, 245",Cenomanian to Turonian,98.9,89.0,S,Mishrif Formation,Formation
+ARE,126,Mishrif Formation,REF249,"152, 153",,,,S,Mishrif Formation,Formation
+ARE,128,Laffan Formation,REF062,"242, 249",Coniacian,89.0,85.8,S,Laffan Formation,Formation
+ARE,128,Laffan Formation,REF109,496,,,,S,Laffan Formation,Formation
+ARE,129,Halul Formation,REF062,242,Santonian,85.8,83.5,,Halul Formation,Formation
+ARE,129,Halul Formation,REF109,496,,,,S,Halul Formation,Formation
+ARE,130,Ilam Formation,REF249,161,late Turonian to Santonian,90.5,83.5,O,Ilam shales,
+ARE,130,Ilam Formation,REF109,496,,,,S,Ilam Formation,Formation
+ARE,131,Fiqa Formation,REF062,242,Campanian,83.5,71.3,,Fiqa Formation,Formation
+ARE,131,Fiqa Formation,REF170,"128, 130",Upper Cretaceous,98.9,65.0,S,Fiqa Formation,Formation
+ARE,131,Fiqa Formation,REF249,"152, 161",Upper Cretaceous,98.9,65.0,S,Fiqa Formation,Formation
+ARE,131,Fiqa Formation,REF109,477,,,,,Fiqa Formation,Formation
+ARE,132,Simsima Formation,REF075,"387, 392, 395",Maastrichtian,71.3,65,O,Simsima Formation,Formation
+ARE,132,Simsima Formation,REF170,125,Maastrichtian,71.3,65,O,Simsima Formation,Formation
+ARE,132,Simsima Formation,REF249,"152, 159",Maastrichtian,71.3,65,OS,Simsima Formation,Formation
+ARE,132,Simsima Formation,REF062,242,Maastrichtian,71.3,65,,Simsima Formation,Formation
+ARE,132,Simsima Formation,REF109,496,,,,S,Simsima Formation,Formation
+ARE,133,Umm Er Radhuma Formation,REF170,121,Palaeocene,65.0,54.8,O,Umm Er Radhuma Formation,Formation
+ARE,134,Rus Formation,REF170,121,Lower Eocene,54.8,49,O,Rus Formation,Formation
+ARE,135,Dammam Formation,REF075,"387, 395",Eocene,54.8,33.7,O,Dammam Formation,Formation
+ARE,135,Dammam Formation,REF170,"121, 128",Middle to Upper Eocene,49,33.7,O,Dammam Formation,Formation
+ARE,136,Asmari Formation,REF170,"121, 128",Oligocene,33.7,23.8,O,Asmari Formation,Formation
+ARE,139,Mishan Formation,REF249,161,Upper Miocene,11.2,5.3,S,Mishan Formation,Formation
+ARE,139,Mishan Formation,REF170,136,Miocene,23.8,5.3,O,Mishan Formation,Formation
+ARE,,Bih Formation,REF178,"125, 149",late Wuchiapingian (Permian) to Late Induan-Early Olenekian (Early Triassic),290.0,241.7,O,Bih Formation,Formation
+ARE,,Bih Formation,REF249,152,Upper Permian to Lower Triassic,256.1,241.7,O,Bih Formation,Formation
+ARE,,Bih Formation,REF141,127,Middle Permian,258,252.5,O,Bih Formation,Formation
+ARE,,Hagil Formation,REF249,"152, 161",Lower Triassic to Middle Triassic,248.2,227.4,O,Hagil Formation,Formation
+ARE,,Hagil Formation,REF178,128,Lower to Middle Triassic,248.2,227.4,O,Hagil Formation,Formation
+ARE,,Hagil Formation,REF141,127,Upper Permian,256.1,248.2,O,Hagil Formation,Formation
+ARE,,Ghail Formation,REF178,127,Olenekian to Ladinian,245,227.4,O,Ghail Formation,Formation
+ARE,,Ghail Formation,REF249,152,Middle Triassic,241.7,227.4,O,Ghail Formation,Formation
+ARE,,Ghail Formation,REF141,127,Early Triassic,248.2,241.7,O,Ghail Formation,Formation
+ARE,,Milaha Formation,REF178,127,late Norian,213.3,209.6,O,Milaha Formation,Formation
+ARE,,Milaha Formation,REF249,152,Upper Triassic,227.4,205.7,O,Milaha Formation,Formation
+ARE,,Ghalilah Formation,REF178,127,late Norian to Early Jurassic,213.3,180.1,O,Ghalilah Formation,Formation
+ARE,,Ghalilah Formation,REF249,152,Upper Triassic,227.4,205.7,O,Ghalilah Formation,Formation
+ARE,,Qahlah Formation,REF075,"387, 392, 395",Maastrichtian,71.3,65,O,Qahlah Formation,Formation
+ARE,,Qahlah Formation,REF170,121,,,,O,Qahlah Formation,Formation
+ARE,,Juweiza Formation,REF249,"141, 152, 153",Upper Cretaceous,98.9,65.0,S,Juweiza Formation,Formation
+ARE,,Juweiza Formation,REF170,"115, 118",Upper Cretaceous,98.9,65.0,,Juweiza Formation,Formation
+ARE,,Pabdeh Formation,REF249,"141, 152, 161",Palaeocene to Eocene,65.0,33.7,S,Pabdeh Formation,Formation
+ARE,,Pabdeh Formation,REF170,121,,,,,Pabdeh Formation,Formation
+ARE,,Muthaymimah Formation,REF170,121,Palaeocene,65.0,54.8,O,Muthaymimah Formation,Formation
+ARE,,Muthaymimah Formation,REF075,392,Maastrichtian,71.3,65,O,Muthaymimah Formation,Formation
+ARE,,Fars Formation,REF249,"152, 160, 161",Miocene,23.8,5.3,S,Fars Formation,Formation
+ARE,,Fars Formation,REF170,121,Miocene,23.8,5.3,O,Fars Formation,Formation
+ARE,,Rann Formation,REF209,127,"Ordovician, Floian to middle Katian",478,449,O,Rann Formation,Formation
+ARE,,Rann Formation,REF249,152,Ordovician,495.0,443.0,O,Rann Formation,Formation
+ARE,,Barzaman Formation,Macklin2012,"4, 7",Miocene to Pliocene,23.8,1.8,O,Barzaman Formation,Formation
+ARE,,Baynunah Formation,Bibi2006,2A,"late Miocene, between 8 and 6 Ma",8,6,O,Baynunah Formation,Formation
+ARE,,Baynunah Formation,Macklin2012,6,late Miocene to Pliocene,11.2,1.8,O,Baynunah Formation,Formation
+BHR,,Khuff Formation,REF141,154,Permian,290.0,248.2,S,Khuff Formation,Formation
+BHR,,Khuff Formation,REF109,451,,,,S,Khuff Formation,Formation
+BHR,,Khuff Formation,REF147,"99, 100",,,,S,Khuff Formation,Formation
+BHR,,Khuff Formation,QatarLex,Khuff Fm,Late Permian,256.1,248.2,S,Bahrain Unit A,
+BHR,,Sudair Formation,REF147,100,,,,S,Sudair Formation,Formation
+BHR,,Jilh Formation,REF217,86,,,,S,Jilh Formation,Formation
+BHR,,Minjur Formation,REF066,"366, 367",Late Triassic,227.4,205.7,S,Minjur Sandstone,Formation
+BHR,,Marrat Formation,REF066,"366, 371",Toarcian and Aalenian,189.6,176.5,S,Marrat Formation,Formation
+BHR,,Dhruma Formation,REF066,"366, 372",Bajocian to Callovian,176.5,159.4,S,Dhruma Formation,Formation
+BHR,,Tuwaiq Mountain Formation,REF066,366,Callovian,164.4,159.4,S,Tuwaiq Mountain Formation,Formation
+BHR,,Hanifa Formation,REF066,"366, 378",Oxfordian,159.4,154.1,S,Hanifa Formation,Formation
+BHR,,Jubaila Formation,REF066,"366, 379",Kimmeridgian,154.1,150.7,S,Jubaila Formation,Formation
+BHR,,Arab Formation,REF066,"366, 378",Kimmeridgian to Tithonian,154.1,144.2,S,Arab Formation,Formation
+BHR,,Arab Formation,REF086,220,,,,S,Arab Formation,Formation
+BHR,,Hith Formation,REF066,366,Tithonian,150.7,144.2,S,Hith Formation,Formation
+BHR,,Sulaiy Formation,REF062,242,Berriasian,144.2,137.0,S,Sulaiy Formation,Formation
+BHR,,Sulaiy Formation,REF066,366,Berriasian,144.2,137.0,S,Sulaiy Formation,Formation
+BHR,,Yamama Formation,REF062,242,Valanginian,137.0,132.0,S,Yamama Formation,Formation
+BHR,,Ratawi Formation,REF062,242,Hauterivian to early Barremian,132.0,125.0,S,Ratawi Formation,Formation
+BHR,,Ratawi Formation,QatarLex,Lekhwair Fm,,,,S,Lekhwair Formation,Formation
+BHR,,Kharaib Formation,REF062,242,Barremian,127.0,121.0,S,Kharaib Formation,Formation
+BHR,,Hawar Formation,REF062,242,late Barremian,123.0,121.0,S,Hawar Formation,Formation
+BHR,,Hawar Formation,QatarLex,Hawar Fm,,,,S,Hawar Formation,Formation
+BHR,,Shu’aiba Formation,REF062,242,Aptian,121.0,112.2,S,Shu’aiba Formation,Formation
+BHR,,Nahr Umr Formation,REF062,242,early to middle Albian,112.2,103.33,S,Nahr Umr Formation,Formation
+BHR,,Mauddud Formation,REF062,242,late Albian,103.33,98.9,S,Mauddud Formation,Formation
+BHR,,Mauddud Formation,REF086,221,Lower Cretaceous,144.2,98.9,S,Mauddud Formation,Formation
+BHR,,Mauddud Formation,QatarLex,Mauddud Fm,,,,S,Second Pay Limestone,Formation
+BHR,,Wara Formation,REF062,242,"Cenomanian, lower half of the stage",98.9,96.2,S,Wara Formation,Formation
+BHR,,Ahmadi Formation,REF062,242,"Cenomanian, upper half of the stage",96.2,93.5,S,Ahmadi Formation,Formation
+BHR,,Rumaila Formation,REF062,242,early Turonian,93.5,92.0,S,Rumaila Formation,Formation
+BHR,,Mishrif Formation,REF062,242,middle to late Turonian,92.0,89.0,S,Mishrif Formation,Formation
+BHR,,Aruma Formation,REF062,242,Coniacian to Maastrichtian,89.0,65,S,Aruma Formation,Formation
+BHR,,Umm Er Radhuma Formation,REF268,"accepted manuscript, 3",,,,S,Umm Er Radhuma Formation,Formation
+BHR,,Umm Er Radhuma Formation,REF028,E3,,,,S,Umm Er Radhuma Formation,Formation
+BHR,,Umm Er Radhuma Formation,ESCWA2013,"391, 393",Paleogene,65.0,23.8,S,Umm Er Radhuma Formation,Formation
+BHR,,Rus Formation,REF268,"accepted manuscript, 1, 3",Early Eocene,54.8,49,OS,Rus Formation,Formation
+BHR,,Rus Formation,REF028,E3,Early Eocene,54.8,49,OS,Rus Formation,Formation
+BHR,,Rus Formation,ESCWA2013,"391, 393",,,,OS,Rus Formation,Formation
+BHR,,Dammam Formation,REF268,"accepted manuscript, 3",,,,OS,Dammam Formation,Formation
+BHR,,Dammam Formation,REF028,E3,Early to middle Eocene,54.8,37,O,Dammam Formation,Formation
+BHR,,Dammam Formation,ESCWA2013,"391, 393",,,,OS,Dammam Formation,Formation
+IRN,256,Hormuz Series,Alavi2004,14,latest Proterozoic to Middle Cambrian,740.5,505.0,,Hormuz Formation,Formation
+IRN,256,Hormuz Series,MideastLex,Hormuz Salt Fm,Ediacaran to early Cambrian,610,518.0,,Hormuz Salt Formation,Formation
+IRN,256,Hormuz Series,REF099,537,,,,S,Hormuz Salt,Formation
+IRN,256,Hormuz Series,REF220,122,,,,OS,Hormuz Salt,Formation
+IRN,256,Hormuz Series,REF108,413,,,,,Hormuz Formation,Formation
+IRN,257,Soltanieh Formation,MideastLex,Soltanieh Fm,Ediacaran to early Cambrian,610,518.0,,Soltanieh Formation,Formation
+IRN,257,Soltanieh Formation,REF099,537,,,,,Soltanieh Formation,Formation
+IRN,257,Soltanieh Formation,REF108,"413, 415",,,,O,Soltanieh Formation,Formation
+IRN,258,Mila Formation,Alavi2004,14,Middle to early Late Cambrian,518.0,501.67,,Mila Formation,Formation
+IRN,258,Mila Formation,MideastLex,Mila Fm,Cambrian to Early Ordovician,545.0,470.0,,Mila Formation,Formation
+IRN,258,Mila Formation,REF108,"413, 415",Middle Cambrian,518.0,505.0,O,Mila Formation,Formation
+IRN,259,Ilebeyk Formation,Alavi2004,14,Late Cambrian,505.0,495.0,,Ilbeyk Formation,Formation
+IRN,259,Ilebeyk Formation,REF108,"413, 418, 415",,,,O,Ilebeyk Formation,Formation
+IRN,260,Lashkarak Formation,MideastLex,Lashkarak Fm,Late Cambrian to Middle Ordovician,505.0,458.0,,Lashkarak Formation,Formation
+IRN,261,Zard Kuh Formation,REF227,20,Ordovician,495.0,443.0,O,Zard-Kuh Formation,Formation
+IRN,261,Zard Kuh Formation,Alavi2004,14,Early to Middle Ordovician,495.0,458.0,,Zard Kuh Formation,Formation
+IRN,261,Zard Kuh Formation,MideastLex,Zard Kuh Fm,Tremadocian to Darriwilian,495.0,458.0,,Zard Kuh Formation,Formation
+IRN,261,Zard Kuh Formation,REF108,"413, 418",Ordovician,495.0,443.0,,Zardkuh Formation,Formation
+IRN,262,Sarchahan Formation,MideastLex,Sarchahan Fm,Llandovery,443,428,,Sarchahan Formation,Formation
+IRN,263,Khush-Yeilagh Formation,MideastLex,Khushyeilagh Fm,Eifelian to Tournaisian,391.0,342.0,,Khushyeilagh Formation,Formation
+IRN,265,Faraghan Formation,REF227,"20, 19, 41",Lower Permian,290.0,256.1,O,Faraghan Formation,Formation
+IRN,265,Faraghan Formation,HUS,78,Permian,290.0,248.2,S,Faraghan clastics,
+IRN,265,Faraghan Formation,Alavi2004,14,Early Permian,290.0,256.1,,Faraghan Formation,Formation
+IRN,265,Faraghan Formation,REF108,"413, 425",,,,,Faraghan Formation,Formation
+IRN,265,Faraghan Formation,REF147,96,,,,,Faraghan Formation,Formation
+IRN,266,Dalan Formation,REF227,"19-20, 33, 35",Middle Permian (Guadalupian) to Late Permian (Lopingian),258,248.2,O,Dalan Formation,Formation
+IRN,266,Dalan Formation,HUS,78,Permian,290.0,248.2,S,Dalan Formation,Formation
+IRN,266,Dalan Formation,Alavi2004,14,Early to Late Permian,290.0,248.2,,Dalan Formation,Formation
+IRN,266,Dalan Formation,MideastLex,Dalan Fm,Roadian to Changhsingian,258,248.2,,Dalan Formation,Formation
+IRN,266,Dalan Formation,REF175,18,,,,S,Dalan Formation,Formation
+IRN,266,Dalan Formation,REF108,"413, 425",,,,,Dalan Formation,Formation
+IRN,267,Kangan Formation,REF227,19-20,Triassic,248.2,205.7,O,Kangan Formation,Formation
+IRN,267,Kangan Formation,HUS,78,Early Triassic,248.2,241.7,S,Kangan Formation,Formation
+IRN,267,Kangan Formation,Alavi2004,14,Early Triassic,248.2,241.7,,Kangan Formation,Formation
+IRN,267,Kangan Formation,REF175,18,,,,S,Kangan Formation,Formation
+IRN,267,Kangan Formation,REF147,99,,,,,Kangan Formation,Formation
+IRN,267,Kangan Formation,REF108,"413, 425",,,,,Kangan Formation,Formation
+IRN,268,Dashtak Formation,HUS,78,Triassic,248.2,205.7,S,Dashtak Formation,Formation
+IRN,268,Dashtak Formation,Alavi2004,15,Middle to Late Triassic,241.7,205.7,,Dashtak Formation,Formation
+IRN,268,Dashtak Formation,MideastLex,Dashtak Fm,Anisian to Rhaetian,241.7,205.7,,Dashtak Formation,Formation
+IRN,268,Dashtak Formation,REF109,455,,,,,Dashtak Formation,Formation
+IRN,268,Dashtak Formation,REF261,182,,,,,Dashtak Formation,Formation
+IRN,269,Neyriz Formation,Alavi2004,15,Early Jurassic,205.7,180.1,,Neyriz Formation,Formation
+IRN,269,Neyriz Formation,REF109,457,,,,,Neyriz Formation,Formation
+IRN,270,Surmeh Formation,Alavi2004,15,Early to Late Jurassic,205.7,144.2,,Surmeh Formation,Formation
+IRN,270,Surmeh Formation,MideastLex,Surmeh Fm,Kimmeridgian to Tithonian,154.1,144.2,,Surmeh Formation,Formation
+IRN,270,Surmeh Formation,HUS,78,,,,S,Surmeh Formation,Formation
+IRN,270,Surmeh Formation,REF109,"461, 495",,,,S,Surmeh Formation,Formation
+IRN,272,Hith Formation,Alavi2004,14,Late Jurassic,159.4,144.2,,Hith/Gotnia evaporites,
+IRN,272,Hith Formation,HUS,78,,,,S,Hith Formation,Formation
+IRN,272,Hith Formation,REF109,495,,,,,Hith Formation,Formation
+IRN,273,Fahliyan Formation,Alavi2004,14,Tithonian to Hauterivian,150.7,127.0,,Fahliyan Formation,Formation
+IRN,273,Fahliyan Formation,HUS,78,,,,S,Fahliyan Formation,Formation
+IRN,273,Fahliyan Formation,REF109,495,,,,S,Fahliyan Formation,Formation
+IRN,274,Garau Formation,Alavi2004,14,Neocomian to Turonian,144.2,89.0,,Garau Formation,Formation
+IRN,274,Garau Formation,REF109,"470, 496",Early Cretaceous to Coniacian,144.2,85.8,,Garau Formation,Formation
+IRN,275,Gadvan Formation,Alavi2004,14,late Barremian to early Aptian,123.0,118.07,,Gadvan Formation,Formation
+IRN,275,Gadvan Formation,MideastLex,Gadvan Fm,Hauterivian to Aptian,132.0,112.2,,Gadvan Formation,Formation
+IRN,275,Gadvan Formation,HUS,78,,,,S,Gadvan Formation,Formation
+IRN,275,Gadvan Formation,REF109,470,,,,,Gadvan Formation,Formation
+IRN,275,Gadvan Formation,REF062,242,Hauterivian to Barremian,132.0,121.0,S,Gadvan Formation,Formation
+IRN,276,Dariyan Formation,Alavi2004,14,late Aptian,115.13,112.2,,Dariyan Formation,Formation
+IRN,276,Dariyan Formation,MideastLex,Dariyan Fm,Aptian,121.0,112.2,,Dariyan Formation,Formation
+IRN,276,Dariyan Formation,HUS,78,,,,S,Dariyan Formation,Formation
+IRN,276,Dariyan Formation,REF062,242,Aptian,121.0,112.2,S,Dariyan Formation,Formation
+IRN,277,Kazhdumi Formation,Alavi2004,14,Albian,112.2,98.9,,Kazhdumi Formation,Formation
+IRN,277,Kazhdumi Formation,MideastLex,Kazhdoumi Fm,Aptian to Albian,121.0,98.9,,Kazhdumi Formation,Formation
+IRN,277,Kazhdumi Formation,HUS,76,,,,S,Kazhdumi Formation,Formation
+IRN,277,Kazhdumi Formation,REF109,471,,,,,Kazhdumi Formation,Formation
+IRN,277,Kazhdumi Formation,REF062,242,early to middle Albian,112.2,103.33,S,Kazhdumi Formation,Formation
+IRN,278,Sarvak Formation,Alavi2004,14,late Albian to Turonian,103.33,89.0,,Sarvak Formation,Formation
+IRN,278,Sarvak Formation,MideastLex,Sarvak Fm,Albian to Cenomanian,112.2,93.5,,Sarvak Formation,Formation
+IRN,278,Sarvak Formation,HUS,76,Albian to Turonian,112.2,89.0,S,Sarvak Formation,Formation
+IRN,278,Sarvak Formation,REF109,496,Albian to Turonian,112.2,89.0,S,Sarvak Formation,Formation
+IRN,278,Sarvak Formation,REF062,242,late Albian to Turonian,103.33,89.0,S,Sarvak Formation,Formation
+IRN,279,Surgah Formation,Alavi2004,15,latest Turonian to Santonian,89.45,83.5,,Surgah Formation,Formation
+IRN,279,Surgah Formation,HUS,76,,,,S,Surgah Formation,Formation
+IRN,280,Ilam Formation,REF247,90,,,,O,Ilam Formation,Formation
+IRN,280,Ilam Formation,Alavi2004,15,Santonian to Campanian,85.8,71.3,,Ilam Formation,Formation
+IRN,280,Ilam Formation,MideastLex,Ilam Fm,Santonian to Campanian,85.8,71.3,,Ilam Formation,Formation
+IRN,280,Ilam Formation,HUS,76,Santonian to Campanian,85.8,71.3,S,Ilam Formation,Formation
+IRN,280,Ilam Formation,REF109,496,,,,S,Ilam Formation,Formation
+IRN,280,Ilam Formation,REF062,242,Coniacian to Campanian,89.0,71.3,S,Ilam Formation,Formation
+IRN,281,Gurpi Formation,REF247,"89-90, 95","Late Cretaceous - Paleocene; calibrated 75.6 to 59.3 Ma, Campanian sequence Ca8 to Selandian sequence Sel1 (p. 95)",75.6,59.3,O,Gurpi Formation,Formation
+IRN,281,Gurpi Formation,Alavi2004,15,Santonian to Maastrichtian,85.8,65,,Gurpi Formation,Formation
+IRN,281,Gurpi Formation,MideastLex,Gurpi Fm,Campanian,83.5,71.3,,Gurpi Formation,Formation
+IRN,281,Gurpi Formation,HUS,78,Maastrichtian,71.3,65,S,Gurpi Formation,Formation
+IRN,281,Gurpi Formation,REF062,242,Campanian to Maastrichtian,83.5,65,S,Gurpi Formation,Formation
+IRN,281,Gurpi Formation,REF237,54,,,,O,Gurpi Formation,Formation
+IRN,281,Gurpi Formation,REF109,496,,,,,Gurpi Formation,Formation
+IRN,282,Tarbur Formation,Alavi2004,15,Maastrichtian,71.3,65,,Tarbur Formation,Formation
+IRN,282,Tarbur Formation,MideastLex,Tarbur Fm,Campanian to Danian,83.5,61,,Tarbur Formation,Formation
+IRN,283,Pabdeh Formation,Alavi2004,15,late Paleocene to earliest Oligocene,61,31.97,,Pabdeh Formation,Formation
+IRN,283,Pabdeh Formation,REF237,54,Paleocene to Oligocene,65.0,23.8,O,Pabdeh Formation,Formation
+IRN,283,Pabdeh Formation,REF247,90,,,,O,Pabdeh Formation,Formation
+IRN,283,Pabdeh Formation,MideastLex,Pabdeh-Jahrum Fm,Selandian to Lutetian,61,41.3,,Pabdeh-Jahrum Formation,Formation
+IRN,283,Pabdeh Formation,REF109,483,,,,,Pabdeh Formation,Formation
+IRN,284,Jahrum Formation,REF237,"49, 54, 67",upper Middle Eocene (Bartonian),41.3,37,O,Jahrum Formation,Formation
+IRN,284,Jahrum Formation,Alavi2004,15,Paleocene to late Eocene,65.0,33.7,,Jahrum Formation,Formation
+IRN,284,Jahrum Formation,REF109,482,,,,,Jahrum Formation,Formation
+IRN,285,Asmari Formation,Alavi2004,15,Oligocene to earliest Miocene,33.7,21.33,,Asmari Formation,Formation
+IRN,285,Asmari Formation,MideastLex,Asmari Fm,Rupelian to Burdigalian,33.7,16.4,,Asmari Formation,Formation
+IRN,285,Asmari Formation,HUS,"69, 72",Oligocene to Miocene,33.7,5.3,S,Asmari Formation,Formation
+IRN,285,Asmari Formation,Homke2009,"3, 10",Aquitanian to Burdigalian,23.8,16.4,O,Asmari Formation,Formation
+IRN,285,Asmari Formation,REF109,"485, 501",Oligocene to Miocene,33.7,5.3,S,Asmari Formation,Formation
+IRN,285,Asmari Formation,REF237,54,Oligocene to early Miocene,33.7,16.4,,Asmari Formation,Formation
+IRN,286,Gachsaran Formation,Alavi2004,"15, 16",early Miocene,23.8,16.4,,Gachsaran Formation,Formation
+IRN,286,Gachsaran Formation,MideastLex,Gachsaran Fm,Burdigalian,20.5,16.4,,Gachsaran Formation,Formation
+IRN,286,Gachsaran Formation,REF237,54,Early to Middle Miocene,23.8,11.2,,Gachsaran Formation,Formation
+IRN,286,Gachsaran Formation,Homke2009,3,,,,,Gachsaran Formation,Formation
+IRN,286,Gachsaran Formation,REF109,493,,,,,Gachsaran Formation,Formation
+IRN,287,Mishan Formation,Alavi2004,16,Early to Middle Miocene,23.8,11.2,,Mishan Formation,Formation
+IRN,287,Mishan Formation,MideastLex,Mishan-Guri Fm,Burdigalian,20.5,16.4,,Mishan-Guri Formation,Formation
+IRN,287,Mishan Formation,REF237,"52, 54",Middle to Late Miocene,16.4,5.3,O,Mishan Formation,Formation
+IRN,287,Mishan Formation,REF109,497,,,,S,Mishan Formation,Formation
+IRN,,Barut Formation,Alavi2004,14,Early Cambrian,545.0,518.0,,Barut Formation,Formation
+IRN,,Zaigun Formation,Alavi2004,14,Early Cambrian,545.0,518.0,,Zaigun Formation,Formation
+IRN,,Zaigun Formation,MideastLex,Zaigun Fm,Early Cambrian,545.0,518.0,,Zaigun Formation,Formation
+IRN,,Zaigun Formation,REF108,415,,,,O,Zaigun Formation,Formation
+IRN,,Lalun Formation,Alavi2004,14,late Early Cambrian,527.0,518.0,,Lalun Formation,Formation
+IRN,,Lalun Formation,MideastLex,Lalun Sandstone Fm,Early Cambrian,545.0,518.0,,Lalun Sandstone Formation,Formation
+IRN,,Lalun Formation,REF108,"413, 415",Early Cambrian,545.0,518.0,O,Lalun Formation,Formation
+IRN,,Seyahou Formation,MideastLex,Seyahou Fm,Darriwilian to Hirnantian,470.0,443,,Seyahou Formation,Formation
+IRN,,Soltan Meidan Volcanics,MideastLex,Soltan Meidan Volcanics Fm,Wenlock to Pridoli,428.0,417.0,,Soltan Meidan Volcanics Formation,Formation
+IRN,,Zakeen Formation,MideastLex,Zakeen Fm,Lochkovian to Famennian,417.0,354.0,,Zakeen Formation,Formation
+IRN,,Mobarak Formation,MideastLex,Mobarak Fm,Tournaisian to Visean,354.0,327.0,,Mobarak Formation,Formation
+IRN,,Khaneh Kat Formation,Alavi2004,14,Early to early Late Triassic,248.2,220.17,,Khaneh Kat Formation,Formation
+IRN,,Khaneh Kat Formation,MideastLex,Khane Khat Fm,Sinemurian to Toarcian,201.9,180.1,,Khane Khat Formation,Formation
+IRN,,Kahar Formation,MideastLex,Kahar Fm,Cryogenian to Ediacaran,850,545,,Kahar Formation,Formation
+IRN,,Sachun Formation,Alavi2004,15,latest Maastrichtian to Paleocene,65.63,54.8,,Sachun Formation,Formation
+IRN,,Sachun Formation,REF237,54,Paleocene to Early Eocene,65.0,49,,Sachun Formation,Formation
+IRN,,Sachun Formation,REF109,482,Paleocene,65.0,54.8,,Sachun Formation,Formation
+IRN,,Amiran Formation,Homke2009,"3, 5, 10",Danian to Thanetian,65,54.8,O,Amiran Formation,Formation
+IRN,,Amiran Formation,Alavi2004,14,Maastrichtian,71.3,65,,Amiran Formation,Formation
+IRN,,Amiran Formation,REF109,479,,,,,Amiran flysch formation,
+IRN,,Taleh Zang Formation,Homke2009,"3, 5, 10",Danian to Thanetian,65,54.8,O,Taleh Zang Formation,Formation
+IRN,,Taleh Zang Formation,Alavi2004,15,Eocene,54.8,33.7,,Taleh Zang Formation,Formation
+IRN,,Taleh Zang Formation,REF109,485,Late Oligocene,28.5,23.8,,Taleh Zang Formation,Formation
+IRN,,Kashkan Formation,Homke2009,"3, 5, 10, 15",Thanetian to Ypresian,57.9,49.0,O,Kashkan Formation,Formation
+IRN,,Kashkan Formation,Alavi2004,15,Paleocene to middle Eocene,65.0,37,,Kashkan Formation,Formation
+IRN,,Kashkan Formation,REF109,481,,,,,Kashkan Formation,Formation
+IRN,,Shahbazan Formation,Homke2009,"3, 10",earliest Oligocene,33.7,31.97,O,Shahbazan Formation,Formation
+IRN,,Shahbazan Formation,Alavi2004,15,Eocene,54.8,33.7,,Shahbazan Formation,Formation
+IRN,,Razak Formation,REF237,"49, 54, 67",Lower Oligocene,33.7,28.5,O,Razak Formation,Formation
+IRN,,Razak Formation,Alavi2004,15,Oligocene to early Miocene,33.7,16.4,,Razak Formation,Formation
+IRN,,Razak Formation,REF109,485,Oligocene,33.7,23.8,,Razak Formation,Formation
+IRN,,Agha Jari Formation,Alavi2004,16,Late Miocene to Pliocene,11.2,1.8,,Agha Jari Formation,Formation
+IRN,,Agha Jari Formation,MideastLex,Agha Jari Fm,Langhian to Serravallian,16.4,11.2,,Agha Jari Formation,Formation
+IRN,,Agha Jari Formation,REF237,"52, 54",Late Miocene to early Pliocene,11.2,3.58,O,Aghajari Formation,Formation
+IRN,,Agha Jari Formation,Homke2009,"3, 6",Miocene to Pliocene,23.8,1.8,O,Agha Jari Formation,Formation
+IRN,,Agha Jari Formation,REF109,489,,,,,Agha Jari Formation,Formation
+IRN,,Bakhtiari Formation,Alavi2004,16,Pliocene to Pleistocene,5.3,0.01,,Bakhtyari Formation,Formation
+IRN,,Bakhtiari Formation,REF237,"52, 54",Pliocene to Pleistocene,5.3,0.01,O,Bakhtyari Formation,Formation
+IRN,,Bakhtiari Formation,REF227,20,Pleistocene,1.8,0.01,O,Bakhtiari conglomerates,
+IRN,,Bakhtiari Formation,Homke2009,"3, 4, 5, 9",Miocene to Pliocene,23.8,1.8,O,Bakhtyari Formation,Formation
+IRN,,Qom Formation,MideastLex,Qom Fm,Rupelian to Burdigalian,33.7,16.4,,Qom Formation,Formation
+IRN,,Padeha Formation,MideastLex,Padeha Fm,Pragian to Eifelian,411.0,382.0,,Padeha Formation,Formation
+IRN,,Ghezel Ghale Formation,MideastLex,Ghezel Ghale Fm,Serpukhovian to Moscovian,327,303.0,,Ghezel Ghale Formation,Formation
+IRN,,Lower Red Formation,MideastLex,Lower Red Fm,Bartonian to Rupelian,41.3,28.5,,Lower Red Formation,Formation
+IRN,,Upper Red Formation,MideastLex,Upper Red Fm,Burdigalian to Tortonian,20.5,7.1,,Upper Red Formation,Formation
+IRN,,Derenjal Formation,MideastLex,Derenjal Fm,Late Cambrian,505.0,495.0,,Derenjal Formation,Formation
+IRN,,Shirgesht Formation,MideastLex,Shirgesht Fm,Late Cambrian to Middle Ordovician,505.0,458.0,,Shirgesht Formation,Formation
+IRN,,Niur Formation,MideastLex,Niur Fm,Llandovery to Lochkovian,443,411.0,,Niur Formation,Formation
+IRQ,202,Khabour Formation,REF071,"229, 231, 232, 233, 243",Ordovician,495.0,443.0,OS,Khabour Formation,Formation
+IRQ,202,Khabour Formation,REF267,"187, 200",Ordovician,495.0,443.0,S,Khabour Formation,Formation
+IRQ,202,Khabour Formation,Hadidy2007,"69, 72",Early to Late Ordovician,495.0,443.0,OS,Khabour Formation,Formation
+IRQ,203,Akkas Formation,REF071,"232, 236",Silurian,443.0,417.0,S,Akkas Formation,Formation
+IRQ,203,Akkas Formation,REF267,187,Silurian,443.0,417.0,S,Akkas Formation,Formation
+IRQ,203,Akkas Formation,Hadidy2007,"83, 85",Llandovery to Ludlow,443,419.0,S,Akkas Formation,Formation
+IRQ,204,Ora Formation,REF071,229,Upper Devonian to Lower Carboniferous,370.0,327.0,OS,Ora Shale Formation,Formation
+IRQ,204,Ora Formation,REF071,"232, 239",Late Devonian to early Tournaisian,370.0,350.0,OS,Ora Formation,Formation
+IRQ,204,Ora Formation,REF267,187,Tournaisian,354.0,342.0,,Ora Shale,Formation
+IRQ,204,Ora Formation,Hadidy2007,100,Tournaisian,354.0,342.0,OS,Ora Formation,Formation
+IRQ,205,Ga’ara Formation,REF071,"231, 239-240",Upper Carboniferous to (?)Upper Permian cycle,327.0,248.2,OS,Ga'ara Sandstone Formation,Formation
+IRQ,205,Ga’ara Formation,REF071,"232, 240, 242",Upper Carboniferous to Lower Permian,327.0,256.1,OS,Ga’ara Formation,Formation
+IRQ,205,Ga’ara Formation,REF267,187,Permian,290.0,248.2,,Ga’ara Formation,Formation
+IRQ,205,Ga’ara Formation,REF146,80,,,,S,Ga’ara Formation,Formation
+IRQ,205,Ga’ara Formation,Hadidy2007,109,Moscovian to Wordian,314.5,254,OS,Ga’ara Sandstone Formation,Formation
+IRQ,206,Chia Zairi Formation,REF071,"229, 231, 232, 240",Upper Permian,256.1,248.2,OS,Chia Zairi Formation,Formation
+IRQ,206,Chia Zairi Formation,REF146,"80, 86",Permian,290.0,248.2,S,Chia Zairi Formation,Formation
+IRQ,206,Chia Zairi Formation,REF267,"187, 196",Upper Permian,256.1,248.2,S,Chia Zairi Formation,Formation
+IRQ,206,Chia Zairi Formation,REF261,"164, 165",Middle to Upper Permian,258,248.2,,Chia Zairi Formation,Formation
+IRQ,206,Chia Zairi Formation,REF147,98,Middle Permian,258,252.5,,Chia Zairi Formation,Formation
+IRQ,206,Chia Zairi Formation,Hadidy2007,115,Wordian to Changhsingian,256.1,248.2,OS,Chia Zairi Formation,Formation
+IRQ,207,Mirga Mir Formation,REF267,187,Early Triassic,248.2,241.7,,Mirga Mir Formation,Formation
+IRQ,207,Mirga Mir Formation,REF261,"164, 165",Early Triassic,248.2,241.7,,Mirga Mir Formation,Formation
+IRQ,207,Mirga Mir Formation,REF109,451,Early Triassic,248.2,241.7,,Mirga Mir Formation,Formation
+IRQ,207,Mirga Mir Formation,REF147,100,,,,,Mirga Mir Formation,Formation
+IRQ,207,Mirga Mir Formation,Hadidy2007,"117, 124",Triassic,248.2,205.7,OS,Mirga Mir Formation,Formation
+IRQ,208,Geli Khana Formation,REF267,187,Middle Triassic,241.7,227.4,,Geli Khana Formation,Formation
+IRQ,208,Geli Khana Formation,REF261,"164, 165",Middle Triassic,241.7,227.4,,Geli Khana Formation,Formation
+IRQ,208,Geli Khana Formation,REF220,118,Middle Triassic,241.7,227.4,,Geli Khana Formation,Formation
+IRQ,208,Geli Khana Formation,REF109,455,Middle Triassic,241.7,227.4,,Geli Khana Formation,Formation
+IRQ,208,Geli Khana Formation,Hadidy2007,117,,,,O,Geli Khana Formation,Formation
+IRQ,209,Kurra Chine Formation,REF267,"187, 200",Late Triassic,227.4,205.7,S,Kurra Chine Formation,Formation
+IRQ,209,Kurra Chine Formation,REF261,"165, 182",Late Triassic,227.4,205.7,S,Kurra Chine Formation,Formation
+IRQ,209,Kurra Chine Formation,REF220,118,Late Triassic,227.4,205.7,,Kurra Chine Formation,Formation
+IRQ,209,Kurra Chine Formation,REF146,86,,,,S,Kurra Chine Formation,Formation
+IRQ,209,Kurra Chine Formation,REF109,455,,,,,Kurra Chine Formation,Formation
+IRQ,210,Sarki Formation,REF267,187,Norian to Sinemurian,220.7,195.3,,Sarki Formation,Formation
+IRQ,210,Sarki Formation,REF261,"165, 169",Lower Jurassic,205.7,180.1,O,Sarki Formation,Formation
+IRQ,210,Sarki Formation,REF220,118,Lower Jurassic,205.7,180.1,,Sarki Formation,Formation
+IRQ,211,Butmah Formation,REF267,"187, 200",Lower Jurassic,205.7,180.1,S,Butmah Formation,Formation
+IRQ,212,Sehkaniyan Formation,REF267,187,Pliensbachian to Toarcian,195.3,180.1,,Sehkaniyan Formation,Formation
+IRQ,212,Sehkaniyan Formation,REF261,"165, 169",Lower Jurassic,205.7,180.1,O,Sehkaniyan Formation,Formation
+IRQ,212,Sehkaniyan Formation,REF220,"118, 140",Lower Jurassic,205.7,180.1,O,Sehkaniyan Formation,Formation
+IRQ,213,Mus Formation,REF267,"187, 200",Toarcian,189.6,180.1,S,Mus Formation,Formation
+IRQ,213,Mus Formation,REF109,459,,,,,Mus Formation,Formation
+IRQ,214,Sargelu Formation,REF267,"187, 188, 200",Bajocian to Bathonian,176.5,164.4,OS,Sargelu Formation,Formation
+IRQ,214,Sargelu Formation,REF146,83,Middle Jurassic,180.1,159.4,S,Sargelu Formation,Formation
+IRQ,214,Sargelu Formation,REF182,"92, 100",Bajocian to Bathonian,176.5,164.4,S,Sargelu Formation,Formation
+IRQ,214,Sargelu Formation,REF261,"165, 169",Middle Jurassic,180.1,159.4,O,Sargelu Formation,Formation
+IRQ,214,Sargelu Formation,REF220,"118, 140, 146",Middle Jurassic,180.1,159.4,O,Sargelu Formation,Formation
+IRQ,214,Sargelu Formation,REF226,184,,,,S,Sargelu Formation,Formation
+IRQ,215,Muhaiwir Formation,MideastLex,Muhaiwir Fm,Bathonian,169.2,164.4,,Muhaiwir Formation,Formation
+IRQ,216,Najmah Formation,REF267,187,Callovian to Oxfordian,164.4,154.1,,Najmah Formation,Formation
+IRQ,216,Najmah Formation,REF226,"182, 184",Upper Jurassic,159.4,144.2,S,Najmah Formation,Formation
+IRQ,216,Najmah Formation,REF182,"92, 101",Bathonian to Oxfordian,169.2,154.1,S,Najma Formation,Formation
+IRQ,216,Najmah Formation,REF125,75,Upper Jurassic,159.4,144.2,S,Najmah Formation,Formation
+IRQ,216,Najmah Formation,REF109,467,,,,,Najmah Formation,Formation
+IRQ,217,Naokelekan Formation,REF267,"187, 188, 200",Callovian to Oxfordian,164.4,154.1,OS,Naokelekan Formation,Formation
+IRQ,217,Naokelekan Formation,REF261,"165, 168, 169",Upper Jurassic,159.4,144.2,O,Naokelekan Formation,Formation
+IRQ,217,Naokelekan Formation,REF220,"118, 140",Middle to Upper Jurassic,180.1,144.2,O,Naokelekan Formation,Formation
+IRQ,217,Naokelekan Formation,REF182,92,,,,,Naokelekan Formation,Formation
+IRQ,217,Naokelekan Formation,REF109,495,,,,,Naokelekan Formation,Formation
+IRQ,218,Gotnia Formation,REF267,187,Kimmeridgian,154.1,150.7,,Gotnia Formation,Formation
+IRQ,218,Gotnia Formation,REF146,83,Upper Jurassic,159.4,144.2,S,Gotnia Formation,Formation
+IRQ,218,Gotnia Formation,REF226,"179, 182",Upper Jurassic,159.4,144.2,S,Gotnia Formation,Formation
+IRQ,218,Gotnia Formation,REF182,"92, 105",Kimmeridgian to Tithonian,154.1,144.2,S,Gotnia Formation,Formation
+IRQ,218,Gotnia Formation,REF261,165,Upper Jurassic,159.4,144.2,,Gotnia Formation,Formation
+IRQ,219,Barsarin Formation,REF267,"187, 200",Kimmeridgian,154.1,150.7,S,Barsarin Formation,Formation
+IRQ,219,Barsarin Formation,REF261,"165, 168, 169",Upper Jurassic,159.4,144.2,O,Barsarin Formation,Formation
+IRQ,219,Barsarin Formation,REF220,"118, 140",Upper Jurassic,159.4,144.2,O,Barsarin Formation,Formation
+IRQ,220,Chia Gara Formation,REF267,"187, 202",Tithonian to Berriasian,150.7,137.0,S,Chia Gara Formation,Formation
+IRQ,220,Chia Gara Formation,REF261,"165, 169",Upper Jurassic to Lower Cretaceous,159.4,98.9,O,Chia Gara Formation,Formation
+IRQ,220,Chia Gara Formation,REF220,140,Upper Jurassic,159.4,144.2,O,Chia Gara Formation,Formation
+IRQ,220,Chia Gara Formation,REF109,496,,,,,Chia Gara Formation,Formation
+IRQ,222,Sulaiy Formation,REF182,"92, 101",Tithonian to Berriasian,150.7,137.0,S,Sulaiy Formation,Formation
+IRQ,222,Sulaiy Formation,REF226,"181, 184, 185",,,,S,Sulaiy Formation,Formation
+IRQ,223,Yamama Formation,REF226,"179, 181, 185",,,,S,Yamama Formation,Formation
+IRQ,223,Yamama Formation,REF182,"92, 101",Berriasian to Valanginian,144.2,132.0,S,Yamama Formation,Formation
+IRQ,223,Yamama Formation,REF062,242,Valanginian,137.0,132.0,,Yamama Formation,Formation
+IRQ,224,Ratawi Formation,REF034,G14-G15,Neocomian,144.2,127,S,Ratawi Formation,Formation
+IRQ,224,Ratawi Formation,REF062,242,Hauterivian,132.0,127.0,,Ratawi Formation,Formation
+IRQ,224,Ratawi Formation,REF182,92,Hauterivian,132.0,127.0,S,Ratawi Formation,Formation
+IRQ,224,Ratawi Formation,REF146,83,Lower Cretaceous,144.2,98.9,S,Ratawi Formation,Formation
+IRQ,224,Ratawi Formation,REF226,"184, 185",,,,S,Ratawi Formation,Formation
+IRQ,226,Garagu Formation,REF267,187,Valanginian to Hauterivian,137.0,127.0,,Garagu Formation,Formation
+IRQ,226,Garagu Formation,REF261,169,,,,O,Garagu Formation,Formation
+IRQ,227,Balambo Formation,REF267,187,Lower to Upper Cretaceous,144.2,65.0,,Balambo Formation,Formation
+IRQ,227,Balambo Formation,REF220,"118, 120",Cretaceous,144.2,65.0,O,Balambo Formation,Formation
+IRQ,227,Balambo Formation,REF261,169,,,,O,Balambo Formation,Formation
+IRQ,227,Balambo Formation,REF109,473,,,,,Balambo Formation,Formation
+IRQ,228,Sarmord Formation,REF267,"187, 202",Lower Cretaceous,144.2,98.9,S,Sarmord Formation,Formation
+IRQ,228,Sarmord Formation,REF194,"51, 53",Albian,112.2,98.9,S,Upper Sarmord Formation,Formation
+IRQ,228,Sarmord Formation,REF261,"165, 169",Lower Cretaceous,144.2,98.9,O,Sarmord Formation,Formation
+IRQ,228,Sarmord Formation,REF220,118,Lower Cretaceous,144.2,98.9,,Sarmord Formation,Formation
+IRQ,229,Zubair Formation,REF034,G15-G16,Valanginian to Barremian,137.0,121.0,S,Zubair Formation,Formation
+IRQ,229,Zubair Formation,REF194,51,Hauterivian to early Aptian,132.0,118.07,,Zubair Formation,Formation
+IRQ,229,Zubair Formation,REF062,"242, 245",Barremian,127.0,121.0,S,Zubair Formation,Formation
+IRQ,229,Zubair Formation,REF182,92,Barremian,127.0,121.0,S,Zubair Formation,Formation
+IRQ,229,Zubair Formation,REF146,83,,,,S,Zubair Formation,Formation
+IRQ,229,Zubair Formation,REF226,"182, 185",,,,S,Zubair Formation,Formation
+IRQ,230,Qamchuqa Formation,REF194,49,Albian,112.2,98.9,S,Upper Qamchuqa Formation,Formation
+IRQ,230,Qamchuqa Formation,REF194,"51, 53",,,,S,Qamchuqa Formation,Formation
+IRQ,230,Qamchuqa Formation,REF267,"187, 206",Barremian to Albian,127.0,98.9,S,Qamchuqa Formation,Formation
+IRQ,230,Qamchuqa Formation,REF261,"165, 169",Lower Cretaceous,144.2,98.9,O,Qamchuqa Formation,Formation
+IRQ,230,Qamchuqa Formation,REF220,118,Middle Cretaceous,112.2,89,,Qamchuqa Formation,Formation
+IRQ,231,Shu’aiba Formation,REF034,G17,Aptian,121.0,112.2,S,Shu'aiba Formation,Formation
+IRQ,231,Shu’aiba Formation,REF146,83,Aptian,121.0,112.2,S,Shu’aiba Formation,Formation
+IRQ,231,Shu’aiba Formation,REF194,51,early Aptian,121.0,118.07,,Shu’aiba Formation,Formation
+IRQ,231,Shu’aiba Formation,REF062,242,Aptian,121.0,112.2,,Shu’aiba Formation,Formation
+IRQ,231,Shu’aiba Formation,REF182,92,Aptian,121.0,112.2,S,Shu’aiba Formation,Formation
+IRQ,231,Shu’aiba Formation,REF226,"182, 185",,,,S,Shu’aiba Formation,Formation
+IRQ,232,Nahr Umr Formation,REF034,G18-G19,Albian,112.2,98.9,S,Nahr Umr Formation,Formation
+IRQ,232,Nahr Umr Formation,REF194,51,Albian,112.2,98.9,,Nahr Umr Formation,Formation
+IRQ,232,Nahr Umr Formation,REF062,242,early to middle Albian,112.2,103.33,,Nahr Umr Formation,Formation
+IRQ,232,Nahr Umr Formation,REF182,92,Albian,112.2,98.9,S,Nahr Umr Formation,Formation
+IRQ,232,Nahr Umr Formation,REF226,"182, 185",,,,S,Nahr Umr Formation,Formation
+IRQ,232,Nahr Umr Formation,REF225,142,,,,S,Nahr Umr Formation,Formation
+IRQ,233,Mauddud Formation,REF034,G19-G20,Albian,112.2,98.9,S,Mauddud Formation,Formation
+IRQ,233,Mauddud Formation,REF194,51,late Albian,103.33,98.9,S,Mauddud Formation,Formation
+IRQ,233,Mauddud Formation,REF062,"242, 245",late Albian,103.33,98.9,S,Mauddud Formation,Formation
+IRQ,233,Mauddud Formation,REF146,"83, 88",,,,S,Mauddud Formation,Formation
+IRQ,233,Mauddud Formation,REF182,"92, 98",Cenomanian,98.9,93.5,S,Mauddud Formation,Formation
+IRQ,233,Mauddud Formation,REF226,"182, 185",,,,S,Mauddud Formation,Formation
+IRQ,234,Wara Formation,REF062,242,Cenomanian,98.9,93.5,,Wara Formation,Formation
+IRQ,235,Ahmadi Formation,REF062,242,Cenomanian,98.9,93.5,,Ahmadi Formation,Formation
+IRQ,235,Ahmadi Formation,REF182,92,Cenomanian,98.9,93.5,S,Ahmadi Formation,Formation
+IRQ,235,Ahmadi Formation,REF225,155,,,,S,Ahmadi Formation,Formation
+IRQ,235,Ahmadi Formation,REF226,"181, 184, 185",Cenomanian,98.9,93.5,S,Ahmadi Formation,Formation
+IRQ,236,Rumaila Formation,REF062,"242, 245",Turonian,93.5,89.0,S,Rumaila Formation,Formation
+IRQ,236,Rumaila Formation,REF182,92,Cenomanian,98.9,93.5,S,Rumaila Formation,Formation
+IRQ,236,Rumaila Formation,REF225,"148, 155",,,,S,Rumaila Formation,Formation
+IRQ,236,Rumaila Formation,REF226,"181, 184, 185",Cenomanian,98.9,93.5,S,Rumaila Formation,Formation
+IRQ,237,Mishrif Formation,REF225,"139, 142, 159",Cenomanian - Early Turonian,98.9,92.0,S,Mishrif Formation,Formation
+IRQ,237,Mishrif Formation,REF182,"91, 92",late Cenomanian,95.3,93.5,S,Mishrif Formation,Formation
+IRQ,237,Mishrif Formation,REF062,242,Turonian,93.5,89.0,,Mishrif Formation,Formation
+IRQ,237,Mishrif Formation,REF226,"181, 185",Cenomanian,98.9,93.5,S,Mishrif Formation,Formation
+IRQ,238,Gulneri Formation,REF152,135,mid-Turonian,92.0,90.5,OS,Gulneri Formation,Formation
+IRQ,238,Gulneri Formation,REF152,"135, 140, 143",mid Turonian,92.0,90.5,OS,Gulneri Shale Formation,Formation
+IRQ,238,Gulneri Formation,REF220,"118, 143",,,,O,Gulneri Shale Formation,Formation
+IRQ,239,Khasib Formation,REF152,"135, 140",late Turonian to early Coniacian,90.5,87.93,S,Khasib Formation,Formation
+IRQ,239,Khasib Formation,REF225,"158, 159",late Turonian to Coniacian,90.5,85.8,S,Khasib Formation,Formation
+IRQ,239,Khasib Formation,REF062,242,Coniacian,89.0,85.8,,Khasib Formation,Formation
+IRQ,239,Khasib Formation,REF159,89,Coniacian,89.0,85.8,,Khasib Formation,Formation
+IRQ,239,Khasib Formation,REF182,"92, 105",Turonian to Coniacian,93.5,85.8,S,Khasib Formation,Formation
+IRQ,239,Khasib Formation,REF226,"184, 185",,,,S,Khasib Formation,Formation
+IRQ,240,Kometan Formation,REF152,"135, 140, 155","late Turonian to late Santonian (correlative of the Khasib, Tanuma and Sa'adi)",90.5,83.5,OS,Kometan Formation,Formation
+IRQ,240,Kometan Formation,REF220,143,Cenomanian to Turonian,98.9,89.0,O,Kometan Formation,Formation
+IRQ,240,Kometan Formation,REF244,"162, 163",middle Turonian to early Campanian,92.0,79.43,O,Kometan Formation,Formation
+IRQ,240,Kometan Formation,REF267,"187, 206",late Turonian to early Campanian,90.5,79.43,S,Kometan Formation,Formation
+IRQ,241,Tanuma Formation,REF152,"135, 140",late Coniacian to early Santonian,86.87,85.03,S,Tanuma Formation,Formation
+IRQ,241,Tanuma Formation,REF062,242,Santonian,85.8,83.5,,Tanuma Formation,Formation
+IRQ,241,Tanuma Formation,REF182,92,Turonian to Coniacian,93.5,85.8,S,Tanuma Formation,Formation
+IRQ,241,Tanuma Formation,REF226,"184, 185",,,,S,Tanuma Formation,Formation
+IRQ,241,Tanuma Formation,REF159,89,Santonian,85.8,83.5,,Tanuma Formation,Formation
+IRQ,242,Sadi Formation,REF152,135,late Santonian,84.27,83.5,S,Sa'adi Formation,Formation
+IRQ,242,Sadi Formation,REF152,"135, 140, 159",late Santonian,84.27,83.5,S,Sadi Formation,Formation
+IRQ,242,Sadi Formation,REF062,242,Santonian to early Campanian,85.8,79.43,,Sadi Formation,Formation
+IRQ,242,Sadi Formation,REF159,89,Santonian to Campanian,85.8,71.3,,Sadi Formation,Formation
+IRQ,242,Sadi Formation,REF146,"86, 88",Upper Cretaceous,98.9,65.0,S,Sadi Formation,Formation
+IRQ,242,Sadi Formation,REF182,92,Santonian,85.8,83.5,S,Sadi Formation,Formation
+IRQ,242,Sadi Formation,REF226,"184, 185",,,,S,Sadi Formation,Formation
+IRQ,243,Hartha Formation,REF152,"135, 171",early Campanian (lower part),83.5,79.43,S,Hartha Formation,Formation
+IRQ,243,Hartha Formation,REF062,242,Campanian,83.5,71.3,,Hartha Formation,Formation
+IRQ,243,Hartha Formation,REF146,86,Upper Cretaceous,98.9,65.0,S,Hartha Formation,Formation
+IRQ,243,Hartha Formation,REF182,92,Campanian,83.5,71.3,S,Hartha Formation,Formation
+IRQ,243,Hartha Formation,REF226,"184, 185",,,,S,Hartha Formation,Formation
+IRQ,243,Hartha Formation,REF159,89,Campanian,83.5,71.3,,Hartha Formation,Formation
+IRQ,243,Hartha Formation,REF184,31,late Campanian to Maastrichtian,75.37,65,,Hartha Formation,Formation
+IRQ,244,Shiranish Formation,REF184,"31, 35, 43",Late Campanian to Maastrichtian,75.37,65,OS,Shiranish Formation,Formation
+IRQ,244,Shiranish Formation,REF220,143,late Campanian to Maastrichtian,75.37,65,O,Shiranish Formation,Formation
+IRQ,244,Shiranish Formation,REF267,"182, 187",Maastrichtian,71.3,65,S,Shiranish Formation,Formation
+IRQ,244,Shiranish Formation,REF159,89,Campanian to Maastrichtian,83.5,65,,Shiranish Formation,Formation
+IRQ,244,Shiranish Formation,REF244,"162, 163, 176",late Campanian to Maastrichtian,75.37,65,O,Shiranish Formation,Formation
+IRQ,244,Shiranish Formation,REF146,86,Upper Cretaceous,98.9,65.0,S,Shiranish Formation,Formation
+IRQ,244,Shiranish Formation,REF261,"165, 169",Upper Cretaceous,98.9,65.0,O,Shiranish Formation,Formation
+IRQ,245,Tayarat Formation,REF152,171,Maastrichtian,71.3,65,S,Tayarat Formation,Formation
+IRQ,245,Tayarat Formation,REF062,242,Maastrichtian,71.3,65,,Tayarat Formation,Formation
+IRQ,245,Tayarat Formation,REF182,92,Maastrichtian,71.3,65,S,Tayarat Formation,Formation
+IRQ,245,Tayarat Formation,REF146,86,Upper Cretaceous,98.9,65.0,S,Tayarat Formation,Formation
+IRQ,245,Tayarat Formation,REF226,"184, 185",,,,S,Tayarat Formation,Formation
+IRQ,245,Tayarat Formation,REF184,31,late Campanian to Maastrichtian,75.37,65,,Tayarat Formation,Formation
+IRQ,246,Aaliji Formation,REF184,"31, 35",Paleocene to Lower Eocene,65.0,49,O,Aaliji Formation,Formation
+IRQ,246,Aaliji Formation,REF267,187,Paleocene to Lower Eocene,65.0,49,,Aaliji Formation,Formation
+IRQ,246,Aaliji Formation,REF109,482,,,,,Aaliji Formation,Formation
+IRQ,247,Umm Er Radhuma Formation,REF182,92,Paleocene,65.0,54.8,S,Umm Er Radhuma Formation,Formation
+IRQ,247,Umm Er Radhuma Formation,REF226,"184, 185",,,,S,Umm Er Radhuma Formation,Formation
+IRQ,248,Jaddala Formation,REF193,"17, 20, 37",Middle Eocene,49,37,OS,Jaddala Formation,Formation
+IRQ,248,Jaddala Formation,REF267,"187, 202",Middle to Late Eocene,49,33.7,S,Jaddala Formation,Formation
+IRQ,248,Jaddala Formation,REF146,86,Eocene,54.8,33.7,S,Jaddala Formation,Formation
+IRQ,248,Jaddala Formation,REF162,189,Eocene,54.8,33.7,,Jaddala Formation,Formation
+IRQ,248,Jaddala Formation,REF109,483,Middle to Late Eocene,49,33.7,,Jaddala Formation,Formation
+IRQ,249,Dammam Formation,REF182,92,Eocene,54.8,33.7,S,Dammam Formation,Formation
+IRQ,249,Dammam Formation,REF226,"184, 185",,,,S,Dammam Formation,Formation
+IRQ,249,Dammam Formation,REF146,80,Eocene,54.8,33.7,O,Dammam Formation,Formation
+IRQ,249,Dammam Formation,REF109,483,Middle to Late Eocene,49,33.7,,Dammam Formation,Formation
+IRQ,250,Kirkuk Group,REF267,"187, 202",Oligocene,33.7,23.8,S,Kirkuk Group,Group
+IRQ,250,Kirkuk Group,REF193,"17, 19",Oligocene,33.7,23.8,OS,Kirkuk Group,Group
+IRQ,250,Kirkuk Group,REF125,57,Oligocene,33.7,23.8,S,Kirkuk Group,Group
+IRQ,250,Kirkuk Group,REF162,187,Oligocene,33.7,23.8,,Kirkuk Group,Group
+IRQ,251,Euphrates Formation,REF267,"187, 205",Early Miocene,23.8,16.4,S,Euphrates Formation,Formation
+IRQ,251,Euphrates Formation,REF193,19,Burdigalian,20.5,16.4,,Euphrates Formation,Formation
+IRQ,251,Euphrates Formation,REF125,"57, 58, 73",Lower Miocene,23.8,16.4,OS,Euphrates Formation,Formation
+IRQ,251,Euphrates Formation,REF164,145,Lower Miocene,23.8,16.4,O,Euphrates Formation,Formation
+IRQ,251,Euphrates Formation,REF146,80,Miocene,23.8,5.3,O,Euphrates Formation,Formation
+IRQ,251,Euphrates Formation,REF162,187,Lower Miocene,23.8,16.4,,Euphrates Formation,Formation
+IRQ,252,Serikagni Formation,REF267,187,Early Miocene,23.8,16.4,,Serikagni Formation,Formation
+IRQ,252,Serikagni Formation,REF193,19,Burdigalian,20.5,16.4,,Serikagni Formation,Formation
+IRQ,252,Serikagni Formation,REF162,189,Burdigalian,20.5,16.4,O,Serikagni Formation,Formation
+IRQ,252,Serikagni Formation,REF164,167,Early Miocene,23.8,16.4,,Serikagni Formation,Formation
+IRQ,253,Jeribe Formation,REF267,"187, 205",Early to Middle Miocene,23.8,11.2,S,Jeribe Formation,Formation
+IRQ,253,Jeribe Formation,REF193,19,late Burdigalian,17.77,16.4,,Jeribe Formation,Formation
+IRQ,253,Jeribe Formation,REF164,167,earliest Middle Miocene,16.4,15.88,,Jeribe Formation,Formation
+IRQ,253,Jeribe Formation,REF146,86,Middle Miocene,16.4,11.2,S,Jeribe Formation,Formation
+IRQ,254,Fars Formation,REF164,"141, 145",Middle Miocene,16.4,11.2,OS,Fatha Formation,Formation
+IRQ,254,Fars Formation,REF193,19,Langhian,16.4,14.8,,Fatha (Lower Fars),
+IRQ,254,Fars Formation,REF182,"92, 105",Middle Miocene,16.4,11.2,S,Lower Fars Formation,Formation
+IRQ,254,Fars Formation,REF267,"185, 187",Middle Miocene,16.4,11.2,OS,Lower Fars Formation,Formation
+IRQ,254,Fars Formation,REF146,86,Middle Miocene,16.4,11.2,S,Lower Fars Formation,Formation
+IRQ,254,Fars Formation,REF261,"165, 169",Miocene,23.8,5.3,O,Lower Fars Formation,Formation
+IRQ,254,Fars Formation,REF220,118,Middle Miocene,16.4,11.2,,Fatha Formation,Formation
+IRQ,254,Fars Formation,REF226,"184, 185",,,,S,Fatha Formation,Formation
+IRQ,255,Injana Formation,REF164,145,Upper Miocene,11.2,5.3,O,Injana Formation,Formation
+IRQ,255,Injana Formation,REF267,187,Late Miocene,11.2,5.3,,Upper Fars Formation,Formation
+IRQ,255,Injana Formation,REF220,118,Late Miocene,11.2,5.3,,Injana Formation,Formation
+IRQ,255,Injana Formation,REF193,19,Serravallian,14.8,11.2,,Injana (Upper Fars),
+IRQ,255,Injana Formation,REF146,80,Upper Miocene,11.2,5.3,O,Upper Fars Formation,Formation
+IRQ,255,Injana Formation,REF261,"165, 169",Miocene,23.8,5.3,O,Upper Fars Formation,Formation
+IRQ,,Burj Formation,REF267,187,Cambrian,545.0,495.0,,Burj Formation,Formation
+IRQ,,Pirispiki Formation,REF071,"231, 237",probably Devonian (Late Devonian),417.0,354.0,O,Pirispiki Red Beds,Formation
+IRQ,,Pirispiki Formation,REF071,"232, 235, 237",Frasnian,370.0,364.0,O,Pirispiki Formation,Formation
+IRQ,,Pirispiki Formation,REF267,187,Famennian,364.0,354.0,,Pirispiki Formation,Formation
+IRQ,,Pirispiki Formation,Hadidy2007,"90, 92",Late Devonian,370.0,354.0,OS,Pirispiki Red Beds Formation,Formation
+IRQ,,Chalki Volcanics,REF071,"231, 237",,,,O,Chalki Volcanics,Formation
+IRQ,,Chalki Volcanics,REF267,187,Famennian,364.0,354.0,,Chalki Volcanics,
+IRQ,,Chalki Volcanics,Hadidy2007,94,Late Devonian,370.0,354.0,O,Chalki Volcanics,
+IRQ,,Kaista Formation,REF071,"237, 232",Late Devonian (Famennian),370.0,354.0,OS,Kaista Formation,Formation
+IRQ,,Kaista Formation,REF267,187,Famennian,364.0,354.0,,Kaista Formation,Formation
+IRQ,,Kaista Formation,Hadidy2007,96,Famennian to Tournaisian,364.0,342.0,OS,Kaista Formation,Formation
+IRQ,,Harur Formation,REF071,239,Early Carboniferous (early Tournaisian),354.0,327.0,OS,Harur Limestone Formation,Formation
+IRQ,,Harur Formation,REF071,"232, 239",early Tournaisian,354.0,350.0,OS,Harur Limestone,Formation
+IRQ,,Harur Formation,REF267,"187, 200",Tournaisian,354.0,342.0,S,Harur Formation,Formation
+IRQ,,Harur Formation,Hadidy2007,103,Tournaisian,354.0,342.0,OS,Harur Formation,Formation
+IRQ,,Raha Formation,REF267,187,Visean to Serpukhovian,342.0,320,,Raha Formation,Formation
+IRQ,,Raha Formation,Hadidy2007,107,Visean to Serpukhovian,342.0,320,S,Raha Formation,Formation
+IRQ,,Beduh Formation,REF267,187,Middle Triassic,241.7,227.4,,Beduh Formation,Formation
+IRQ,,Beduh Formation,REF261,"164, 165",Early Triassic,248.2,241.7,,Beduh Formation,Formation
+IRQ,,Beduh Formation,REF220,118,Early Triassic,248.2,241.7,,Beduh Shale,Formation
+IRQ,,Beduh Formation,REF147,100,,,,,Beduh Shale,Formation
+IRQ,,Beduh Formation,REF109,451,Early Triassic,248.2,241.7,,Beduh Formation,Formation
+IRQ,,Baluti Formation,REF267,187,Norian,220.7,209.6,,Baluti Formation,Formation
+IRQ,,Baluti Formation,REF261,"164, 165, 182",Late Triassic,227.4,205.7,S,Baluti Shale,Formation
+IRQ,,Baluti Formation,REF220,118,Late Triassic,227.4,205.7,,Baluti Formation,Formation
+IRQ,,Mulussa Formation,MideastLex,Mulussa Fm,Carnian to Norian,227.4,209.6,,Mulussa Formation,Formation
+IRQ,,Zor Hauran Formation,MideastLex,Zor Hauran Fm,Norian to Rhaetian,220.7,205.7,,Zor Hauran Formation,Formation
+IRQ,,Adaiyah Formation,REF267,"187, 200",Pliensbachian,195.3,189.6,S,Adaiyah Formation,Formation
+IRQ,,Alan Formation,REF267,"187, 200",Toarcian,189.6,180.1,S,Alan Formation,Formation
+IRQ,,Alan Formation,REF146,83,Lower Jurassic,205.7,180.1,S,Alan Formation,Formation
+IRQ,,Ubaid Formation,MideastLex,Ubaid Fm,Sinemurian to Pliensbachian,201.9,189.6,,Ubaid Formation,Formation
+IRQ,,Hussainiyat Formation,MideastLex,Hussainiyat Fm,Pliensbachian to Toarcian,195.3,180.1,,Hussainiyat Formation,Formation
+IRQ,,Amij Formation,MideastLex,Amij Fm,late Toarcian,183.27,180.1,,Amij Formation,Formation
+IRQ,,Rutbah Formation,REF034,G21,Cenomanian,98.9,93.5,O,Rutbah Sandstone Formation,Formation
+IRQ,,Rutbah Formation,REF109,475,,,,,Rutbah Formation,Formation
+IRQ,,Rutbah Formation,MideastLex,Rutbah Fm,Cenomanian,98.9,93.5,,Rutbah Formation,Formation
+IRQ,,Ms’ad Formation,MideastLex,Msʼad Fm,Cenomanian to Turonian,98.9,89.0,,Ms’ad Formation,Formation
+IRQ,,Dokan Formation,REF267,187,Cenomanian to Lower Turonian,98.9,92.0,,Dokan Formation,Formation
+IRQ,,Dokan Formation,REF220,"118, 143",,,,O,Dokan Formation,Formation
+IRQ,,Dokan Formation,REF152,140,Cenomanian,98.9,93.5,,Dokan Formation,Formation
+IRQ,,Mushorah Formation,REF152,"135, 140",early Campanian,83.5,79.43,S,Mushorah Formation,Formation
+IRQ,,Mushorah Formation,REF184,35,Lower Campanian,83.5,79.43,S,Mushorah Formation,Formation
+IRQ,,Bekhme Formation,REF267,"187, 185",Maastrichtian,71.3,65,O,Bekhme Formation,Formation
+IRQ,,Bekhme Formation,REF261,"165, 169, 175",Upper Cretaceous,98.9,65.0,O,Bekhme Formation,Formation
+IRQ,,Bekhme Formation,REF184,"31, 32, 42",,,,O,Bekhme Formation,Formation
+IRQ,,Bekhme Formation,REF152,140,Campanian,83.5,71.3,,Bekhme Formation,Formation
+IRQ,,Aqra Formation,REF267,187,Maastrichtian,71.3,65,,Aqra Formation,Formation
+IRQ,,Aqra Formation,REF261,"165, 169, 175",Upper Cretaceous,98.9,65.0,O,Aqra Formation,Formation
+IRQ,,Aqra Formation,REF125,53,Maastrichtian,71.3,65,S,Aqra Formation,Formation
+IRQ,,Aqra Formation,REF220,144,,,,O,Aqra Formation,Formation
+IRQ,,Aqra Formation,REF152,140,Maastrichtian,71.3,65,,Aqra Formation,Formation
+IRQ,,Tanjero Formation,REF244,"162, 163",late Maastrichtian,67.1,65.0,O,Tanjero Formation,Formation
+IRQ,,Tanjero Formation,REF267,"187, 207",Maastrichtian,71.3,65,S,Tanjero Formation,Formation
+IRQ,,Tanjero Formation,REF261,"165, 169",Upper Cretaceous,98.9,65.0,O,Tanjero Formation,Formation
+IRQ,,Tanjero Formation,REF220,"118, 120",Upper Cretaceous,98.9,65.0,O,Tanjero Formation,Formation
+IRQ,,Tanjero Formation,REF184,31,,,,,Tanjero Formation,Formation
+IRQ,,Digma Formation,MideastLex,Digma Fm,Maastrichtian,71.3,65,,Digma Formation,Formation
+IRQ,,Digma Formation,REF184,31,late Campanian to Maastrichtian,75.37,65,,Digma Formation,Formation
+IRQ,,Digma Formation,REF152,140,Maastrichtian,71.3,65,,Digma Formation,Formation
+IRQ,,Akashat Formation,MideastLex,Akashat Fm,Paleocene,65.0,54.8,,Akashat Formation,Formation
+IRQ,,Kolosh Formation,REF261,"164, 165, 169",Paleocene,65.0,54.8,O,Kolosh Formation,Formation
+IRQ,,Kolosh Formation,REF267,187,Paleocene to Lower Eocene,65.0,49,,Kolosh Formation,Formation
+IRQ,,Kolosh Formation,REF220,"118, 142",Paleocene,65.0,54.8,O,Kolosh Formation,Formation
+IRQ,,Khurmala Formation,REF261,"165, 173",Paleocene,65.0,54.8,O,Khurmala Formation,Formation
+IRQ,,Khurmala Formation,REF267,187,Lower Eocene,54.8,49,,Khurmala Formation,Formation
+IRQ,,Khurmala Formation,REF220,118,Paleocene,65.0,54.8,,Khurmala Formation,Formation
+IRQ,,Sinjar Formation,REF184,"31, 35",Paleocene to Lower Eocene,65.0,49,O,Sinjar Formation,Formation
+IRQ,,Sinjar Formation,REF267,187,Lower Eocene,54.8,49,,Sinjar Formation,Formation
+IRQ,,Sinjar Formation,REF220,118,Paleocene,65.0,54.8,,Sinjar Formation,Formation
+IRQ,,Rus Formation,REF182,"92, 105",Eocene,54.8,33.7,S,Rus Formation,Formation
+IRQ,,Rus Formation,REF226,"183, 184, 185",,,,S,Rus Formation,Formation
+IRQ,,Gercus Formation,REF267,187,Middle Eocene,49,37,,Gercus Formation,Formation
+IRQ,,Gercus Formation,REF261,"165, 169, 173",Eocene,54.8,33.7,O,Gercus Formation,Formation
+IRQ,,Gercus Formation,REF220,118,Eocene,54.8,33.7,,Gercus Formation,Formation
+IRQ,,Pila Spi Formation,REF267,"182, 187, 202",Middle to Late Eocene,49,33.7,OS,Pila Spi Formation,Formation
+IRQ,,Pila Spi Formation,REF261,"165, 173",Eocene,54.8,33.7,O,Pila Spi Formation,Formation
+IRQ,,Pila Spi Formation,REF164,145,Eocene,54.8,33.7,O,Pila Spi Formation,Formation
+IRQ,,Pila Spi Formation,REF220,118,Eocene,54.8,33.7,,Pila Spi Formation,Formation
+IRQ,,Avanah Formation,REF193,"34, 37",Middle Eocene,49,37,S,Avanah Formation,Formation
+IRQ,,Avanah Formation,REF267,"187, 202",Middle to Late Eocene,49,33.7,S,Avanah Formation,Formation
+IRQ,,Avanah Formation,REF220,118,Eocene,54.8,33.7,,Avanah Formation,Formation
+IRQ,,Ratga Formation,MideastLex,Ratga Fm,Ypresian to Bartonian,54.8,37.0,,Ratga Formation,Formation
+IRQ,,Ibrahim Formation,REF162,"187-189, 187, 189",Early Miocene (Al-Eisa 1992 and later studies cited); probably upper Oligocene in the authors cited first on p. 187,28.5,16.4,OS,Ibrahim Formation,Formation
+IRQ,,Ibrahim Formation,REF193,"18, 19",Aquitanian,23.8,20.5,,Ibrahim Formation,Formation
+IRQ,,Azkand Formation,REF193,"17, 19",Aquitanian,23.8,20.5,,Azkand Formation,Formation
+IRQ,,Azkand Formation,REF162,187,Early Miocene,23.8,16.4,,Azkand Formation,Formation
+IRQ,,Anah Formation,REF193,"17, 19, 30",Lower Miocene,23.8,16.4,O,Anah Formation,Formation
+IRQ,,Anah Formation,REF162,187,Early Miocene,23.8,16.4,,Anah Formation,Formation
+IRQ,,Ghar Formation,REF182,92,Miocene,23.8,5.3,S,Ghar Formation,Formation
+IRQ,,Ghar Formation,REF226,"184, 185",,,,S,Ghar Formation,Formation
+IRQ,,Ghar Formation,REF164,168,Lower Miocene,23.8,16.4,,Ghar Formation,Formation
+IRQ,,Dhiban Formation,REF193,19,Burdigalian,20.5,16.4,,Dhiban Formation,Formation
+IRQ,,Dhiban Formation,REF267,"187, 205",Early Miocene,23.8,16.4,S,Dhiban Formation,Formation
+IRQ,,Dhiban Formation,REF162,189,,,,,Dhiban Formation,Formation
+IRQ,,Dhiban Formation,REF164,168,Lower Miocene,23.8,16.4,,Dhiban Formation,Formation
+IRQ,,Mukdadiyah Formation,REF220,118,late Miocene to Pliocene,11.2,1.8,,Mukdadiyah Formation,Formation
+IRQ,,Mukdadiyah Formation,REF164,168,Pliocene,5.3,1.8,,Mukdadiyah Formation,Formation
+IRQ,,Bai Hassan Formation,REF220,118,Pliocene to Pleistocene,5.3,0.01,,Bai Hassan Formation,Formation
+IRQ,,Bai Hassan Formation,REF164,168,Pliocene,5.3,1.8,,Bai Hassan Formation,Formation
+IRQ,,Bai Hassan Formation,REF267,187,Pliocene,5.3,1.8,,Bakhtiari Formation,Formation
+IRQ,,Bai Hassan Formation,REF261,"165, 169",Pliocene,5.3,1.8,O,Bakhtiari Formation,Formation
+IRQ,,Dibdibba Formation,REF182,92,Pliocene,5.3,1.8,S,Dibdibba Formation,Formation
+IRQ,,Dibdibba Formation,REF146,"80, 81",Miocene to Pleistocene,23.8,0.01,O,Dibdibba Formation,Formation
+IRQ,,Dibdibba Formation,REF226,"184, 185",Pliocene,5.3,1.8,S,Dibdibba Formation,Formation
+IRQ,,Habbariya Formation,REF146,80,Pleistocene,1.8,0.01,O,Habbariya Formation,Formation
+JOR,317,Saramuj Group,REF260,"99, 113",Ediacaran,610,545,O,Saramuj Formation,Formation
+JOR,317,Saramuj Group,REF260,122,,,,O,Saramuj Group,Group
+JOR,318,Burj Formation,REF032,115-116,latest Early to Middle Cambrian,520.7,505.0,,Burj Limestone Group,Group
+JOR,318,Burj Formation,REF252,"81, 88, 98, 113, 116, 92, 100",early mid-Cambrian (about 511 to 509 Ma),518.0,513.67,OS,Burj Formation,Formation
+JOR,318,Burj Formation,REF260,126,middle Cambrian,518.0,505.0,S,Burj Formation,Formation
+JOR,318,Burj Formation,REF108,415,Middle Cambrian,518.0,505.0,,Burj Formation,Formation
+JOR,319,Umm Ishrin Formation,REF252,"88, 98",Cambrian,545.0,495.0,,Umm Ishrin Sandstone Formation,Formation
+JOR,319,Umm Ishrin Formation,REF252,"92, 98, 100",,,,OS,Umm Ishrin Formation,Formation
+JOR,319,Umm Ishrin Formation,REF231,20,Cambrian,545.0,495.0,O,Umm Ishrin Formation,Formation
+JOR,319,Umm Ishrin Formation,REF108,415,,,,O,Umm Ishrin Formation,Formation
+JOR,320,Disi Formation,REF252,"92, 98",,,,OS,Disi Sandstone Formation,Formation
+JOR,320,Disi Formation,REF108,415,,,,O,Disi Formation,Formation
+JOR,321,Umm Sahm Formation,REF032,116,Lower Ordovician,495.0,470.0,,Umm Sahm Sandstone,Formation
+JOR,321,Umm Sahm Formation,REF252,"92, 97",Floian (Arenig),485,470.0,OS,Umm Sahm Sandstone Formation,Formation
+JOR,321,Umm Sahm Formation,REF108,418,,,,,Umm Sahm Formation,Formation
+JOR,322,Hiswah Formation,REF252,97,Darriwilian (Llanvirn),470.0,458.0,O,Hiswah Sandstone Formation,Formation
+JOR,322,Hiswah Formation,REF108,"418, 412, 414","Middle Ordovician, Llanvirn",470.0,458.0,,Hiswah Formation,Formation
+JOR,322,Hiswah Formation,MideastLex,Sahl As Suwwan Fm,Floian to Darriwilian,485,458.0,,Sahl As Suwwan Formation,Formation
+JOR,323,Dubaydib Formation,REF108,"412, 414",Ordovician,495.0,443.0,,Dubeidib Formation,Formation
+JOR,323,Dubaydib Formation,REF071,235,Llandeilian,,,,Dubaydib Formation,Formation
+JOR,324,Tubeiliyat Formation,MideastLex,Umm Tarifa Fm,Sandbian to Katian,458,445,,Umm Tarifa Formation,Formation
+JOR,325,Mudawwara Formation,REF108,"421, 412, 414",Silurian,443.0,417.0,,Mudawwara Formation,Formation
+JOR,325,Mudawwara Formation,REF071,235,Silurian,443.0,417.0,,Mudawwara Formation,Formation
+JOR,325,Mudawwara Formation,MideastLex,Batra Fm,Llandovery to Wenlock,443,422.0,,Batra Formation,Formation
+JOR,326,Khushsha Formation,REF108,"412, 414",Silurian,443.0,417.0,,Kish Sha Formation,Formation
+JOR,326,Khushsha Formation,REF071,235,Silurian,443.0,417.0,,Kisha Formation,Formation
+JOR,327,Umm Irna Formation,REF231,17-18,Wordian-Capitanian to early Wuchiapingian (Middle to early Late Permian),258,251.53,O,Umm Irna Formation,Formation
+JOR,327,Umm Irna Formation,REF252,88,Middle Permian,258,252.5,O,Umm Irna Formation,Formation
+JOR,328,Ma’in Formation,REF260,142,Triassic,248.2,205.7,,Ma’in Formation,Formation
+JOR,328,Ma’in Formation,REF231,"21, 23",Triassic,248.2,205.7,O,Ma’in Formation,Formation
+JOR,328,Ma’in Formation,MideastLex,Main Fm,Anisian,241.7,234.3,,Ma’in Formation,Formation
+JOR,329,Suwayma Formation,MideastLex,Suwayma Fm,Anisian,241.7,234.3,,Suwayma Formation,Formation
+JOR,332,Hisban Formation,MideastLex,Hisban Fm,Anisian,241.7,234.3,,Hisban Formation,Formation
+JOR,334,Salit Formation,MideastLex,Salit Fm,Anisian to Ladinian,241.7,227.4,,Salit Formation,Formation
+JOR,335,Abu Ruweis Formation,MideastLex,Abu Ruweis Fm,Carnian to Norian,227.4,209.6,,Abu Ruweis Formation,Formation
+JOR,336,Nimr Formation,MideastLex,Nimra Fm,Sinemurian to Pliensbachian,201.9,189.6,,Nimra Formation,Formation
+JOR,337,Dhahab Formation,MideastLex,Dahab Fm,Sinemurian,201.9,195.3,,Dahab Formation,Formation
+JOR,338,Hamam Formation,MideastLex,Haman Fm,Pliensbachian to Toarcian,195.3,180.1,,Haman Formation,Formation
+JOR,339,Mughanniyya Formation,MideastLex,Mughanniuua Fm,Toarcian to Tithonian,189.6,144.2,,Mughanniyya Formation,Formation
+JOR,341,Kurnub Sandstone,REF032,118,Neocomian (Lower Cretaceous),144.2,98.9,,Kurnub Sandstone,Formation
+JOR,341,Kurnub Sandstone,REF252,85,Lower Cretaceous,144.2,98.9,O,Kurnub Sandstone,Formation
+JOR,341,Kurnub Sandstone,REF207,"37, 48",Berriasian to Albian,144.2,98.9,O,Kurnub Sandstone Group,Group
+JOR,341,Kurnub Sandstone,REF109,501,,,,OS,Kurnub Sandstone Group,Group
+JOR,341,Kurnub Sandstone,REF218,23,Early Cretaceous,144.2,98.9,O,Kurnub Sandstone,Formation
+JOR,342,Subeihi Formation,REF207,37,,,,,Subeihi Formation,Formation
+JOR,343,Naur Formation,REF207,37,,,,O,Naur Limestone Formation,Formation
+JOR,343,Naur Formation,REF207,"36, 37, 53",latest Albian to Cenomanian,100.23,93.5,O,Naur Formation,Formation
+JOR,344,Fuheis Formation,REF207,"37, 36",Cenomanian,98.9,93.5,O,Fuheis Formation,Formation
+JOR,345,Hummar Formation,REF207,37,,,,O,Hummar Limestone Formation,Formation
+JOR,345,Hummar Formation,REF207,"36, 63",Late Cenomanian,95.3,93.5,O,Hummar Formation,Formation
+JOR,346,Shuayb Formation,REF207,"37, 36",Cenomanian to Turonian,98.9,89.0,O,Shueib Formation,Formation
+JOR,347,Wadi As Sir Formation,REF207,37,,,,OS,Wadi As Sir Limestone Formation,Formation
+JOR,347,Wadi As Sir Formation,REF207,"36, 37",Turonian,93.5,89.0,OS,Wadi As Sir Formation,Formation
+JOR,348,Wadi Umm Ghudran Formation,REF207,"39, 54, 36",Coniacian to Campanian,89.0,71.3,O,Wadi Umm Ghudran Formation,Formation
+JOR,348,Wadi Umm Ghudran Formation,REF218,19,Coniacian to Campanian,89.0,71.3,O,Wadi Umm Ghudran Formation,Formation
+JOR,349,Amman Formation,REF207,"36, 39, 54",Campanian,83.5,71.3,O,Amman Silicified Limestone Formation,Formation
+JOR,349,Amman Formation,REF218,"23, 33",Campanian,83.5,71.3,O,Amman Silicified Limestone Formation,Formation
+JOR,350,Al Hisa Formation,REF207,"39, 57, 36",Upper Campanian,75.37,71.3,O,Al Hisa Phosphorite Formation,Formation
+JOR,350,Al Hisa Formation,REF218,23,,,,O,Al Hisa Phosphorite Formation,Formation
+JOR,351,Muwaqqar Formation,REF207,39,,,,,Muwaqqar Formation,Formation
+JOR,351,Muwaqqar Formation,REF207,"36, 62",Maastrichtian to Paleocene,71.3,54.8,,Muwaqqar Chalk-Marl Formation,Formation
+JOR,351,Muwaqqar Formation,REF262,194,late Maastrichtian to early Paleocene,67.1,61,S,Muwaqqar Chalk Marl Formation,Formation
+JOR,352,Umm Rijam Formation,REF207,39,,,,,Umm Rijam Formation,Formation
+JOR,352,Umm Rijam Formation,REF207,36,Early to Middle Eocene,54.8,37,,Umm Rijam Chert-Limestone Formation,Formation
+JOR,352,Umm Rijam Formation,REF262,194,Early to Middle Eocene,54.8,37,S,Umm Rijam Chert Formation,Formation
+JOR,353,Wadi Shallala Formation,REF207,"39, 34, 36",Middle Eocene,49,37,O,Wadi Shallala Formation,Formation
+JOR,355,Dana Formation,REF207,39,Oligocene to Neogene,33.7,1.8,O,Dana Conglomerate,Formation
+JOR,,Haiyala Volcaniclastic Formation,REF260,"99, 113, 129","Ediacaran (about 598 to 595 Ma, with the Museimir Effusives)",598,595,O,Haiyala Volcaniclastic Formation,Formation
+JOR,,Umm Ghaddah Formation,REF260,"130-131, 121, 137",Ediacaran,610,545,OS,Umm Ghaddah Formation,Formation
+JOR,,Umm Ghaddah Formation,REF252,107,,,,O,Umm Ghaddah Formation,Formation
+JOR,,Salib Formation,REF252,"104, 109, 88, 107",probably early to mid-Cambrian,545.0,505.0,OS,Salib Sandstone Formation,Formation
+JOR,,Salib Formation,REF260,"126, 137",early Cambrian,545.0,518.0,OS,Salib Formation,Formation
+JOR,,Salib Formation,REF108,415,Early Cambrian,545.0,518.0,,Salib Formation,Formation
+JOR,,Abu Khusheiba Formation,REF252,"122, 124, 87, 98",early mid-Cambrian (coeval with the middle and upper Burj Formation),518.0,513.67,O,Abu Khusheiba Sandstone Formation,Formation
+JOR,,Aarda Formation,REF207,37,,,,,Aarda Formation,Formation
+JOR,,Aarda Formation,REF109,471,Hauterivian to Barremian,132.0,121.0,,Aarda Formation,Formation
+JOR,,Khureij Formation,REF207,"37, 36",Coniacian,89.0,85.8,O,Jibal Khureij Formation,Formation
+JOR,,Fassua Formation,REF207,"38, 59",Coniacian to Santonian,89.0,83.5,O,Fassua Formation,Formation
+JOR,,Qirma Formation,REF207,73,Miocene,23.8,5.3,,Qirma Formation,Formation
+JOR,,Qirma Formation,REF109,491,,,,,Qirma Formation,Formation
+JOR,,Shagur Formation,REF032,121,late Pliocene to early Pleistocene,3.58,1.2,,Shagur Formation,Formation
+JOR,,Trebeel Formation,MideastLex,Traibeel Fm,Hirnantian,445,443,O,Traibeel Formation,Formation
+JOR,,Hudayb Group,REF231,19,Permian,290.0,248.2,S,Hudayb Group,Group
+JOR,,Hudayb Group,MideastLex,Hudayb Fm,Wuchiapingian to Changhsingian,252.5,248.2,,Hudayb Formation,Formation
+JOR,,Hudayb Group,REF109,450,,,,,Hudayb Group,Group
+KWT,37,Khuff Formation,REF165,"15, 37",Kazanian to Tatarian (Wordian to early Wuchiapingian),256.1,248.2,S,Khuff Formation,Formation
+KWT,37,Khuff Formation,REF130,19,Ufimian to Tatarian,256.1,248.2,,Khuff Formation,Formation
+KWT,38,Sudair Formation,REF130,19,Scythian,248.2,241.7,,Sudair Formation,Formation
+KWT,39,Jilh Formation,REF130,19,Anisian to Ladinian,241.7,227.4,,Jilh Formation,Formation
+KWT,40,Minjur Formation,REF130,19,Carnian to Rhaetian,227.4,205.7,,Minjur Formation,Formation
+KWT,40,Minjur Formation,REF066,366,Late Triassic,227.4,205.7,,Minjur Formation,Formation
+KWT,41,Marrat Formation,REF058,94,Early Jurassic,205.7,180.1,S,Marrat Formation,Formation
+KWT,41,Marrat Formation,REF130,19,Sinemurian to Toarcian,201.9,180.1,,Marrat Formation,Formation
+KWT,41,Marrat Formation,REF066,"366, 371",Toarcian,189.6,180.1,,Marrat Formation,Formation
+KWT,41,Marrat Formation,REF046,256,Jurassic,205.7,144.2,S,Marrat Formation,Formation
+KWT,42,Dhruma Formation,REF058,98,Middle Jurassic,180.1,159.4,S,Dhruma Formation,Formation
+KWT,42,Dhruma Formation,REF130,19,Aalenian to Bajocian,180.1,169.2,,Dhruma Formation,Formation
+KWT,42,Dhruma Formation,REF066,366,Bajocian to Bathonian,176.5,164.4,,Dhruma Formation,Formation
+KWT,42,Dhruma Formation,REF046,257,,,,S,Dhruma Formation,Formation
+KWT,43,Sargelu Formation,REF058,98-99,Middle Jurassic,180.1,159.4,S,Sargelu Formation,Formation
+KWT,43,Sargelu Formation,REF130,19,Bajocian to Callovian,176.5,159.4,,Sargelu Formation,Formation
+KWT,43,Sargelu Formation,REF066,366,Callovian,164.4,159.4,,Sargelu Formation,Formation
+KWT,43,Sargelu Formation,REF046,257,,,,S,Sargelu Formation,Formation
+KWT,44,Najmah Formation,REF058,99,Middle Jurassic (Callovian to Oxfordian),180.1,154.1,S,Najmah Formation,Formation
+KWT,44,Najmah Formation,REF130,19,Callovian to Oxfordian,164.4,154.1,,Najmah Formation,Formation
+KWT,44,Najmah Formation,REF066,366,Oxfordian,159.4,154.1,,Najmah Formation,Formation
+KWT,44,Najmah Formation,REF046,257,,,,S,Najmah Formation,Formation
+KWT,45,Gotnia Formation,REF058,"91, 93","Late Jurassic (Tithonian, approximately 144 to 150 Ma)",150.7,144.2,S,Gotnia Formation,Formation
+KWT,45,Gotnia Formation,REF130,19,Kimmeridgian,154.1,150.7,,Gotnia Formation,Formation
+KWT,45,Gotnia Formation,REF066,366,Kimmeridgian to Tithonian,154.1,144.2,,Gotnia Formation,Formation
+KWT,45,Gotnia Formation,REF046,240,Upper Jurassic,159.4,144.2,S,Gotnia Formation,Formation
+KWT,46,Hith Formation,REF030,F6,,,,S,Hith Anhydrite,Formation
+KWT,46,Hith Formation,REF058,104,Late Jurassic (Tithonian),159.4,144.2,S,Hith Formation,Formation
+KWT,46,Hith Formation,REF130,19,Kimmeridgian to Tithonian,154.1,144.2,,Hith Formation,Formation
+KWT,46,Hith Formation,REF066,366,Tithonian,150.7,144.2,,Hith Formation,Formation
+KWT,46,Hith Formation,REF080,548,Upper Jurassic,159.4,144.2,S,Hith Formation,Formation
+KWT,47,Makhul Formation,REF080,"553, 548",Berriasian,144.2,137.0,S,Makhul Formation,Formation
+KWT,47,Makhul Formation,REF130,19,Tithonian to Berriasian,150.7,137.0,,Sulaiy Formation,Formation
+KWT,47,Makhul Formation,REF066,366,Berriasian,144.2,137.0,,Sulaiy Formation,Formation
+KWT,48,Minagish Formation,REF080,553,,,,S,Minagish Formation,Formation
+KWT,48,Minagish Formation,REF130,19,Berriasian,144.2,137.0,,Minagish Formation,Formation
+KWT,48,Minagish Formation,REF062,242,Berriasian to Valanginian,144.2,132.0,,Minagish Formation,Formation
+KWT,48,Minagish Formation,REF046,255,,,,S,Minagish Formation,Formation
+KWT,49,Ratawi Formation,REF030,F2,,,,S,Ratawi Formation,Formation
+KWT,49,Ratawi Formation,REF080,"553, 558",Early Valanginian or older,,,S,Ratawi Formation,Formation
+KWT,49,Ratawi Formation,REF130,19,Valanginian to Hauterivian,137.0,127.0,,Ratawi Formation,Formation
+KWT,49,Ratawi Formation,REF062,242,Hauterivian,132.0,127.0,,Ratawi Formation,Formation
+KWT,50,Zubair Formation,REF030,F6,Early Cretaceous,144.2,98.9,S,Zubair Formation,Formation
+KWT,50,Zubair Formation,REF080,"548, 558",Late Hauterivian to Early Aptian,128.67,118.07,S,Zubair Formation,Formation
+KWT,50,Zubair Formation,REF130,19,Barremian,127.0,121.0,,Zubair Formation,Formation
+KWT,50,Zubair Formation,REF062,242,Barremian,127.0,121.0,,Zubair Formation,Formation
+KWT,51,Shu’aiba Formation,REF080,557,Early to Late Aptian,121.0,112.2,S,Shu'aiba Formation,Formation
+KWT,51,Shu’aiba Formation,REF130,19,Aptian,121.0,112.2,,Shu’aiba Formation,Formation
+KWT,51,Shu’aiba Formation,REF062,242,Aptian,121.0,112.2,,Shu’aiba Formation,Formation
+KWT,52,Burgan Formation,REF030,F6,middle Cretaceous,112.2,89,S,Burgan Formation,Formation
+KWT,52,Burgan Formation,REF080,558,Middle Albian and younger,,,S,Burgan Formation,Formation
+KWT,52,Burgan Formation,REF105,"179, 198",Albian,112.2,98.9,S,Burgan Formation,Formation
+KWT,52,Burgan Formation,REF130,19,Albian,112.2,98.9,,Burgan Formation,Formation
+KWT,52,Burgan Formation,REF062,242,Albian,112.2,98.9,,Burgan Formation,Formation
+KWT,53,Mauddud Formation,REF030,F2,,,,S,Mauddud Formation,Formation
+KWT,53,Mauddud Formation,REF080,558,Upper Albian,103.33,98.9,S,Mauddud Formation,Formation
+KWT,53,Mauddud Formation,REF187,17,mid-Cretaceous,112.2,89,S,Mauddud Formation,Formation
+KWT,53,Mauddud Formation,REF130,"17, 19",Albian,112.2,98.9,S,Mauddud Formation,Formation
+KWT,53,Mauddud Formation,REF062,242,late Albian,103.33,98.9,,Mauddud Formation,Formation
+KWT,54,Wara Formation,REF030,F2,,,,S,Wara Formation,Formation
+KWT,54,Wara Formation,REF130,19,Cenomanian,98.9,93.5,,Wara Formation,Formation
+KWT,54,Wara Formation,REF062,242,Cenomanian,98.9,93.5,,Wara Formation,Formation
+KWT,54,Wara Formation,REF046,250,,,,S,Wara Formation,Formation
+KWT,54,Wara Formation,REF187,17,,,,S,Wara Formation,Formation
+KWT,55,Ahmadi Formation,REF046,240,Albian/ Cenomanian,112.2,93.5,S,Ahmadi Formation,Formation
+KWT,55,Ahmadi Formation,REF130,19,Cenomanian,98.9,93.5,,Ahmadi Formation,Formation
+KWT,55,Ahmadi Formation,REF062,242,Cenomanian,98.9,93.5,,Ahmadi Formation,Formation
+KWT,55,Ahmadi Formation,REF187,20,,,,,Ahmadi Formation,Formation
+KWT,56,Rumaila Formation,REF130,19,Cenomanian,98.9,93.5,,Rumaila Formation,Formation
+KWT,56,Rumaila Formation,REF080,558,,,,S,Rumaila Formation,Formation
+KWT,57,Mishrif Formation,REF059,153,Turonian- Cenomanian,98.9,89.0,S,Mishrif Formation,Formation
+KWT,57,Mishrif Formation,REF109,475,late Cenomanian to Turonian,95.3,89.0,,Mishrif Formation,Formation
+KWT,57,Mishrif Formation,REF130,19,late Cenomanian to Turonian,95.3,89.0,,Mishrif Formation,Formation
+KWT,57,Mishrif Formation,REF062,242,Turonian,93.5,89.0,,Magwa Formation,Formation
+KWT,58,Khasib Formation,REF130,19,Santonian,85.8,83.5,,Khasib Formation,Formation
+KWT,58,Khasib Formation,REF046,256,,,,S,Khasib Formation,Formation
+KWT,60,Gudair Formation,REF062,242,Coniacian to early Campanian,89.0,79.43,,Gudair Formation,Formation
+KWT,60,Gudair Formation,REF130,19,Santonian to Campanian,85.8,71.3,,Sadi Formation,Formation
+KWT,61,Hartha Formation,REF130,19,Campanian,83.5,71.3,,Hartha Formation,Formation
+KWT,61,Hartha Formation,REF062,242,Campanian,83.5,71.3,,Bahra Formation,Formation
+KWT,62,Tayarat Formation,REF130,19,late Maastrichtian,67.1,65.0,,Tayarat Formation,Formation
+KWT,62,Tayarat Formation,REF062,242,Maastrichtian,71.3,65,,Tayarat Formation,Formation
+KWT,62,Tayarat Formation,REF080,553,Upper Cretaceous,98.9,65.0,S,Tayarat Formation,Formation
+KWT,62,Tayarat Formation,REF059,153,,,,S,Tayarat Formation,Formation
+KWT,63,Umm Er Radhuma Formation,REF130,19,Paleocene,65.0,54.8,,Umm Er Radhuma Formation,Formation
+KWT,64,Rus Formation,REF130,19,early Eocene,54.8,49,,Rus Formation,Formation
+KWT,64,Rus Formation,REF046,"261, 263",Eocene,54.8,33.7,S,Rus Formation,Formation
+KWT,64,Rus Formation,REF080,553,,,,S,Rus Formation,Formation
+KWT,65,Dammam Formation,REF046,"253, 258",Eocene,54.8,33.7,OS,Dammam Formation,Formation
+KWT,65,Dammam Formation,REF130,19,Eocene,54.8,33.7,,Dammam Formation,Formation
+KWT,65,Dammam Formation,REF080,551,,,,S,Dammam Formation,Formation
+KWT,66,Ghar Formation,REF030,F6,Oligocene and lower Miocene,33.7,16.4,S,Ghar Formation,Formation
+KWT,66,Ghar Formation,REF130,19,early Miocene,23.8,16.4,,Ghar Formation,Formation
+KWT,67,Fars Formation,REF030,F5-F6,lower to middle Miocene,23.8,11.2,OS,Lower Fars Formation,Formation
+KWT,67,Fars Formation,REF046,248,,,,O,Lower Fars Formation,Formation
+KWT,67,Fars Formation,REF130,19,Miocene,23.8,5.3,,Lower Fars Formation,Formation
+KWT,68,Dibdibba Formation,REF030,F5,Miocene to Pleistocene,23.8,0.01,S,Dibdibba Formation,Formation
+KWT,68,Dibdibba Formation,REF130,19,Miocene to Pleistocene,23.8,0.01,,Dibdibba Formation,Formation
+KWT,68,Dibdibba Formation,REF046,258,,,,S,Dibdibba Formation,Formation
+KWT,,Unayzah Formation,REF165,"15, 37","Kazanian to Tatarian (Wordian to mid-Wuchiapingian), most likely",256.1,248.2,S,Unayzah Formation,Formation
+KWT,,Qurna Formation,REF130,19,early Maastrichtian,71.3,69.2,,Qurna Formation,Formation
+LBN,356,Kesrouane Limestone,REF109,"457, 461, 463",Jurassic (deposition ended in the late Oxfordian),205.7,144.2,,Kesrouane Formation,Formation
+LBN,356,Kesrouane Limestone,Walley1997,5,?Liassic to late Oxfordian,205.7,154.1,O,Kesrouane Formation,Formation
+LBN,356,Kesrouane Limestone,RobertsPeace2007,105,,,,,Kesrouane Formation,Formation
+LBN,357,Bhannes Formation,Walley1997,"6, 7",late Oxfordian to early Kimmeridgian,155.87,152.97,O,Bhannes Formation,Formation
+LBN,357,Bhannes Formation,RobertsPeace2007,105,,,,,Bhannes Formation,Formation
+LBN,358,Salima Limestone,Walley1997,7,Tithonian,150.7,144.2,O,Salima Limestone Formation,Formation
+LBN,358,Salima Limestone,RobertsPeace2007,105,,,,,Salima Formation,Formation
+LBN,358,Salima Limestone,Granier2016,"251, 254",early Valanginian,137.0,135.33,O,Salima Oolitic Limestones,
+LBN,359,Grès de base,Walley1997,"8, 9",latest Tithonian to early Aptian,144.85,118.07,O,Chouf Sandstone Formation,Formation
+LBN,359,Grès de base,RobertsPeace2007,105,,,,,Chouf Formation,Formation
+LBN,360,Orbitolina Beds,Walley1997,9,Barremian to earliest Aptian,127.0,120.12,O,Abeih Formation,Formation
+LBN,360,Orbitolina Beds,RobertsPeace2007,105,,,,,Abieh Formation,Formation
+LBN,360,Orbitolina Beds,REF109,471,,,,,Abeih Formation,Formation
+LBN,361,Jezzine Limestone,Walley1997,9,Aptian,121.0,112.2,O,Mdairej Formation,Formation
+LBN,361,Jezzine Limestone,RobertsPeace2007,105,,,,,Mdairej Formation,Formation
+LBN,362,Cardium Beds,Walley1997,"9, 10",late Aptian to middle Albian,115.13,103.33,O,Hammana Formation,Formation
+LBN,362,Cardium Beds,RobertsPeace2007,105,,,,,Hammana Formation,Formation
+LBN,363,Knemiceras Beds,Walley1997,"9, 10",late Aptian to middle Albian,115.13,103.33,O,Hammana Formation (Knisseh Member),
+LBN,364,Sannine Limestone,Walley1997,"10, 11",late Albian to Cenomanian,103.33,93.5,O,Sannine Formation,Formation
+LBN,364,Sannine Limestone,RobertsPeace2007,105,,,,,Sannine Formation,Formation
+LBN,364,Sannine Limestone,REF238,120,,,,,Sannine Formation,Formation
+LBN,365,Hippurites Limestone,Walley1997,12,Turonian,93.5,89.0,O,Maameltain Formation,Formation
+LBN,365,Hippurites Limestone,RobertsPeace2007,105,,,,,Maameltain Formation,Formation
+LBN,366,Chekka Marl Formation,Walley1997,"12, 13",Coniacian to Paleocene,89.0,54.8,O,Chekka Formation,Formation
+LBN,366,Chekka Marl Formation,RobertsPeace2007,105,,,,,Chekka Formation,Formation
+LBN,366,Chekka Marl Formation,REF109,479,,,,,Chekka Formation,Formation
+LBN,,Bikfaya Formation,Walley1997,"6, 7",late Kimmeridgian to early Tithonian,151.83,148.53,O,Bikfaya Limestone Formation,Formation
+LBN,,Bikfaya Formation,RobertsPeace2007,105,,,,,Bikfaya Formation,Formation
+LBN,,Jebel Terbol Formation,Walley1997,14,late Middle Miocene,12.93,11.2,O,Jebel Terbol Formation,Formation
+LBN,,Jebel Terbol Formation,RobertsPeace2007,105,,,,,Terbol Formation,Formation
+LBN,,Nahr el Kalb Formation,Walley1997,14,Serravallian to Messinian,14.8,5.3,O,Nahr el Kalb Formation,Formation
+LBN,,Zahle Formation,Walley1997,14,Miocene,23.8,5.3,O,Zahle Formation,Formation
+LBN,,Zahle Formation,RobertsPeace2007,105,,,,,Zahle Formation,Formation
+OMN,140,Abu Mahara Group,REF124,"17, 20",Neoproterozoic,1000,545,O,Abu Mahara Group,Group
+OMN,140,Abu Mahara Group,REF166,48,Cryogenian,850,610,OS,Abu Mahara Group,Group
+OMN,140,Abu Mahara Group,REF248,"107, 111",late Cryogenian,690.0,610,S,Abu Mahara Group,Group
+OMN,140,Abu Mahara Group,REF043,32,,,,,Abu Mahara Group,Group
+OMN,140,Abu Mahara Group,REF108,414,,,,,Abu Mahara Group,Group
+OMN,141,Mistal Formation,REF077,487,Precambrian,4000,545,O,Mistal Formation,Formation
+OMN,141,Mistal Formation,REF124,"18, 20",Neoproterozoic,1000,545,O,Mistal conglomerates (Ghubrah Formation),
+OMN,141,Mistal Formation,REF043,32,,,,O,Mistal Formation,Formation
+OMN,142,Khufai Formation,REF048,"389, 393, 397",Precambrian,4000,545,O,Khufai Formation,Formation
+OMN,142,Khufai Formation,REF210,58,,,,O,Khufai Formation,Formation
+OMN,142,Khufai Formation,REF248,111,Ediacaran,610,545,S,Khufai Formation,Formation
+OMN,142,Khufai Formation,REF166,49,,,,O,Khufai Formation,Formation
+OMN,142,Khufai Formation,REF074,342,,,,,Khufai Formation,Formation
+OMN,142,Khufai Formation,REF108,414,,,,,Khufai Formation,Formation
+OMN,143,Shuram Formation,REF018,11,,,,,Shuram Formation,Formation
+OMN,143,Shuram Formation,REF091,482,late Precambrian,1696.67,545,O,Shuram Formation,Formation
+OMN,143,Shuram Formation,REF248,"111, 131",Ediacaran,610,545,OS,Shuram Formation,Formation
+OMN,143,Shuram Formation,REF210,52,,,,O,Shuram Formation,Formation
+OMN,143,Shuram Formation,REF166,49,,,,O,Shuram Formation,Formation
+OMN,143,Shuram Formation,REF108,414,,,,,Shuram Formation,Formation
+OMN,144,Buah Formation,REF018,10,Precambrian,4000,545,,Buah Formation,Formation
+OMN,144,Buah Formation,REF210,"51, 95",Ediacaran,610,545,O,Buah Formation,Formation
+OMN,144,Buah Formation,REF248,111,Ediacaran,610,545,S,Buah Formation,Formation
+OMN,144,Buah Formation,REF166,49,,,,O,Buah Formation,Formation
+OMN,144,Buah Formation,REF126,92,,,,S,Buah Formation,Formation
+OMN,144,Buah Formation,REF108,414,,,,,Buah Formation,Formation
+OMN,145,Ara Formation,REF018,6,Cambrian,545.0,495.0,S,Ara Formation,Formation
+OMN,145,Ara Formation,REF210,55,Ediacaran to Cambrian,610,495.0,S,Ara Formation,Formation
+OMN,145,Ara Formation,REF248,107,Ediacaran to lower Cambrian,610,518.0,S,Ara Group,Group
+OMN,145,Ara Formation,REF126,"92, 93",,,,S,Ara Group,Group
+OMN,145,Ara Formation,REF077,479,Cambrian,545.0,495.0,S,Ara Formation,Formation
+OMN,145,Ara Formation,REF196,134,Infracambrian,610,530,,Ara Salt,Formation
+OMN,145,Ara Formation,REF108,414,,,,,Ara Formation,Formation
+OMN,146,Amin Formation,REF068,438,Middle Cambrian,518.0,505.0,OS,Amin Formation,Formation
+OMN,146,Amin Formation,REF091,471,,,,,Amin Formation,Formation
+OMN,146,Amin Formation,REF043,44,,,,S,Amin Formation,Formation
+OMN,146,Amin Formation,REF210,"51, 95",,,,O,Amin Formation,Formation
+OMN,146,Amin Formation,REF074,342,,,,,Amin Formation,Formation
+OMN,146,Amin Formation,REF108,414,,,,,Amin Formation,Formation
+OMN,147,Andam Formation,REF068,"443, 445, 424, 427",Late Cambrian to Early Ordovician (lower members),505.0,470.0,OS,Andam Formation,Formation
+OMN,147,Andam Formation,REF108,"418, 414",Upper Cambrian to Lower Ordovician,505.0,470.0,,Andam Formation,Formation
+OMN,147,Andam Formation,REF137,28,,,,S,Andam Formation,Formation
+OMN,147,Andam Formation,REF074,342,,,,,Andam Formation,Formation
+OMN,148,Amdeh Formation,REF091,"467, 480",Mid to Late Ordovician,470.0,443.0,O,Amdeh Formation,Formation
+OMN,148,Amdeh Formation,REF077,478,Ordovician,495.0,443.0,O,Amdeh Formation,Formation
+OMN,148,Amdeh Formation,REF068,436,Ordovician,495.0,443.0,O,Amdeh Formation,Formation
+OMN,148,Amdeh Formation,REF195,81,Lower Palaeozoic,545.0,446.07,O,Amdeh Formation,Formation
+OMN,148,Amdeh Formation,REF137,40,,,,O,Amdeh Formation,Formation
+OMN,149,Ghudun Formation,REF068,"427, 445",Early Ordovician (considered),495.0,470.0,S,Ghudun Formation,Formation
+OMN,149,Ghudun Formation,REF137,"28, 45",,,,S,Ghudun Formation,Formation
+OMN,149,Ghudun Formation,REF091,473,Arenigian,485.0,470.0,,Ghudun Formation,Formation
+OMN,149,Ghudun Formation,REF074,342,,,,,Ghudun Formation,Formation
+OMN,149,Ghudun Formation,REF108,414,,,,,Ghudun Formation,Formation
+OMN,150,Saih Nihayda Formation,REF068,"445, 468",Middle Ordovician to Early Silurian (Safiq Group),470.0,422.0,S,Saih Nihayda Formation,Formation
+OMN,150,Saih Nihayda Formation,REF137,20,Middle Ordovician,470.0,458.0,S,Saih Nihayda Formation,Formation
+OMN,150,Saih Nihayda Formation,REF195,116,Middle Ordovician,470.0,458.0,S,Saih Nihayda Formation,Formation
+OMN,150,Saih Nihayda Formation,REF108,"418, 414",Middle Ordovician,470.0,458.0,,Saih Nihayda Formation,Formation
+OMN,150,Saih Nihayda Formation,REF091,492,,,,S,Saih Nihayda Formation,Formation
+OMN,151,Hasirah Formation,REF068,"445, 470",Middle Ordovician to Early Silurian (Safiq Group),470.0,422.0,S,Hasirah Formation,Formation
+OMN,151,Hasirah Formation,REF137,"20, 29",Late Ordovician,458.0,443.0,S,Hasirah Formation,Formation
+OMN,151,Hasirah Formation,REF091,480,,,,S,Hasirah Formation,Formation
+OMN,151,Hasirah Formation,REF108,414,,,,,Hasirah Formation,Formation
+OMN,152,Sahmah Formation,REF018,8,Lower Silurian,443.0,422.0,,Sahmah Formation,Formation
+OMN,152,Sahmah Formation,REF068,471,Early Silurian,443.0,422.0,S,Sahmah Formation,Formation
+OMN,152,Sahmah Formation,REF091,478,Early Silurian,443.0,422.0,S,Sahmah Formation,Formation
+OMN,152,Sahmah Formation,REF137,32,Ashgill to Llandovery,449.0,428,S,Sahmah Formation,Formation
+OMN,152,Sahmah Formation,REF074,353,Silurian,443.0,417.0,S,Sahmah Formation,Formation
+OMN,152,Sahmah Formation,REF109,494,Silurian,443.0,417.0,S,Sahmah Formation,Formation
+OMN,152,Sahmah Formation,REF108,414,,,,,Sahmah Formation,Formation
+OMN,153,Misfar Formation,REF068,449,Devonian,417.0,354.0,S,Misfar Group,Group
+OMN,153,Misfar Formation,REF043,36,Devonian,417.0,354.0,,Misfar,
+OMN,153,Misfar Formation,REF108,"421, 414",Devonian,417.0,354.0,,Misfar Formation,Formation
+OMN,153,Misfar Formation,REF074,342,Devonian,417.0,354.0,,Misfar,
+OMN,154,Al Khlata Formation,REF018,10,,,,S,Al Khlata Formation,Formation
+OMN,154,Al Khlata Formation,REF048,"389, 390",Late Palaeozoic,347.13,248.2,OS,Al Khlata Formation,Formation
+OMN,154,Al Khlata Formation,REF137,23,upper Carboniferous to lower Permian,327.0,256.1,S,Al Khlata Formation,Formation
+OMN,154,Al Khlata Formation,REF147,95,upper Carboniferous to lower Permian,327.0,256.1,S,Al Khlata Formation,Formation
+OMN,154,Al Khlata Formation,REF068,447,,,,S,Al Khlata Formation,Formation
+OMN,154,Al Khlata Formation,REF108,414,,,,,Al Khlata Formation,Formation
+OMN,155,Gharif Formation,REF018,10,,,,S,Gharif Formation,Formation
+OMN,155,Gharif Formation,REF108,"425, 433, 414",,,,S,Gharif Formation,Formation
+OMN,155,Gharif Formation,REF104,161,Permian,290.0,248.2,S,Gharif Formation,Formation
+OMN,155,Gharif Formation,REF052,509,Early to Late Permian,290.0,248.2,S,Gharif Formation,Formation
+OMN,155,Gharif Formation,REF139,34,,,,S,Gharif Formation,Formation
+OMN,155,Gharif Formation,REF147,97,,,,S,Gharif Formation,Formation
+OMN,156,Saiq Formation,REF235,"135, 139",Permian,290.0,248.2,O,Saiq Formation,Formation
+OMN,156,Saiq Formation,REF233,94,Permian,290.0,248.2,O,Saiq Formation,Formation
+OMN,156,Saiq Formation,REF199,72,Permian,290.0,248.2,O,Saiq Formation,Formation
+OMN,156,Saiq Formation,REF217,86,,,,O,Saiq Formation,Formation
+OMN,156,Saiq Formation,REF210,"55, 97",,,,O,Saiq Formation,Formation
+OMN,157,Khuff Formation,REF178,"125, 131",Late Permian to Early Triassic,256.1,241.7,S,Khuff Formation,Formation
+OMN,157,Khuff Formation,REF235,"138, 139",Permian to Lower Triassic,290.0,241.7,S,Khuff Formation,Formation
+OMN,157,Khuff Formation,REF175,17,Upper Permian to Lower Triassic,256.1,241.7,S,Khuff Formation,Formation
+OMN,157,Khuff Formation,REF099,532,Permian,290.0,248.2,S,Khuff Formation,Formation
+OMN,157,Khuff Formation,REF074,342,,,,,Khuff Formation,Formation
+OMN,157,Khuff Formation,REF108,414,,,,,Khuff Formation,Formation
+OMN,158,Sudair Formation,REF265,115-116,Triassic (p. 115); Lower Triassic for its outcrop equivalent (p. 116),248.2,205.7,S,Sudair Formation,Formation
+OMN,158,Sudair Formation,REF199,"69, 71",Early Triassic,248.2,241.7,S,Sudair Formation,Formation
+OMN,158,Sudair Formation,REF217,86,,,,S,Sudair Formation,Formation
+OMN,158,Sudair Formation,REF108,433,Triassic,248.2,205.7,S,Sudair Formation,Formation
+OMN,158,Sudair Formation,REF074,342,,,,,Sudair Formation,Formation
+OMN,159,Jilh Formation,REF217,"85, 89",Middle Triassic to Late Triassic,241.7,205.7,S,Jilh Formation,Formation
+OMN,159,Jilh Formation,REF199,71,,,,S,Jilh Formation,Formation
+OMN,159,Jilh Formation,REF235,177,,,,S,Jilh Formation,Formation
+OMN,159,Jilh Formation,REF074,342,,,,,Jilh Formation,Formation
+OMN,160,Mafraq Formation,REF133,"17, 18",Late Triassic to Bajocian,227.4,169.2,OS,Mafraq Formation,Formation
+OMN,160,Mafraq Formation,REF235,178,Jurassic,205.7,144.2,OS,Mafraq Formation,Formation
+OMN,160,Mafraq Formation,REF217,86,Jurassic,205.7,144.2,S,Mafraq Formation,Formation
+OMN,160,Mafraq Formation,REF066,366,Bajocian to Bathonian,176.5,164.4,,Upper Mafraq,
+OMN,160,Mafraq Formation,REF074,342,,,,,Mafraq Formation,Formation
+OMN,161,Sahtan Group,REF018,7,Jurassic,205.7,144.2,,Sahtan,Not known
+OMN,161,Sahtan Group,REF133,"18, 19",Jurassic,205.7,144.2,O,Sahtan Group,Group
+OMN,161,Sahtan Group,REF199,72,Lower to Middle Jurassic,205.7,159.4,O,Sahtan Group,Group
+OMN,161,Sahtan Group,REF109,470,Middle to Late Jurassic,180.1,144.2,O,Sahtan Group,Group
+OMN,161,Sahtan Group,REF074,342,,,,,Sahtan Group,Group
+OMN,162,Dhruma Formation,REF133,17,Bathonian - Callovian (Dhruma-Tuwaiq system),169.2,159.4,S,Dhruma Formation (Interior Oman),Formation
+OMN,162,Dhruma Formation,REF133,"18, 34",,,,OS,Dhruma Formation,Formation
+OMN,162,Dhruma Formation,REF066,"361, 366",Bajocian to Bathonian,176.5,164.4,,Dhruma Formation,Formation
+OMN,163,Tuwaiq Mountain Formation,REF133,17,Bathonian - Callovian (Dhruma-Tuwaiq system),169.2,159.4,S,Tuwaiq Mountain Formation (Interior Oman),Formation
+OMN,163,Tuwaiq Mountain Formation,REF133,"18, 46",,,,S,Tuwaiq Mountain Formation,Formation
+OMN,163,Tuwaiq Mountain Formation,REF066,"366, 379",Callovian,164.4,159.4,S,Tuwaiq Mountain Formation,Formation
+OMN,164,Hanifa Formation,REF133,"18, 43",early Kimmeridgian,154.1,152.97,S,Hanifa Formation,Formation
+OMN,164,Hanifa Formation,REF066,"366, 379",Oxfordian,159.4,154.1,S,Hanifa Formation,Formation
+OMN,164,Hanifa Formation,REF074,354,Upper Jurassic,159.4,144.2,S,Hanifa Formation,Formation
+OMN,165,Jubaila Formation,REF133,"18, 37, 43",latest Kimmeridgian to Tithonian,151.04,144.2,S,Jubaila-Rayda,
+OMN,165,Jubaila Formation,REF066,366,Kimmeridgian,154.1,150.7,,Jubaila Formation,Formation
+OMN,166,Rayda Formation,REF133,"37, 45",uppermost Tithonian to Berriasian,144.85,137.0,OS,Rayda Formation,Formation
+OMN,166,Rayda Formation,REF117,464,,,,O,Rayda Formation,Formation
+OMN,166,Rayda Formation,REF109,470,,,,O,Rayda Formation,Formation
+OMN,166,Rayda Formation,REF062,242,Berriasian,144.2,137.0,,Rayda Formation,Formation
+OMN,167,Salil Formation,REF117,465,,,,O,Salil Formation,Formation
+OMN,167,Salil Formation,REF122,157,,,,,Salil Formation,Formation
+OMN,167,Salil Formation,REF062,242,Valanginian,137.0,132.0,,Salil Formation,Formation
+OMN,167,Salil Formation,REF074,342,,,,,Salil Formation,Formation
+OMN,168,Habshan Formation,REF117,465,,,,O,Habshan Formation,Formation
+OMN,168,Habshan Formation,REF122,157,,,,,Habshan Formation,Formation
+OMN,168,Habshan Formation,REF109,470,,,,,Habshan Formation,Formation
+OMN,168,Habshan Formation,REF062,242,Hauterivian,132.0,127.0,,Habshan Formation,Formation
+OMN,168,Habshan Formation,REF074,342,,,,,Habshan Formation,Formation
+OMN,169,Lekhwair Formation,REF117,"468, 481",,,,OS,Lekhwair Formation,Formation
+OMN,169,Lekhwair Formation,REF122,"153, 157",,,,,Lekhwair Formation,Formation
+OMN,169,Lekhwair Formation,REF062,242,Hauterivian,132.0,127.0,,Lekhwair Formation,Formation
+OMN,169,Lekhwair Formation,REF074,342,,,,,Lekhwair Formation,Formation
+OMN,170,Kharaib Formation,REF117,"461, 463, 464",Barremian,127.0,121.0,OS,Kharaib Formation,Formation
+OMN,170,Kharaib Formation,REF122,157,Barremian,127.0,121.0,,Kharaib Formation,Formation
+OMN,170,Kharaib Formation,REF062,242,Barremian,127.0,121.0,,Kharaib Formation,Formation
+OMN,170,Kharaib Formation,REF074,342,,,,,Kharaib Formation,Formation
+OMN,171,Shu’aiba Formation,REF018,15,"Lower Cretaceous, Early Aptian",121,118.07,S,Shuaiba Formation,Formation
+OMN,171,Shu’aiba Formation,REF117,478,early Aptian,121.0,118.07,OS,Shu’aiba Formation,Formation
+OMN,171,Shu’aiba Formation,REF122,"157, 190",Aptian,121.0,112.2,S,Shu’aiba Formation,Formation
+OMN,171,Shu’aiba Formation,REF062,242,Aptian,121.0,112.2,,Shu’aiba Formation,Formation
+OMN,171,Shu’aiba Formation,REF157,128,Aptian,121.0,112.2,S,Shu’aiba Formation,Formation
+OMN,172,Nahr Umr Formation,REF018,15,,,,,Nahr Umr Formation,Formation
+OMN,172,Nahr Umr Formation,REF122,"157, 171",Albian,112.2,98.9,OS,Nahr Umr Formation,Formation
+OMN,172,Nahr Umr Formation,REF196,138,Albian,112.2,98.9,,Nahr Umr Formation,Formation
+OMN,172,Nahr Umr Formation,REF062,242,early to middle Albian,112.2,103.33,,Nahr Umr Formation,Formation
+OMN,172,Nahr Umr Formation,REF052,500,,,,S,Nahr Umr Formation,Formation
+OMN,173,Natih Formation,REF018,7,latest Albian to Early Turonian,100.23,92.0,S,Natih Formation,Formation
+OMN,173,Natih Formation,REF144,"18, 38",late Albian to earliest Turonian,103.33,93.05,OS,Natih Formation,Formation
+OMN,173,Natih Formation,REF045,65,Cenomanian to Turonian,98.9,89.0,OS,Natih Formation,Formation
+OMN,173,Natih Formation,REF085,"159, 173",latest Albian to early Turonian,100.23,92.0,OS,Natih Formation,Formation
+OMN,173,Natih Formation,REF122,157,Cenomanian to Turonian,98.9,89.0,,Natih Formation,Formation
+OMN,173,Natih Formation,REF062,242,late Albian to Turonian,103.33,89.0,,Natih Formation,Formation
+OMN,173,Natih Formation,REF074,342,,,,,Natih Formation,Formation
+OMN,174,Muti Formation,REF144,"18, 39",Upper Cretaceous,98.9,65.0,OS,Muti Formation,Formation
+OMN,174,Muti Formation,REF045,"71, 88",Upper Cretaceous,98.9,65.0,O,Muti Formation,Formation
+OMN,174,Muti Formation,REF196,142,Upper Cretaceous,98.9,65.0,,Muti Formation,Formation
+OMN,174,Muti Formation,REF170,124,Upper Cretaceous,98.9,65.0,O,Muti Formation,Formation
+OMN,175,Fiqa Formation,REF018,7-8,Santonian-Campanian,85.8,71.3,S,Fiqa Formation,Formation
+OMN,175,Fiqa Formation,REF196,"134, 135",Campanian,83.5,71.3,S,Fiqa Formation,Formation
+OMN,175,Fiqa Formation,REF109,480,Campanian to Maastrichtian,83.5,65,,Fiqa Formation,Formation
+OMN,175,Fiqa Formation,REF122,157,Campanian,83.5,71.3,,Fiqa Formation,Formation
+OMN,175,Fiqa Formation,REF062,242,Campanian,83.5,71.3,,Fiqa Formation,Formation
+OMN,175,Fiqa Formation,REF249,153,Upper Cretaceous,98.9,65.0,S,Fiqa Formation,Formation
+OMN,175,Fiqa Formation,REF170,"128, 130",Upper Cretaceous,98.9,65.0,S,Fiqa Formation,Formation
+OMN,176,Simsima Formation,REF144,"20, 22",late Maastrichtian,67.1,65.0,O,Simsima Formation,Formation
+OMN,176,Simsima Formation,REF096,"390, 399",Maastrichtian,71.3,65,OS,Simsima Formation,Formation
+OMN,176,Simsima Formation,REF170,125,Maastrichtian,71.3,65,O,Simsima Formation,Formation
+OMN,176,Simsima Formation,REF075,392,Maastrichtian,71.3,65,O,Simsima Formation,Formation
+OMN,176,Simsima Formation,REF109,480,early Maastrichtian,71.3,69.2,,Simsima Formation,Formation
+OMN,176,Simsima Formation,REF062,242,Maastrichtian,71.3,65,,Simsima Formation,Formation
+OMN,177,Umm Er Radhuma Formation,REF052,"498 (fig. 3), 499-500, 499, 505",Tertiary,65,1.8,S,Umm Er Radhuma Formation,Formation
+OMN,177,Umm Er Radhuma Formation,REF144,32,lower Eocene,54.8,49,O,Umm Er Radhuma Formation,Formation
+OMN,177,Umm Er Radhuma Formation,REF170,121,Palaeocene,65.0,54.8,O,Umm Er Radhuma Formation,Formation
+OMN,177,Umm Er Radhuma Formation,REF074,"342, 354",,,,,Umm Er Radhuma Formation,Formation
+OMN,178,Rus Formation,REF052,499,,,,S,Rus Formation,Formation
+OMN,178,Rus Formation,REF170,"121, 128",Lower Eocene,54.8,49,O,Rus Formation,Formation
+OMN,178,Rus Formation,REF074,342,,,,,Rus Formation,Formation
+OMN,179,Dammam Formation,REF170,"121, 128",Middle to Upper Eocene,49,33.7,O,Dammam Formation,Formation
+OMN,179,Dammam Formation,REF096,387,Middle Eocene,49,37,O,Dammam Formation,Formation
+OMN,179,Dammam Formation,REF075,387,Eocene,54.8,33.7,O,Dammam Formation,Formation
+OMN,179,Dammam Formation,REF052,499,,,,S,Dammam Formation,Formation
+OMN,179,Dammam Formation,REF074,342,,,,,Dammam Formation,Formation
+OMN,180,Seeb Formation,REF144,"20, 22",Lutetian to Bartonian,49.0,37.0,O,Seeb Formation,Formation
+OMN,180,Seeb Formation,REF170,126,,,,O,Seeb Formation,Formation
+OMN,180,Seeb Formation,REF074,342,,,,,Seeb Formation,Formation
+OMN,181,Taqa Formation,REF074,342,,,,,Taqa Formation,Formation
+OMN,181,Taqa Formation,MideastLex,Taqa Fm,Oligocene to Miocene,33.7,5.3,O,Taqa Formation,Formation
+OMN,182,Mughsayl Formation,REF144,19,Chattian to Burdigalian,28.5,16.4,O,Mughsayl Formation,Formation
+OMN,,Nimr Group,REF068,"436, 424, 438, 452",Lower to ?Middle Cambrian,545,505,S,Nimr Group,Group
+OMN,,Nimr Group,REF091,471,,,,,Nimr Group,Group
+OMN,,Nimr Group,REF210,51,,,,O,Nimr conglomerates,
+OMN,,Nimr Group,REF108,414,,,,,Nimr Group,Group
+OMN,,Miqrat Formation,REF018,15,Lower Cambrian to Lower Ordovician,545.0,470.0,,Miqrat Formation,Formation
+OMN,,Miqrat Formation,REF068,"424, 441, 457",Early to Middle Cambrian,545.0,505.0,OS,Miqrat Formation,Formation
+OMN,,Miqrat Formation,REF108,"418, 414",Middle Cambrian,518.0,505.0,,Miqrat Formation,Formation
+OMN,,Miqrat Formation,REF137,28,,,,S,Miqrat Formation,Formation
+OMN,,Miqrat Formation,REF074,342,,,,,Miqrat Formation,Formation
+OMN,,Mahwis Formation,REF068,"438, 441, 427, 447",Middle Cambrian,518.0,505.0,S,Mahwis Formation,Formation
+OMN,,Mahwis Formation,REF108,"418, 414",Middle Cambrian,518.0,505.0,,Mahwis Formation,Formation
+OMN,,Mahwis Formation,REF074,342,,,,,Mahwis Formation,Formation
+OMN,,Fara Formation,REF210,"50, 51",Ediacaran to Cambrian,610,495.0,O,Fara Formation,Formation
+OMN,,Fara Formation,REF124,20,,,,O,Fara Formation,Formation
+OMN,,Fara Formation,REF248,111,,,,O,Fara Formation,Formation
+OMN,,Sirab Formation,REF210,"49, 55, 69",Ediacaran - Cambrian,610,495.0,O,Sirab Formation,Formation
+OMN,,Saiwan Formation,REF139,17,Lower Permian,290.0,256.1,O,Saiwan Formation,Formation
+OMN,,Saiwan Formation,REF147,97,,,,O,Saiwan Formation,Formation
+OMN,,Mahil Formation,REF199,"69, 72",Triassic,248.2,205.7,O,Mahil Formation,Formation
+OMN,,Mahil Formation,REF235,139,Triassic,248.2,205.7,O,Mahil Formation,Formation
+OMN,,Mahil Formation,REF217,"86, 89",Early to Late Triassic,248.2,205.7,O,Mahil Formation,Formation
+OMN,,Mahil Formation,REF233,94,Triassic,248.2,205.7,O,Mahil Formation,Formation
+OMN,,Mahil Formation,REF133,22,Triassic,248.2,205.7,O,Mahil Formation,Formation
+OMN,,Mahil Formation,REF074,342,,,,,Mahil Formation,Formation
+OMN,,Jurf Formation,REF122,"153, 154, 157",Berriasian to Barremian,144.2,121.0,O,Jurf Formation,Formation
+OMN,,Qishn Formation,REF122,"153, 157",middle Barremian to mid-early Aptian,125.0,119.04,O,Qishn Formation,Formation
+OMN,,Qishn Formation,REF159,93,Barremian to lower Aptian,127.0,118.07,O,Qishn Formation,Formation
+OMN,,Qahlah Formation,REF144,"20, 22",late Campanian to Maastrichtian,75.37,65,O,Qahlah Formation,Formation
+OMN,,Qahlah Formation,REF170,"115, 119",Maastrichtian,71.3,65,O,Qahlah Formation,Formation
+OMN,,Qahlah Formation,REF096,"390, 399",Maastrichtian,71.3,65,O,Qahlah Formation,Formation
+OMN,,Qahlah Formation,REF076,401,Maastrichtian,71.3,65,O,Qahlah Formation,Formation
+OMN,,Qahlah Formation,REF075,391,Maastrichtian,71.3,65,O,Qahlah Formation,Formation
+OMN,,Juweiza Formation,REF249,153,Upper Cretaceous,98.9,65.0,S,Juweiza Formation,Formation
+OMN,,Juweiza Formation,REF170,115,Upper Cretaceous,98.9,65.0,O,Juweiza Formation,Formation
+OMN,,Fayah Formation,REF144,"19, 20, 22",Maastrichtian,71.3,65,O,Fayah Formation,Formation
+OMN,,Murka Formation,REF144,"20, 22",Danian,65,61,O,Murka Formation,Formation
+OMN,,Muthaymimah Formation,REF170,"119, 121",Palaeocene,65.0,54.8,O,Muthaymimah Formation,Formation
+OMN,,Muthaymimah Formation,REF076,"401, 402",Paleocene to Eocene,65.0,33.7,O,Muthaymimah Formation,Formation
+OMN,,Muthaymimah Formation,REF075,"387, 391",,,,O,Muthaymimah Formation,Formation
+OMN,,Jafnayn Formation,REF144,"20, 22",Thanetian to Ypresian,57.9,49.0,O,Jafnayn Formation,Formation
+OMN,,Jafnayn Formation,REF170,126,Paleocene,65.0,54.8,O,Jafnayn Formation,Formation
+OMN,,Jafnayn Formation,REF074,342,,,,,Jafnayn Formation,Formation
+OMN,,Abat Formation,REF144,"20, 23",Thanetian to Ypresian,57.9,49.0,O,Abat Formation,Formation
+OMN,,Rusayl Formation,REF144,"20, 22",Ypresian,54.8,49.0,O,Rusayl Formation,Formation
+OMN,,Musawa Formation,REF144,"20, 23",Lutetian to Bartonian,49.0,37.0,O,Musawa Formation,Formation
+OMN,,Shama Formation,REF144,"20, 23",Priabonian,37.0,33.7,O,Shama Formation,Formation
+OMN,,Tahwah Formation,REF144,"20, 23",Priabonian to Chattian,37.0,23.8,O,Tahwah Formation,Formation
+OMN,,Sur Formation,REF144,"20, 23",Burdigalian,20.5,16.4,O,Sur Formation,Formation
+OMN,,Salmiyah Formation,REF144,"20, 23",Langhian to Serravallian,16.4,11.2,O,Salmiyah Formation,Formation
+OMN,,Barzaman Formation,REF144,"21, 23",middle Miocene to Pliocene,16.4,1.8,O,Barzaman Formation,Formation
+OMN,,Barzaman Formation,Macklin2012,7,,,,O,Barzaman Formation,Formation
+OMN,,Dhulaima Formation,MideastLex,Dhulaima Fm,Oligocene to Pliocene,33.7,1.8,S,Dhulaima Formation,Formation
+QAT,71,Khuff Formation,QatarLex,Khuff Fm,Late Permian (Wuchiapingian),256.1,248.2,S,Khuff Formation,Formation
+QAT,71,Khuff Formation,REF175,18,Middle Permian to Lower Triassic,258,241.7,S,Khuff Formation,Formation
+QAT,71,Khuff Formation,REF109,451,Upper Permian,256.1,248.2,S,Khuff Formation,Formation
+QAT,71,Khuff Formation,REF147,99,,,,,Khuff Formation,Formation
+QAT,72,Suwei Formation,QatarLex,Suwei Fm,Changhsingian to Induan,249.6,245,S,Suwei Formation,Formation
+QAT,73,Gulailah Formation,QatarLex,Gulailah Fm,Induan to Ladinian,248.2,227.4,S,Gulailah Formation,Formation
+QAT,73,Gulailah Formation,REF119,680,Anisian to Ladinian,241.7,227.4,S,Gulailah Formation,Formation
+QAT,74,Minjur Formation,REF119,680,Late Triassic,227.4,205.7,S,Minjur Formation,Formation
+QAT,74,Minjur Formation,REF066,"366, 372",Late Triassic,227.4,205.7,,Minjur Formation,Formation
+QAT,75,Izhara Formation,REF119,677,Early to Middle Jurassic,205.7,159.4,S,Izhara Formation,Formation
+QAT,75,Izhara Formation,QatarLex,Izhara Fm,"Bajocian, possibly to Lower Bathonian",176.5,167.6,S,Izhara Formation,Formation
+QAT,75,Izhara Formation,REF066,366,Toarcian to Bajocian,189.6,169.2,,Izhara Formation,Formation
+QAT,76,Araej Formation,REF119,"678, 680, 675, 683",Bathonian to Oxfordian,169.2,154.1,S,Araej Formation,Formation
+QAT,76,Araej Formation,QatarLex,Araej Fm,Bathonian to Callovian,169.2,159.4,S,Araej Formation,Formation
+QAT,76,Araej Formation,REF066,374,Bathonian-Callovian,169.2,159.4,,Araej Formation,Formation
+QAT,76,Araej Formation,REF109,495,,,,S,Araej Formation,Formation
+QAT,77,Hanifa Formation,REF119,"675, 680",late Oxfordian to possibly early Kimmeridgian,155.87,152.97,S,Hanifa Formation,Formation
+QAT,77,Hanifa Formation,QatarLex,Darb Fm,"Lower Kimmeridgian, possibly some Oxfordian",159.4,152.97,S,Darb Formation,Formation
+QAT,77,Hanifa Formation,REF066,366,Oxfordian to Kimmeridgian,159.4,150.7,,Diyab (Darb) Formation,Formation
+QAT,77,Hanifa Formation,REF148,38,Jurassic,205.7,144.2,S,Hanifa Formation,Formation
+QAT,78,Jubaila Formation,REF119,680,,,,S,Jubaila Formation,Formation
+QAT,78,Jubaila Formation,QatarLex,Darb Fm,"Lower Kimmeridgian, possibly some Oxfordian",159.4,152.97,S,Darb Formation,Formation
+QAT,78,Jubaila Formation,REF066,366,Kimmeridgian,154.1,150.7,,Fahahil Formation,Formation
+QAT,79,Arab Formation,REF119,675,Kimmeridgian,154.1,150.7,S,Arab Formation,Formation
+QAT,79,Arab Formation,QatarLex,Qatar Fm,Kimmeridgian to ?Tithonian,154.1,144.2,S,Qatar Formation,Formation
+QAT,79,Arab Formation,REF066,366,Kimmeridgian to Tithonian,154.1,144.2,,Qatar Formation,Formation
+QAT,80,Hith Formation,QatarLex,Hith Anhydrite Fm,Tithonian,150.7,144.2,S,Hith Anhydrite,Formation
+QAT,80,Hith Formation,REF066,366,Tithonian,150.7,144.2,,Hith Formation,Formation
+QAT,81,Sulaiy Formation,QatarLex,Sulaiy Fm,Berriasian,144.2,137.0,S,Sulaiy Formation,Formation
+QAT,81,Sulaiy Formation,REF062,242,Berriasian,144.2,137.0,,Sulaiy Formation,Formation
+QAT,81,Sulaiy Formation,REF066,366,Berriasian,144.2,137.0,,Sulaiy Formation,Formation
+QAT,82,Yamama Formation,REF062,242,Valanginian,137.0,132.0,,Yamama Formation,Formation
+QAT,82,Yamama Formation,QatarLex,Lekhwair Fm,,,,S,Yamama Formation,Formation
+QAT,83,Buwaib Formation,QatarLex,Lekhwair Fm,?Barremian–Valanginian,137.0,121.0,S,Lekhwair Formation,Formation
+QAT,83,Buwaib Formation,REF062,242,Hauterivian,132.0,127.0,,Ratawi Formation,Formation
+QAT,84,Kharaib Formation,QatarLex,Kharaib Fm,probably Barremian,127.0,121.0,S,Kharaib Formation,Formation
+QAT,84,Kharaib Formation,REF062,242,Barremian,127.0,121.0,,Kharaib Formation,Formation
+QAT,84,Kharaib Formation,REF119,677,,,,S,Kharaib Formation,Formation
+QAT,85,Hawar Formation,QatarLex,Hawar Fm,Lower Aptian or Barremian,127.0,118.07,S,Hawar Formation,Formation
+QAT,85,Hawar Formation,REF062,242,latest Barremian,121.6,121.0,,Hawar Shale,Formation
+QAT,86,Shu’aiba Formation,REF148,37-38,late Early Aptian (samples studied),,,S,Shu'aiba Formation,Formation
+QAT,86,Shu’aiba Formation,QatarLex,Shu’aiba Fm,Aptian,121.0,112.2,S,Shu’aiba Formation,Formation
+QAT,86,Shu’aiba Formation,REF062,242,Aptian,121.0,112.2,,Shu’aiba Formation,Formation
+QAT,86,Shu’aiba Formation,REF097,485,Aptian,121.0,112.2,S,Shu’aiba Formation,Formation
+QAT,87,Nahr Umr Formation,REF097,483,middle to late Albian,107.77,98.9,S,Nahr Umr Formation,Formation
+QAT,87,Nahr Umr Formation,QatarLex,Nahr Umr Fm,Albian,112.2,98.9,S,Nahr Umr Formation,Formation
+QAT,87,Nahr Umr Formation,REF062,242,Albian,112.2,98.9,,Nahr Umr Formation,Formation
+QAT,88,Mauddud Formation,REF097,483,late Albian (Vraconian) to early Cenomanian,103.33,97.1,S,Mauddud Formation,Formation
+QAT,88,Mauddud Formation,QatarLex,Mauddud Fm,Albian,112.2,98.9,S,Mauddud Formation,Formation
+QAT,88,Mauddud Formation,REF062,242,late Albian,103.33,98.9,,Mauddud Formation,Formation
+QAT,89,Ahmadi Formation,REF097,483,early to middle Cenomanian,98.9,95.3,S,Ahmadi Formation,Formation
+QAT,89,Ahmadi Formation,QatarLex,Ahmadi Fm,Cenomanian,98.9,93.5,S,Ahmadi Formation,Formation
+QAT,89,Ahmadi Formation,REF062,242,Cenomanian,98.9,93.5,,Ahmadi Formation,Formation
+QAT,90,Mishrif Formation,QatarLex,Mishrif Fm,"Cenomanian, possibly Turonian at the top",98.9,89.0,S,Mishrif Formation,Formation
+QAT,90,Mishrif Formation,REF062,242,Cenomanian to Turonian,98.9,89.0,,Mishrif Formation,Formation
+QAT,90,Mishrif Formation,REF097,503,,,,S,Mishrif Formation,Formation
+QAT,91,Laffan Formation,QatarLex,Laffan Shale Fm,Coniacian to Santonian,89.0,83.5,S,Laffan Shale,Formation
+QAT,91,Laffan Formation,REF062,242,Coniacian,89.0,85.8,,Laffan Formation,Formation
+QAT,92,Halul Formation,QatarLex,Halul Fm,"Santonian to Campanian, probably Santonian",85.8,71.3,S,Halul Formation,Formation
+QAT,92,Halul Formation,REF062,242,Santonian,85.8,83.5,,Halul Formation,Formation
+QAT,93,Fiqa Formation,QatarLex,Fiqa Fm,Campanian,83.5,71.3,S,Fiqa Formation,Formation
+QAT,93,Fiqa Formation,QatarLex,Ruilat Fm,Campanian,83.5,71.3,S,Ruilat Formation,Formation
+QAT,93,Fiqa Formation,REF062,242,Campanian,83.5,71.3,,Ruilat Formation,Formation
+QAT,94,Simsima Formation,QatarLex,Simsima Fm,Maastrichtian,71.3,65,S,Simsima Formation,Formation
+QAT,94,Simsima Formation,REF062,242,Maastrichtian,71.3,65,,Simsima Formation,Formation
+QAT,95,Umm Er Radhuma Formation,QatarLex,Umm Er Radhuma Fm,Danian to Thanetian,65,54.8,S,Umm Er Radhuma Formation,Formation
+QAT,95,Umm Er Radhuma Formation,ESCWA2013,"391, 397",,,,S,Umm Er Radhuma Formation,Formation
+QAT,96,Rus Formation,QatarLex,Rus Fm,Lower Eocene (Ypresian),54.8,49,OS,Rus Formation,Formation
+QAT,96,Rus Formation,ESCWA2013,"391, 393",,,,S,Rus Formation,Formation
+QAT,97,Dammam Formation,QatarLex,Dammam Fm,Middle Eocene,49,37,O,Dammam Formation,Formation
+QAT,97,Dammam Formation,REF111,24,Lower to Middle Eocene,54.8,37,,Dammam Formation,Formation
+QAT,97,Dammam Formation,ESCWA2013,391,,,,O,Dammam Formation,Formation
+QAT,98,Dam Formation,REF111,"9, 12",Early Miocene (Burdigalian),23.8,16.4,O,Dam Formation,Formation
+QAT,98,Dam Formation,QatarLex,Dam Fm,Aquitanian to Burdigalian,23.8,16.4,O,Dam Formation,Formation
+QAT,,Hofuf Formation,QatarLex,Hofuf Fm,Late Miocene to Pliocene,11.2,1.8,O,Hofuf Formation,Formation
+QAT,,Hofuf Formation,REF111,"9, 10, 24",Late Miocene to Early Pliocene,11.2,3.58,O,Hofuf Formation,Formation
+QAT,,Hamlah Formation,QatarLex,Hamlah Fm,"Lower Jurassic, possibly Toarcian",189.6,180.1,S,Hamlah Formation,Formation
+QAT,,Hamlah Formation,REF119,680,,,,S,Hamlah Formation,Formation
+SAU,1,Jubaylah Group,REF204,69,"late Ediacaran - early Cambrian (Infracambrian), ca. 585 to 530-520 Ma",585,520,O,Jibalah Group,Group
+SAU,1,Jubaylah Group,REF258,31,Ediacaran–lower Cambrian,610,518.0,,Jibalah Group,Group
+SAU,2,Fatima Group,REF204,85,,,,O,Fatima Group,Group
+SAU,3,Saq Formation,REF004,"D20, D7",Cambrian and Ordovician,545.0,443.0,O,Saq Sandstone,Formation
+SAU,3,Saq Formation,REF108,"418, 413, 414",Late Cambrian to Early Ordovician,505.0,470.0,,Saq Formation,Formation
+SAU,3,Saq Formation,REF106,241,,,,S,Saq Formation,Formation
+SAU,3,Saq Formation,REF131,83,,,,O,Saq Formation,Formation
+SAU,4,Qasim Formation,REF106,233,Middle to Upper Ordovician,470.0,443.0,OS,Qasim Formation,Formation
+SAU,4,Qasim Formation,REF224,134,,,,OS,Qasim Formation,Formation
+SAU,4,Qasim Formation,REF108,"434, 413, 414",,,,S,Qasim Formation,Formation
+SAU,5,Sarah Formation,REF106,236,,,,O,Sarah Formation,Formation
+SAU,5,Sarah Formation,REF108,"434, 413, 414",Ordovician,495.0,443.0,S,Sarah Formation,Formation
+SAU,5,Sarah Formation,REF259,59,,,,OS,Zarqa/Sarah Formation,Formation
+SAU,5,Sarah Formation,REF224,134,,,,OS,Sarah Formation,Formation
+SAU,6,Qalibah Formation,REF012,11,Early Silurian,443.0,422.0,,Qalibah Formation,Formation
+SAU,6,Qalibah Formation,REF074,351,Llandoverian to Wenlockian,443,422.0,,Qalibah Formation,Formation
+SAU,6,Qalibah Formation,REF259,59,Lower Silurian,443.0,422.0,OS,Qalibah Formation,Formation
+SAU,6,Qalibah Formation,REF073,273,Lower Silurian,443.0,422.0,,Qalibah Formation,Formation
+SAU,6,Qalibah Formation,REF088,321,Silurian,443.0,417.0,S,Qalibah Formation,Formation
+SAU,6,Qalibah Formation,REF108,"413, 414",,,,,Qalibah Formation,Formation
+SAU,7,Tawil Formation,REF082,"54, 57, 55",upper Silurian (Ludlow-Pridoli) to Lower Devonian,422.0,391.0,S,Tawil Formation,Formation
+SAU,7,Tawil Formation,REF138,63,"late Silurian, early Ludlow",422.0,417.0,O,Tawil Formation,Formation
+SAU,7,Tawil Formation,REF108,"421, 413, 414",uppermost Silurian-Lower Devonian,418.67,391.0,,Tawil Formation,Formation
+SAU,8,Jauf Formation,REF004,"D26, D7",Lower Devonian,417.0,391.0,O,Jauf Formation,Formation
+SAU,8,Jauf Formation,REF082,53,Lower to Middle Devonian,417.0,370.0,S,Jauf Formation,Formation
+SAU,8,Jauf Formation,REF108,"421, 413, 414",Pragian to Emsian,411.0,391.0,,Jauf Formation,Formation
+SAU,8,Jauf Formation,REF073,273,Devonian,417.0,354.0,S,Jauf Formation,Formation
+SAU,8,Jauf Formation,REF138,63,,,,OS,Jauf Formation,Formation
+SAU,9,Jubah Formation,REF082,"54, 66, 57",Middle to Upper Devonian,391.0,354.0,S,Jubah Formation,Formation
+SAU,9,Jubah Formation,REF138,55,Devonian,417.0,354.0,O,Jubah Formation,Formation
+SAU,9,Jubah Formation,REF108,"422, 413, 414",Middle and Late Devonian,391.0,354.0,,Jubah Formation,Formation
+SAU,10,Berwath Formation,REF224,104,early Carboniferous,354.0,327.0,,Berwath Formation,Formation
+SAU,10,Berwath Formation,REF108,"425, 413, 414",,,,S,Berwath Formation,Formation
+SAU,11,Unayzah Formation,REF012,"12, 19, 20",middle Carboniferous to Early Permian (p. 12); Upper Permian (p. 19),320,248.2,S,Unayzah Formation,Formation
+SAU,11,Unayzah Formation,REF131,80,Late Carboniferous and Early Permian,327.0,256.1,OS,Unayzah Formation,Formation
+SAU,11,Unayzah Formation,REF073,273,Lower Permian,290.0,256.1,S,Unayzah Formation,Formation
+SAU,11,Unayzah Formation,REF088,321,Permian,290.0,248.2,S,Unayzah Formation,Formation
+SAU,11,Unayzah Formation,REF224,101,,,,S,Unayzah Formation,Formation
+SAU,11,Unayzah Formation,REF108,"413, 414",,,,,Unayzah Formation,Formation
+SAU,12,Khuff Formation,REF004,"D29, D7",Upper Permian,256.1,248.2,O,Khuff Formation,Formation
+SAU,12,Khuff Formation,REF131,79,Permian-Triassic,290.0,205.7,O,Khuff Formation,Formation
+SAU,12,Khuff Formation,REF082,57,Upper Permian,256.1,248.2,S,Khuff Formation,Formation
+SAU,12,Khuff Formation,REF211,17,Permian/Triassic,290.0,205.7,O,Khuff Formation,Formation
+SAU,12,Khuff Formation,REF190,18,Late Permian,256.1,248.2,,Khuff Formation,Formation
+SAU,12,Khuff Formation,REF108,"413, 414",,,,,Khuff Formation,Formation
+SAU,13,Sudair Formation,REF004,"D32, D7",Upper Permian and Lower Triassic,256.1,241.7,O,Sudair Shale,Formation
+SAU,13,Sudair Formation,REF211,17,Early Triassic,248.2,241.7,,Sudair Shale,Formation
+SAU,13,Sudair Formation,REF131,110,,,,S,Sudair Formation,Formation
+SAU,13,Sudair Formation,REF073,281,,,,,Sudair Formation,Formation
+SAU,14,Jilh Formation,REF004,"D35, D7",Middle and Upper(?) Triassic,248.2,205.7,O,Jilh Formation,Formation
+SAU,14,Jilh Formation,REF211,17,Middle–Late Triassic,227.4,205.7,O,Jilh Formation,Formation
+SAU,14,Jilh Formation,REF131,110,,,,S,Jilh Formation,Formation
+SAU,14,Jilh Formation,REF073,281,,,,,Jilh Formation,Formation
+SAU,14,Jilh Formation,REF174,156,Triassic,248.2,205.7,,Jilh Formation,Formation
+SAU,15,Minjur Formation,REF004,"D37, D7",Upper Triassic,227.4,205.7,O,Minjur Sandstone,Formation
+SAU,15,Minjur Formation,REF174,148,Upper Triassic,227.4,205.7,O,Minjur Sandstone,Formation
+SAU,15,Minjur Formation,REF211,17,latest Triassic,212.93,205.7,O,Minjur Sandstone,Formation
+SAU,15,Minjur Formation,REF161,69,,,,S,Minjur Sandstone,Formation
+SAU,15,Minjur Formation,REF127,136,Late Triassic,227.4,205.7,,Minjur Formation,Formation
+SAU,16,Marrat Formation,REF004,"D39, D7",Lower Jurassic,205.7,180.1,O,Marrat Formation,Formation
+SAU,16,Marrat Formation,REF174,"178, 159",Toarcian,189.6,180.1,OS,Marrat Formation,Formation
+SAU,16,Marrat Formation,REF103,64,early Toarcian,189.6,186.43,O,Marrat Formation,Formation
+SAU,16,Marrat Formation,REF161,69,,,,S,Marrat Formation,Formation
+SAU,17,Dhruma Formation,REF004,"D42, D7",Middle Jurassic,180.1,159.4,O,Dhruma Formation,Formation
+SAU,17,Dhruma Formation,REF103,64,early Bajocian to middle Callovian,176.5,161.07,O,Dhruma Formation,Formation
+SAU,17,Dhruma Formation,REF174,"145, 162",,,,O,Dhruma Formation,Formation
+SAU,17,Dhruma Formation,REF161,54,,,,S,Dhruma Formation,Formation
+SAU,18,Tuwaiq Mountain Formation,REF004,"D49, D7",Upper Jurassic,159.4,144.2,O,Tuwaiq Mountain Limestone,Formation
+SAU,18,Tuwaiq Mountain Formation,REF174,172,Callovian,164.4,159.4,OS,Tuwaiq Mountain Limestone,Formation
+SAU,18,Tuwaiq Mountain Formation,REF103,66,middle to late Callovian,162.73,159.4,O,Tuwaiq Mountain Limestone,Formation
+SAU,18,Tuwaiq Mountain Formation,REF161,61,Middle Callovian,162.73,161.07,O,Tuwaiq Mountain Limestone,Formation
+SAU,19,Hanifa Formation,REF004,"D53, D7",Upper Jurassic,159.4,144.2,O,Hanifa Formation,Formation
+SAU,19,Hanifa Formation,REF174,172,,,,OS,Hanifa Formation,Formation
+SAU,19,Hanifa Formation,REF103,66,Oxfordian to early Kimmeridgian,159.4,152.97,O,Hanifa Formation,Formation
+SAU,19,Hanifa Formation,REF159,92,Oxfordian-early Kimmeridgian,159.4,152.97,,Hanifa Formation,Formation
+SAU,20,Jubaila Formation,REF004,"D57, D7",Upper Jurassic,159.4,144.2,O,Jubaila Limestone,Formation
+SAU,20,Jubaila Formation,REF174,"172, 177",Kimmeridgian,154.1,150.7,OS,Jubaila Limestone,Formation
+SAU,20,Jubaila Formation,REF103,68,early Kimmeridgian,154.1,152.97,O,Jubaila Limestone,Formation
+SAU,20,Jubaila Formation,REF050,417,,,,S,Jubaila Formation,Formation
+SAU,21,Arab Formation,REF004,"D60, D7",Upper Jurassic,159.4,144.2,O,Arab Formation,Formation
+SAU,21,Arab Formation,REF174,"175, 176",Kimmeridgian to Tithonian,154.1,144.2,OS,Arab Formation,Formation
+SAU,21,Arab Formation,REF050,418,"Upper Jurassic, Upper Kimmeridgian to Lower Tithonian",151.83,148.53,S,Arab Formation,Formation
+SAU,21,Arab Formation,REF086,205,,,,S,Arab Formation,Formation
+SAU,22,Hith Formation,REF004,"D65, D7",Upper Jurassic,159.4,144.2,O,Hith Anhydrite,Formation
+SAU,22,Hith Formation,REF174,"176, 177",Early to Mid-Tithonian,150.7,146.37,OS,Hith Anhydrite,Formation
+SAU,22,Hith Formation,REF103,68,,,,O,Hith Anhydrite,Formation
+SAU,22,Hith Formation,REF086,205,Upper Jurassic,159.4,144.2,S,Hith Formation,Formation
+SAU,23,Sulaiy Formation,REF004,"D66, D7",Upper Jurassic(?) and Lower Cretaceous(?),159.4,98.9,O,Sulaiy Formation,Formation
+SAU,23,Sulaiy Formation,REF174,145,Late Jurassic – Early Cretaceous,159.4,98.9,,Sulaiy Formation,Formation
+SAU,23,Sulaiy Formation,REF086,206,,,,S,Sulaiy Formation,Formation
+SAU,24,Yamama Formation,REF004,"D70, D7",Lower Cretaceous,144.2,98.9,O,Yamama Formation,Formation
+SAU,24,Yamama Formation,REF109,496,Early Cretaceous,144.2,98.9,,Yamama Formation,Formation
+SAU,24,Yamama Formation,REF086,206,,,,S,Yamama Formation,Formation
+SAU,25,Buwaib Formation,REF004,"D72, D7",Lower Cretaceous,144.2,98.9,O,Buwaib Formation,Formation
+SAU,25,Buwaib Formation,REF161,55,Lower Valanginian,137.0,135.33,O,Buwaib Formation,Formation
+SAU,26,Biyadh Formation,REF004,"D74, D7",Lower Cretaceous,144.2,98.9,O,Biyadh Sandstone,Formation
+SAU,26,Biyadh Formation,REF161,51,Late Valanginian? to Early Aptian,133.67,118.07,O,Biyadh Sandstone,Formation
+SAU,26,Biyadh Formation,REF109,496,Hauterivian to Barremian,132.0,121.0,S,Biyadh Formation,Formation
+SAU,27,Shu’aiba Formation,REF100,545,Aptian (mostly early Aptian),121.0,112.2,S,Shu'aiba Formation,Formation
+SAU,27,Shu’aiba Formation,REF161,52,,,,S,Shu’aiba Formation,Formation
+SAU,28,Wasia Formation,REF004,"D77, D7",Middle Cretaceous,112.2,89,O,Wasia Formation,Formation
+SAU,28,Wasia Formation,REF161,"51, 52",,,,OS,Wasia Formation,Formation
+SAU,28,Wasia Formation,REF120,703,,,,O,Wasia Formation,Formation
+SAU,28,Wasia Formation,REF109,496,,,,S,Wasia Formation,Formation
+SAU,29,Shilaif Formation,REF074,339,Middle Cretaceous,112.2,89,S,Shilaif Formation,Formation
+SAU,30,Aruma Formation,REF004,"D79, D7",Upper Cretaceous,98.9,65.0,O,Aruma Formation,Formation
+SAU,30,Aruma Formation,REF161,51,Late Campanian to Paleocene,75.37,54.8,OS,Aruma Formation,Formation
+SAU,30,Aruma Formation,REF120,699,Late Cretaceous,98.9,65.0,O,Aruma Formation,Formation
+SAU,30,Aruma Formation,REF159,94,,,,O,Aruma Formation,Formation
+SAU,31,Umm Er Radhuma Formation,REF004,"D84, D7",Paleocene and Lower Eocene,65.0,49,O,Umm er Radhuma Formation,Formation
+SAU,31,Umm Er Radhuma Formation,REF086,208,Paleocene,65.0,54.8,O,Umm Er Radhuma Formation,Formation
+SAU,31,Umm Er Radhuma Formation,REF161,"82, 68",Upper Paleocene and Lower Eocene,61,49,S,Umm Er Radhuma Formation,Formation
+SAU,31,Umm Er Radhuma Formation,REF109,482,Late Paleocene to Early Eocene,61,49,,Umm Er Radhuma Formation,Formation
+SAU,31,Umm Er Radhuma Formation,ElAlfy2019,Figs 2a and 4,Upper Paleocene–Lower Eocene,61,49,S,Umm Er Radhuma Formation,Formation
+SAU,32,Rus Formation,REF004,"D87, D7",Lower Eocene,54.8,49,O,Rus Formation,Formation
+SAU,32,Rus Formation,REF086,208,Eocene (Ypresian,54.8,33.7,O,Rus Formation,Formation
+SAU,32,Rus Formation,REF109,482,,,,,Rus Formation,Formation
+SAU,32,Rus Formation,ElAlfy2019,Figs 2a and 4,Early Eocene,54.8,49,S,Rus Formation,Formation
+SAU,33,Dammam Formation,REF004,"D88, D7",Lower and Middle Eocene,54.8,37,O,Dammam Formation,Formation
+SAU,33,Dammam Formation,REF109,483,upper Ypresian to Priabonian,50.93,33.7,,Dammam Formation,Formation
+SAU,33,Dammam Formation,REF086,199,,,,O,Dammam Formation,Formation
+SAU,33,Dammam Formation,ElAlfy2019,Figs 2a and 4,Middle Eocene,49,37,S,Dammam Formation,Formation
+SAU,34,Hadrukh Formation,REF004,"D91, D7",Miocene and Pliocene,23.8,1.8,O,Hadrukh Formation,Formation
+SAU,34,Hadrukh Formation,REF086,"216, 219",Aquitanian,23.8,20.5,O,Hadrukh Formation,Formation
+SAU,34,Hadrukh Formation,REF109,487,,,,,Hadrukh Formation,Formation
+SAU,35,Dam Formation,REF004,"D91, D7",Miocene and Pliocene,23.8,1.8,O,Dam Formation,Formation
+SAU,35,Dam Formation,REF086,"216, 219",,,,O,Dam Formation,Formation
+SAU,35,Dam Formation,REF109,487,,,,,Dam Formation,Formation
+SAU,392,Adaffa Formation,HJ2005,56,late Cretaceous,98.9,65.0,OS,Adaffa Formation,Formation
+SAU,392,Adaffa Formation,REF092,512,Upper Cretaceous,98.9,65.0,O,Adaffa Formation,Formation
+SAU,392,Adaffa Formation,REF254,169,Cretaceous,144.2,65.0,,Adaffa Sandstone,Formation
+SAU,393,Tayran Group,REF256,59,,,,,Tayran Group,Group
+SAU,393,Tayran Group,HJ2005,"71, 49",,,,OS,Tayran Group,Group
+SAU,393,Tayran Group,REF092,507,early Miocene,23.8,16.4,,Tayran Group,Group
+SAU,393,Tayran Group,REF254,171,,,,S,Tayran Group,Group
+SAU,394,Burqan Formation,REF254,165,Lower Miocene,23.8,16.4,,Burqan Formation,Formation
+SAU,394,Burqan Formation,HJ2005,100,,,,OS,Burqan Formation,Formation
+SAU,394,Burqan Formation,REF092,515,early Miocene,23.8,16.4,,Burqan Formation,Formation
+SAU,395,Jabal Kibrit Formation,REF256,59,,,,,Jabal Kibrit Formation,Formation
+SAU,395,Jabal Kibrit Formation,HJ2005,"92, 103",lower to middle Miocene,23.8,11.2,OS,Jabal Kibrit Formation,Formation
+SAU,395,Jabal Kibrit Formation,REF092,520,early to middle Miocene,23.8,11.2,O,Jabal Kibrit Formation,Formation
+SAU,395,Jabal Kibrit Formation,REF254,171,,,,O,Jabal Kibrit Formation,Formation
+SAU,396,Kial Formation,REF092,"520, 525",middle Miocene,16.4,11.2,,Kial formation,Formation
+SAU,396,Kial Formation,HJ2005,"92, 109",middle Miocene,16.4,11.2,OS,Kial Formation,Formation
+SAU,396,Kial Formation,REF092,520,middle Miocene,16.4,11.2,OS,Kial Formation,Formation
+SAU,396,Kial Formation,REF254,174,,,,,Kial Formation,Formation
+SAU,397,Mansiyah Formation,REF254,"165, 174",late Middle Miocene,12.93,11.2,,Mansiyah Formation,Formation
+SAU,397,Mansiyah Formation,HJ2005,"49, 105",middle Miocene,16.4,11.2,S,Mansiyah Formation,Formation
+SAU,398,Ghawwas Formation,REF254,"165, 180",Late Miocene,11.2,5.3,,Ghawwas Formation,Formation
+SAU,398,Ghawwas Formation,HJ2005,"118, 116",upper Miocene,11.2,5.3,OS,Ghawwas Formation,Formation
+SAU,398,Ghawwas Formation,REF092,529,late Miocene,11.2,5.3,,Ghawwas Formation,Formation
+SAU,399,Lisan Group,REF256,59,,,,,Lisan Group,Group
+SAU,399,Lisan Group,REF092,"503, 507, 529","Early Pliocene (p. 529); Pliocene-Pleistocene (p. 507, 529)",5.3,0.01,,Lisan formation,Formation
+SAU,399,Lisan Group,HJ2005,"118, 121",Pliocene,5.3,1.8,OS,Lisan Group,Group
+SAU,399,Lisan Group,REF254,180,,,,,Lisan Group,Group
+SAU,399,Lisan Group,REF092,529,Pliocene-Pleistocene,5.3,0.01,,Lisan Group,Group
+SAU,400,Jizan Group,HJ2005,"49, 67",late Oligocene-early Miocene,28.5,16.4,OS,Jizan Group,Group
+SAU,400,Jizan Group,REF092,507,,,,,Jizan Group,Group
+SAU,,Shammar Group,REF204,69,Ediacaran (ca. 620-585 Ma),620,585,O,Shammar Group,Group
+SAU,,Shammar Group,REF258,"20, 33",,,,O,Shammar Group,Group
+SAU,,Thalbah Group,REF258,17,Ediacaran,610,545,O,Thalbah Group,Group
+SAU,,Siq Sandstone,REF204,69,lower Cambrian,545.0,518.0,O,Siq Sandstone Formation,Formation
+SAU,,Siq Sandstone,REF004,D7,,,,O,Siq Sandstone,Formation
+SAU,,Siq Sandstone,REF108,"415, 416",Lower Cambrian,545.0,518.0,OS,Siq Sandstone,Formation
+SAU,,Siq Sandstone,REF248,107,lower Cambrian,545.0,518.0,O,Siq Sandstone Formation,Formation
+SAU,,Siq Sandstone,REF099,535,Early Cambrian,545.0,518.0,,Siq Sandstone,Formation
+SAU,,Burj Formation,REF108,"415, 416",Early to Middle Cambrian,545.0,505.0,S,Burj Formation,Formation
+SAU,,Burj Formation,REF099,535,late Early Cambrian to early Middle Cambrian,527.0,513.67,,Burj Formation,Formation
+SAU,,Zarqa Formation,REF106,"233, 236",Late Ordovician (late Ashgill),458.0,443.0,O,Zarqa Formation,Formation
+SAU,,Zarqa Formation,REF108,"421, 413, 414",Late Ordovician,458.0,443.0,,Zarqa Formation,Formation
+SAU,,Zarqa Formation,REF259,59,,,,OS,Zarqa/Sarah Formation,Formation
+SAU,,Dibsiyah Formation,REF259,"49, 58","late Cambrian to Early Ordovician (inferred, p. 49); late early Cambrian to Ordovician, pre-Hirnantian (p. 58)",527.0,443.0,O,Dibsiyah Formation,Formation
+SAU,,Dibsiyah Formation,REF156,67,Mid-Cambrian to ?Early Ordovician,518.0,470.0,O,Dibsiyah Formation,Formation
+SAU,,Sanamah Formation,REF259,49,Late Ordovician (Hirnantian),458.0,443.0,O,Sanamah Formation,Formation
+SAU,,Sanamah Formation,REF156,67,Late Ordovician to early Silurian,458.0,422.0,O,Sanamah Formation,Formation
+SAU,,Khusayyayn Formation,REF259,"49, 64",probably Early Devonian,417.0,391.0,O,Khusayyayn Formation,Formation
+SAU,,Khusayyayn Formation,REF156,"65, 90",Devonian–Carboniferous,417.0,290.0,O,Khusayyayn Formation,Formation
+SAU,,Juwayl Formation,REF259,"49, 64","Permian (p. 49); early Permian, Sakmarian, from the cited palynology (p. 64)",281.5,268.8,O,Juwayl Formation,Formation
+SAU,,Juwayl Formation,REF224,"100, 101",Carboniferous–Permian,354.0,248.2,O,Juwayl Member,Member
+SAU,,Juwayl Formation,REF156,65,Carboniferous–Permian,354.0,248.2,O,Juwayl Formation,Formation
+SAU,,Sallah Formation,REF161,51,Aptian and/or earliest Albian?,121.0,110.87,O,Sallah Formation,Formation
+SAU,,Sallah Formation,REF109,473,,,,O,Sallah Member,Member
+SAU,,Huraysan Formation,REF161,51,Albian,112.2,98.9,O,Huraysan Formation,Formation
+SAU,,Majma Formation,REF161,51,Late Albian and Cenomanian,103.33,93.5,O,Majma Formation,Formation
+SAU,,Qibah Formation,REF161,51,Cenomanian to Early Turonian (with the Malihah),98.9,92.0,O,Qibah Formation,Formation
+SAU,,Malihah Formation,REF161,51,Cenomanian to Early Turonian (with the Qibah),98.9,92.0,O,Malihah Formation,Formation
+SAU,,Hofuf Formation,REF004,"D91, D7, D13",Miocene and Pliocene,23.8,1.8,O,Hofuf Formation,Formation
+SAU,,Hofuf Formation,REF086,219,Miocene to Pliocene,23.8,1.8,O,Hofuf Formation,Formation
+SAU,,Hofuf Formation,REF109,487,,,,O,Hofuf Formation,Formation
+SAU,,Kharj Formation,REF004,"D91, D7, D13",Miocene and Pliocene,23.8,1.8,O,Kharj Formation,Formation
+SAU,,Usfan Formation,HJ2005,"56, 65",Maastrichtian to middle Eocene,71.3,37,OS,Usfan Formation,Formation
+SAU,,Matiyah Formation,HJ2005,67,early Oligocene,33.7,28.5,S,Matiyah Formation,Formation
+SYR,288,Sosink Formation,REF110,582,,,,,Sosink Formation,Formation
+SYR,288,Sosink Formation,REF065,314,Cambrian,545.0,495.0,,Sosink Formation,Formation
+SYR,288,Sosink Formation,REF087,292,Cambrian,545.0,495.0,S,Sosink Formation,Formation
+SYR,288,Sosink Formation,REF108,418,,,,,Sosink Formation,Formation
+SYR,289,Khanaser Formation,REF110,"582, 585",,,,S,Khannaser Formation,Formation
+SYR,289,Khanaser Formation,REF065,314,Ordovician,495.0,443.0,,Khanaser Formation,Formation
+SYR,289,Khanaser Formation,REF087,292,Ordovician,495.0,443.0,S,Khanasser Formation,Formation
+SYR,289,Khanaser Formation,REF108,"418, 412",,,,,Khanaser Formation,Formation
+SYR,290,Swab Formation,REF110,"582, 610",Lower Ordovician,495.0,470.0,S,Swab Formation,Formation
+SYR,290,Swab Formation,REF087,"292, 314",Lower Ordovician,495.0,470.0,S,Swab Formation,Formation
+SYR,290,Swab Formation,REF108,"418, 412",Tremadocian to Arenigian,495.0,470.0,,Swab Formation,Formation
+SYR,290,Swab Formation,REF065,314,Ordovician,495.0,443.0,,Swab Formation,Formation
+SYR,291,Afendi Formation,REF110,"582, 596",Upper Ordovician,458.0,443.0,S,Affendi Formation,Formation
+SYR,291,Afendi Formation,REF065,"310, 314",Ordovician,495.0,443.0,S,Afendi Formation,Formation
+SYR,291,Afendi Formation,REF087,292,Ordovician,495.0,443.0,S,Affendi Formation,Formation
+SYR,291,Afendi Formation,REF108,412,,,,,Afendi Formation,Formation
+SYR,292,Abba Formation,REF110,"596, 610",Early Silurian,443.0,422.0,S,Tanf Formation,Formation
+SYR,292,Abba Formation,REF108,"421, 412",Silurian,443.0,417.0,,Abba Formation,Formation
+SYR,292,Abba Formation,REF087,"292, 314",Silurian,443.0,417.0,S,Tanf Formation,Formation
+SYR,292,Abba Formation,REF065,314,Silurian,443.0,417.0,S,Tanf Formation,Formation
+SYR,292,Abba Formation,REF250,180,Silurian,443.0,417.0,S,Tanf Formation,Formation
+SYR,294,Doubayat Formation,REF110,"607, 610",Carboniferous,354.0,290.0,S,Doubayat Group,Group
+SYR,294,Doubayat Formation,REF108,"424, 412",Tournaisian to early Visean,354.0,337.0,,Doubayat Formation,Formation
+SYR,294,Doubayat Formation,REF149,18,Carboniferous,354.0,290.0,S,Markada Formation,Formation
+SYR,294,Doubayat Formation,REF150,"43, 44",Carboniferous,354.0,290.0,S,Markada Formation,Formation
+SYR,294,Doubayat Formation,REF087,292,Carboniferous,354.0,290.0,S,Markada Formation,Formation
+SYR,294,Doubayat Formation,REF065,314,Devonian to Carboniferous,417.0,290.0,S,Marqada Formation,Formation
+SYR,294,Doubayat Formation,REF250,180,Carboniferous,354.0,290.0,S,Marqada Formation,Formation
+SYR,295,Dolaa Formation,REF185,"97, 101",Triassic,248.2,205.7,OS,Dolaa Group,Group
+SYR,295,Dolaa Formation,REF149,18,Anisian to Oxfordian,241.7,154.1,,Dolaa Group,Group
+SYR,295,Dolaa Formation,REF109,461,,,,,Dolaa Group,Group
+SYR,296,Amanus Shale Formation,REF185,"95, 97-98, 106-107",Scythian to Early Anisian,248.2,239.23,S,Habari Formation,Formation
+SYR,296,Amanus Shale Formation,REF150,44,Late Permian to Early Triassic,256.1,241.7,S,Amanus Formation,Formation
+SYR,296,Amanus Shale Formation,REF149,18,Induan to Olenekian,248.2,241.7,S,Amanus or Habari Formation,Formation
+SYR,296,Amanus Shale Formation,REF087,292,Lower Triassic,248.2,241.7,S,Amanous Shale,Formation
+SYR,296,Amanus Shale Formation,REF110,599,Lower Triassic,248.2,241.7,S,Amanous Shale,Formation
+SYR,296,Amanus Shale Formation,REF109,453,Early Triassic,248.2,241.7,,Amanus Shale Formation,Formation
+SYR,297,Kurrachine Dolomite Formation,REF185,"95, 98-101, 107, 112",Late Anisian to Ladinian,236.77,227.4,OS,Abu Fayad Formation,Formation
+SYR,297,Kurrachine Dolomite Formation,REF150,"41, 45",Anisian,241.7,234.3,S,Kurrachine Dolomite Formation,Formation
+SYR,297,Kurrachine Dolomite Formation,REF150,46,,,,,Kurrachine Anhydrite,Formation
+SYR,297,Kurrachine Dolomite Formation,REF087,"292, 298",Middle Triassic,241.7,227.4,S,Kurrachine Dolomite Formation,Formation
+SYR,297,Kurrachine Dolomite Formation,REF149,18,Anisian to Ladinian,241.7,227.4,S,Kurrachine Dolomite or Abu Fayad Formation,Formation
+SYR,297,Kurrachine Dolomite Formation,REF110,607,,,,S,Kurrachine Dolomite Formation,Formation
+SYR,297,Kurrachine Dolomite Formation,REF250,180,Middle Triassic,241.7,227.4,S,Kurrachine Dolomite Formation,Formation
+SYR,297,Kurrachine Dolomite Formation,REF065,314,Triassic,248.2,205.7,S,Kurrachine Dolomite Formation,Formation
+SYR,298,Kurrachine Anhydrite Formation,REF185,"95, 101, 108",Carnian to Norian,227.4,209.6,OS,Hayan Formation,Formation
+SYR,298,Kurrachine Anhydrite Formation,REF150,"41, 45",Anisian,241.7,234.3,,Kurrachine Dolomite Formation,Formation
+SYR,298,Kurrachine Anhydrite Formation,REF150,46,,,,S,Kurrachine Anhydrite,Formation
+SYR,298,Kurrachine Anhydrite Formation,REF087,292,Middle Triassic,241.7,227.4,S,Kurrachine Anhydrite Formation,Formation
+SYR,298,Kurrachine Anhydrite Formation,REF149,18,Ladinian to Carnian,234.3,220.7,S,Kurrachine Anhydrite Formation,Formation
+SYR,298,Kurrachine Anhydrite Formation,REF110,607,,,,S,Kurrachine Anhydrite Formation,Formation
+SYR,298,Kurrachine Anhydrite Formation,REF250,180,Upper Triassic,227.4,205.7,S,Kurrachine Anhydrite Formation,Formation
+SYR,298,Kurrachine Anhydrite Formation,REF065,314,Triassic,248.2,205.7,S,Kurrachine Anhydrite Formation,Formation
+SYR,298,Kurrachine Anhydrite Formation,REF185,101,,,,S,Kurrachine Anhydrite Formation,Formation
+SYR,299,Mulussa D Formation,REF087,292,Upper Triassic,227.4,205.7,S,Butma and Adaya formations (Mulussa D),
+SYR,299,Mulussa D Formation,REF110,600,Upper Triassic,227.4,205.7,S,Mulussa D Formation,Formation
+SYR,299,Mulussa D Formation,REF149,18,Carnian to Norian,227.4,209.6,S,Butmah and Adaiyah formations,
+SYR,299,Mulussa D Formation,REF250,180,Upper Triassic,227.4,205.7,S,Butmah and Adaya formations,
+SYR,299,Mulussa D Formation,REF185,"95, 104",Norian to Rhaetian,220.7,205.7,OS,Safa Formation,Formation
+SYR,300,Mulussa H Formation,REF185,95,Rhaetian to Lower Jurassic,209.6,180.1,,Mulussa H Formation,Formation
+SYR,300,Mulussa H Formation,REF087,292,Jurassic,205.7,144.2,S,Haramoun Formation (Mulussa G and H),
+SYR,301,Sargelu Formation,REF109,461,Middle Jurassic,180.1,159.4,,Sargelu Formation,Formation
+SYR,301,Sargelu Formation,REF185,111,,,,,Sargelu Formation,Formation
+SYR,303,Cherrife Shale Formation,REF109,495,,,,S,Cherrife (Rutbah) Formation,Formation
+SYR,304,Rutbah Formation,REF110,"607, 610",Lower Cretaceous,144.2,98.9,S,Rutbah sandstone,Informal unit
+SYR,304,Rutbah Formation,REF149,"16, 18, 19",Aptian to Albian,121.0,98.9,OS,Rutbah Formation,Formation
+SYR,304,Rutbah Formation,REF250,180,Barremian to Aptian,127.0,112.2,S,Rutbah Formation,Formation
+SYR,304,Rutbah Formation,REF087,292,Lower Cretaceous,144.2,98.9,S,Rutbah Formation,Formation
+SYR,304,Rutbah Formation,REF065,314,Lower Cretaceous,144.2,98.9,S,Rutbah Formation,Formation
+SYR,305,Hayyan Formation,REF087,292,Cenomanian to Turonian,98.9,89.0,S,Hayan Formation,Formation
+SYR,306,Judea Formation,REF149,"18, 29",Cenomanian,98.9,93.5,S,Judea Formation,Formation
+SYR,306,Judea Formation,REF110,601,Cenomanian to Turonian,98.9,89.0,S,Judea Formation,Formation
+SYR,306,Judea Formation,REF087,292,Cenomanian to Turonian,98.9,89.0,S,Judea Formation,Formation
+SYR,306,Judea Formation,REF065,314,Early Cretaceous,144.2,98.9,,Judea Dolomite,Formation
+SYR,307,Abtar Formation,REF214,157,Cenomanian/Turonian boundary within it,98.9,89.0,O,Abtar Formation,Formation
+SYR,307,Abtar Formation,REF110,601,,,,O,Abtar Formation,Formation
+SYR,307,Abtar Formation,REF149,18,Cenomanian,98.9,93.5,,Abtar Formation,Formation
+SYR,308,R’mah Formation,REF110,"607, 610",Upper Cretaceous,98.9,65.0,S,Rmah chert formation,Formation
+SYR,308,R’mah Formation,REF110,602,Coniacian to Campanian,89.0,71.3,,R’mah Formation,Formation
+SYR,308,R’mah Formation,REF149,18,Coniacian to Campanian,89.0,71.3,S,R’mah Formation,Formation
+SYR,308,R’mah Formation,REF065,314,Late Cretaceous,98.9,65.0,S,R’mah Chert,
+SYR,309,Soukhne Formation,REF110,607,Cretaceous,144.2,65.0,S,Soukhne Formation,Formation
+SYR,309,Soukhne Formation,REF110,"602, 607",Coniacian to late Campanian,89.0,71.3,S,Soukhne Group,Group
+SYR,309,Soukhne Formation,REF087,"292, 301",Santonian to Campanian,85.8,71.3,S,Soukhne or Massive Formation,Formation
+SYR,309,Soukhne Formation,REF250,180,Albian to Lower Campanian,112.2,79.43,S,Massive Formation,Formation
+SYR,309,Soukhne Formation,REF109,496,,,,S,Soukhne Formation,Formation
+SYR,310,Erek Formation,REF110,"607, 610",Upper Cretaceous,98.9,65.0,S,Arak marl formation,Formation
+SYR,310,Erek Formation,REF149,18,Campanian,83.5,71.3,S,Erek Formation,Formation
+SYR,311,Shiranish Formation,REF110,"607, 610, 579, 591",Upper Cretaceous,98.9,65.0,OS,Shiranish Formation,Formation
+SYR,311,Shiranish Formation,REF065,"314, 320, 323",Maastrichtian,71.3,65,OS,Shiranish Formation,Formation
+SYR,311,Shiranish Formation,REF250,180,late Campanian to Maastrichtian,75.37,65,S,Shiranish Formation,Formation
+SYR,311,Shiranish Formation,REF087,"292, 314",Maastrichtian,71.3,65,S,Shiranish Formation,Formation
+SYR,311,Shiranish Formation,REF149,18,late Campanian to Maastrichtian,75.37,65,S,Shiranish Formation,Formation
+SYR,311,Shiranish Formation,REF109,496,,,,S,Shiranish Formation,Formation
+SYR,312,Jaddala Formation,REF065,"323, 324",Middle to Late Eocene,49,33.7,O,Jaddala Formation,Formation
+SYR,312,Jaddala Formation,REF087,"292, 314",Middle Eocene,49,37,S,Jaddala Formation,Formation
+SYR,312,Jaddala Formation,REF250,180,Eocene,54.8,33.7,S,Jaddala Formation,Formation
+SYR,312,Jaddala Formation,REF109,483,Middle to Late Eocene,49,33.7,,Jaddala Formation,Formation
+SYR,313,Chilou Formation,REF087,"292, 314",Oligocene,33.7,23.8,S,Chilou Formation,Formation
+SYR,313,Chilou Formation,REF065,"314, 323",Oligocene,33.7,23.8,O,Chilou Formation,Formation
+SYR,313,Chilou Formation,REF109,483,Oligocene,33.7,23.8,,Chilou Formation,Formation
+SYR,314,Euphrates Formation,REF065,"314, 323",Miocene,23.8,5.3,O,Euphrates Formation,Formation
+SYR,315,Jeribe Formation,REF110,607,Miocene,23.8,5.3,S,Jeribe Formation,Formation
+SYR,315,Jeribe Formation,REF065,"314, 323",Miocene,23.8,5.3,O,Jeribe Formation,Formation
+SYR,315,Jeribe Formation,REF087,292,Miocene,23.8,5.3,S,Jeribe Formation,Formation
+SYR,315,Jeribe Formation,REF250,180,Miocene,23.8,5.3,S,Jeribe Formation,Formation
+SYR,315,Jeribe Formation,REF109,497,,,,,Jeribe Formation,Formation
+SYR,316,Fars Formation,REF110,582,Miocene,23.8,5.3,,Lower Fars Formation,Formation
+SYR,316,Fars Formation,REF065,"308, 314",Miocene,23.8,5.3,O,Lower Fars Formation,Formation
+SYR,316,Fars Formation,REF087,292,Miocene,23.8,5.3,S,Lower Fars Formation,Formation
+SYR,316,Fars Formation,REF250,180,Miocene,23.8,5.3,S,Lower Fars Formation,Formation
+SYR,,Zabuk Formation,REF110,582,,,,,Zabuk Formation,Formation
+SYR,,Zabuk Formation,REF065,314,Cambrian,545.0,495.0,,Zabuk Formation,Formation
+SYR,,Zabuk Formation,REF087,292,Cambrian,545.0,495.0,S,Zabuk Formation,Formation
+SYR,,Zabuk Formation,REF108,"415, 412",,,,,Zabuk Formation,Formation
+SYR,,Burj Formation,REF110,"582, 595",Early to Middle Cambrian,545.0,505.0,,Burj limestone formation,Formation
+SYR,,Burj Formation,REF110,595,Early to Middle Cambrian,545.0,505.0,,Burj Formation,Formation
+SYR,,Burj Formation,REF065,314,Cambrian,545.0,495.0,,Burj Formation,Formation
+SYR,,Burj Formation,REF087,292,Cambrian,545.0,495.0,S,Burj Formation,Formation
+SYR,,Burj Formation,REF108,415,,,,,Burj Formation,Formation
+SYR,,Amanous Sandstone,REF110,599,Permian,290.0,248.2,S,Amanous Sandstone,Formation
+SYR,,Amanous Sandstone,REF087,"292, 296",Late Permian,256.1,248.2,S,Amanous Sandstone,Formation
+SYR,,Amanous Sandstone,REF250,180,Permian,290.0,248.2,S,Amanous Sandstone,Formation
+SYR,,Amanous Sandstone,REF065,314,Permian,290.0,248.2,S,Amanous Sandstone,Formation
+SYR,,Amanous Sandstone,REF150,44,Late Permian,256.1,248.2,S,Amanus Formation,Formation
+SYR,,Serjelu Formation,REF110,"589, 600",uppermost Triassic,212.93,205.7,S,Serjelu Formation,Formation
+SYR,,Serjelu Formation,REF087,292,Upper Triassic,227.4,205.7,S,Sarjelu Formation (Mulussa F),
+SYR,,Serjelu Formation,REF149,18,Norian,220.7,209.6,S,Serjelu Formation,Formation
+SYR,,Serjelu Formation,REF250,180,Upper Triassic,227.4,205.7,S,Serjelo Formation,Formation
+SYR,,Satih Formation,REF185,104,Jurassic,205.7,144.2,OS,Satih Formation,Formation
+SYR,,Satih Formation,REF149,18,Hettangian to Oxfordian,205.7,154.1,O,Satih Formation,Formation
+SYR,,Qamchuqa Formation,REF250,180,Middle Jurassic,180.1,159.4,S,Qamchouqa Formation,Formation
+SYR,,Qamchuqa Formation,REF150,44,Middle to Late Jurassic,180.1,144.2,S,Quamchouka Formation,Formation
+SYR,,Qamchuqa Formation,REF065,314,Jurassic,205.7,144.2,S,Qamchuqa Formation,Formation
+SYR,,Qamchuqa Formation,REF109,461,Middle Jurassic,180.1,159.4,,Qamchuqa Formation,Formation
+SYR,,Palmyra Sandstone,REF214,157,?Barremian to Aptian,127.0,112.2,O,Palmyra Sandstone Formation,Formation
+SYR,,Palmyra Sandstone,REF149,18,Hauterivian to Aptian,132.0,112.2,O,Palmyra Sandstone,Formation
+SYR,,Palmyra Sandstone,REF214,157,,,,O,Palmyra Sandstone,Formation
+SYR,,Bab Janneh Formation,REF238,"87, 92",Aptian,121.0,112.2,O,Bab Janneh Formation,Formation
+SYR,,Ain Elbeida Formation,REF238,"92, 94",Early to Late Albian,112.2,98.9,O,Ain Elbeida Formation,Formation
+SYR,,Blaatah Formation,REF238,"92, 94, 120",Early to Late Albian,112.2,98.9,O,Blaatah Formation,Formation
+SYR,,Zbeideh Formation,REF214,"157, 159, 163",Late Aptian (lowest beds) to Late Albian,115.13,98.9,O,Zbeideh Formation,Formation
+SYR,,Zbeideh Formation,REF149,18,Albian,112.2,98.9,O,Zbeideh Formation,Formation
+SYR,,Slenfeh Formation,REF238,"94, 96",latest Albian to Early-Middle Cenomanian,100.23,95.3,O,Slenfeh Formation,Formation
+SYR,,Bab Abdallah Formation,REF238,96,mid-Late Cenomanian,97.1,93.5,O,Bab Abdallah Formation,Formation
+SYR,,Hannafiyah Formation,REF238,96,mid-Late Cenomanian to earliest Turonian,97.1,93.05,O,Hannafiyah Formation,Formation
+SYR,,Aramo Formation,REF238,"96, 115",Turonian (Early Turonian foraminifera at its base),93.5,89.0,O,Aramo Formation,Formation
+SYR,,Hallabat Formation,REF149,18,Turonian,93.5,89.0,O,Hallabate Formation,Formation
+SYR,,Hallabat Formation,REF110,601,,,,O,Halabat Formation,Formation
+SYR,,Derro Formation,REF149,18,Turonian,93.5,89.0,S,Derro Formation,Formation
+SYR,,Derro Formation,REF087,292,Coniacian,89.0,85.8,S,Derro Formation,Formation
+SYR,,Sawaneh Formation,REF110,602,Coniacian to Campanian,89.0,71.3,O,Sawwaneh Formation,Formation
+SYR,,Sawaneh Formation,REF149,18,Coniacian to Campanian,89.0,71.3,O,Sawaneh Formation,Formation
+SYR,,Bardeh Formation,REF149,18,Maastrichtian,71.3,65,O,Bardeh Formation,Formation
+SYR,,Aaliji Formation,REF065,314,Paleocene,65.0,54.8,S,Aalija Formation,Formation
+SYR,,Aaliji Formation,REF087,292,Paleocene,65.0,54.8,S,Kermav Formation,Formation
+SYR,,Aaliji Formation,REF250,180,Paleocene,65.0,54.8,S,Kermav Formation,Formation
+SYR,,Aaliji Formation,REF109,482,,,,,Aaliji Formation,Formation
+SYR,,Midyat Formation,REF250,180,Eocene,54.8,33.7,S,Midyat Formation,Formation
+SYR,,Dibbane Formation,REF110,582,Miocene,23.8,5.3,,Dibbane Formation,Formation
+SYR,,Dibbane Formation,REF065,314,Miocene,23.8,5.3,S,Dibbane Formation,Formation
+SYR,,Dibbane Formation,REF087,292,Miocene,23.8,5.3,S,Dibbane Formation,Formation
+SYR,,Upper Fars Formation,REF065,314,Miocene,23.8,5.3,,Upper Fars Formation,Formation
+SYR,,Upper Fars Formation,REF087,292,Miocene,23.8,5.3,S,Upper Fars Formation,Formation
+SYR,,Upper Fars Formation,REF250,180,Pliocene,5.3,1.8,S,Upper Fars Formation,Formation
+SYR,,Bakhtiari Formation,REF065,314,Pliocene to Pleistocene,5.3,0.01,,Bakhtiari Formation,Formation
+SYR,,Bakhtiari Formation,REF087,292,Pliocene to Pleistocene,5.3,0.01,S,Bakhtiary Formation,Formation
+SYR,,Bakhtiari Formation,REF250,180,Pleistocene,1.8,0.01,S,Bakthiary Formation,Formation
+TUR,367,Derik Formation,Senalp2024,594,late Neoproterozoic,696.67,545,O,Telbesmi Formation,Formation
+TUR,367,Derik Formation,Kent2010,"153, 156",Neoproterozoic,1000,545,O,Derik Formation,Formation
+TUR,367,Derik Formation,MideastLex,Derik Fm,Ediacaran to Late Cambrian,610,495.0,,Derik Formation,Formation
+TUR,368,Sadan Formation,Senalp2024,598,early Early Cambrian,545.0,536.0,O,Sadan Formation,Formation
+TUR,368,Sadan Formation,REF108,"412, 415",Early Cambrian,545.0,518.0,,Sadan Formation,Formation
+TUR,368,Sadan Formation,MideastLex,Sadan Fm,Cambrian,545.0,495.0,,Sadan Formation,Formation
+TUR,368,Sadan Formation,Kent2010,153,,,,,Sadan Formation,Formation
+TUR,369,Koruk Formation,REF108,"415, 412",Middle Cambrian,518.0,505.0,,Koruk Formation,Formation
+TUR,369,Koruk Formation,Senalp2024,"601, 602",Middle Cambrian,518.0,505.0,O,Koruk Formation,Formation
+TUR,369,Koruk Formation,Kent2010,"153, 156",Early to Middle Cambrian,545.0,505.0,O,Koruk Dolomite Formation,Formation
+TUR,369,Koruk Formation,MideastLex,Koruk Fm,Middle Cambrian,518.0,505.0,,Koruk Formation,Formation
+TUR,370,Sosink Formation,REF108,"418, 412",Late Cambrian to Early Ordovician,505.0,470.0,,Sosink Formation,Formation
+TUR,370,Sosink Formation,Senalp2024,603,Late Cambrian,505.0,495.0,O,Sosink Formation,Formation
+TUR,370,Sosink Formation,Kent2010,"153, 156",,,,O,Sosink Formation,Formation
+TUR,370,Sosink Formation,MideastLex,Sosink Fm,Late Cambrian,505.0,495.0,,Sosink Formation,Formation
+TUR,371,Seydisehir Formation,MideastLex,Seydisehir Fm,Late Cambrian to Tremadocian,505.0,485.0,,Seydisehir Formation,Formation
+TUR,371,Seydisehir Formation,Kent2010,153,,,,,Seydisehir Formation,Formation
+TUR,372,Bedinan Formation,REF108,"418-419, 412",Ordovician,495.0,443.0,,Bedinan Formation,Formation
+TUR,372,Bedinan Formation,Senalp2024,"604, 606",Middle to Late Ordovician,470.0,443.0,O,Bedinan Formation,Formation
+TUR,372,Bedinan Formation,Ozdemir2013,"131, 137",Middle to Late Ordovician,470.0,443.0,OS,Bedinan Formation,Formation
+TUR,372,Bedinan Formation,Kent2010,"153, 156",,,,O,Bedinan Formation,Formation
+TUR,373,Sort Dere Formation,Kent2010,153,,,,,Sortdere Formation,Formation
+TUR,374,Dadas Formation,REF108,"421, 412",Silurian,443.0,417.0,,Dadas Formation,Formation
+TUR,374,Dadas Formation,Senalp2024,611,Silurian,443.0,417.0,OS,Dadas Formation,Formation
+TUR,374,Dadas Formation,Ozdemir2013,"131, 132",Silurian to Early Devonian,443.0,391.0,OS,Dadas Formation,Formation
+TUR,374,Dadas Formation,MideastLex,Dadas Fm,Lochkovian to Emsian,417.0,391.0,,Dadas Formation,Formation
+TUR,375,Hazro Formation,REF108,"422, 412",Middle and Late Devonian,391.0,354.0,,Hazro Formation,Formation
+TUR,376,Koprulu Formation,MideastLex,Koprulu Fm,Givetian to Tournaisian,382.0,342.0,,Koprulu Formation,Formation
+TUR,376,Koprulu Formation,Kent2010,153,,,,,Koprulu Shale,Formation
+TUR,378,Gomaniibrik Formation,Senalp2024,"593, 621",Late Permian,256.1,248.2,OS,Gomanibrik Formation,Formation
+TUR,378,Gomaniibrik Formation,REF108,412,,,,,Gomaiibrik Formation,Formation
+TUR,380,Uludere Formation,REF109,452,,,,,Uludere Formation,Formation
+TUR,381,Bakuk Formation,REF109,498,,,,,Bakuk Formation,Formation
+TUR,384,Sabunsuyu Formation,REF040,49,,,,S,Sabunsuyu Formation,Formation
+TUR,384,Sabunsuyu Formation,Sahbaz2018,20,Aptian to early Campanian,121.0,79.43,,Sabunsuyu Formation,Formation
+TUR,385,Derdere Formation,REF040,"46, 49",mid-Cenomanian-Turonian,97.1,89.0,S,Derdere Formation,Formation
+TUR,385,Derdere Formation,Ozdemir2013,"133, 134",Cenomanian to Turonian,98.9,89.0,OS,Derdere Formation,Formation
+TUR,385,Derdere Formation,REF109,477,,,,,Derdere Formation,Formation
+TUR,385,Derdere Formation,Sahbaz2018,20,Aptian to early Campanian,121.0,79.43,,Derdere Formation,Formation
+TUR,386,Karababa Formation,REF040,"46, 49-50",Coniacian-lower Campanian,89.0,79.43,S,Karababa Formation,Formation
+TUR,386,Karababa Formation,REF109,479,Turonian to early Campanian,93.5,79.43,,Karababa Formation,Formation
+TUR,386,Karababa Formation,Sahbaz2018,20,Aptian to early Campanian,121.0,79.43,O,Karababa Formation,Formation
+TUR,387,Sayindere Formation,REF040,49,Campanian,83.5,71.3,S,Sayındere Formation,Formation
+TUR,387,Sayindere Formation,REF109,479,middle Campanian,79.43,75.37,,Sayindere Formation,Formation
+TUR,387,Sayindere Formation,Sahbaz2018,20,Campanian,83.5,71.3,O,Sayindere Formation,Formation
+TUR,388,Besni Formation,Sahbaz2018,20,late Campanian to Maastrichtian,75.37,65,,Besni Formation,Formation
+TUR,389,Germav Formation,Sahbaz2018,20,late Campanian to Maastrichtian,75.37,65,,Germav Formation,Formation
+TUR,389,Germav Formation,REF109,483,,,,,Germav Formation,Formation
+TUR,390,Gercus Formation,Sahbaz2018,20,late Paleocene to Early Oligocene,61,28.5,,Gercus Formation,Formation
+TUR,391,Midyat Formation,Sahbaz2018,"20, 25",late Paleocene to Early Oligocene,61,28.5,O,Midyat Group,Group
+TUR,,Zabuk Formation,Senalp2024,598,late Early Cambrian,527.0,518.0,O,Zabuk Formation,Formation
+TUR,,Zabuk Formation,Kent2010,153,Early Cambrian,545.0,518.0,,Zabuk Formation,Formation
+TUR,,Zabuk Formation,REF108,"412, 415",Early Cambrian,545.0,518.0,,Zabuk Formation,Formation
+TUR,,Konur Formation,Senalp2024,604,late Early Ordovician,478.33,470.0,O,Konur Formation,Formation
+TUR,,Yurteri Formation,Senalp2024,608,Hirnantian,445,443,O,Yurteri Formation,Formation
+TUR,,Kayayolu Formation,REF108,"422, 412",Middle and Late Devonian,391.0,354.0,,Kayayolu Formation,Formation
+TUR,,Kayayolu Formation,Senalp2024,614,Devonian,417.0,354.0,OS,Kayayolu Formation,Formation
+TUR,,Yiginli Formation,MideastLex,Yiginli Fm,Eifelian to Givetian,391.0,370.0,,Yiginli Formation,Formation
+TUR,,Yiginli Formation,Kent2010,153,,,,,Yiginli Sandstone,Formation
+TUR,,Kusdami Formation,Senalp2024,621,Permian,290.0,248.2,OS,Kusdami Formation,Formation
+TUR,,Kas Formation,REF108,"412 (fig. 4a), 425",Permian,290.0,248.2,,Kas Formation,Formation
+TUR,,Kas Formation,Senalp2024,621,,,,O,Kas Formation,Formation
+TUR,,Areban Formation,REF109,471,,,,,Areban Formation,Formation
+TUR,,Areban Formation,Sahbaz2018,20,Aptian to early Campanian,121.0,79.43,,Araban Formation,Formation
+TUR,,Karabogaz Formation,REF040,49,Campanian,83.5,71.3,S,Karaboğaz Formation,Formation
+TUR,,Karabogaz Formation,Sahbaz2018,20,Campanian,83.5,71.3,,Karabogaz Formation,Formation
+TUR,,Karabogaz Formation,REF062,249,,,,,Karabogaz Formation,Formation
+TUR,,Kastel Formation,REF109,479,,,,,Kastel Formation,Formation
+TUR,,Terbuzek Formation,Sahbaz2018,"20, 21",late Campanian to Maastrichtian,75.37,65,,Terbuzek Formation,Formation
+TUR,,Sinan Formation,Sahbaz2018,"20, 21",late Campanian to Maastrichtian,75.37,65,,Sinan Formation,Formation
+TUR,,Hoya Formation,REF040,46,Middle to Upper Eocene,49,33.7,O,Hoya Formation,Formation
+TUR,,Hoya Formation,Sahbaz2018,20,late Paleocene to Early Oligocene,61,28.5,,Hoya Formation,Formation
+TUR,,Gaziantep Formation,Sahbaz2018,20,late Paleocene to Early Oligocene,61,28.5,,Gaziantep Formation,Formation
+TUR,,Firat Formation,Sahbaz2018,20,Early Miocene,23.8,16.4,,Firat Formation,Formation
+TUR,,Lice Formation,Sahbaz2018,20,Early Miocene,23.8,16.4,,Lice Formation,Formation
+TUR,,Selmo Formation,Sahbaz2018,"20, 26",Late Miocene to early Pliocene,11.2,3.58,O,Selmo Formation,Formation
+TUR,,Selmo Formation,REF109,489,,,,,Selmo Formation,Formation
+TUR,,Yavuzeli Basalt,Sahbaz2018,"19, 20, 24",Late Miocene,11.2,5.3,OS,Yavuzeli Basalt,
+YEM,183,Shabb Limestone,PP560H,"H9, H11","Precambrian or Lower Cambrian, or older",,,O,Shabb Formation,Formation
+YEM,183,Shabb Limestone,PEPA,Geological settings,,,,O,Shabb Formation,Formation
+YEM,184,Khablah Formation,PP560H,"H9, H11","Precambrian or Lower Cambrian, or older",,,O,Khabla Formation,Formation
+YEM,184,Khablah Formation,PEPA,Geological settings,,,,O,Khablah Formation,Formation
+YEM,185,Shuqra Formation,REF015,"15, 17",M. Jurassic (fig. 12),180.1,159.4,,Shuqra Formation,Formation
+YEM,185,Shuqra Formation,PP560H,"H18, H19",Callovian to early Oxfordian,164.4,157.63,O,Shuqra Formation,Formation
+YEM,185,Shuqra Formation,REF198,49,Middle to Late Jurassic,180.1,144.2,S,Shuqra Formation,Formation
+YEM,185,Shuqra Formation,REF221,162,Middle Jurassic,180.1,159.4,S,Shuqra Formation,Formation
+YEM,185,Shuqra Formation,REF081,"9, 20",Oxfordian to Kimmeridgian,159.4,150.7,OS,Shuqra Formation,Formation
+YEM,186,Madbi Formation,REF015,"15, 18",Kimmeridgian through Tithonian,154.1,144.2,,Madbi Formation,Formation
+YEM,186,Madbi Formation,PP560H,H20,Kimmeridgian to lower Tithonian,154.1,148.53,O,Madbi Formation,Formation
+YEM,186,Madbi Formation,ElNakhal1996,"42, 43",late Kimmeridgian,151.83,150.7,O,Madbi Formation,Formation
+YEM,186,Madbi Formation,REF198,"49, 51",Upper Jurassic,159.4,144.2,S,Madbi Formation,Formation
+YEM,186,Madbi Formation,REF221,"161, 162",Kimmeridgian to Tithonian,154.1,144.2,S,Madbi Formation,Formation
+YEM,186,Madbi Formation,REF081,"9, 23",Kimmeridgian to Tithonian,154.1,144.2,S,Madbi Formation,Formation
+YEM,186,Madbi Formation,REF109,495,late Oxfordian to Kimmeridgian,155.87,150.7,S,Madbi Formation,Formation
+YEM,187,Sab’atayn Formation,REF015,"15, 21",,,,OS,Sabatayn Formation,Formation
+YEM,187,Sab’atayn Formation,PP560H,"H18, H20",,,,O,Sabatain Formation,Formation
+YEM,187,Sab’atayn Formation,ElNakhal1996,"43, 44, 45, 46",late Kimmeridgian,151.83,150.7,O,Sab’atayn Formation,Formation
+YEM,187,Sab’atayn Formation,REF221,"162, 164",Upper Jurassic,159.4,144.2,S,Sab’atayn Formation,Formation
+YEM,187,Sab’atayn Formation,REF081,27,,,,S,Sab’atayn Formation,Formation
+YEM,188,Naifa Formation,REF015,"17, 21",Early Cretaceous; Berriasian (p. 21); Tithonian (p. 17),150.7,98.9,,Naifa Formation,Formation
+YEM,188,Naifa Formation,PP560H,"H20, H21",Tithonian,150.7,144.2,O,Naifa Formation,Formation
+YEM,188,Naifa Formation,ElNakhal1996,"45, 46",Tithonian to Berriasian,150.7,137.0,O,Nayfa Formation,Formation
+YEM,188,Naifa Formation,REF081,"9, 27",late Tithonian to Berriasian,146.37,137.0,S,Naifa Formation,Formation
+YEM,188,Naifa Formation,REF198,49,Upper Jurassic to Lower Cretaceous,159.4,98.9,S,Naifa Formation,Formation
+YEM,188,Naifa Formation,REF221,163,,,,S,Naifa Formation,Formation
+YEM,188,Naifa Formation,REF109,"468, 470",,,,,Nayfa Formation,Formation
+YEM,189,Sa’ar Formation,REF015,21,Berriasian,144.2,137.0,,Saar Formation,Formation
+YEM,189,Sa’ar Formation,PEPA,Geological settings,Berriasian to lower Valanginian,144.2,135.33,,Sa’ar Formation,Formation
+YEM,189,Sa’ar Formation,REF198,49,Early Cretaceous,144.2,98.9,S,Sa’ar Formation,Formation
+YEM,189,Sa’ar Formation,REF221,163,,,,S,Sa’ar Formation,Formation
+YEM,189,Sa’ar Formation,REF157,113,Valanginian,137.0,132.0,S,Sa’ar Formation,Formation
+YEM,189,Sa’ar Formation,REF109,471,,,,,Sa’ar Formation,Formation
+YEM,190,Furt Formation,REF157,"113, 126",Hauterivian to Barremian,132.0,121.0,S,Furt Formation (Sa’af Member),
+YEM,190,Furt Formation,PEPA,Geological settings,Hauterivian to early Barremian,132.0,125.0,S,Sa’af Member (Qishn Formation),
+YEM,190,Furt Formation,REF109,500,,,,S,Furt Formation,Formation
+YEM,191,Qishn Formation,REF015,"15, 19, 21",Berriasian (p. 19); Hauterivian-Barremian source interval (p. 21),144.2,121.0,S,Qishn Formation,Formation
+YEM,191,Qishn Formation,ElNakhal1996,"50, 51",Barremian to Aptian,127.0,112.2,OS,Qishn Formation,Formation
+YEM,191,Qishn Formation,REF221,164,Hauterivian to early Albian,132.0,107.77,S,Qishn Formation,Formation
+YEM,191,Qishn Formation,PEPA,Geological settings,Hauterivian to Barremian,132.0,121.0,,Qishn Formation,Formation
+YEM,191,Qishn Formation,REF081,30,Barremian,127.0,121.0,S,Qishn Formation,Formation
+YEM,191,Qishn Formation,REF198,49,Lower Cretaceous,144.2,98.9,S,Qishn Formation,Formation
+YEM,191,Qishn Formation,PP560H,H27,Barremian to Aptian,127.0,112.2,O,Qishn Formation,Formation
+YEM,192,Harshiyat Formation,REF015,21,Albian-Aptian,121.0,98.9,,Harshiyat Formation,Formation
+YEM,192,Harshiyat Formation,ElNakhal1996,"51, 52",Albian to Cenomanian,112.2,93.5,O,Harshiyat Formation,Formation
+YEM,192,Harshiyat Formation,PEPA,Geological settings,middle Albian to Cenomanian,107.77,93.5,,Harshiyat Formation,Formation
+YEM,192,Harshiyat Formation,REF221,"164, 167",Albian,112.2,98.9,S,Harshiyat Formation,Formation
+YEM,192,Harshiyat Formation,REF198,51,,,,S,Harshiyat Formation,Formation
+YEM,193,Fartaq Formation,ElNakhal1996,"52, 53, 54",Albian to Cenomanian,112.2,93.5,O,Fartaq Formation,Formation
+YEM,193,Fartaq Formation,PEPA,Geological settings,middle Albian to Cenomanian,107.77,93.5,,Fartaq Formation,Formation
+YEM,193,Fartaq Formation,REF198,51,,,,S,Fartaq Formation,Formation
+YEM,194,Mukalla Formation,REF016,full text (page not given),,,,,Mukalla Formation,Formation
+YEM,194,Mukalla Formation,ElNakhal1996,54,Campanian to Maastrichtian,83.5,65,O,Mukalla Formation,Formation
+YEM,194,Mukalla Formation,PEPA,Geological settings,Turonian to Campanian,93.5,71.3,,Mukalla Formation,Formation
+YEM,194,Mukalla Formation,REF221,"164, 167",Late Cretaceous,98.9,65.0,S,Mukalla Formation,Formation
+YEM,194,Mukalla Formation,REF198,51,Late Cretaceous,98.9,65.0,S,Mukalla Formation,Formation
+YEM,195,Sharwayn Formation,ElNakhal1996,"54, 55",Maastrichtian,71.3,65,O,Sharwayn Formation,Formation
+YEM,195,Sharwayn Formation,PEPA,Geological settings,Maastrichtian,71.3,65,,Sharwayn Formation,Formation
+YEM,195,Sharwayn Formation,REF198,51,Late Cretaceous,98.9,65.0,S,Sharwayn Formation,Formation
+YEM,195,Sharwayn Formation,REF221,178,,,,S,Sharwayn Formation,Formation
+YEM,196,Umm Er Radhuma Formation,ElNakhal1998,"34, 35",Paleocene,65.0,54.8,O,Umm Er Radhuma Formation,Formation
+YEM,196,Umm Er Radhuma Formation,REF221,"164, 167",Paleocene to Eocene,65.0,33.7,S,Umm Er Radhuma Formation,Formation
+YEM,196,Umm Er Radhuma Formation,REF081,32,Lower Tertiary,65.0,43.93,O,Umm Er Radhuma Formation,Formation
+YEM,196,Umm Er Radhuma Formation,REF198,51,late Paleocene,61,54.8,S,Umm Er Radhuma Formation,Formation
+YEM,197,Jeza Formation,ElNakhal1998,35,Early Eocene,54.8,49,O,Jeza Formation,Formation
+YEM,197,Jeza Formation,REF198,51,Early Eocene,54.8,49,S,Jiza’ Formation,Formation
+YEM,197,Jeza Formation,REF221,164,,,,S,Jiza Formation,Formation
+YEM,197,Jeza Formation,REF081,32,,,,O,Jeza Formation,Formation
+YEM,198,Habshiyah Formation,ElNakhal1998,36,Middle Eocene,49,37,O,Habshiyah Formation,Formation
+YEM,198,Habshiyah Formation,REF221,164,,,,,Habishiya Formation,Formation
+YEM,198,Habshiyah Formation,REF081,32,,,,O,Habshiyah Formation,Formation
+YEM,199,Taqa Formation,PEPA,Geological settings,Oligocene to middle Miocene,33.7,11.2,S,Taqah Formation,Formation
+YEM,200,Hami Formation,PEPA,Geological settings,Lower to Middle Miocene,23.8,11.2,S,Hami Formation,Formation
+YEM,200,Hami Formation,REF109,485,,,,S,Hami Formation,Formation
+YEM,201,Sarar Formation,PEPA,Geological settings,Upper Miocene to Pleistocene,11.2,0.01,S,Sarar Formation,Formation
+YEM,,Wajid Formation,PEPA,Geological settings,Cambrian to Carboniferous,545.0,290.0,OS,Wajid Formation,Formation
+YEM,,Dibsiyah Formation,PEPA,Geological settings,Cambrian to Lower Ordovician,545.0,470.0,S,Dibsiyah Formation,Formation
+YEM,,Qalibah Formation,PEPA,Geological settings,Llandovery to Wenlock,443,422.0,S,Qalibah Formation,Formation
+YEM,,Khusayyayn Formation,PEPA,Geological settings,Upper Devonian to Lower Carboniferous,370.0,327.0,S,Khussayyan Formation,Formation
+YEM,,Juwayl Formation,PEPA,Geological settings,Middle Carboniferous to Lower Permian,320,256.1,S,Juwail Formation,Formation
+YEM,,Akbarah Formation,REF206,17,late Carboniferous,327.0,290.0,O,Akbarah Formation,Formation
+YEM,,Akbarah Formation,REF189,161,Late Carboniferous,327.0,290.0,O,Akbra Formation,Formation
+YEM,,Akbarah Formation,PEPA,Geological settings,Upper Carboniferous to Permian,327.0,248.2,OS,Akbarah Formation,Formation
+YEM,,Sudair Formation,PEPA,Geological settings,Triassic,248.2,205.7,S,Sudair Formation,Formation
+YEM,,Kuhlan Formation,REF014,C50; Table 1,Jurassic,205.7,144.2,O,Kohlan Formation,Formation
+YEM,,Kuhlan Formation,REF015,15,Middle Jurassic (Bathonian to Early Callovian),169.2,162.7,,Kuhlan Formation,Formation
+YEM,,Kuhlan Formation,REF189,161,Late Carboniferous,327.0,290.0,O,"Kuhlan Formation, Unit A",Informal unit
+YEM,,Kuhlan Formation,PP560H,"H17, H18",Early to Middle Jurassic,205.7,159.4,O,Kohlan Formation,Formation
+YEM,,Kuhlan Formation,ElNakhal1996,"37, 38, 39",Early Jurassic,205.7,180.1,O,Affar Formation (Kohlan Group),
+YEM,,Kuhlan Formation,REF221,162,Late Triassic to Middle Jurassic,227.4,159.4,S,Kuhlan Formation,Formation
+YEM,,Kuhlan Formation,REF198,49,Early to Middle Jurassic,205.7,159.4,S,Kohlan Formation,Formation
+YEM,,Kuhlan Formation,REF081,"9, 20",Middle Jurassic,180.1,159.4,S,Kohlan Formation,Formation
+YEM,,Amran Group,REF013,"B4, B8-B9",Upper Jurassic (Malm equivalent),159.4,144.2,O,Amran Series,Series
+YEM,,Amran Group,REF015,"15, 19",Jurassic Tithonian,205.7,144.2,,Amran Group,Group
+YEM,,Amran Group,ElNakhal1996,"39, 40, 41, 42",Bajocian to early Kimmeridgian,176.5,152.97,O,Amran Formation (Surdud Group),
+YEM,,Amran Group,PP560H,H18,Callovian to Tithonian,164.4,144.2,,Amran Group,Group
+YEM,,Amran Group,PEPA,Geological settings,Jurassic,205.7,144.2,,‘Amran Group,Group
+YEM,,Tawilah Group,REF013,B12-B13,Cretaceous (inferred from geometric relationships),144.2,65.0,O,Tawilah Group,Group
+YEM,,Tawilah Group,ElNakhal1998,"32, 33, 34",Cretaceous to Paleocene,144.2,54.8,O,Tawilah Formation,Formation
+YEM,,Tawilah Group,REF081,30,Barremian to Late Cretaceous,127.0,65.0,S,Tawilah Group,Group
+YEM,,Tawilah Group,REF221,164,Hauterivian to Late Cretaceous,132.0,65.0,S,Tawilah Group,Group
+YEM,,Tawilah Group,PEPA,Geological settings,Cretaceous,144.2,65.0,,Tawilah Group,Group
+YEM,,Dabut Formation,PEPA,Geological settings,early Campanian to early Maastrichtian,83.5,69.2,S,Dabut Formation,Formation
+YEM,,Medj-zir Formation,REF013,B13-B14,Paleocene,65.0,54.8,O,Medj-zir Series,Series
+YEM,,Medj-zir Formation,ElNakhal1998,"33, 34",Paleocene,65.0,54.8,O,Mudjzer Sandstone Member,Member
+YEM,,Rus Formation,ElNakhal1998,35,Early Eocene,54.8,49,O,Rus Formation,Formation
+YEM,,Rus Formation,REF221,164,,,,S,Rus Formation,Formation
+YEM,,Rus Formation,REF198,51,Early Eocene,54.8,49,S,Rus Formation,Formation
+YEM,,Rus Formation,REF081,32,,,,O,Rus Formation,Formation
+YEM,,Rus Formation,PEPA,Geological settings,,,,,Rus Formation,Formation
+YEM,,Yemen Volcanic Group,REF013,"B15; age in map legends B4, B20",Upper Cretaceous and Tertiary,98.9,1.8,O,Trap Series,Series
+YEM,,Yemen Volcanic Group,PEPA,Geological settings,Oligocene to Holocene,33.7,0,,Yemen Trap Series and Yemen Volcanic Series,Series
+YEM,,Yemen Volcanic Group,REF109,483,,,,O,Aden Trap basalts,
+YEM,,Aden Volcanic Series,REF014,C53; abstract,"late Miocene, or Pliocene, to Recent",11.2,0,O,Aden Volcanic Series,Series
+YEM,,Aden Volcanic Series,PEPA,Geological settings,late Miocene to Holocene,11.2,0,,Yemen Volcanic Series,Series
+YEM,,Ghaydah Formation,PEPA,Geological settings,Oligocene to Lower Miocene,33.7,16.4,S,Ghaydah Formation,Formation
+YEM,,Fuwwah Formation,PEPA,Geological settings,Lower to Middle Miocene,23.8,11.2,O,Fuwwah Formation,Formation
+YEM,,Irqah Formation,PEPA,Geological settings,Upper Miocene to Pliocene,11.2,1.8,O,Irqah Formation,Formation
+YEM,,Zaydiyah Formation,PEPA,Geological settings,Lower Miocene,23.8,16.4,,Zaydiyah Formation,Formation
+YEM,,Maqna Formation,PEPA,Geological settings,Lower to Middle Miocene,23.8,11.2,,Maqna Formation,Formation
+YEM,,Salif Formation,PEPA,Geological settings,Middle to Upper Miocene,16.4,5.3,,Salif Formation,Formation
+YEM,,Salif Formation,ElNakhal1998,"37, 38, 39",Middle to Late Miocene,16.4,5.3,O,Bad Formation,Formation
+YEM,,Abbas Formation,PEPA,Geological settings,Pliocene to Pleistocene,5.3,0.01,,Abbas Formation,Formation
+YEM,,Abbas Formation,ElNakhal1998,"37, 38",Miocene to Holocene,23.8,0,OS,Abbas Formation,Formation
+YEM,,Kamaran Formation,ElNakhal1998,"38, 39",Pleistocene to Holocene,1.8,0,O,Kamaran Formation,Formation

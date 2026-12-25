@@ -1,89 +1,144 @@
 group,english,arabic,basis,check,note,source
-unit,Aaliji Formation,تكوين عاليجي,transliterated,yes,Countries: IRQ,Transliterated; no published Arabic form found
+unit,Aaliji Formation,تكوين عاليجي,transliterated,yes,"Countries: IRQ, SYR",Transliterated; no published Arabic form found
+unit,Aarda Formation,تكوين العارضة,place name,yes,Countries: JOR,Arabic spelling of the place the unit is named after
+unit,Abat Formation,تكوين أبات,transliterated,yes,Countries: OMN,Transliterated; no published Arabic form found
 unit,Abba Formation,تكوين عبا,transliterated,yes,Countries: SYR,Transliterated; no published Arabic form found
+unit,Abbas Formation,تكوين عباس,place name,yes,Countries: YEM,Arabic spelling of the place the unit is named after
 unit,Abtar Formation,تكوين أبتر,transliterated,yes,Countries: SYR,Transliterated; no published Arabic form found
+unit,Abu Khusheiba Formation,تكوين أبو خشيبة,place name,yes,Countries: JOR,Arabic spelling of the place the unit is named after
 unit,Abu Mahara Group,مجموعة أبو مهارة,transliterated,yes,Countries: OMN,Transliterated; no published Arabic form found
 unit,Abu Ruweis Formation,تكوين أبو رويس,transliterated,yes,Countries: JOR,Transliterated; no published Arabic form found
 unit,Adaffa Formation,تكوين الدفة,place name,yes,Midyan coast; place spelling not confirmed; Countries: SAU,Arabic spelling of the place the unit is named after
+unit,Adaiyah Formation,تكوين عداية,place name,yes,Countries: IRQ,Arabic spelling of the place the unit is named after
+unit,Aden Volcanic Series,سلسلة عدن البركانية,place name,yes,Countries: YEM,Arabic spelling of the place the unit is named after
 unit,Afendi Formation,تكوين أفندي,transliterated,yes,Countries: SYR,Transliterated; no published Arabic form found
-unit,Ahmadi Formation,تكوين الأحمدي,published,no,"Countries: IRQ, KWT, QAT",Arabic spelling as listed in a University of Basrah lecture (un.uobasrah.edu.iq/lectures/1971.pdf)
+unit,Agha Jari Formation,تكوين آغا جاري,place name,yes,Countries: IRN,Arabic spelling of the place the unit is named after
+unit,Ahmadi Formation,تكوين الأحمدي,published,no,"Countries: BHR, IRQ, KWT, QAT",Arabic spelling as listed in a University of Basrah lecture (un.uobasrah.edu.iq/lectures/1971.pdf)
+unit,Ain Elbeida Formation,تكوين عين البيضاء,place name,yes,Countries: SYR,Arabic spelling of the place the unit is named after
 unit,Ain Musa Formation,تكوين عين موسى,place name,no,Countries: JOR,Arabic spelling of the place the unit is named after
+unit,Akashat Formation,تكوين عكاشات,place name,yes,Countries: IRQ,Arabic spelling of the place the unit is named after
+unit,Akbarah Formation,تكوين أكبرة,transliterated,yes,Countries: YEM,Transliterated; no published Arabic form found
 unit,Akkas Formation,تكوين عكاز,place name,no,Akkas field; Countries: IRQ,Arabic spelling of the place the unit is named after
 unit,Al Hisa Formation,تكوين الحسا,place name,no,Countries: JOR,Arabic spelling of the place the unit is named after
 unit,Al Khlata Formation,تكوين الخلطة,transliterated,yes,Countries: OMN,Transliterated; no published Arabic form found
+unit,Alan Formation,تكوين علان,place name,yes,Countries: IRQ,Arabic spelling of the place the unit is named after
+unit,Amanous Sandstone,حجر أمانوس الرملي,place name,yes,Countries: SYR,Arabic spelling of the place the unit is named after
 unit,Amanus Shale Formation,تكوين طَفل أمانوس,place name,no,Amanus mountains; Countries: SYR,Arabic spelling of the place the unit is named after
 unit,Amdeh Formation,تكوين أمدة,transliterated,yes,Countries: OMN,Transliterated; no published Arabic form found
+unit,Amij Formation,تكوين عامج,place name,yes,Countries: IRQ,Arabic spelling of the place the unit is named after
 unit,Amin Formation,تكوين أمين,transliterated,yes,Countries: OMN,Transliterated; no published Arabic form found
+unit,Amiran Formation,تكوين أميران,transliterated,yes,Countries: IRN,Transliterated; no published Arabic form found
 unit,Amman Formation,تكوين عمّان,place name,no,Countries: JOR,Arabic spelling of the place the unit is named after
+unit,Amran Group,مجموعة عمران,place name,yes,Amran in Yemen; Countries: YEM,Arabic spelling of the place the unit is named after
+unit,Anah Formation,تكوين عنه,place name,yes,Countries: IRQ,Arabic spelling of the place the unit is named after
 unit,Andam Formation,تكوين عندام,place name,yes,Wadi Andam; Countries: OMN,Arabic spelling of the place the unit is named after
+unit,Aqra Formation,تكوين عقرة,place name,yes,Countries: IRQ,Arabic spelling of the place the unit is named after
 unit,Ara Formation,تكوين آرا,transliterated,yes,Countries: OMN,Transliterated; no published Arabic form found
-unit,Arab Formation,تكوين عرب,place name,no,"Countries: ARE, QAT, SAU",Arabic spelling of the place the unit is named after
+unit,Arab Formation,تكوين عرب,place name,no,"Countries: ARE, BHR, QAT, SAU",Arabic spelling of the place the unit is named after
 unit,Araej Formation,تكوين العريج,transliterated,yes,"Countries: ARE, QAT",Transliterated; no published Arabic form found
-unit,Aruma Formation,تكوين العرمة,place name,no,Named after the Aruma (Al Aramah) escarpment; Countries: SAU,Arabic spelling of the place the unit is named after
+unit,Aramo Formation,تكوين أرامو,place name,yes,Countries: SYR,Arabic spelling of the place the unit is named after
+unit,Areban Formation,تكوين أريبان,transliterated,yes,Countries: TUR,Transliterated; no published Arabic form found
+unit,Aruma Formation,تكوين العرمة,place name,no,"Named after the Aruma (Al Aramah) escarpment; Countries: BHR, SAU",Arabic spelling of the place the unit is named after
 unit,Asmari Formation,تكوين آسماري,transliterated,no,"Persian name; Countries: ARE, IRN",Transliterated; no published Arabic form found
 unit,Athar Formation,تكوين أثر,transliterated,yes,Countries: SYR,Transliterated; no published Arabic form found
+unit,Avanah Formation,تكوين أفانا,transliterated,yes,Countries: IRQ,Transliterated; no published Arabic form found
+unit,Azkand Formation,تكوين أزقند,transliterated,yes,Countries: IRQ,Transliterated; no published Arabic form found
+unit,Bab Abdallah Formation,تكوين باب عبد الله,place name,yes,Countries: SYR,Arabic spelling of the place the unit is named after
+unit,Bab Janneh Formation,تكوين باب جنة,place name,yes,Countries: SYR,Arabic spelling of the place the unit is named after
 unit,Badamu Formation,تكوين بادامو,transliterated,yes,Persian name; Countries: IRN,Transliterated; no published Arabic form found
+unit,Bai Hassan Formation,تكوين باي حسن,place name,yes,Countries: IRQ,Arabic spelling of the place the unit is named after
+unit,Bakhtiari Formation,تكوين بختياري,place name,yes,"Countries: IRN, SYR",Arabic spelling of the place the unit is named after
 unit,Bakuk Formation,تكوين باكوك,transliterated,yes,Turkish name; Countries: TUR,Transliterated; no published Arabic form found
 unit,Balambo Formation,تكوين بالامبو,transliterated,no,Countries: IRQ,Transliterated; no published Arabic form found
+unit,Baluti Formation,تكوين بالوتي,place name,yes,Countries: IRQ,Arabic spelling of the place the unit is named after
+unit,Bardeh Formation,تكوين بردة,place name,yes,Countries: SYR,Arabic spelling of the place the unit is named after
 unit,Barsarin Formation,تكوين برسرين,transliterated,yes,Countries: IRQ,Transliterated; no published Arabic form found
+unit,Barut Formation,تكوين باروت,transliterated,yes,Countries: IRN,Transliterated; no published Arabic form found
+unit,Barzaman Formation,تكوين برزمان,place name,yes,"Countries: ARE, OMN",Arabic spelling of the place the unit is named after
+unit,Baynunah Formation,تكوين بينونة,place name,yes,Countries: ARE,Arabic spelling of the place the unit is named after
 unit,Bedinan Formation,تكوين بدينان,transliterated,yes,Turkish name; Countries: TUR,Transliterated; no published Arabic form found
+unit,Beduh Formation,تكوين بيدوه,place name,yes,Countries: IRQ,Arabic spelling of the place the unit is named after
+unit,Bekhme Formation,تكوين بخمة,place name,yes,Countries: IRQ,Arabic spelling of the place the unit is named after
 unit,Berwath Formation,تكوين برواث,transliterated,yes,Countries: SAU,Transliterated; no published Arabic form found
 unit,Besni Formation,تكوين بسني,transliterated,yes,Turkish name; Countries: TUR,Transliterated; no published Arabic form found
 unit,Bhannes Formation,تكوين بحنس,place name,no,Countries: LBN,Arabic spelling of the place the unit is named after
+unit,Bih Formation,تكوين البيح,place name,yes,Countries: ARE,Arabic spelling of the place the unit is named after
+unit,Bikfaya Formation,تكوين بكفيا,place name,yes,Countries: LBN,Arabic spelling of the place the unit is named after
 unit,Biyadh Formation,تكوين البياض,place name,no,Countries: SAU,Arabic spelling of the place the unit is named after
+unit,Blaatah Formation,تكوين بلعطة,transliterated,yes,Countries: SYR,Transliterated; no published Arabic form found
 unit,Buah Formation,تكوين بوه,published,no,Oman Daily writes the dome name as بُوَّه; Countries: OMN,Arabic spelling of the dome named in an Oman Daily article on the Huqf (omandaily.om/ampArticle/1197434)
 unit,Burgan Formation,تكوين برقان,place name,no,Countries: KWT,Arabic spelling of the place the unit is named after
-unit,Burj Formation,تكوين برج,transliterated,yes,Countries: JOR,Transliterated; no published Arabic form found
+unit,Burj Formation,تكوين برج,transliterated,yes,"Countries: IRQ, JOR, SAU, SYR",Transliterated; no published Arabic form found
 unit,Burqan Formation,تكوين برقان,place name,yes,Midyan; same spelling as Kuwait's Burgan; Countries: SAU,Arabic spelling of the place the unit is named after
 unit,Butmah Formation,تكوين بطمة,transliterated,yes,Countries: IRQ,Transliterated; no published Arabic form found
 unit,Buwaib Formation,تكوين البويب,place name,no,"Countries: QAT, SAU",Arabic spelling of the place the unit is named after
 unit,Cardium Beds,طبقات الكارديوم,translated,no,Fossil name; Countries: LBN,Translated
+unit,Chalki Volcanics,بركانيات جالكي,transliterated,yes,Countries: IRQ,Transliterated; no published Arabic form found
 unit,Chekka Marl Formation,تكوين مارل شكا,place name,no,Countries: LBN,Arabic spelling of the place the unit is named after
 unit,Cherrife Shale Formation,تكوين طَفل الشريفة,transliterated,yes,Countries: SYR,Transliterated; no published Arabic form found
 unit,Chia Gara Formation,تكوين جيا كارا,transliterated,yes,Countries: IRQ,Transliterated; no published Arabic form found
 unit,Chia Zairi Formation,تكوين جيا زيري,transliterated,yes,Countries: IRQ,Transliterated; no published Arabic form found
 unit,Chilou Formation,تكوين شيلو,transliterated,yes,Countries: SYR,Transliterated; no published Arabic form found
+unit,Dabut Formation,تكوين ضبوت,place name,yes,Countries: YEM,Arabic spelling of the place the unit is named after
 unit,Dadas Formation,تكوين دداش,transliterated,yes,Turkish name (Dadaş); Countries: TUR,Transliterated; no published Arabic form found
 unit,Dahahkie Formation,تكوين دهاكية,transliterated,yes,Countries: JOR,Transliterated; no published Arabic form found
 unit,Dalan Formation,تكوين دالان,transliterated,yes,Persian name; Countries: IRN,Transliterated; no published Arabic form found
 unit,Dam Formation,تكوين الدام,place name,yes,"Countries: ARE, QAT, SAU",Arabic spelling of the place the unit is named after
-unit,Dammam Formation,تكوين الدمام,published,no,"Countries: ARE, IRQ, KWT, OMN, QAT, SAU",Arabic spelling as listed in a University of Basrah lecture (un.uobasrah.edu.iq/lectures/1971.pdf)
+unit,Dammam Formation,تكوين الدمام,published,no,"Countries: ARE, BHR, IRQ, KWT, OMN, QAT, SAU",Arabic spelling as listed in a University of Basrah lecture (un.uobasrah.edu.iq/lectures/1971.pdf)
 unit,Dana Formation,تكوين ضانا,place name,no,Countries: JOR,Arabic spelling of the place the unit is named after
 unit,Dardur Formation,تكوين دردور,transliterated,yes,Countries: JOR,Transliterated; no published Arabic form found
 unit,Dariyan Formation,تكوين داريان,transliterated,yes,Persian name; Countries: IRN,Transliterated; no published Arabic form found
 unit,Dashtak Formation,تكوين دشتك,transliterated,yes,Persian name; Countries: IRN,Transliterated; no published Arabic form found
 unit,Derdere Formation,تكوين درديره,transliterated,yes,Turkish name; Countries: TUR,Transliterated; no published Arabic form found
+unit,Derenjal Formation,تكوين درنجال,transliterated,yes,Countries: IRN,Transliterated; no published Arabic form found
 unit,Derik Formation,تكوين ديريك,place name,no,"Derik, Mardin; Countries: TUR",Arabic spelling of the place the unit is named after
+unit,Derro Formation,تكوين ديرو,transliterated,yes,Countries: SYR,Transliterated; no published Arabic form found
 unit,Dhahab Formation,تكوين ذهب,transliterated,yes,Countries: JOR,Transliterated; no published Arabic form found
-unit,Dhruma Formation,تكوين ضرما,place name,no,"Countries: KWT, OMN, SAU",Arabic spelling of the place the unit is named after
-unit,Dibdibba Formation,تكوين الدبدبة,published,no,Countries: KWT,Arabic spelling as listed in a University of Basrah lecture (un.uobasrah.edu.iq/lectures/1971.pdf)
+unit,Dhiban Formation,تكوين ذيبان,place name,yes,Countries: IRQ,Arabic spelling of the place the unit is named after
+unit,Dhruma Formation,تكوين ضرما,place name,no,"Countries: BHR, KWT, OMN, SAU",Arabic spelling of the place the unit is named after
+unit,Dhulaima Formation,تكوين ظليمة,place name,yes,Countries: OMN,Arabic spelling of the place the unit is named after
+unit,Dibbane Formation,تكوين ديبان,transliterated,yes,Countries: SYR,Transliterated; no published Arabic form found
+unit,Dibdibba Formation,تكوين الدبدبة,published,no,"Countries: IRQ, KWT",Arabic spelling as listed in a University of Basrah lecture (un.uobasrah.edu.iq/lectures/1971.pdf)
+unit,Dibsiyah Formation,تكوين الدبسية,place name,yes,"Countries: SAU, YEM",Arabic spelling of the place the unit is named after
+unit,Digma Formation,تكوين دكمة,transliterated,yes,Countries: IRQ,Transliterated; no published Arabic form found
 unit,Disi Formation,تكوين الديسي,place name,no,Countries: JOR,Arabic spelling of the place the unit is named after
 unit,Diyab Formation,تكوين دياب,transliterated,yes,Countries: ARE,Transliterated; no published Arabic form found
+unit,Dokan Formation,تكوين دوكان,place name,yes,Countries: IRQ,Arabic spelling of the place the unit is named after
 unit,Dolaa Formation,تكوين الدلعة,transliterated,yes,Countries: SYR,Transliterated; no published Arabic form found
 unit,Doubayat Formation,تكوين الدبيات,place name,yes,Dubayat field; Countries: SYR,Arabic spelling of the place the unit is named after
 unit,Dubaydib Formation,تكوين الدبيدب,transliterated,yes,Countries: JOR,Transliterated; no published Arabic form found
 unit,Erek Formation,تكوين عيرك,transliterated,yes,Countries: SYR,Transliterated; no published Arabic form found
 unit,Euphrates Formation,تكوين الفرات,place name,no,"Countries: IRQ, SYR",Arabic spelling of the place the unit is named after
 unit,Fahliyan Formation,تكوين فهليان,transliterated,yes,Persian name; Countries: IRN,Transliterated; no published Arabic form found
+unit,Fara Formation,تكوين فرع,transliterated,yes,Countries: OMN,Transliterated; no published Arabic form found
 unit,Faraghan Formation,تكوين فراغان,transliterated,yes,Persian name; Countries: IRN,Transliterated; no published Arabic form found
-unit,Fars Formation,تكوين فارس,published,no,"Countries: IRQ, KWT, SYR",Arabic spelling as listed in a University of Basrah lecture (un.uobasrah.edu.iq/lectures/1971.pdf)
+unit,Fars Formation,تكوين فارس,published,no,"Countries: ARE, IRQ, KWT, SYR",Arabic spelling as listed in a University of Basrah lecture (un.uobasrah.edu.iq/lectures/1971.pdf)
 unit,Fartaq Formation,تكوين فرتك,place name,no,Ras Fartak; Countries: YEM,Arabic spelling of the place the unit is named after
+unit,Fassua Formation,تكوين الفسوعة,transliterated,yes,Countries: JOR,Transliterated; no published Arabic form found
 unit,Fatima Group,مجموعة فاطمة,place name,no,Wadi Fatimah; Countries: SAU,Arabic spelling of the place the unit is named after
+unit,Fayah Formation,تكوين الفاية,place name,yes,Countries: OMN,Arabic spelling of the place the unit is named after
 unit,Fiqa Formation,تكوين فيقا,transliterated,yes,"Countries: ARE, OMN, QAT",Transliterated; no published Arabic form found
+unit,Firat Formation,تكوين فرات,place name,yes,Countries: TUR,Arabic spelling of the place the unit is named after
 unit,Fuheis Formation,تكوين الفحيص,place name,no,Countries: JOR,Arabic spelling of the place the unit is named after
 unit,Furt Formation,تكوين فرت,transliterated,yes,Countries: YEM,Transliterated; no published Arabic form found
+unit,Fuwwah Formation,تكوين فوة,place name,yes,Countries: YEM,Arabic spelling of the place the unit is named after
 unit,Gachsaran Formation,تكوين كجساران,transliterated,yes,Persian name; Countries: IRN,Transliterated; no published Arabic form found
 unit,Gadvan Formation,تكوين كدوان,transliterated,yes,Persian name; Countries: IRN,Transliterated; no published Arabic form found
 unit,Garagu Formation,تكوين كراكو,transliterated,yes,Countries: IRQ,Transliterated; no published Arabic form found
 unit,Garau Formation,تكوين كرو,transliterated,yes,Persian name; Countries: IRN,Transliterated; no published Arabic form found
+unit,Gaziantep Formation,تكوين غازي عنتاب,place name,yes,Countries: TUR,Arabic spelling of the place the unit is named after
 unit,Ga’ara Formation,تكوين الكعرة,place name,no,Ga'ara depression; Countries: IRQ,Arabic spelling of the place the unit is named after
 unit,Geirud Formation,تكوين كيرود,transliterated,yes,Persian name; Countries: IRN,Transliterated; no published Arabic form found
 unit,Geli Khana Formation,تكوين كلي خانة,transliterated,yes,Countries: IRQ,Transliterated; no published Arabic form found
-unit,Gercus Formation,تكوين كركوش,transliterated,yes,Turkish name (Gercüş); Countries: TUR,Transliterated; no published Arabic form found
+unit,Gercus Formation,تكوين كركوش,transliterated,yes,"Turkish name (Gercüş); Countries: IRQ, TUR",Transliterated; no published Arabic form found
 unit,Germav Formation,تكوين كرماف,transliterated,yes,Turkish name; Countries: TUR,Transliterated; no published Arabic form found
-unit,Ghar Formation,تكوين الغار,published,no,"Countries: ARE, KWT",Arabic spelling as listed in a University of Basrah lecture (un.uobasrah.edu.iq/lectures/1971.pdf)
+unit,Ghail Formation,تكوين غيل,place name,yes,Countries: ARE,Arabic spelling of the place the unit is named after
+unit,Ghalilah Formation,تكوين غليلة,place name,yes,Countries: ARE,Arabic spelling of the place the unit is named after
+unit,Ghar Formation,تكوين الغار,published,no,"Countries: ARE, IRQ, KWT",Arabic spelling as listed in a University of Basrah lecture (un.uobasrah.edu.iq/lectures/1971.pdf)
 unit,Gharif Formation,تكوين غريف,transliterated,yes,"Countries: ARE, OMN",Transliterated; no published Arabic form found
 unit,Ghawwas Formation,تكوين الغواص,transliterated,yes,Countries: SAU,Transliterated; no published Arabic form found
+unit,Ghaydah Formation,تكوين الغيضة,place name,yes,Countries: YEM,Arabic spelling of the place the unit is named after
+unit,Ghezel Ghale Formation,تكوين قزل قلعة,transliterated,yes,Countries: IRN,Transliterated; no published Arabic form found
 unit,Ghudun Formation,تكوين غدون,transliterated,yes,Countries: OMN,Transliterated; no published Arabic form found
 unit,Gimeli Formation,تكوين كيملي,transliterated,yes,Turkish name; Countries: TUR,Transliterated; no published Arabic form found
 unit,Gomaniibrik Formation,تكوين كومانيبريك,transliterated,yes,Turkish name; Countries: TUR,Transliterated; no published Arabic form found
@@ -94,101 +149,158 @@ unit,Gudair Formation,تكوين قدير,place name,yes,Umm Gudair; Countries: 
 unit,Gulailah Formation,تكوين القليلة,transliterated,yes,"Countries: ARE, QAT",Transliterated; no published Arabic form found
 unit,Gulneri Formation,تكوين كولنيري,transliterated,yes,Countries: IRQ,Transliterated; no published Arabic form found
 unit,Gurpi Formation,تكوين كوربي,transliterated,yes,Persian name; Countries: IRN,Transliterated; no published Arabic form found
+unit,Habbariya Formation,تكوين الهبارية,place name,yes,Countries: IRQ,Arabic spelling of the place the unit is named after
 unit,Habshan Formation,تكوين حبشان,place name,no,"Countries: ARE, OMN",Arabic spelling of the place the unit is named after
 unit,Habshiyah Formation,تكوين حبشية,transliterated,yes,Countries: YEM,Transliterated; no published Arabic form found
 unit,Hadrukh Formation,تكوين هدروك,transliterated,yes,Countries: SAU,Transliterated; no published Arabic form found
+unit,Hagil Formation,تكوين حقيل,place name,yes,Countries: ARE,Arabic spelling of the place the unit is named after
+unit,Haiyala Volcaniclastic Formation,تكوين هيالة الفتاتي البركاني,transliterated,yes,Countries: JOR,Transliterated; no published Arabic form found
+unit,Hallabat Formation,تكوين حلابات,place name,yes,Countries: SYR,Arabic spelling of the place the unit is named after
 unit,Halul Formation,تكوين حالول,place name,no,"Halul island; Countries: ARE, QAT",Arabic spelling of the place the unit is named after
 unit,Hamam Formation,تكوين حمام,transliterated,yes,Countries: JOR,Transliterated; no published Arabic form found
 unit,Hami Formation,تكوين الحامي,place name,no,"Al Hami, Hadramawt; Countries: YEM",Arabic spelling of the place the unit is named after
-unit,Hanifa Formation,تكوين حنيفة,place name,no,"Wadi Hanifah; Countries: ARE, OMN, QAT, SAU",Arabic spelling of the place the unit is named after
+unit,Hamlah Formation,تكوين حملة,place name,yes,Countries: QAT,Arabic spelling of the place the unit is named after
+unit,Hanifa Formation,تكوين حنيفة,place name,no,"Wadi Hanifah; Countries: ARE, BHR, OMN, QAT, SAU",Arabic spelling of the place the unit is named after
+unit,Hannafiyah Formation,تكوين الحنفية,place name,yes,Countries: SYR,Arabic spelling of the place the unit is named after
 unit,Harshiyat Formation,تكوين حرشيات,transliterated,yes,Countries: YEM,Transliterated; no published Arabic form found
 unit,Hartha Formation,تكوين الهارثة,published,no,"Countries: IRQ, KWT",Arabic spelling as listed in a University of Basrah lecture (un.uobasrah.edu.iq/lectures/1971.pdf)
+unit,Harur Formation,تكوين هارور,place name,yes,Countries: IRQ,Arabic spelling of the place the unit is named after
 unit,Hasirah Formation,تكوين حصيرة,transliterated,yes,Countries: OMN,Transliterated; no published Arabic form found
-unit,Hawar Formation,تكوين حوار,place name,no,"Hawar islands; Countries: ARE, QAT",Arabic spelling of the place the unit is named after
+unit,Hawar Formation,تكوين حوار,place name,no,"Hawar islands; Countries: ARE, BHR, QAT",Arabic spelling of the place the unit is named after
 unit,Hayyan Formation,تكوين حيان,place name,no,Hayan field; Countries: SYR,Arabic spelling of the place the unit is named after
 unit,Hazro Formation,تكوين حزرو,transliterated,yes,Turkish name; Countries: TUR,Transliterated; no published Arabic form found
 unit,Hippurites Limestone,حجر الهيبوريتس الجيري,translated,no,Fossil name; Countries: LBN,Translated
 unit,Hisban Formation,تكوين حسبان,place name,no,Countries: JOR,Arabic spelling of the place the unit is named after
 unit,Hiswah Formation,تكوين الحسوة,transliterated,yes,Countries: JOR,Transliterated; no published Arabic form found
-unit,Hith Formation,تكوين هيت,place name,no,"Dahl Hit; Countries: ARE, IRN, KWT, QAT, SAU",Arabic spelling of the place the unit is named after
+unit,Hith Formation,تكوين هيت,place name,no,"Dahl Hit; Countries: ARE, BHR, IRN, KWT, QAT, SAU",Arabic spelling of the place the unit is named after
+unit,Hofuf Formation,تكوين الهفوف,place name,yes,"Countries: QAT, SAU",Arabic spelling of the place the unit is named after
 unit,Hormuz Series,سلسلة هرمز,place name,no,"Countries: ARE, IRN",Arabic spelling of the place the unit is named after
+unit,Hoya Formation,تكوين هويا,transliterated,yes,Countries: TUR,Transliterated; no published Arabic form found
+unit,Hudayb Group,مجموعة الهديب,transliterated,yes,Countries: JOR,Transliterated; no published Arabic form found
 unit,Hummar Formation,تكوين الحمّر,transliterated,yes,Countries: JOR,Transliterated; no published Arabic form found
+unit,Huraysan Formation,تكوين حريسان,place name,yes,Countries: SAU,Arabic spelling of the place the unit is named after
+unit,Hussainiyat Formation,تكوين الحسينيات,place name,yes,Countries: IRQ,Arabic spelling of the place the unit is named after
+unit,Ibrahim Formation,تكوين إبراهيم,place name,yes,Countries: IRQ,Arabic spelling of the place the unit is named after
 unit,Ilam Formation,تكوين إيلام,place name,no,"Countries: ARE, IRN",Arabic spelling of the place the unit is named after
 unit,Ilebeyk Formation,تكوين إيلبيك,transliterated,yes,Persian name; Countries: IRN,Transliterated; no published Arabic form found
 unit,Inbirik Formation,تكوين إنبيريك,transliterated,yes,Turkish name; Countries: TUR,Transliterated; no published Arabic form found
 unit,Injana Formation,تكوين إنجانة,transliterated,yes,Countries: IRQ,Transliterated; no published Arabic form found
 unit,Iraq Al Amir Formation,تكوين عراق الأمير,place name,no,Countries: JOR,Arabic spelling of the place the unit is named after
+unit,Irqah Formation,تكوين عرقة,place name,yes,Countries: YEM,Arabic spelling of the place the unit is named after
 unit,Izhara Formation,تكوين ازهارة,transliterated,yes,"Countries: ARE, QAT",Transliterated; no published Arabic form found
 unit,Jabal Kibrit Formation,تكوين جبل كبريت,place name,no,Countries: SAU,Arabic spelling of the place the unit is named after
 unit,Jaddala Formation,تكوين جدالة,transliterated,yes,"Countries: IRQ, SYR",Transliterated; no published Arabic form found
+unit,Jafnayn Formation,تكوين الجفنين,place name,yes,Countries: OMN,Arabic spelling of the place the unit is named after
 unit,Jahrum Formation,تكوين جهرم,place name,no,"Jahrom, Fars; Countries: IRN",Arabic spelling of the place the unit is named after
 unit,Jauf Formation,تكوين الجوف,place name,no,"Countries: KWT, SAU",Arabic spelling of the place the unit is named after
+unit,Jebel Terbol Formation,تكوين جبل تربل,place name,yes,Countries: LBN,Arabic spelling of the place the unit is named after
 unit,Jeribe Formation,تكوين جريبي,transliterated,yes,"Countries: IRQ, SYR",Transliterated; no published Arabic form found
 unit,Jeza Formation,تكوين الجيزع,transliterated,yes,Countries: YEM,Transliterated; no published Arabic form found
 unit,Jezzine Limestone,حجر جزين الجيري,place name,no,Countries: LBN,Arabic spelling of the place the unit is named after
-unit,Jilh Formation,تكوين جلة,place name,yes,"Jilh al Ishar escarpment; Countries: KWT, OMN, SAU",Arabic spelling of the place the unit is named after
+unit,Jilh Formation,تكوين جلة,place name,yes,"Jilh al Ishar escarpment; Countries: BHR, KWT, OMN, SAU",Arabic spelling of the place the unit is named after
 unit,Jizan Group,مجموعة جازان,place name,no,Countries: SAU,Arabic spelling of the place the unit is named after
 unit,Jubah Formation,تكوين جبة,place name,yes,Countries: SAU,Arabic spelling of the place the unit is named after
-unit,Jubaila Formation,تكوين الجبيلة,place name,no,"Countries: ARE, OMN, QAT, SAU",Arabic spelling of the place the unit is named after
+unit,Jubaila Formation,تكوين الجبيلة,place name,no,"Countries: ARE, BHR, OMN, QAT, SAU",Arabic spelling of the place the unit is named after
 unit,Jubaylah Group,مجموعة جبيلة,place name,yes,"Written without ""al"" to keep it apart from the Jubaila Formation; Countries: SAU",Arabic spelling of the place the unit is named after
 unit,Judea Formation,تكوين جوديا,transliterated,yes,Transliterated from the English name; Countries: SYR,Transliterated; no published Arabic form found
+unit,Jurf Formation,تكوين الجرف,place name,yes,Countries: OMN,Arabic spelling of the place the unit is named after
+unit,Juwayl Formation,تكوين الجويل,place name,yes,"Countries: SAU, YEM",Arabic spelling of the place the unit is named after
+unit,Juweiza Formation,تكوين الجويزة,place name,yes,"Countries: ARE, OMN",Arabic spelling of the place the unit is named after
+unit,Kahar Formation,تكوين كهر,transliterated,yes,Countries: IRN,Transliterated; no published Arabic form found
+unit,Kaista Formation,تكوين كيستا,place name,yes,Countries: IRQ,Arabic spelling of the place the unit is named after
+unit,Kamaran Formation,تكوين كمران,place name,yes,Countries: YEM,Arabic spelling of the place the unit is named after
 unit,Kangan Formation,تكوين كنكان,transliterated,yes,Persian name; Countries: IRN,Transliterated; no published Arabic form found
 unit,Karababa Formation,تكوين قره بابا,transliterated,yes,Turkish name; Countries: TUR,Transliterated; no published Arabic form found
+unit,Karabogaz Formation,تكوين كارابوغاز,transliterated,yes,Countries: TUR,Transliterated; no published Arabic form found
+unit,Kas Formation,تكوين كاش,transliterated,yes,Countries: TUR,Transliterated; no published Arabic form found
+unit,Kashkan Formation,تكوين كشكان,place name,yes,Countries: IRN,Arabic spelling of the place the unit is named after
+unit,Kastel Formation,تكوين كاستل,transliterated,yes,Countries: TUR,Transliterated; no published Arabic form found
+unit,Kayayolu Formation,تكوين كايايولو,transliterated,yes,Countries: TUR,Transliterated; no published Arabic form found
 unit,Kazhdumi Formation,تكوين كزدمي,transliterated,yes,Persian name; Countries: IRN,Transliterated; no published Arabic form found
 unit,Kesrouane Limestone,حجر كسروان الجيري,place name,no,Countries: LBN,Arabic spelling of the place the unit is named after
 unit,Khablah Formation,تكوين خبلة,transliterated,yes,Countries: YEM,Transliterated; no published Arabic form found
 unit,Khabour Formation,تكوين الخابور,place name,no,Countries: IRQ,Arabic spelling of the place the unit is named after
 unit,Khanaser Formation,تكوين خناصر,place name,no,Khanasir; Countries: SYR,Arabic spelling of the place the unit is named after
-unit,Kharaib Formation,تكوين الخرايب,transliterated,yes,"Countries: ARE, OMN, QAT",Transliterated; no published Arabic form found
+unit,Khaneh Kat Formation,تكوين خانه كت,place name,yes,Countries: IRN,Arabic spelling of the place the unit is named after
+unit,Kharaib Formation,تكوين الخرايب,transliterated,yes,"Countries: ARE, BHR, OMN, QAT",Transliterated; no published Arabic form found
+unit,Kharj Formation,تكوين الخرج,place name,yes,Countries: SAU,Arabic spelling of the place the unit is named after
 unit,Khasib Formation,تكوين الخصيب,published,no,"Countries: IRQ, KWT",Arabic spelling as listed in a University of Basrah lecture (un.uobasrah.edu.iq/lectures/1971.pdf)
 unit,Khufai Formation,تكوين خفي,published,no,Oman Daily writes the dome name as خُفَي; Countries: OMN,Arabic spelling of the dome named in an Oman Daily article on the Huqf (omandaily.om/ampArticle/1197434)
-unit,Khuff Formation,تكوين الخف,place name,no,"Countries: ARE, KWT, OMN, QAT, SAU",Arabic spelling of the place the unit is named after
+unit,Khuff Formation,تكوين الخف,place name,no,"Countries: ARE, BHR, KWT, OMN, QAT, SAU",Arabic spelling of the place the unit is named after
+unit,Khureij Formation,تكوين خريج,place name,yes,Countries: JOR,Arabic spelling of the place the unit is named after
+unit,Khurmala Formation,تكوين خورمالة,place name,yes,Countries: IRQ,Arabic spelling of the place the unit is named after
+unit,Khusayyayn Formation,تكوين الخصيين,place name,yes,"Countries: SAU, YEM",Arabic spelling of the place the unit is named after
 unit,Khush-Yeilagh Formation,تكوين خوش ييلاق,transliterated,yes,Persian name; Countries: IRN,Transliterated; no published Arabic form found
 unit,Khushsha Formation,تكوين الخشة,transliterated,yes,Countries: JOR,Transliterated; no published Arabic form found
 unit,Kial Formation,تكوين كيال,transliterated,yes,Countries: SAU,Transliterated; no published Arabic form found
 unit,Kirkuk Group,مجموعة كركوك,place name,no,Countries: IRQ,Arabic spelling of the place the unit is named after
 unit,Knemiceras Beds,طبقات الكنيميسيراس,translated,no,Fossil name; Countries: LBN,Translated
+unit,Kolosh Formation,تكوين كولوش,place name,yes,Countries: IRQ,Arabic spelling of the place the unit is named after
 unit,Kometan Formation,تكوين كوميتان,transliterated,yes,Countries: IRQ,Transliterated; no published Arabic form found
+unit,Konur Formation,تكوين كونور,transliterated,yes,Countries: TUR,Transliterated; no published Arabic form found
 unit,Koprulu Formation,تكوين كوبرولو,transliterated,yes,Turkish name; Countries: TUR,Transliterated; no published Arabic form found
 unit,Koruk Formation,تكوين كوروك,transliterated,yes,Turkish name; Countries: TUR,Transliterated; no published Arabic form found
 unit,Kozluca Formation,تكوين كوزلوجة,transliterated,yes,Turkish name; Countries: TUR,Transliterated; no published Arabic form found
+unit,Kuhlan Formation,تكوين كحلان,place name,yes,Countries: YEM,Arabic spelling of the place the unit is named after
 unit,Kurnub Sandstone,حجر الكرنب الرملي,transliterated,yes,Countries: JOR,Transliterated; no published Arabic form found
 unit,Kurra Chine Formation,تكوين كوراشين,transliterated,yes,Countries: IRQ,Transliterated; no published Arabic form found
 unit,Kurrachine Anhydrite Formation,تكوين أنهيدريت كوراشين,transliterated,yes,Countries: SYR,Transliterated; no published Arabic form found
 unit,Kurrachine Dolomite Formation,تكوين دولوميت كوراشين,transliterated,yes,Countries: SYR,Transliterated; no published Arabic form found
+unit,Kusdami Formation,تكوين كوشدامي,transliterated,yes,Countries: TUR,Transliterated; no published Arabic form found
 unit,Laffan Formation,تكوين لفان,place name,no,"Ras Laffan; Countries: ARE, QAT",Arabic spelling of the place the unit is named after
+unit,Lalun Formation,تكوين لالون,transliterated,yes,Countries: IRN,Transliterated; no published Arabic form found
 unit,Lashkarak Formation,تكوين لشكرك,transliterated,yes,Persian name; Countries: IRN,Transliterated; no published Arabic form found
 unit,Lekhwair Formation,تكوين لخوير,place name,no,"Countries: ARE, OMN",Arabic spelling of the place the unit is named after
+unit,Lice Formation,تكوين ليجه,place name,yes,Countries: TUR,Arabic spelling of the place the unit is named after
 unit,Lisan Group,مجموعة اللسان,place name,yes,Countries: SAU,Arabic spelling of the place the unit is named after
+unit,Lower Red Formation,تكوين الأحمر السفلي,translated,yes,Countries: IRN,Translated
 unit,Madbi Formation,تكوين مدبي,transliterated,yes,Countries: YEM,Transliterated; no published Arabic form found
 unit,Mafraq Formation,تكوين المفرق,transliterated,yes,Countries: OMN,Transliterated; no published Arabic form found
+unit,Mahil Formation,تكوين محيل,place name,yes,Countries: OMN,Arabic spelling of the place the unit is named after
+unit,Mahwis Formation,تكوين مهويس,transliterated,yes,Countries: OMN,Transliterated; no published Arabic form found
+unit,Majma Formation,تكوين المجمعة,place name,yes,Countries: SAU,Arabic spelling of the place the unit is named after
 unit,Makhul Formation,تكوين مكحول,place name,no,"Jabal Makhul; Countries: IRQ, KWT",Arabic spelling of the place the unit is named after
+unit,Malihah Formation,تكوين مليحة,place name,yes,Countries: SAU,Arabic spelling of the place the unit is named after
 unit,Mansiyah Formation,تكوين المنصية,transliterated,yes,Countries: SAU,Transliterated; no published Arabic form found
-unit,Marrat Formation,تكوين مرات,place name,no,"Countries: ARE, KWT, SAU",Arabic spelling of the place the unit is named after
-unit,Mauddud Formation,تكوين مودود,published,no,"Countries: ARE, IRQ, KWT, QAT",Arabic spelling as listed in a University of Basrah lecture (un.uobasrah.edu.iq/lectures/1971.pdf)
+unit,Maqna Formation,تكوين مقنا,place name,yes,Countries: YEM,Arabic spelling of the place the unit is named after
+unit,Marrat Formation,تكوين مرات,place name,no,"Countries: ARE, BHR, KWT, SAU",Arabic spelling of the place the unit is named after
+unit,Matiyah Formation,تكوين متية,transliterated,yes,Countries: SAU,Transliterated; no published Arabic form found
+unit,Mauddud Formation,تكوين مودود,published,no,"Countries: ARE, BHR, IRQ, KWT, QAT",Arabic spelling as listed in a University of Basrah lecture (un.uobasrah.edu.iq/lectures/1971.pdf)
 unit,Ma’in Formation,تكوين ماعين,place name,no,Countries: JOR,Arabic spelling of the place the unit is named after
-unit,Midyat Formation,تكوين مديات,place name,no,"Midyat, Mardin; Countries: TUR",Arabic spelling of the place the unit is named after
+unit,Medj-zir Formation,تكوين المجزر,place name,yes,Countries: YEM,Arabic spelling of the place the unit is named after
+unit,Midyat Formation,تكوين مديات,place name,no,"Midyat, Mardin; Countries: SYR, TUR",Arabic spelling of the place the unit is named after
 unit,Mila Formation,تكوين ميلا,transliterated,yes,Persian name; Countries: IRN,Transliterated; no published Arabic form found
+unit,Milaha Formation,تكوين ملاحة,place name,yes,Countries: ARE,Arabic spelling of the place the unit is named after
 unit,Minagish Formation,تكوين المناقيش,place name,no,Countries: KWT,Arabic spelling of the place the unit is named after
-unit,Minjur Formation,تكوين منجور,place name,no,"Countries: ARE, KWT, QAT, SAU",Arabic spelling of the place the unit is named after
+unit,Minjur Formation,تكوين منجور,place name,no,"Countries: ARE, BHR, KWT, QAT, SAU",Arabic spelling of the place the unit is named after
+unit,Miqrat Formation,تكوين مقراط,transliterated,yes,Countries: OMN,Transliterated; no published Arabic form found
 unit,Mirga Mir Formation,تكوين ميركا مير,transliterated,yes,Countries: IRQ,Transliterated; no published Arabic form found
 unit,Misfar Formation,تكوين مسفر,transliterated,yes,Countries: OMN,Transliterated; no published Arabic form found
 unit,Mishan Formation,تكوين ميشان,transliterated,yes,"Countries: ARE, IRN",Transliterated; no published Arabic form found
-unit,Mishrif Formation,تكوين المشرف,published,no,"Countries: ARE, IRQ, KWT, QAT",Arabic spelling as listed in a University of Basrah lecture (un.uobasrah.edu.iq/lectures/1971.pdf)
+unit,Mishrif Formation,تكوين المشرف,published,no,"Countries: ARE, BHR, IRQ, KWT, QAT",Arabic spelling as listed in a University of Basrah lecture (un.uobasrah.edu.iq/lectures/1971.pdf)
 unit,Mistal Formation,تكوين مستال,place name,yes,Wadi Mistal; Countries: OMN,Arabic spelling of the place the unit is named after
+unit,Mobarak Formation,تكوين مبارك,place name,yes,Countries: IRN,Arabic spelling of the place the unit is named after
+unit,Ms’ad Formation,تكوين مسعد,transliterated,yes,Countries: IRQ,Transliterated; no published Arabic form found
 unit,Muaddi Formation,تكوين المعدي,transliterated,yes,Countries: JOR,Transliterated; no published Arabic form found
 unit,Mudawwara Formation,تكوين المدورة,place name,no,Countries: JOR,Arabic spelling of the place the unit is named after
 unit,Mughanniyya Formation,تكوين المغنية,transliterated,yes,"Countries: JOR, SYR",Transliterated; no published Arabic form found
 unit,Mughsayl Formation,تكوين المغسيل,place name,no,"Mughsail, Dhofar; Countries: OMN",Arabic spelling of the place the unit is named after
 unit,Muhaiwir Formation,تكوين المحيوير,transliterated,yes,Countries: IRQ,Transliterated; no published Arabic form found
 unit,Mukalla Formation,تكوين المكلا,place name,no,Countries: YEM,Arabic spelling of the place the unit is named after
+unit,Mukdadiyah Formation,تكوين المقدادية,place name,yes,Countries: IRQ,Arabic spelling of the place the unit is named after
 unit,Mulussa D Formation,تكوين ملوسة D,transliterated,yes,Countries: SYR,Transliterated; no published Arabic form found
+unit,Mulussa Formation,تكوين ملوسة,transliterated,yes,Countries: IRQ,Transliterated; no published Arabic form found
 unit,Mulussa H Formation,تكوين ملوسة H,transliterated,yes,Countries: SYR,Transliterated; no published Arabic form found
+unit,Murka Formation,تكوين مركا,transliterated,yes,Countries: OMN,Transliterated; no published Arabic form found
 unit,Mus Formation,تكوين موس,transliterated,yes,Countries: IRQ,Transliterated; no published Arabic form found
 unit,Musandam Group,مجموعة مسندم,place name,no,Countries: ARE,Arabic spelling of the place the unit is named after
+unit,Musawa Formation,تكوين المساوى,transliterated,yes,Countries: OMN,Transliterated; no published Arabic form found
+unit,Mushorah Formation,تكوين مشورة,place name,yes,Countries: IRQ,Arabic spelling of the place the unit is named after
+unit,Muthaymimah Formation,تكوين المثيميمة,place name,yes,"Countries: ARE, OMN",Arabic spelling of the place the unit is named after
 unit,Muti Formation,تكوين موتي,transliterated,yes,Countries: OMN,Transliterated; no published Arabic form found
 unit,Muwaqqar Formation,تكوين الموقر,place name,no,Countries: JOR,Arabic spelling of the place the unit is named after
-unit,Nahr Umr Formation,تكوين نهر عمر,published,no,"Countries: ARE, IRQ, OMN, QAT",Arabic spelling as listed in a University of Basrah lecture (un.uobasrah.edu.iq/lectures/1971.pdf)
+unit,Nahr Umr Formation,تكوين نهر عمر,published,no,"Countries: ARE, BHR, IRQ, OMN, QAT",Arabic spelling as listed in a University of Basrah lecture (un.uobasrah.edu.iq/lectures/1971.pdf)
+unit,Nahr el Kalb Formation,تكوين نهر الكلب,place name,yes,Countries: LBN,Arabic spelling of the place the unit is named after
 unit,Naifa Formation,تكوين نايفة,transliterated,yes,Countries: YEM,Transliterated; no published Arabic form found
 unit,Najmah Formation,تكوين النجمة,place name,no,"Countries: IRQ, KWT",Arabic spelling of the place the unit is named after
 unit,Naokelekan Formation,تكوين ناوكليكان,transliterated,yes,Countries: IRQ,Transliterated; no published Arabic form found
@@ -197,31 +309,54 @@ unit,Natih Formation,تكوين ناطح,place name,no,Natih field; Countries: O
 unit,Naur Formation,تكوين ناعور,place name,no,Countries: JOR,Arabic spelling of the place the unit is named after
 unit,Neyriz Formation,تكوين نيريز,place name,no,"Neyriz, Fars; Countries: IRN",Arabic spelling of the place the unit is named after
 unit,Nimr Formation,تكوين النمر,transliterated,yes,Countries: JOR,Transliterated; no published Arabic form found
+unit,Nimr Group,مجموعة النمر,transliterated,yes,Countries: OMN,Transliterated; no published Arabic form found
+unit,Niur Formation,تكوين نيور,transliterated,yes,Countries: IRN,Transliterated; no published Arabic form found
 unit,Ora Formation,تكوين أورا,transliterated,yes,Countries: IRQ,Transliterated; no published Arabic form found
 unit,Orbitolina Beds,طبقات الأوربيتولينا,translated,no,Fossil name; Countries: LBN,Translated
-unit,Pabdeh Formation,تكوين بابده,transliterated,yes,Persian name; Countries: IRN,Transliterated; no published Arabic form found
-unit,Qalibah Formation,تكوين القليبة,place name,no,"Countries: QAT, SAU",Arabic spelling of the place the unit is named after
-unit,Qamchuqa Formation,تكوين قمجوقة,transliterated,yes,Countries: IRQ,Transliterated; no published Arabic form found
+unit,Pabdeh Formation,تكوين بابده,transliterated,yes,"Persian name; Countries: ARE, IRN",Transliterated; no published Arabic form found
+unit,Padeha Formation,تكوين باده ها,transliterated,yes,Countries: IRN,Transliterated; no published Arabic form found
+unit,Palmyra Sandstone,حجر تدمر الرملي,place name,yes,Countries: SYR,Arabic spelling of the place the unit is named after
+unit,Pila Spi Formation,تكوين بيلا سبي,place name,yes,Countries: IRQ,Arabic spelling of the place the unit is named after
+unit,Pirispiki Formation,تكوين بيرسبيكي,place name,yes,Countries: IRQ,Arabic spelling of the place the unit is named after
+unit,Qahlah Formation,تكوين القهلة,place name,yes,"Countries: ARE, OMN",Arabic spelling of the place the unit is named after
+unit,Qalibah Formation,تكوين القليبة,place name,no,"Countries: QAT, SAU, YEM",Arabic spelling of the place the unit is named after
+unit,Qamchuqa Formation,تكوين قمجوقة,transliterated,yes,"Countries: IRQ, SYR",Transliterated; no published Arabic form found
 unit,Qasim Formation,تكوين القصيم,place name,no,Countries: SAU,Arabic spelling of the place the unit is named after
-unit,Qishn Formation,تكوين قشن,place name,no,Countries: YEM,Arabic spelling of the place the unit is named after
-unit,Ratawi Formation,تكوين رطاوي,published,no,"Countries: IRQ, KWT",Arabic spelling as listed in a University of Basrah lecture (un.uobasrah.edu.iq/lectures/1971.pdf)
+unit,Qibah Formation,تكوين قبة,place name,yes,Countries: SAU,Arabic spelling of the place the unit is named after
+unit,Qirma Formation,تكوين قرما,transliterated,yes,Countries: JOR,Transliterated; no published Arabic form found
+unit,Qishn Formation,تكوين قشن,place name,no,"Countries: OMN, YEM",Arabic spelling of the place the unit is named after
+unit,Qom Formation,تكوين قم,place name,yes,Countries: IRN,Arabic spelling of the place the unit is named after
+unit,Qurna Formation,تكوين القرنة,place name,yes,Countries: KWT,Arabic spelling of the place the unit is named after
+unit,Raha Formation,تكوين الراحة,transliterated,yes,Countries: IRQ,Transliterated; no published Arabic form found
+unit,Rann Formation,تكوين الران,place name,yes,Countries: ARE,Arabic spelling of the place the unit is named after
+unit,Ratawi Formation,تكوين رطاوي,published,no,"Countries: BHR, IRQ, KWT",Arabic spelling as listed in a University of Basrah lecture (un.uobasrah.edu.iq/lectures/1971.pdf)
+unit,Ratga Formation,تكوين الرتكة,place name,yes,Countries: IRQ,Arabic spelling of the place the unit is named after
 unit,Rayda Formation,تكوين ريدة,transliterated,yes,"Countries: ARE, OMN",Transliterated; no published Arabic form found
-unit,Rumaila Formation,تكوين الرميلة,published,no,"Countries: IRQ, KWT",Arabic spelling as listed in a University of Basrah lecture (un.uobasrah.edu.iq/lectures/1971.pdf)
-unit,Rus Formation,تكوين الرس,published,no,"Countries: ARE, KWT, OMN, QAT, SAU",Arabic spelling as listed in a University of Basrah lecture (un.uobasrah.edu.iq/lectures/1971.pdf)
-unit,Rutbah Formation,تكوين الرطبة,place name,no,Countries: SYR,Arabic spelling of the place the unit is named after
+unit,Razak Formation,تكوين رازك,place name,yes,Countries: IRN,Arabic spelling of the place the unit is named after
+unit,Rumaila Formation,تكوين الرميلة,published,no,"Countries: BHR, IRQ, KWT",Arabic spelling as listed in a University of Basrah lecture (un.uobasrah.edu.iq/lectures/1971.pdf)
+unit,Rus Formation,تكوين الرس,published,no,"Countries: ARE, BHR, IRQ, KWT, OMN, QAT, SAU, YEM",Arabic spelling as listed in a University of Basrah lecture (un.uobasrah.edu.iq/lectures/1971.pdf)
+unit,Rusayl Formation,تكوين الرسيل,place name,yes,Countries: OMN,Arabic spelling of the place the unit is named after
+unit,Rutbah Formation,تكوين الرطبة,place name,no,"Countries: IRQ, SYR",Arabic spelling of the place the unit is named after
 unit,Ruwaydha Formation,تكوين رويضة,transliterated,yes,Countries: ARE,Transliterated; no published Arabic form found
 unit,R’mah Formation,تكوين الرماح,transliterated,yes,Countries: SYR,Transliterated; no published Arabic form found
 unit,Sabunsuyu Formation,تكوين صابون صويو,transliterated,yes,Turkish name; Countries: TUR,Transliterated; no published Arabic form found
 unit,Sab’atayn Formation,تكوين السبعتين,place name,no,Sab'atayn basin; Countries: YEM,Arabic spelling of the place the unit is named after
+unit,Sachun Formation,تكوين ساجون,transliterated,yes,Countries: IRN,Transliterated; no published Arabic form found
 unit,Sadan Formation,تكوين سادان,transliterated,yes,Turkish name; Countries: TUR,Transliterated; no published Arabic form found
 unit,Sadi Formation,تكوين السعدي,published,no,Countries: IRQ,Arabic spelling as listed in a University of Basrah lecture (un.uobasrah.edu.iq/lectures/1971.pdf)
 unit,Sahmah Formation,تكوين سحمة,transliterated,yes,Countries: OMN,Transliterated; no published Arabic form found
 unit,Sahtan Group,مجموعة سحتن,place name,no,Wadi Sahtan; Countries: OMN,Arabic spelling of the place the unit is named after
 unit,Saih Nihayda Formation,تكوين سيح نهيدة,transliterated,yes,Countries: OMN,Transliterated; no published Arabic form found
 unit,Saiq Formation,تكوين سيق,place name,no,Saiq plateau; Countries: OMN,Arabic spelling of the place the unit is named after
+unit,Saiwan Formation,تكوين سيوان,place name,yes,Countries: OMN,Arabic spelling of the place the unit is named after
+unit,Salib Formation,تكوين صليب,place name,yes,Countries: JOR,Arabic spelling of the place the unit is named after
+unit,Salif Formation,تكوين الصليف,place name,yes,Countries: YEM,Arabic spelling of the place the unit is named after
 unit,Salil Formation,تكوين صليل,transliterated,yes,Countries: OMN,Transliterated; no published Arabic form found
 unit,Salima Limestone,حجر صليما الجيري,place name,no,Countries: LBN,Arabic spelling of the place the unit is named after
 unit,Salit Formation,تكوين سليت,transliterated,yes,Countries: JOR,Transliterated; no published Arabic form found
+unit,Sallah Formation,تكوين صلاح,transliterated,yes,Countries: SAU,Transliterated; no published Arabic form found
+unit,Salmiyah Formation,تكوين السالمية,place name,yes,Countries: OMN,Arabic spelling of the place the unit is named after
+unit,Sanamah Formation,تكوين سنامة,place name,yes,Countries: SAU,Arabic spelling of the place the unit is named after
 unit,Sannine Limestone,حجر صنين الجيري,place name,no,Countries: LBN,Arabic spelling of the place the unit is named after
 unit,Saq Formation,تكوين الساق,place name,no,Countries: SAU,Arabic spelling of the place the unit is named after
 unit,Sarah Formation,تكوين سارة,place name,no,Countries: SAU,Arabic spelling of the place the unit is named after
@@ -232,58 +367,100 @@ unit,Sargelu Formation,تكوين ساركلو,transliterated,yes,"Countries: IR
 unit,Sarki Formation,تكوين سركي,transliterated,yes,Countries: IRQ,Transliterated; no published Arabic form found
 unit,Sarmord Formation,تكوين سارمورد,transliterated,yes,Countries: IRQ,Transliterated; no published Arabic form found
 unit,Sarvak Formation,تكوين سروك,transliterated,yes,Persian name; Countries: IRN,Transliterated; no published Arabic form found
+unit,Satih Formation,تكوين سطيح,transliterated,yes,Countries: SYR,Transliterated; no published Arabic form found
+unit,Sawaneh Formation,تكوين الصوانة,place name,yes,Countries: SYR,Arabic spelling of the place the unit is named after
 unit,Sayindere Formation,تكوين صايندره,transliterated,yes,Turkish name; Countries: TUR,Transliterated; no published Arabic form found
 unit,Sa’ar Formation,تكوين سعر,transliterated,yes,Countries: YEM,Transliterated; no published Arabic form found
 unit,Seeb Formation,تكوين السيب,place name,no,Countries: OMN,Arabic spelling of the place the unit is named after
 unit,Sehkaniyan Formation,تكوين سيكانيان,transliterated,yes,Countries: IRQ,Transliterated; no published Arabic form found
+unit,Selmo Formation,تكوين شلمو,transliterated,yes,Countries: TUR,Transliterated; no published Arabic form found
 unit,Serikagni Formation,تكوين سريكاكني,transliterated,yes,Countries: IRQ,Transliterated; no published Arabic form found
+unit,Serjelu Formation,تكوين ساركلو,place name,yes,Countries: SYR,Arabic spelling of the place the unit is named after
+unit,Seyahou Formation,تكوين سياهو,transliterated,yes,Countries: IRN,Transliterated; no published Arabic form found
 unit,Seydisehir Formation,تكوين سيدي شهير,transliterated,yes,Turkish name; Countries: TUR,Transliterated; no published Arabic form found
 unit,Shabb Limestone,حجر شب الجيري,transliterated,yes,Countries: YEM,Transliterated; no published Arabic form found
+unit,Shagur Formation,تكوين الشاغور,place name,yes,Countries: JOR,Arabic spelling of the place the unit is named after
+unit,Shahbazan Formation,تكوين شهبازان,transliterated,yes,Countries: IRN,Transliterated; no published Arabic form found
+unit,Shama Formation,تكوين الشامة,transliterated,yes,Countries: OMN,Transliterated; no published Arabic form found
+unit,Shammar Group,مجموعة شمر,place name,yes,Countries: SAU,Arabic spelling of the place the unit is named after
 unit,Sharwayn Formation,تكوين شروين,place name,no,Ras Sharwayn; Countries: YEM,Arabic spelling of the place the unit is named after
 unit,Shilaif Formation,تكوين شليف,transliterated,yes,"Countries: ARE, SAU",Transliterated; no published Arabic form found
 unit,Shiranish Formation,تكوين شيرانش,published,no,"Countries: IRQ, SYR",Arabic spelling as listed in a University of Basrah lecture (un.uobasrah.edu.iq/lectures/1971.pdf)
+unit,Shirgesht Formation,تكوين شيركشت,transliterated,yes,Countries: IRN,Transliterated; no published Arabic form found
 unit,Shuayb Formation,تكوين شعيب,place name,no,Wadi Shuayb; Countries: JOR,Arabic spelling of the place the unit is named after
 unit,Shuqra Formation,تكوين شقرة,place name,no,Countries: YEM,Arabic spelling of the place the unit is named after
 unit,Shuram Formation,تكوين شرم,transliterated,yes,Countries: OMN,Transliterated; no published Arabic form found
-unit,Shu’aiba Formation,تكوين الشعيبة,published,no,"Countries: ARE, IRQ, KWT, OMN, QAT, SAU",Arabic spelling as listed in a University of Basrah lecture (un.uobasrah.edu.iq/lectures/1971.pdf)
+unit,Shu’aiba Formation,تكوين الشعيبة,published,no,"Countries: ARE, BHR, IRQ, KWT, OMN, QAT, SAU",Arabic spelling as listed in a University of Basrah lecture (un.uobasrah.edu.iq/lectures/1971.pdf)
 unit,Simsima Formation,تكوين سمسمة,transliterated,yes,"Countries: ARE, OMN, QAT",Transliterated; no published Arabic form found
+unit,Sinan Formation,تكوين سنان,place name,yes,Countries: TUR,Arabic spelling of the place the unit is named after
+unit,Sinjar Formation,تكوين سنجار,place name,yes,Countries: IRQ,Arabic spelling of the place the unit is named after
+unit,Siq Sandstone,حجر السيق الرملي,place name,yes,Countries: SAU,Arabic spelling of the place the unit is named after
+unit,Sirab Formation,تكوين سراب,place name,yes,Countries: OMN,Arabic spelling of the place the unit is named after
+unit,Slenfeh Formation,تكوين صلنفة,place name,yes,Countries: SYR,Arabic spelling of the place the unit is named after
+unit,Soltan Meidan Volcanics,بركانيات سلطان ميدان,place name,yes,Countries: IRN,Arabic spelling of the place the unit is named after
 unit,Soltanieh Formation,تكوين سلطانية,transliterated,yes,Persian name; Countries: IRN,Transliterated; no published Arabic form found
 unit,Sort Dere Formation,تكوين سورت دره,transliterated,yes,Turkish name; Countries: TUR,Transliterated; no published Arabic form found
 unit,Sosink Formation,تكوين سوسينك,transliterated,yes,"Turkish name; Countries: SYR, TUR",Transliterated; no published Arabic form found
 unit,Soukhne Formation,تكوين السخنة,place name,no,Al Sukhnah; Countries: SYR,Arabic spelling of the place the unit is named after
 unit,Subeihi Formation,تكوين صبيحي,transliterated,yes,Countries: JOR,Transliterated; no published Arabic form found
-unit,Sudair Formation,تكوين سدير,place name,no,"Countries: ARE, KWT, OMN, SAU",Arabic spelling of the place the unit is named after
-unit,Sulaiy Formation,تكوين السلي,place name,no,"Countries: IRQ, QAT, SAU",Arabic spelling of the place the unit is named after
+unit,Sudair Formation,تكوين سدير,place name,no,"Countries: ARE, BHR, KWT, OMN, SAU, YEM",Arabic spelling of the place the unit is named after
+unit,Sulaiy Formation,تكوين السلي,place name,no,"Countries: BHR, IRQ, QAT, SAU",Arabic spelling of the place the unit is named after
+unit,Sur Formation,تكوين صور,place name,yes,Sur in Oman; Countries: OMN,Arabic spelling of the place the unit is named after
 unit,Surgah Formation,تكوين سورغاه,transliterated,yes,Persian name; Countries: IRN,Transliterated; no published Arabic form found
 unit,Surmeh Formation,تكوين سورمه,transliterated,yes,Persian name; Countries: IRN,Transliterated; no published Arabic form found
 unit,Suwayma Formation,تكوين السويمة,place name,no,Countries: JOR,Arabic spelling of the place the unit is named after
 unit,Suwei Formation,تكوين صويع,transliterated,yes,Countries: QAT,Transliterated; no published Arabic form found
 unit,Swab Formation,تكوين صواب,transliterated,yes,Countries: SYR,Transliterated; no published Arabic form found
+unit,Tahwah Formation,تكوين طهوة,place name,yes,Countries: OMN,Arabic spelling of the place the unit is named after
+unit,Taleh Zang Formation,تكوين تله زنك,place name,yes,Countries: IRN,Arabic spelling of the place the unit is named after
+unit,Tanjero Formation,تكوين تانجيرو,place name,yes,Countries: IRQ,Arabic spelling of the place the unit is named after
 unit,Tanuma Formation,تكوين التنومة,published,no,"Countries: IRQ, KWT",Arabic spelling as listed in a University of Basrah lecture (un.uobasrah.edu.iq/lectures/1971.pdf)
 unit,Taqa Formation,تكوين طاقة,place name,no,"Taqah, Dhofar; Countries: OMN, YEM",Arabic spelling of the place the unit is named after
 unit,Tarbur Formation,تكوين تاربور,transliterated,yes,Persian name; Countries: IRN,Transliterated; no published Arabic form found
 unit,Tawil Formation,تكوين الطويل,place name,no,"Countries: QAT, SAU",Arabic spelling of the place the unit is named after
+unit,Tawilah Group,مجموعة الطويلة,place name,yes,Countries: YEM,Arabic spelling of the place the unit is named after
 unit,Tayarat Formation,تكوين طيارات,published,no,"Countries: IRQ, KWT",Arabic spelling as listed in a University of Basrah lecture (un.uobasrah.edu.iq/lectures/1971.pdf)
 unit,Tayran Group,مجموعة تيران,transliterated,yes,Countries: SAU,Transliterated; no published Arabic form found
+unit,Terbuzek Formation,تكوين تربوزك,transliterated,yes,Countries: TUR,Transliterated; no published Arabic form found
+unit,Thalbah Group,مجموعة ثلبة,place name,yes,Countries: SAU,Arabic spelling of the place the unit is named after
+unit,Trebeel Formation,تكوين طريبيل,place name,yes,Countries: JOR,Arabic spelling of the place the unit is named after
 unit,Tubeiliyat Formation,تكوين الطبيليات,transliterated,yes,Countries: JOR,Transliterated; no published Arabic form found
-unit,Tuwaiq Mountain Formation,تكوين جبل طويق,place name,no,"Countries: OMN, SAU",Arabic spelling of the place the unit is named after
+unit,Tuwaiq Mountain Formation,تكوين جبل طويق,place name,no,"Countries: BHR, OMN, SAU",Arabic spelling of the place the unit is named after
 unit,Tuwayil Formation,تكوين الطويّل,transliterated,yes,Kept apart from Tawil (الطويل) by the shadda; Countries: ARE,Transliterated; no published Arabic form found
+unit,Ubaid Formation,تكوين عبيد,place name,yes,Countries: IRQ,Arabic spelling of the place the unit is named after
 unit,Uludere Formation,تكوين أولودره,place name,yes,"Uludere, Hakkari; Countries: TUR",Arabic spelling of the place the unit is named after
-unit,Umm Er Radhuma Formation,تكوين أم الرضمة,published,no,"The Basrah list writes أم رضمة; Countries: ARE, IRQ, KWT, OMN, QAT, SAU, YEM",Arabic spelling as listed in a University of Basrah lecture (un.uobasrah.edu.iq/lectures/1971.pdf)
+unit,Umm Er Radhuma Formation,تكوين أم الرضمة,published,no,"The Basrah list writes أم رضمة; Countries: ARE, BHR, IRQ, KWT, OMN, QAT, SAU, YEM",Arabic spelling as listed in a University of Basrah lecture (un.uobasrah.edu.iq/lectures/1971.pdf)
+unit,Umm Ghaddah Formation,تكوين أم غضا,place name,yes,Countries: JOR,Arabic spelling of the place the unit is named after
 unit,Umm Irna Formation,تكوين أم إرنا,transliterated,yes,Countries: JOR,Transliterated; no published Arabic form found
 unit,Umm Ishrin Formation,تكوين أم عشرين,place name,no,Countries: JOR,Arabic spelling of the place the unit is named after
 unit,Umm Rijam Formation,تكوين أم رجام,place name,no,Countries: JOR,Arabic spelling of the place the unit is named after
 unit,Umm Sahm Formation,تكوين أم سهم,transliterated,yes,Countries: JOR,Transliterated; no published Arabic form found
-unit,Unayzah Formation,تكوين عنيزة,place name,no,Countries: SAU,Arabic spelling of the place the unit is named after
+unit,Unayzah Formation,تكوين عنيزة,place name,no,"Countries: KWT, SAU",Arabic spelling of the place the unit is named after
+unit,Upper Fars Formation,تكوين فارس العلوي,translated,yes,Countries: SYR,Translated
+unit,Upper Red Formation,تكوين الأحمر العلوي,translated,yes,Countries: IRN,Translated
+unit,Usfan Formation,تكوين عسفان,place name,yes,Countries: SAU,Arabic spelling of the place the unit is named after
 unit,Wadi As Sir Formation,تكوين وادي السير,place name,no,Countries: JOR,Arabic spelling of the place the unit is named after
 unit,Wadi Shallala Formation,تكوين وادي الشلالة,place name,no,Countries: JOR,Arabic spelling of the place the unit is named after
 unit,Wadi Umm Ghudran Formation,تكوين وادي أم غدران,place name,no,Countries: JOR,Arabic spelling of the place the unit is named after
-unit,Wara Formation,تكوين وارة,place name,no,"Countries: IRQ, KWT",Arabic spelling of the place the unit is named after
+unit,Wajid Formation,تكوين الوجيد,place name,yes,Countries: YEM,Arabic spelling of the place the unit is named after
+unit,Wara Formation,تكوين وارة,place name,no,"Countries: BHR, IRQ, KWT",Arabic spelling of the place the unit is named after
 unit,Wasia Formation,تكوين الواسع,place name,no,Countries: SAU,Arabic spelling of the place the unit is named after
-unit,Yamama Formation,تكوين اليمامة,published,no,"The Basrah list writes يمامة; Countries: IRQ, QAT, SAU",Arabic spelling as listed in a University of Basrah lecture (un.uobasrah.edu.iq/lectures/1971.pdf)
+unit,Yamama Formation,تكوين اليمامة,published,no,"The Basrah list writes يمامة; Countries: BHR, IRQ, QAT, SAU",Arabic spelling as listed in a University of Basrah lecture (un.uobasrah.edu.iq/lectures/1971.pdf)
+unit,Yavuzeli Basalt,بازلت ياووزلي,place name,yes,Countries: TUR,Arabic spelling of the place the unit is named after
+unit,Yemen Volcanic Group,مجموعة اليمن البركانية,place name,yes,Countries: YEM,Arabic spelling of the place the unit is named after
+unit,Yiginli Formation,تكوين يغينلي,transliterated,yes,Countries: TUR,Transliterated; no published Arabic form found
+unit,Yurteri Formation,تكوين يورتيري,transliterated,yes,Countries: TUR,Transliterated; no published Arabic form found
+unit,Zabuk Formation,تكوين زابوك,transliterated,yes,"Countries: SYR, TUR",Transliterated; no published Arabic form found
+unit,Zahle Formation,تكوين زحلة,place name,yes,Countries: LBN,Arabic spelling of the place the unit is named after
+unit,Zaigun Formation,تكوين زايغون,transliterated,yes,Countries: IRN,Transliterated; no published Arabic form found
+unit,Zakeen Formation,تكوين زاكين,transliterated,yes,Countries: IRN,Transliterated; no published Arabic form found
 unit,Zakum Formation,تكوين زاكوم,place name,no,Countries: ARE,Arabic spelling of the place the unit is named after
 unit,Zangura Formation,تكوين زنكورا,transliterated,yes,Countries: IRQ,Transliterated; no published Arabic form found
 unit,Zard Kuh Formation,تكوين زردكوه,transliterated,yes,Persian name; Countries: IRN,Transliterated; no published Arabic form found
+unit,Zarqa Formation,تكوين الزرقاء,place name,yes,Countries: SAU,Arabic spelling of the place the unit is named after
+unit,Zaydiyah Formation,تكوين الزيدية,place name,yes,Countries: YEM,Arabic spelling of the place the unit is named after
+unit,Zbeideh Formation,تكوين زبيدة,place name,yes,Countries: SYR,Arabic spelling of the place the unit is named after
+unit,Zor Hauran Formation,تكوين زور حوران,place name,yes,Countries: IRQ,Arabic spelling of the place the unit is named after
 unit,Zubair Formation,تكوين الزبير,published,no,"Countries: IRQ, KWT",Arabic spelling as listed in a University of Basrah lecture (un.uobasrah.edu.iq/lectures/1971.pdf)
 member,Abu Zounnar Member,عضو أبو زنار,transliterated,yes,,Transliterated; no published Arabic form found
 member,Aghar Shale,طَفل أغار,transliterated,yes,,Transliterated; no published Arabic form found
@@ -455,6 +632,25 @@ member,Rayaman Member,عضو ريمان,transliterated,yes,Added in the second p
 member,Yuba Member,عضو يبع,transliterated,yes,Added in the second pass (draft),Transliterated; no published Arabic form found
 member,Nakhlah Member,عضو نخلة,transliterated,yes,Added in the second pass (draft),Transliterated; no published Arabic form found
 member,Sidr Member,عضو سدر,transliterated,yes,Added in the second pass (draft),Transliterated; no published Arabic form found
+member,Baba Formation,تكوين بابا,place name,yes,,Arabic spelling of the place the unit is named after
+member,Badayi Formation,تكوين البدائع,place name,yes,,Arabic spelling of the place the unit is named after
+member,Bajwan Formation,تكوين باجوان,place name,yes,,Arabic spelling of the place the unit is named after
+member,Chal-e Shah Formation,تكوين جال شاه,transliterated,yes,,Transliterated; no published Arabic form found
+member,Fiq Formation,تكوين فيق,place name,yes,,Arabic spelling of the place the unit is named after
+member,Ghubrah Formation,تكوين الغبرة,place name,yes,,Arabic spelling of the place the unit is named after
+member,Haradh Formation,تكوين حرض,place name,yes,,Arabic spelling of the place the unit is named after
+member,Hashim Formation,تكوين هاشم,place name,yes,,Arabic spelling of the place the unit is named after
+member,Jifn Formation,تكوين جفن,place name,yes,,Arabic spelling of the place the unit is named after
+member,Karim Formation,تكوين كريم,place name,yes,,Arabic spelling of the place the unit is named after
+member,Lahbari Member,عضو لهبري,transliterated,yes,,Transliterated; no published Arabic form found
+member,Ridam Formation,تكوين ردام,transliterated,yes,,Transliterated; no published Arabic form found
+member,Rubtayn Formation,تكوين ربتين,transliterated,yes,,Transliterated; no published Arabic form found
+member,Saqlah Formation,تكوين صقلة,place name,yes,,Arabic spelling of the place the unit is named after
+member,Sheikh Alas Formation,تكوين شيخ علاس,place name,yes,,Arabic spelling of the place the unit is named after
+member,Shurau Formation,تكوين شوراو,place name,yes,,Arabic spelling of the place the unit is named after
+member,Tarjil Formation,تكوين ترجيل,place name,yes,,Arabic spelling of the place the unit is named after
+member,Umm Al ’Aisah Formation,تكوين أم العيسة,place name,yes,,Arabic spelling of the place the unit is named after
+member,Zhufar Formation,تكوين ظفر,transliterated,yes,,Transliterated; no published Arabic form found
 country,Jordan,الأردن,established,no,,Common Arabic geological or place name
 country,Syria,سوريا,established,no,,Common Arabic geological or place name
 country,Iraq,العراق,established,no,,Common Arabic geological or place name
@@ -793,6 +989,10 @@ mfsage,"Palaeogene (early Oligocene, early Rupelian)",الباليوجين (ال
 mfsage,Palaeogene (late Palaeocene),الباليوجين (الباليوسين المتأخر),translated,no,,Translated
 mfsage,"Precambrian, Late Vendian",ما قبل الكمبري، الفندي المتأخر,translated,no,,Translated
 mfsage,"Precambrian, Vendian",ما قبل الكمبري، الفندي,translated,no,,Translated
+rank,Supergroup,مجموعة عظمى,translated,no,,Translated
+rank,Member,عضو,established,no,,Common Arabic geological or place name
+rank,Informal unit,وحدة غير رسمية,translated,no,,Translated
+rank,Not known,غير معروف,translated,no,,Translated
 region,Abu Dhabi,أبوظبي,established,no,,Common Arabic geological or place name
 region,Ajlun Group,مجموعة عجلون,place name,no,,Arabic spelling of the place the unit is named after
 region,Alborz,البرز,established,no,,Common Arabic geological or place name
@@ -997,6 +1197,34 @@ mfspos,middle,الوسط,translated,no,,Translated
 mfspos,top,القمة,translated,no,,Translated
 mfspos,lower,الجزء السفلي,translated,no,,Translated
 mfspos,upper,الجزء العلوي,translated,no,,Translated
+region,Adiyaman and Gaziantep,أديامان وغازي عنتاب,place name,yes,,Arabic spelling of the place the unit is named after
+region,Bekaa,البقاع,established,no,,Common Arabic geological or place name
+region,Central Arabia outcrop,منكشفات وسط الجزيرة العربية,translated,no,,Translated
+region,Coastal Range outcrop,منكشفات السلسلة الساحلية,translated,no,,Translated
+region,Dibba Zone outcrop,منكشفات نطاق دبا,translated,yes,,Translated
+region,Eastern Oman outcrop,منكشفات شرق عُمان,translated,no,,Translated
+region,Haushi-Huqf outcrop,منكشفات حوشي–الحقف,place name,no,,Arabic spelling of the place the unit is named after
+region,Interior Fars,فارس الداخلية,translated,no,,Translated
+region,Lebanese coast,الساحل اللبناني,translated,no,,Translated
+region,Lurestan,لرستان,established,no,,Common Arabic geological or place name
+region,North and Central Arabia,شمال الجزيرة العربية ووسطها,translated,no,,Translated
+region,Northern subsurface,تحت سطح الشمال,translated,no,,Translated
+region,Outcrop,المنكشفات,translated,no,,Translated
+region,Rub’ Al-Khali,الربع الخالي,established,no,,Common Arabic geological or place name
+region,South and central Iraq,جنوب العراق ووسطه,translated,no,,Translated
+region,Southwest (Wajid outcrop),الجنوب الغربي (منكشفات الوجيد),translated,no,,Translated
+region,Tihamah,تهامة,established,no,,Common Arabic geological or place name
+region,Western highlands,المرتفعات الغربية,translated,no,,Translated
+region,Western highlands to Masila,من المرتفعات الغربية إلى المسيلة,translated,no,,Translated
+area,Bahrain Island,جزيرة البحرين,established,no,,Common Arabic geological or place name
+area,Rub’ Al-Khali,الربع الخالي,established,no,,Common Arabic geological or place name
+area,Southwest (Wajid),الجنوب الغربي (الوجيد),translated,no,,Translated
+area,Western highlands,المرتفعات الغربية,translated,no,,Translated
+basis,Southern edge of the Rub’ Al-Khali basin in north and northeast Yemen,الحافة الجنوبية لحوض الربع الخالي في شمال اليمن وشمال شرقه,translated,no,,Translated
+basis,The island and its oil field,الجزيرة وحقلها النفطي,translated,no,,Translated
+basis,"The island and its oil field, from the works listed with each unit",الجزيرة وحقلها النفطي، من الأعمال المذكورة مع كل وحدة,translated,no,,Translated
+basis,Wajid outcrop belt in southwest Saudi Arabia,حزام منكشفات الوجيد في جنوب غرب السعودية,translated,no,,Translated
+basis,"Western highlands, the Tihamah plain and the Aden volcanics",المرتفعات الغربية وسهل تهامة وبركانيات عدن,translated,no,,Translated
 hiatus,Gap in compiled record,فجوة في السجل المجموع,translated,no,,Translated
 hiatus,Younger units not compiled,لم تُجمع الوحدات الأحدث,translated,no,,Translated
 hiatus,'Hercynian' unconformity (AP4/AP5),عدم التوافق «الهرسيني» (AP4/AP5),translated,no,,Translated
@@ -1047,20 +1275,56 @@ note,"Zubair deltaics pass laterally into Sarmord marls, then Balambo basinal fa
 note,Basinal Kometan deposited in front of the Mishrif shelf,ترسب كوميتان الحوضي أمام رف المشرف,translated,no,,Translated
 note,Kometan passes northeast into the top of the Balambo,يتحول كوميتان نحو الشمال الشرقي إلى أعلى بالامبو,translated,no,,Translated
 note,K70 lies in Hawar shales in Abu Dhabi; the base Shu'aiba is diachronous,يقع K70 في طَفل حوار في أبوظبي؛ وقاعدة الشعيبة متباينة العمر,translated,no,,Translated
+note,No work read says what this interval holds,لا يذكر أي عمل مقروء ما تضمه هذه الفترة,translated,no,,Translated
+note,"Uplift, emergence and erosion in the Oligocene; the Miocene conglomerate lies unconformably on older rocks.",رفع وانكشاف وتعرية في الأوليجوسين؛ ويعلو كونغلوميرات الميوسين صخورًا أقدم بعدم توافق.,translated,no,,Translated
+note,Regression in the Late Triassic and Early Jurassic.,انحسار بحري في الترياسي المتأخر والجوراسي المبكر.,translated,no,,Translated
+note,Ram unconformity.,عدم توافق رم.,translated,no,,Translated
+note,"Pleistocene and Holocene deposits, among them the Lisan Formation (late Pleistocene, too short to draw).",رواسب البليستوسين والهولوسين، ومنها تكوين اللسان (البليستوسين المتأخر، وفترته أقصر من أن تُرسم).,translated,no,,Translated
+note,The Euphrates lies directly on the Chilou in northeast Syria.,يعلو تكوين الفرات تكوين شيلو مباشرة في شمال شرق سوريا.,translated,yes,,Translated
+note,Unconformity between the Aaliji and the Jaddala in northeast Syria.,عدم توافق بين عاليجي والجدالة في شمال شرق سوريا.,translated,yes,,Translated
+note,The Massive Limestone (Soukhne) lies directly on the R’mah Chert.,يعلو الحجر الجيري الكتلي (السخنة) صوان الرماح مباشرة.,translated,yes,,Translated
+note,Unconformity below the Sargelu.,عدم توافق أسفل ساركلو.,translated,no,,Translated
+note,The Chia Zairi lies directly on the Ga’ara.,يعلو جيا زيري تكوين الكعرة مباشرة.,translated,yes,,Translated
+note,Mid-Carboniferous hiatus.,فجوة ترسيبية في منتصف الكربوني.,translated,no,,Translated
+note,"Late Silurian to Late Devonian hiatus. Aqrawi (1998, p. 232) shows Devonian rocks with no formation name in wells Akkas-1 and Rumaila North-172.","فجوة ترسيبية من السيلوري المتأخر إلى الديفوني المتأخر. ويبين عمل Aqrawi (1998, p. 232) صخورًا ديفونية بلا اسم تكوين في البئرين عكاس-1 والرميلة الشمالي-172.",translated,no,,Translated
+note,The base of the Khabour is not exposed and no well has reached it.,قاعدة الخابور غير منكشفة ولم تبلغها أي بئر.,translated,no,,Translated
+note,The Jurassic lies unconformably on the Triassic Mahil.,يعلو الجوراسي تكوين محيل الترياسي بعدم توافق.,translated,no,,Translated
+note,The Khuff lies conformably on the upper Gharif.,يعلو الخف الجزء العلوي من الغريف بتوافق.,translated,no,,Translated
+note,Hiatus between the Sahmah and the Misfar.,فجوة ترسيبية بين سحمة ومسفر.,translated,yes,,Translated
+note,Quaternary gravels and sand.,حصى ورمال رباعية.,translated,no,,Translated
+note,The units are conformable.,الوحدات متوافقة.,translated,no,,Translated
+note,Unconformity above the Asmari.,عدم توافق فوق آسماري.,translated,no,,Translated
+note,Quaternary surficial deposits.,رواسب سطحية رباعية.,translated,no,,Translated
+note,The Hofuf lies unconformably on the Dam.,يعلو الهفوف الدام بعدم توافق.,translated,no,,Translated
+note,Aalenian hiatus.,فجوة ترسيبية في الآليني.,translated,no,,Translated
+note,Early Jurassic hiatus.,فجوة ترسيبية في الجوراسي المبكر.,translated,no,,Translated
+note,No upper Eocene or Oligocene rocks. Miocene rocks lie unconformably on the Dammam and have no formal name; beach sand and sabkha are younger.,لا صخور من الإيوسين العلوي أو الأوليجوسين. تعلو صخور الميوسين الدمام بعدم توافق وليس لها اسم رسمي؛ ورمال الشواطئ والسبخات أحدث.,translated,no,,Translated
+note,Pre-rift unconformity.,عدم توافق ما قبل التصدع.,translated,no,,Translated
+note,"Pre-Unayzah unconformity. Konert et al. (2001, p. 413) place the Unayzah-C member in this interval.","عدم توافق ما قبل عنيزة. ويضع عمل Konert et al. (2001, p. 413) عضو عنيزة-C في هذه الفترة.",translated,no,,Translated
+note,Unconformity below the Berwath.,عدم توافق أسفل برواث.,translated,no,,Translated
+note,The Jauf lies directly on the Tawil; the contact is a disconformity.,يعلو الجوف الطويل مباشرة، والتماس عدم توافق متوازٍ.,translated,yes,,Translated
+note,Pre-Tawil unconformity.,عدم توافق ما قبل الطويل.,translated,no,,Translated
+note,Regional erosion and non-deposition before the Toarcian.,تعرية إقليمية وانعدام ترسيب قبل التوارسي.,translated,no,,Translated
+note,The Kuwait Group reaches into the Quaternary with no formation named.,تمتد مجموعة الكويت إلى الرباعي بلا اسم تكوين.,translated,no,,Translated
+note,Karst surface and hiatus at the top of the Salima.,سطح كارستي وفجوة ترسيبية أعلى صليما.,translated,yes,,Translated
+note,"The Silvan Group (Firat, Lice) lies unconformably on the Midyat Group.",تعلو مجموعة سيلفان (فرات، ليجه) مجموعة مديات بعدم توافق.,translated,yes,,Translated
+note,"The Dadas Formation is placed here, from the early Silurian up.",يوضع تكوين دداش هنا، من السيلوري المبكر فأعلى.,translated,yes,,Translated
+note,The Dadas shale lies directly on the Yurteri Formation.,يعلو طَفل دداش تكوين يورتيري مباشرة.,translated,yes,,Translated
+note,The Bedinan lies directly on the Konur Formation.,يعلو بدينان تكوين كونور مباشرة.,translated,yes,,Translated
+note,The Sadan lies directly on the Telbesmi (Derik) Formation.,يعلو سادان تكوين تلبسمي (ديريك) مباشرة.,translated,yes,,Translated
+note,Quaternary alluvium.,رواسب نهرية رباعية.,translated,no,,Translated
+note,Pre-Khuff unconformity at the base of the Khuff.,عدم توافق ما قبل الخف عند قاعدة الخف.,translated,no,,Translated
 hiatus,'Hercynian' unconformity (AP4/AP5); Onset of 'Hercynian' uplift (AP3/AP4),عدم التوافق «الهرسيني» (AP4/AP5)؛ بداية الرفع «الهرسيني» (AP3/AP4),translated,no,Made of the parts above,Translated
-hiatus,Base Khuff unconformity (AP5/AP6); 'Hercynian' unconformity (AP4/AP5),عدم التوافق عند قاعدة الخف (AP5/AP6)؛ عدم التوافق «الهرسيني» (AP4/AP5),translated,no,Made of the parts above,Translated
-hiatus,Early Jurassic unconformity (AP6/AP7); Base Khuff unconformity (AP5/AP6); 'Hercynian' unconformity (AP4/AP5); Onset of 'Hercynian' uplift (AP3/AP4); Late Ordovician glacial unconformity,عدم التوافق في الجوراسي المبكر (AP6/AP7)؛ عدم التوافق عند قاعدة الخف (AP5/AP6)؛ عدم التوافق «الهرسيني» (AP4/AP5)؛ بداية الرفع «الهرسيني» (AP3/AP4)؛ عدم التوافق الجليدي في الأوردوفيشي المتأخر,translated,no,Made of the parts above,Translated
 hiatus,'Hercynian' unconformity (AP4/AP5); Onset of 'Hercynian' uplift (AP3/AP4); Late Ordovician glacial unconformity,عدم التوافق «الهرسيني» (AP4/AP5)؛ بداية الرفع «الهرسيني» (AP3/AP4)؛ عدم التوافق الجليدي في الأوردوفيشي المتأخر,translated,no,Made of the parts above,Translated
 hiatus,Base Khuff unconformity (AP5/AP6); 'Hercynian' unconformity (AP4/AP5); Onset of 'Hercynian' uplift (AP3/AP4),عدم التوافق عند قاعدة الخف (AP5/AP6)؛ عدم التوافق «الهرسيني» (AP4/AP5)؛ بداية الرفع «الهرسيني» (AP3/AP4),translated,no,Made of the parts above,Translated
-hiatus,Late Aptian unconformity; Latest Jurassic unconformity (AP7/AP8),عدم التوافق في أواخر الأبتي؛ عدم التوافق في نهاية الجوراسي (AP7/AP8),translated,no,Made of the parts above,Translated
+hiatus,Late Eocene to Oligocene unconformity (AP10/AP11 boundary); Base Palaeogene unconformity (AP9/AP10 boundary),عدم التوافق من الإيوسين المتأخر إلى الأوليغوسين (حد AP10/AP11)؛ عدم التوافق عند قاعدة الباليوجين (حد AP9/AP10),translated,no,Made of the parts above,Translated
 note,Late Ordovician glacial unconformity,عدم التوافق الجليدي في الأوردوفيشي المتأخر,translated,no,Made of the parts above,Translated
 note,'Hercynian' unconformity (AP4/AP5); Onset of 'Hercynian' uplift (AP3/AP4),عدم التوافق «الهرسيني» (AP4/AP5)؛ بداية الرفع «الهرسيني» (AP3/AP4),translated,no,Made of the parts above,Translated
 note,Latest Jurassic unconformity (AP7/AP8),عدم التوافق في نهاية الجوراسي (AP7/AP8),translated,no,Made of the parts above,Translated
 note,Late Eocene to Oligocene unconformity (AP10/AP11 boundary),عدم التوافق من الإيوسين المتأخر إلى الأوليغوسين (حد AP10/AP11),translated,no,Made of the parts above,Translated
 note,Middle Turonian unconformity (AP8/AP9 boundary),عدم التوافق في منتصف التوروني (حد AP8/AP9),translated,no,Made of the parts above,Translated
-note,Base Khuff unconformity (AP5/AP6); 'Hercynian' unconformity (AP4/AP5),عدم التوافق عند قاعدة الخف (AP5/AP6)؛ عدم التوافق «الهرسيني» (AP4/AP5),translated,no,Made of the parts above,Translated
-note,Late Aptian unconformity,عدم التوافق في أواخر الأبتي,translated,no,Made of the parts above,Translated
 note,Onset of 'Hercynian' uplift (AP3/AP4),بداية الرفع «الهرسيني» (AP3/AP4),translated,no,Made of the parts above,Translated
+note,Late Aptian unconformity,عدم التوافق في أواخر الأبتي,translated,no,Made of the parts above,Translated
 note,Base Palaeogene unconformity (AP9/AP10 boundary),عدم التوافق عند قاعدة الباليوجين (حد AP9/AP10),translated,no,Made of the parts above,Translated
 note,'Hercynian' unconformity (AP4/AP5),عدم التوافق «الهرسيني» (AP4/AP5),translated,no,Made of the parts above,Translated
 note,Early Jurassic unconformity (AP6/AP7); Base Khuff unconformity (AP5/AP6); 'Hercynian' unconformity (AP4/AP5); Onset of 'Hercynian' uplift (AP3/AP4); Late Ordovician glacial unconformity,عدم التوافق في الجوراسي المبكر (AP6/AP7)؛ عدم التوافق عند قاعدة الخف (AP5/AP6)؛ عدم التوافق «الهرسيني» (AP4/AP5)؛ بداية الرفع «الهرسيني» (AP3/AP4)؛ عدم التوافق الجليدي في الأوردوفيشي المتأخر,translated,no,Made of the parts above,Translated
@@ -1068,14 +1332,15 @@ note,'Hercynian' unconformity (AP4/AP5); Onset of 'Hercynian' uplift (AP3/AP4); 
 note,Base Khuff unconformity (AP5/AP6),عدم التوافق عند قاعدة الخف (AP5/AP6),translated,no,Made of the parts above,Translated
 note,Base Khuff unconformity (AP5/AP6); 'Hercynian' unconformity (AP4/AP5); Onset of 'Hercynian' uplift (AP3/AP4),عدم التوافق عند قاعدة الخف (AP5/AP6)؛ عدم التوافق «الهرسيني» (AP4/AP5)؛ بداية الرفع «الهرسيني» (AP3/AP4),translated,no,Made of the parts above,Translated
 note,Early Jurassic unconformity (AP6/AP7),عدم التوافق في الجوراسي المبكر (AP6/AP7),translated,no,Made of the parts above,Translated
-note,Late Aptian unconformity; Latest Jurassic unconformity (AP7/AP8),عدم التوافق في أواخر الأبتي؛ عدم التوافق في نهاية الجوراسي (AP7/AP8),translated,no,Made of the parts above,Translated
+note,Base Khuff unconformity (AP5/AP6); 'Hercynian' unconformity (AP4/AP5),عدم التوافق عند قاعدة الخف (AP5/AP6)؛ عدم التوافق «الهرسيني» (AP4/AP5),translated,no,Made of the parts above,Translated
+occ,Region in source: Southwest outcrop; drawn in 3 steps beside overlapping units,المنطقة في المصدر: منكشفات الجنوب الغربي؛ مرسوم على 3 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: Southwest outcrop,المنطقة في المصدر: منكشفات الجنوب الغربي,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: South Jordan,المنطقة في المصدر: جنوب الأردن,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: Dead Sea outcrop,المنطقة في المصدر: منكشفات البحر الميت,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: Western outcrop,المنطقة في المصدر: المنكشفات الغربية,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: Western outcrop and subsurface,المنطقة في المصدر: المنكشفات الغربية وتحت السطح,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: Western Jordan,المنطقة في المصدر: غرب الأردن,translated,no,Made of the region and fixed wording,Translated
-occ,Region in source: Widespread; drawn in 2 steps beside overlapping units,المنطقة في المصدر: واسع الانتشار؛ مرسوم على 2 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: Widespread; drawn in 3 steps beside overlapping units,المنطقة في المصدر: واسع الانتشار؛ مرسوم على 3 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: Ajlun Group,المنطقة في المصدر: مجموعة عجلون,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: Belqa Group,المنطقة في المصدر: مجموعة البلقاء,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: Southwest,المنطقة في المصدر: الجنوب الغربي,translated,no,Made of the region and fixed wording,Translated
@@ -1089,23 +1354,27 @@ occ,Region in source: Southeast and west,المنطقة في المصدر: ال�
 occ,Region in source: Palmyra-Sinjar basins,المنطقة في المصدر: حوضا تدمر وسنجار,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: Palmyra,المنطقة في المصدر: تدمر,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: Palmyra and Euphrates,المنطقة في المصدر: تدمر والفرات,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: Palmyra-Sinjar; drawn in 2 steps beside overlapping units,المنطقة في المصدر: تدمر–سنجار؛ مرسوم على 2 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: Palmyra-Sinjar,المنطقة في المصدر: تدمر–سنجار,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: Sinjar and Palmyra,المنطقة في المصدر: سنجار وتدمر,translated,no,Made of the region and fixed wording,Translated
-occ,Region in source: Southeast subsurface and Palmyra,المنطقة في المصدر: تحت سطح الجنوب الشرقي وتدمر,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: Southeast subsurface and Palmyra; drawn in 2 steps beside overlapping units,المنطقة في المصدر: تحت سطح الجنوب الشرقي وتدمر؛ مرسوم على 2 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: Southeast and west; drawn in 2 steps beside overlapping units,المنطقة في المصدر: الجنوب الشرقي والغرب؛ مرسوم على 2 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: East Syria (Tanf Group),المنطقة في المصدر: شرق سوريا (مجموعة التنف),translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: East Syria,المنطقة في المصدر: شرق سوريا,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: East Syria; drawn in 3 steps beside overlapping units,المنطقة في المصدر: شرق سوريا؛ مرسوم على 3 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: East Syria; drawn in 2 steps beside overlapping units,المنطقة في المصدر: شرق سوريا؛ مرسوم على 2 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: Southeast subsurface,المنطقة في المصدر: تحت سطح الجنوب الشرقي,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: Southeast subsurface and Palmyra,المنطقة في المصدر: تحت سطح الجنوب الشرقي وتدمر,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: Northeast Syria,المنطقة في المصدر: شمال شرق سوريا,translated,no,Made of the region and fixed wording,Translated
-occ,Region in source: Southeast and west; drawn in 2 steps beside overlapping units,المنطقة في المصدر: الجنوب الشرقي والغرب؛ مرسوم على 2 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: Western Desert and north,المنطقة في المصدر: الصحراء الغربية والشمال,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: Western Desert,المنطقة في المصدر: الصحراء الغربية,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: Subsurface; drawn in 3 steps beside overlapping units,المنطقة في المصدر: تحت السطح؛ مرسوم على 3 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: Western shelf,المنطقة في المصدر: الرف الغربي,translated,no,Made of the region and fixed wording,Translated
-occ,Region in source: Western Iraq,المنطقة في المصدر: غرب العراق,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: Western Iraq; drawn in 2 steps beside overlapping units,المنطقة في المصدر: غرب العراق؛ مرسوم على 2 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: Platform; drawn in 2 steps beside overlapping units,المنطقة في المصدر: المنصة؛ مرسوم على 2 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: Platform,المنطقة في المصدر: المنصة,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: Shelf,المنطقة في المصدر: الرف,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: South Iraq,المنطقة في المصدر: جنوب العراق,translated,no,Made of the region and fixed wording,Translated
-occ,Region in source: Platform; drawn in 2 steps beside overlapping units,المنطقة في المصدر: المنصة؛ مرسوم على 2 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: Foreland; drawn in 2 steps beside overlapping units,المنطقة في المصدر: الأرض الأمامية؛ مرسوم على 2 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: Foreland,المنطقة في المصدر: الأرض الأمامية,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: Basin,المنطقة في المصدر: الحوض,translated,no,Made of the region and fixed wording,Translated
@@ -1115,35 +1384,46 @@ occ,Region in source: Central Iraq; drawn in 2 steps beside overlapping units,ا
 occ,Region in source: Central and north Iraq; drawn in 2 steps beside overlapping units,المنطقة في المصدر: وسط العراق وشماله؛ مرسوم على 2 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: North and central Iraq,المنطقة في المصدر: شمال العراق ووسطه,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: Kirkuk embayment,المنطقة في المصدر: خليج كركوك,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: Platform; drawn in 3 steps beside overlapping units,المنطقة في المصدر: المنصة؛ مرسوم على 3 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: North Iraq,المنطقة في المصدر: شمال العراق,translated,no,Made of the region and fixed wording,Translated
-occ,Region in source: North Iraq outcrop,المنطقة في المصدر: منكشفات شمال العراق,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: North Iraq; drawn in 3 steps beside overlapping units,المنطقة في المصدر: شمال العراق؛ مرسوم على 3 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: North Iraq outcrop; drawn in 2 steps beside overlapping units,المنطقة في المصدر: منكشفات شمال العراق؛ مرسوم على 2 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: Central and north Iraq,المنطقة في المصدر: وسط العراق وشماله,translated,no,Made of the region and fixed wording,Translated
-occ,Region in source: Northeast basin; drawn in 2 steps beside overlapping units,المنطقة في المصدر: الحوض الشمالي الشرقي؛ مرسوم على 2 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: Northeast basin; drawn in 4 steps beside overlapping units,المنطقة في المصدر: الحوض الشمالي الشرقي؛ مرسوم على 4 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: North Iraq; drawn in 5 steps beside overlapping units,المنطقة في المصدر: شمال العراق؛ مرسوم على 5 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: North Iraq; drawn in 2 steps beside overlapping units,المنطقة في المصدر: شمال العراق؛ مرسوم على 2 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: North Iraq; drawn as a lens within Kometan Formation,المنطقة في المصدر: شمال العراق؛ مرسوم عدسةً داخل تكوين كوميتان,translated,no,Made of the region and fixed wording,Translated
-occ,Region in source: Zagros,المنطقة في المصدر: زاغروس,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: Zagros; drawn in 2 steps beside overlapping units,المنطقة في المصدر: زاغروس؛ مرسوم على 2 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: Alborz and Zagros,المنطقة في المصدر: البرز وزاغروس,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: Zagros,المنطقة في المصدر: زاغروس,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: Lurestan (Garau basin),المنطقة في المصدر: لرستان (حوض كرو),translated,no,Made of the region and fixed wording,Translated
-occ,"Region in source: Zagros foredeep; diachronous contact, slope drawn approximately",المنطقة في المصدر: الحوض الأمامي العميق لزاغروس؛ تماس متباين العمر، والميل مرسوم تقريبيًا,translated,no,Made of the region and fixed wording,Translated
+occ,"Region in source: Zagros foredeep; drawn in 3 steps beside overlapping units; diachronous contact, slope drawn approximately",المنطقة في المصدر: الحوض الأمامي العميق لزاغروس؛ مرسوم على 3 درجات بجوار وحدات متداخلة؛ تماس متباين العمر، والميل مرسوم تقريبيًا,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: Zagros foredeep; drawn in 3 steps beside overlapping units,المنطقة في المصدر: الحوض الأمامي العميق لزاغروس؛ مرسوم على 3 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated
 occ,"Region in source: Zagros; diachronous contact, slope drawn approximately",المنطقة في المصدر: زاغروس؛ تماس متباين العمر، والميل مرسوم تقريبيًا,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: Fars and Khuzestan,المنطقة في المصدر: فارس وخوزستان,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: Khuzestan,المنطقة في المصدر: خوزستان,translated,no,Made of the region and fixed wording,Translated
+occ,"Region in source: Zagros foredeep; diachronous contact, slope drawn approximately",المنطقة في المصدر: الحوض الأمامي العميق لزاغروس؛ تماس متباين العمر، والميل مرسوم تقريبيًا,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: Coastal Fars,المنطقة في المصدر: فارس الساحلية,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: Fars; drawn as a lens within Gurpi Formation; pinches out into Gurpi Formation,المنطقة في المصدر: فارس؛ مرسوم عدسةً داخل تكوين كوربي؛ يتلاشى في تكوين كوربي,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: Fars; drawn as a lens within Pabdeh Formation; pinches out into Pabdeh Formation,المنطقة في المصدر: فارس؛ مرسوم عدسةً داخل تكوين بابده؛ يتلاشى في تكوين بابده,translated,no,Made of the region and fixed wording,Translated
+occ,"Region in source: Zagros; drawn in 2 steps beside overlapping units; diachronous contact, slope drawn approximately",المنطقة في المصدر: زاغروس؛ مرسوم على 2 درجات بجوار وحدات متداخلة؛ تماس متباين العمر، والميل مرسوم تقريبيًا,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: Alborz and central Iran,المنطقة في المصدر: البرز ووسط إيران,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: Alborz and Zagros; drawn in 2 steps beside overlapping units,المنطقة في المصدر: البرز وزاغروس؛ مرسوم على 2 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: Alborz,المنطقة في المصدر: البرز,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: Alborz; drawn in 2 steps beside overlapping units,المنطقة في المصدر: البرز؛ مرسوم على 2 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: Central Iran,المنطقة في المصدر: وسط إيران,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: Dhofar,المنطقة في المصدر: ظفار,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: Dhofar (basinal); drawn in 2 steps beside overlapping units,المنطقة في المصدر: ظفار (سحنات الحوض)؛ مرسوم على 2 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: Interior,المنطقة في المصدر: الداخل,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: South Oman Salt Basin,المنطقة في المصدر: حوض الملح في جنوب عُمان,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: Interior; drawn in 3 steps beside overlapping units,المنطقة في المصدر: الداخل؛ مرسوم على 3 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: Interior and foredeep,المنطقة في المصدر: الداخل والحوض الأمامي العميق,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: North Oman,المنطقة في المصدر: شمال عُمان,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: North Oman outcrop,المنطقة في المصدر: منكشفات شمال عُمان,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: Oman Mountains,المنطقة في المصدر: جبال عُمان,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: Oman Mountains foredeep; drawn as a lens within Fiqa Formation; pinches out into Fiqa Formation,المنطقة في المصدر: الحوض الأمامي العميق لجبال عُمان؛ مرسوم عدسةً داخل تكوين فيقا؛ يتلاشى في تكوين فيقا,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: Interior and foredeep; drawn in 2 steps beside overlapping units,المنطقة في المصدر: الداخل والحوض الأمامي العميق؛ مرسوم على 2 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: North Oman outcrop; drawn in 2 steps beside overlapping units,المنطقة في المصدر: منكشفات شمال عُمان؛ مرسوم على 2 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: South Yemen,المنطقة في المصدر: جنوب اليمن,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: Sab’atayn and Marib basins,المنطقة في المصدر: حوضا السبعتين ومأرب,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: Sab’atayn basin,المنطقة في المصدر: حوض السبعتين,translated,no,Made of the region and fixed wording,Translated
@@ -1151,8 +1431,8 @@ occ,Region in source: Sab’atayn and Masila basins,المنطقة في المص
 occ,Region in source: Masila basin,المنطقة في المصدر: حوض المسيلة,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: Eastern Yemen; drawn in 2 steps beside overlapping units,المنطقة في المصدر: شرق اليمن؛ مرسوم على 2 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: Eastern Yemen,المنطقة في المصدر: شرق اليمن,translated,no,Made of the region and fixed wording,Translated
-occ,Region in source: Shihr Group; drawn in 2 steps beside overlapping units,المنطقة في المصدر: مجموعة الشحر؛ مرسوم على 2 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: Shihr Group,المنطقة في المصدر: مجموعة الشحر,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: Shihr Group; drawn in 2 steps beside overlapping units,المنطقة في المصدر: مجموعة الشحر؛ مرسوم على 2 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: Subsurface; drawn in 2 steps beside overlapping units,المنطقة في المصدر: تحت السطح؛ مرسوم على 2 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: Subsurface (west),المنطقة في المصدر: تحت السطح (الغرب),translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: Abu Dhabi; drawn in 2 steps beside overlapping units,المنطقة في المصدر: أبوظبي؛ مرسوم على 2 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated
@@ -1160,21 +1440,26 @@ occ,Region in source: Bab basin,المنطقة في المصدر: حوض باب,
 occ,Region in source: Onshore and outcrop,المنطقة في المصدر: اليابسة والمنكشفات,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: Subsurface; reaches the overlying unit where the wedge above it has pinched out (the wedge is drawn over it),المنطقة في المصدر: تحت السطح؛ يصل إلى الوحدة التي فوقه حيث تلاشى الإسفين الذي يعلوه (الإسفين مرسوم فوقه),translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: Dubai and north,المنطقة في المصدر: دبي والشمال,translated,no,Made of the region and fixed wording,Translated
-occ,Region in source: Foredeep; drawn in 2 steps beside overlapping units,المنطقة في المصدر: الحوض الأمامي العميق؛ مرسوم على 2 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: Foredeep; drawn in 4 steps beside overlapping units,المنطقة في المصدر: الحوض الأمامي العميق؛ مرسوم على 4 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: Onshore and outcrop; drawn as a lens within Fiqa Formation,المنطقة في المصدر: اليابسة والمنكشفات؛ مرسوم عدسةً داخل تكوين فيقا,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: North UAE,المنطقة في المصدر: شمال الإمارات,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: Musandam outcrop,المنطقة في المصدر: منكشفات مسندم,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: East UAE,المنطقة في المصدر: شرق الإمارات,translated,no,Made of the region and fixed wording,Translated
-occ,Region in source: Foredeep,المنطقة في المصدر: الحوض الأمامي العميق,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: Foredeep; drawn in 3 steps beside overlapping units,المنطقة في المصدر: الحوض الأمامي العميق؛ مرسوم على 3 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: North UAE; drawn in 2 steps beside overlapping units,المنطقة في المصدر: شمال الإمارات؛ مرسوم على 2 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: Outcrop and subsurface,المنطقة في المصدر: المنكشفات وتحت السطح,translated,no,Made of the region and fixed wording,Translated
-occ,Region in source: NW Arabian Shield,المنطقة في المصدر: شمال غرب الدرع العربي,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: NW Arabian Shield; drawn in 4 steps beside overlapping units,المنطقة في المصدر: شمال غرب الدرع العربي؛ مرسوم على 4 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: North Arabia,المنطقة في المصدر: شمال الجزيرة العربية,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: Central Arabian Shield,المنطقة في المصدر: وسط الدرع العربي,translated,no,Made of the region and fixed wording,Translated
-occ,Region in source: Interior and Eastern Province,المنطقة في المصدر: الداخل والمنطقة الشرقية,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: Interior and Eastern Province; drawn in 2 steps beside overlapping units,المنطقة في المصدر: الداخل والمنطقة الشرقية؛ مرسوم على 2 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: Eastern Province,المنطقة في المصدر: المنطقة الشرقية,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: Interior and Eastern Province,المنطقة في المصدر: الداخل والمنطقة الشرقية,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: Southeast (Shaybah); drawn as a lens within Wasia Formation; pinches out into Wasia Formation,المنطقة في المصدر: الجنوب الشرقي (الشيبة)؛ مرسوم عدسةً داخل تكوين الواسع؛ يتلاشى في تكوين الواسع,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: Mount Lebanon,المنطقة في المصدر: جبل لبنان,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: Mount Lebanon; drawn in 3 steps beside overlapping units,المنطقة في المصدر: جبل لبنان؛ مرسوم على 3 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: Derik-Mardin,المنطقة في المصدر: ديريك–ماردين,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: Derik-Mardin; drawn in 3 steps beside overlapping units,المنطقة في المصدر: ديريك–ماردين؛ مرسوم على 3 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: Derik-Mardin; drawn in 2 steps beside overlapping units,المنطقة في المصدر: ديريك–ماردين؛ مرسوم على 2 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: Hazro area,المنطقة في المصدر: منطقة حزرو,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: Southeast Turkey,المنطقة في المصدر: جنوب شرق تركيا,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: Mardin high,المنطقة في المصدر: مرتفع ماردين,translated,no,Made of the region and fixed wording,Translated
@@ -1183,3 +1468,57 @@ occ,Region in source: Hakkari,المنطقة في المصدر: هكاري,trans
 occ,Region in source: NW Red Sea,المنطقة في المصدر: شمال غرب البحر الأحمر,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: Red Sea coast,المنطقة في المصدر: ساحل البحر الأحمر,translated,no,Made of the region and fixed wording,Translated
 occ,Region in source: SW Red Sea,المنطقة في المصدر: جنوب غرب البحر الأحمر,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: Western outcrop; drawn in 2 steps beside overlapping units,المنطقة في المصدر: المنكشفات الغربية؛ مرسوم على 2 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: Southwest outcrop; drawn in 2 steps beside overlapping units,المنطقة في المصدر: منكشفات الجنوب الغربي؛ مرسوم على 2 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: South Jordan; drawn in 2 steps beside overlapping units,المنطقة في المصدر: جنوب الأردن؛ مرسوم على 2 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: Northern subsurface,المنطقة في المصدر: تحت سطح الشمال,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: Coastal Range outcrop,المنطقة في المصدر: منكشفات السلسلة الساحلية,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: Coastal Range outcrop; drawn in 3 steps beside overlapping units,المنطقة في المصدر: منكشفات السلسلة الساحلية؛ مرسوم على 3 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: Coastal Range outcrop; drawn in 2 steps beside overlapping units,المنطقة في المصدر: منكشفات السلسلة الساحلية؛ مرسوم على 2 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: Palmyra and Euphrates; drawn in 2 steps beside overlapping units,المنطقة في المصدر: تدمر والفرات؛ مرسوم على 2 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: Palmyra; drawn in 3 steps beside overlapping units,المنطقة في المصدر: تدمر؛ مرسوم على 3 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: Palmyra; drawn in 2 steps beside overlapping units,المنطقة في المصدر: تدمر؛ مرسوم على 2 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: Northeast Syria; drawn in 2 steps beside overlapping units,المنطقة في المصدر: شمال شرق سوريا؛ مرسوم على 2 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: Western Desert; drawn in 2 steps beside overlapping units,المنطقة في المصدر: الصحراء الغربية؛ مرسوم على 2 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: South and central Iraq,المنطقة في المصدر: جنوب العراق ووسطه,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: South Iraq; drawn in 3 steps beside overlapping units,المنطقة في المصدر: جنوب العراق؛ مرسوم على 3 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: Kirkuk embayment; drawn in 2 steps beside overlapping units,المنطقة في المصدر: خليج كركوك؛ مرسوم على 2 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: North Iraq outcrop,المنطقة في المصدر: منكشفات شمال العراق,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: Northeast basin,المنطقة في المصدر: الحوض الشمالي الشرقي,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: North Iraq outcrop; drawn in 3 steps beside overlapping units,المنطقة في المصدر: منكشفات شمال العراق؛ مرسوم على 3 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: Lurestan; drawn in 2 steps beside overlapping units,المنطقة في المصدر: لرستان؛ مرسوم على 2 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: Lurestan,المنطقة في المصدر: لرستان,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: Interior Fars,المنطقة في المصدر: فارس الداخلية,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: Central Iran; drawn in 2 steps beside overlapping units,المنطقة في المصدر: وسط إيران؛ مرسوم على 2 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: Central Iran; drawn in 3 steps beside overlapping units,المنطقة في المصدر: وسط إيران؛ مرسوم على 3 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: Haushi-Huqf outcrop,المنطقة في المصدر: منكشفات حوشي–الحقف,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: Oman Mountains foredeep,المنطقة في المصدر: الحوض الأمامي العميق لجبال عُمان,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: Oman Mountains; drawn in 2 steps beside overlapping units,المنطقة في المصدر: جبال عُمان؛ مرسوم على 2 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: Eastern Oman outcrop,المنطقة في المصدر: منكشفات شرق عُمان,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: Eastern Oman outcrop; drawn in 2 steps beside overlapping units,المنطقة في المصدر: منكشفات شرق عُمان؛ مرسوم على 2 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: Oman Mountains foredeep; drawn in 3 steps beside overlapping units,المنطقة في المصدر: الحوض الأمامي العميق لجبال عُمان؛ مرسوم على 3 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: Western highlands,المنطقة في المصدر: المرتفعات الغربية,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: Western highlands to Masila,المنطقة في المصدر: من المرتفعات الغربية إلى المسيلة,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: Western highlands; drawn in 2 steps beside overlapping units,المنطقة في المصدر: المرتفعات الغربية؛ مرسوم على 2 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: Western highlands; drawn in 3 steps beside overlapping units,المنطقة في المصدر: المرتفعات الغربية؛ مرسوم على 3 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: Tihamah,المنطقة في المصدر: تهامة,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: Tihamah; drawn in 2 steps beside overlapping units,المنطقة في المصدر: تهامة؛ مرسوم على 2 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: Eastern Yemen; drawn in 4 steps beside overlapping units,المنطقة في المصدر: شرق اليمن؛ مرسوم على 4 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: Rub’ Al-Khali,المنطقة في المصدر: الربع الخالي,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: Abu Dhabi,المنطقة في المصدر: أبوظبي,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: Dubai and north; drawn in 3 steps beside overlapping units,المنطقة في المصدر: دبي والشمال؛ مرسوم على 3 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: Dubai and north; drawn in 4 steps beside overlapping units,المنطقة في المصدر: دبي والشمال؛ مرسوم على 4 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: Dibba Zone outcrop,المنطقة في المصدر: منكشفات نطاق دبا,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: East UAE; drawn in 2 steps beside overlapping units,المنطقة في المصدر: شرق الإمارات؛ مرسوم على 2 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: Outcrop,المنطقة في المصدر: المنكشفات,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: Southwest (Wajid outcrop),المنطقة في المصدر: الجنوب الغربي (منكشفات الوجيد),translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: NW Arabian Shield; drawn in 2 steps beside overlapping units,المنطقة في المصدر: شمال غرب الدرع العربي؛ مرسوم على 2 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: NW Arabian Shield,المنطقة في المصدر: شمال غرب الدرع العربي,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: North and Central Arabia; drawn as a lens within Sarah Formation,المنطقة في المصدر: شمال الجزيرة العربية ووسطها؛ مرسوم عدسةً داخل تكوين سارة,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: Central Arabia outcrop,المنطقة في المصدر: منكشفات وسط الجزيرة العربية,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: Lebanese coast; drawn in 2 steps beside overlapping units,المنطقة في المصدر: الساحل اللبناني؛ مرسوم على 2 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: Lebanese coast,المنطقة في المصدر: الساحل اللبناني,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: Bekaa,المنطقة في المصدر: البقاع,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: Adiyaman and Gaziantep; drawn in 2 steps beside overlapping units,المنطقة في المصدر: أديامان وغازي عنتاب؛ مرسوم على 2 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: Adiyaman and Gaziantep,المنطقة في المصدر: أديامان وغازي عنتاب,translated,no,Made of the region and fixed wording,Translated
+occ,Region in source: Adiyaman and Gaziantep; drawn in 3 steps beside overlapping units,المنطقة في المصدر: أديامان وغازي عنتاب؛ مرسوم على 3 درجات بجوار وحدات متداخلة,translated,no,Made of the region and fixed wording,Translated

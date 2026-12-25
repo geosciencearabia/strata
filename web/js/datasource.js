@@ -4,12 +4,13 @@
    script, and the same tables are read from a PostgreSQL-backed API that returns one JSON
    array per table at  GET {baseUrl}/{table}  (sources, countries, time_scale, lithologies,
    megasequences, mfs, formations, members, mfs_occurrences, hiatuses, column_locations, sub_columns,
-   unit_occurrences, contacts, lateral_links, change_history, bibliography, formation_citations).
+   unit_occurrences, contacts, lateral_links, change_history, bibliography, formation_citations,
+   type_localities, unit_sources).
    Country and column-area outlines for the map come from data/geo.js (window.STRAT_GEO). */
 (function () {
   const TABLES = ['sources', 'countries', 'time_scale', 'lithologies', 'megasequences', 'mfs',
     'formations', 'members', 'mfs_occurrences', 'hiatuses', 'column_locations',
-    'sub_columns', 'unit_occurrences', 'contacts', 'lateral_links', 'change_history', 'bibliography', 'formation_citations'];
+    'sub_columns', 'unit_occurrences', 'contacts', 'lateral_links', 'change_history', 'bibliography', 'formation_citations', 'type_localities', 'unit_sources'];
 
   const local = {
     name: 'bundled data file',
@@ -73,6 +74,10 @@
     d.bib = Object.fromEntries((raw.bibliography || []).map(b => [b.id, b]));
     d.bibliography = (raw.bibliography || []).slice();
     (raw.formation_citations || []).forEach(c => { const u = d.unit[c.formation_id], b = d.bib[c.bibliography_id]; if (u && b) (u.refs = u.refs || []).push(b); });
+    // what each work says of a unit, the drawn one first; differs lists what any of them gives differently from the chart
+    d.srcOf = {};
+    (raw.unit_sources || []).forEach(s => (d.srcOf[s.formation_id] = d.srcOf[s.formation_id] || []).push(s));
+    d.formations.forEach(u => { const seen = new Set((d.srcOf[u.id] || []).flatMap(s => (s.differs || '').split(';').filter(Boolean))); u.differs = ['age', 'name', 'rank'].filter(k => seen.has(k)); });
     const yr = b => parseInt(b.pub_year, 10) || 9999;
     d.formations.forEach(u => { u.refs = (u.refs || []).sort((a, b) => yr(a) - yr(b) || a.short_citation.localeCompare(b.short_citation)); });
     return d;
