@@ -192,6 +192,7 @@ pattern|Filled pellets|حبيبات مصمتة|R|no|
 pattern|V marks|علامات V|R|no|
 pattern|Wavy lines|خطوط متموجة|R|no|
 term|Geoscience Arabia|علوم الأرض العربية|U|no|Brand name in Arabic, as Abdullah gave it (header, footer, exports)
+term|Display|العرض|R|yes|Item in the Settings menu: time scale, columns and text size
 term|Formation|تكوين|E|no|Used before each formation name, as in تكوين الدمام
 term|Group|مجموعة|E|no|
 term|Series|سلسلة|E|no|

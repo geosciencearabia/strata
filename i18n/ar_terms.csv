@@ -841,6 +841,7 @@ pattern,Filled pellets,حبيبات مصمتة,translated,no,,Translated
 pattern,V marks,علامات V,translated,no,,Translated
 pattern,Wavy lines,خطوط متموجة,translated,no,,Translated
 term,Geoscience Arabia,علوم الأرض العربية,given by you,no,"Brand name in Arabic, as Abdullah gave it (header, footer, exports)",Given by Abdullah
+term,Display,العرض,translated,yes,"Item in the Settings menu: time scale, columns and text size",Translated
 term,Formation,تكوين,established,no,"Used before each formation name, as in تكوين الدمام",Common Arabic geological or place name
 term,Group,مجموعة,established,no,,Common Arabic geological or place name
 term,Series,سلسلة,established,no,,Common Arabic geological or place name

@@ -75,8 +75,8 @@
 
   // icons
   const ICON = {countries: 'globe', range: 'hourglass', compare: 'columns-3', all: 'maximize-2', in: 'zoom-in', out: 'zoom-out', map: 'map', export: 'download',
-    mfs: 'waves', members: 'list-tree', setting: 'filter', edit: 'pencil', search: 'search', share: 'link', settings: 'settings', more: 'ellipsis'};
-  $$('#toolbar .tool').forEach(b => { b.innerHTML = icon(ICON[b.dataset.tool || b.dataset.act], 20); });
+    mfs: 'waves', members: 'list-tree', setting: 'filter', edit: 'pencil', search: 'search', share: 'link', legend: 'layout-list', display: 'sliders-horizontal', more: 'settings'};
+  $$('#toolbar .tool').forEach(b => { b.insertAdjacentHTML('afterbegin', icon(ICON[b.dataset.tool || b.dataset.act], 20)); });
   $$('[data-icon]').forEach(e => { e.innerHTML = icon(e.dataset.icon, 16); });
   if (EDIT_TOOL) $$('[data-tool="edit"]').forEach(b => { b.hidden = false; });
   $('#pclose').innerHTML = icon('x', 18);
@@ -157,7 +157,7 @@
     if (!G) return;
     const top = vp.scrollTop, left = vp.scrollLeft;
     render(); vp.scrollTop = top; vp.scrollLeft = left; renderAxis(); syncTools();
-    if (panel === 'settings' || panel === 'edit' || panel === 'countries') refreshPanel();
+    if (panel === 'display' || panel === 'legend' || panel === 'edit' || panel === 'countries') refreshPanel();
   }
 
   // the time scale is redrawn while scrolling so long eras, periods and megasequences keep their names on screen
@@ -204,7 +204,7 @@
     $('#empty').hidden = state.isos.length > 0;
     $('#grid').hidden = !state.isos.length;
     syncTools();
-    if (!state.isos.length) { G = null; readout(); refreshPanel(); return; }
+    if (!state.isos.length) { G = null; lastSeen = null; readout(); refreshPanel(); return; }
     const at = keepScroll && G ? maAt(G.headH + PAD) : state.at, fresh = !G;
     if (!G) { G = C.geom(D, {young: state.young, old: state.old, isos: state.isos, subs: state.subs, menus: true, k: 1, width: vp.clientWidth - 1}, fitSpec()); }
     if (state.fitTo) { const f = state.fitTo; state.fitTo = null; fitInterval(f[0], f[1], false); if (fresh) toStart(); refreshPanel(); return; }
@@ -350,7 +350,7 @@
   vp.addEventListener('scroll', () => {
     if (!pinned) hideTip();
     axisSoon();
-    clearTimeout(st); st = setTimeout(() => { readout(); save(); if (panel === 'export' || panel === 'share') refreshPanel(); if (panel === 'settings') legendList(); }, 120);
+    clearTimeout(st); st = setTimeout(() => { readout(); save(); if (panel === 'export' || panel === 'share') refreshPanel(); if (panel === 'legend') legendList(); }, 120);
   }, {passive: true});
   // Ctrl or Cmd and the wheel, and trackpad pinch, zoom; the plain wheel scrolls
   vp.addEventListener('wheel', e => {
@@ -440,10 +440,10 @@
     ageOpen = !ageOpen; store.set('ageOpen', ageOpen);
     keepX(() => redraw());
   });
-  // the toolbar keeps the everyday tools and the rest sit in the More menu, with their names: on a phone four icons stay;
-  // on a narrow desktop window Show all and then the zoom tools also move into More (fitBar)
-  const MORE_PHONE = ['members', 'range', 'compare', 'map', 'all', 'share', 'export', 'settings'];
-  const MORE_DESK = ['members', 'range', 'compare', 'map', 'share', 'export', 'settings'];
+  // the toolbar keeps the everyday tools and the rest sit in the menu behind the Settings gear, with their names: on a phone
+  // five icons stay beside it; on a narrow desktop window Show all and then the zoom tools also move into that menu (fitBar)
+  const MORE_PHONE = ['members', 'range', 'compare', 'map', 'all', 'share', 'export', 'display'];
+  const MORE_DESK = ['members', 'range', 'compare', 'map', 'share', 'export', 'display'];
   let barOver = [];
   const moreList = () => phone() ? MORE_PHONE : barOver.concat(MORE_DESK);
   function fitBar() {
@@ -462,7 +462,7 @@
       const sw = k === 'members', on = sw && !!disp.members;
       return `<li><button type="button" ${b.dataset.tool ? 'data-tool' : 'data-act'}="${k}"${sw ? ` role="menuitemcheckbox" aria-checked="${on}"` : ' role="menuitem"'}>${icon(ICON[k], 18)}<span>${esc(b.getAttribute('aria-label'))}</span>${on ? `<span class="on">${icon('check', 16)}</span>` : ''}</button></li>`; }).join('') + '</ul>';
     moreMenu.dataset.of = 'more';
-    moreMenu.setAttribute('aria-label', _('More tools', 'أدوات أخرى'));
+    moreMenu.setAttribute('aria-label', _('Settings', 'الإعدادات'));
     placeMenu(btn);
   }
   // the filter's three choices open from its own icon, in the same small menu
@@ -506,7 +506,7 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!rmenu.hidden) closeAreas(); else if (pinned) hideTip(); else if (panel) openPanel(null); } });
 
   const TITLES0 = {countries: ['Countries and areas', 'الدول والمناطق'], range: ['Age range', 'المدى العمري'], compare: ['Compare countries', 'مقارنة الدول'], map: ['Map', 'الخريطة'],
-    export: ['Export a figure', 'تصدير شكل'], edit: ['Edit contacts', 'تحرير التماسات'], search: ['Find a formation', 'البحث عن تكوين'], share: ['Share this view', 'مشاركة هذا العرض'], settings: ['Settings', 'الإعدادات']};
+    export: ['Export a figure', 'تصدير شكل'], edit: ['Edit contacts', 'تحرير التماسات'], search: ['Find a formation', 'البحث عن تكوين'], share: ['Share this view', 'مشاركة هذا العرض'], legend: ['Legend', 'المفتاح'], display: ['Display', 'العرض']};
   const TITLES = new Proxy(TITLES0, {get: (o, k) => o[k] && _(o[k][0], o[k][1])});
   function openPanel(name, keepPin) {
     if (!keepPin) tlPin = null;
@@ -526,9 +526,9 @@
   function refreshPanel() {
     if (!panel) return;
     if (panel === 'search' && $('#sq')) return;   // keep what is typed
-    const P = {countries: pCountries, range: pRange, compare: pCompare, map: pMap, settings: pSettings, export: pExport, edit: pEdit, search: pSearch, share: pShare}[panel];
+    const P = {countries: pCountries, range: pRange, compare: pCompare, map: pMap, legend: pLegend, display: pDisplay, export: pExport, edit: pEdit, search: pSearch, share: pShare}[panel];
     $('#pbody').innerHTML = P();
-    if (panel === 'settings') legendList();
+    if (panel === 'legend') legendList();
   }
   const area = iso => I.tr('area', (D.colLoc[iso] || {}).area_name || '');
 
@@ -644,22 +644,25 @@
     mapIso = iso; mapSub = order; selSub = order ? iso + '|' + order : null;
     if (G) $('#heads').innerHTML = svgWrap(Math.ceil(G.bodyW), G.headH, C.mir(C.colHead(D, spec(), G, true, opts()), G.bodyW));
   }
-  /* settings: fixed choices, kept in this browser */
+  /* display: fixed choices, kept in this browser */
   const SCALE0 = [['era', 'Era', 'الحقب'], ['per', 'Period', 'العصر'], ['epo', 'Epoch', 'العهد'], ['stg', 'Age', 'العمر']];
   const SCALE = SCALE0.map(x => x.slice(0, 2));
   const scaleL = () => SCALE0.map(([k, e, a]) => [k, _(e, a)]);
-  function pSettings() {
-    const seg = (key, list, cur, label) => `<div class="seg sm" role="radiogroup" aria-label="${label}">` + list.map(([k, l, off]) =>
-      `<button type="button" role="radio" data-${key}="${k}" aria-checked="${cur === k}"${off ? ` disabled title="${_('Coming later', 'قريبًا')}"` : ''}>${l}</button>`).join('') + '</div>';
+  const seg = (key, list, cur, label) => `<div class="seg sm" role="radiogroup" aria-label="${label}">` + list.map(([k, l, off]) =>
+    `<button type="button" role="radio" data-${key}="${k}" aria-checked="${cur === k}"${off ? ` disabled title="${_('Coming later', 'قريبًا')}"` : ''}>${l}</button>`).join('') + '</div>';
+  function pDisplay() {
     const pill = ([k, l]) => `<button type="button" class="pill" data-col="${k}" aria-pressed="${!!disp.cols[k]}">${l}</button>`;
     const allScale = SCALE.every(([k]) => disp.cols[k]);
     return `<div class="grp"><h3>${_('Rock type', 'نوع الصخور')}</h3>${seg('rock', [['sedimentary', _('Sedimentary', 'رسوبية')], ['hard', _('Hard rocks', 'صخور صلبة'), 1]], disp.rock, _('Rock type', 'نوع الصخور'))}<p class="note">${_('Hard rocks are coming later.', 'الصخور الصلبة قادمة لاحقًا.')}</p></div>` +
       `<div class="grp"><h3>${_('Time scale', 'المقياس الزمني')}</h3><div class="pills">${scaleL().map(pill).join('')}<button type="button" class="pill" data-colall="1" aria-pressed="${allScale}">${_('All', 'الكل')}</button></div></div>` +
       `<div class="grp"><h3>${_('Columns', 'الأعمدة')}</h3><div class="pills">${pill(['apm', _('AP megasequences', 'التتابعات الكبرى AP')])}${pill(['mfs', 'MFS'])}<button type="button" class="pill" data-mem="1" aria-pressed="${!!disp.members}">${_('Members (draft ages)', 'الأعضاء (أعمار مبدئية)')}</button></div></div>` +
       `<div class="grp"><h3>${_('Text size', 'حجم النص')}</h3>${seg('fz', [['s', _('Small', 'صغير')], ['m', _('Medium', 'متوسط')], ['l', _('Large', 'كبير')]], disp.size, _('Text size', 'حجم النص'))}</div>` +
-      `<div class="grp"><h3>${_('Legend', 'المفتاح')}</h3>${seg('lith', [['flat', _('Flat colour', 'لون مسطح')], ['pattern', _('Pattern', 'نقش')]], disp.lith, _('Lithology display', 'عرض الصخارية'))}<div id="slegend"></div></div>` +
       '<div class="row"><button type="button" class="btn" data-reset="1">' + icon('rotate-ccw', 16) + _('Reset', 'إعادة الضبط') + '</button></div>' +
       '<p class="note">' + (EDIT_TOOL ? _('Reset returns to the whole chart with the first settings. Edits to contacts are kept.', 'تعيد إعادة الضبط المخطط كاملًا بالإعدادات الأولى. تبقى تعديلات التماسات محفوظة.') : _('Reset returns to the whole chart with the first settings.', 'تعيد إعادة الضبط المخطط كاملًا بالإعدادات الأولى.')) + '</p>';
+  }
+  /* legend: flat colour or pattern, and what the current view holds */
+  function pLegend() {
+    return seg('lith', [['flat', _('Flat colour', 'لون مسطح')], ['pattern', _('Pattern', 'نقش')]], disp.lith, _('Lithology display', 'عرض الصخارية')) + '<div id="slegend"></div>';
   }
   function legendList() {
     const box = $('#slegend');
@@ -675,7 +678,7 @@
   }
   function setCols(k, on) {
     if (k === 'all') SCALE.forEach(([c]) => { disp.cols[c] = true; }); else disp.cols[k] = on;
-    // on a phone, switching on a folded column in Settings opens the age strip so that it shows
+    // on a phone, switching on a folded column in Display opens the age strip so that it shows
     if (phone() && !ageOpen && (k === 'all' || (on && AGE_FOLD.includes(k)))) { ageOpen = true; store.set('ageOpen', true); }
     saveDisp(); keepX(() => redraw());
   }

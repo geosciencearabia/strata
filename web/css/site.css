@@ -49,7 +49,6 @@ button, input, select { font: inherit; color: inherit; }
 /* toolbar labels sit above the button */
 .tool[data-tip]:hover::after { content: attr(data-tip); position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); z-index: 40;
   background: var(--navy); color: var(--white); font-size: 12px; padding: 4px 8px; border-radius: 5px; white-space: nowrap; pointer-events: none; }
-.tool[data-tool="settings"][data-tip]:hover::after { left: auto; right: 0; transform: none; }
 .tool[data-tool="countries"][data-tip]:hover::after { left: 0; transform: none; }
 .sep { width: 1px; height: 22px; background: var(--line); margin: 0 6px; }
 #zoom { width: 130px; accent-color: var(--navy); margin: 0 4px; }
@@ -283,7 +282,6 @@ html[lang="ar"] [data-lang="en"], html[lang="en"] [data-lang="ar"] { display: no
 [dir="rtl"] h1 { letter-spacing: 0; }
 [dir="rtl"] .tabs { margin-left: 0; margin-right: auto; }
 [dir="rtl"] .readout { margin-left: 0; margin-right: auto; padding-left: 0; padding-right: 10px; }
-[dir="rtl"] .tool[data-tool="settings"][data-tip]:hover::after { right: auto; left: 0; }
 [dir="rtl"] .tool[data-tool="countries"][data-tip]:hover::after { left: auto; right: 0; }
 /* the chart scrolls as before; the time scale stands on the right and the columns to its left */
 [dir="rtl"] .vp { direction: ltr; }
@@ -358,11 +356,15 @@ body.noticed { overflow: hidden; }
 /* codes such as J10? keep their question mark on the right in Arabic */
 [dir="rtl"] .tip .pill { direction: ltr; unicode-bidi: isolate; }
 
-/* phones: four toolbar icons, the rest in the More menu; the age strip folds to Ma, AP and MFS */
-/* the toolbar keeps the everyday tools; the rest are in the More menu, on desktop too. .over: moved into More because the bar ran out of room */
+/* phones: five toolbar icons and the Settings gear, which holds the rest; the age strip folds to Ma, AP and MFS */
+/* the toolbar keeps the everyday tools; the rest are behind the Settings gear, on desktop too. .over: moved there because the bar ran out of room */
 .tool.inmore, #toolbar .over { display: none !important; }
-.tool.more[data-tip]:hover::after { left: auto; right: 0; transform: none; }
-[dir="rtl"] .tool.more[data-tip]:hover::after { right: auto; left: 0; }
+.tool.more { flex: none; width: auto; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 0 12px 0 10px; border: 1px solid #C9CBD6; background: var(--soft); font: 600 13px/1 var(--font); white-space: nowrap; }
+.tool.more:hover, .tool.more[aria-expanded="true"] { border-color: var(--navy); }
+[dir="rtl"] .tool.more { padding: 0 10px 0 12px; }
+.readout { padding-right: 12px; }
+[dir="rtl"] .readout { padding-left: 12px; }
+@media (min-width: 761px) and (max-width: 860px) { #zoom { width: 80px; } }
 .agex { position: absolute; top: 4px; width: 24px; height: 24px; display: grid; place-items: center; padding: 0; border: 1px solid #CFCCC4;
   border-radius: 6px; background: var(--paper); color: var(--navy); cursor: pointer; z-index: 1; }
 .more-menu { position: fixed; z-index: 46; min-width: 200px; max-width: calc(100vw - 16px); background: var(--paper); border: 1px solid #DADCE4; border-radius: 10px;
@@ -374,6 +376,11 @@ body.noticed { overflow: hidden; }
 @media (max-width: 760px) {
   #toolbar [data-act="all"], #toolbar [data-act="in"], #toolbar [data-act="out"] { display: none; }
   .app .bar { justify-content: space-around; }
+  .tool.more, [dir="rtl"] .tool.more { width: 40px; height: 38px; padding: 0; }
+  .tool.more .lbl { display: none; }
+  /* two columns, so the whole legend shows at once */
+  #slegend .legend { grid-template-columns: 1fr 1fr; gap: 9px 12px; }
+  #slegend .legend li { gap: 8px; line-height: 1.25; }
 }
 
 /* Data page: tables picked from grouped icon buttons with their row counts */
@@ -419,7 +426,7 @@ tr.go:hover td { background: #F1EFE8; }
 #body [data-k^="e"] rect.ms { transition: fill-opacity .1s; }
 #body [data-k^="e"].hov rect.ms { fill: #1B1F3C; fill-opacity: .10; stroke: #1B1F3C; stroke-opacity: .75; stroke-width: 1.6px; vector-effect: non-scaling-stroke; }
 #dtable .nk { color: var(--muted); white-space: nowrap; }
-/* More menu: a switch shows its state with a tick */
+/* Settings menu: a switch shows its state with a tick */
 .more-menu button .on { margin-inline-start: auto; color: var(--navy); display: inline-flex; }
 /* the note shown when members are on but too small for their names */
 .mhint { position: fixed; z-index: 45; left: 50%; transform: translateX(-50%); bottom: 24px; max-width: calc(100vw - 24px); padding: 9px 14px;

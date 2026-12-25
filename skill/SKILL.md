@@ -196,7 +196,7 @@ the version as `base_version`). Keep the `downloads` capability declared, becaus
 - MFS lines are hidden by default. Clicking a code in the MFS column toggles its line; the waves icon in the
   toolbar toggles every line.
 - Lithology display: flat colour by default (one clearly different colour per rock type); the Flat colour / Pattern
-  control in Settings, Legend switches to soft colour with a pattern. Patterns are the same symbols drawn
+  control in the Legend panel switches to soft colour with a pattern. Patterns are the same symbols drawn
   at twice their base size and spacing (`K = 2` in `patterns.js`) with the line weight unchanged; never make them bolder. The choice is kept between
   visits and the exports follow it.
 - Zoom changes the pixels per Ma and redraws, keeping the age under the pointer in place: slider, zoom buttons,
@@ -215,8 +215,8 @@ the version as `base_version`). Keep the `downloads` capability declared, becaus
   small country, age and source icons, a formation row opens it on the columns, and there is no CSV download.
 - Sources page: after the intro, each section is a folded `<details class="fold">` with a > marker; the Bibliography and
   its three lists fold too, and the Bibliography link opens it. No Editing section while the editor is off.
-- Phones (width 760 px or less, since 2026-12-20): the toolbar shows Countries, Find a formation, MFS lines and a More
-  button (`#more` menu with Show members, Age range, Compare, Map, Show all, Share, Export, Settings). Zoom on phones is two-finger
+- Phones (width 760 px or less, since 2026-12-20): the toolbar shows Countries, Find a formation, MFS lines, the outcrop or
+  subsurface filter, Legend and the Settings gear alone (`#more` menu with Show members, Age range, Compare, Map, Show all, Share, Export, Display). Zoom on phones is two-finger
   pinch, which stretches the drawn chart while the fingers move and draws it again at the new scale when they lift
   (no zoom buttons, Abdullah's ask).
   The age strip shows Ma, AP and MFS; the `.agex` button sits in the Ma heading above "Ma" (`headMin` keeps room
@@ -264,16 +264,17 @@ the version as `base_version`). Keep the `downloads` capability declared, becaus
   `keepX` in `js/app.js`). The user's last view is kept in localStorage `ga-strat-view3`; Show all returns to the
   whole chart.
 - Two kinds of controls. Since 2026-12-20 (Abdullah: "add more in desktop as well", "reduce the icons when needed")
-  the desktop toolbar keeps seven tools: Countries and areas, Find a formation, zoom out, slider, zoom in, Show all,
-  MFS lines, and a More button (far end, `#more` menu opening below it) holding, with icon and name, Show members,
-  Age range, Compare countries, Map, Share this view, Export and Settings (buttons stay in the DOM with class
-  `inmore`). `fitBar()` in `js/app.js` moves Show all, then the zoom tools, into More (class `over`) when the bar has
+  the desktop toolbar keeps the everyday tools: Countries and areas, Find a formation, zoom out, slider, zoom in, Show all,
+  MFS lines, the outcrop or subsurface filter, Legend, and a gear with the word Settings (far end, `#more` menu opening
+  below it; since 2026-12-25 in place of the three dots, Abdullah's ask) holding, with icon and name, Show members,
+  Age range, Compare countries, Map, Share this view, Export and Display (buttons stay in the DOM with class
+  `inmore`). `fitBar()` in `js/app.js` moves Show all, then the zoom tools, into the Settings menu (class `over`) when the bar has
   no room, so icons never crowd or wrap. Show members (`disp.members`, off by default, `mem=1` in share links, kept
-  in `ga-strat-display`, followed by exports, also a pill in Settings > Columns) draws the members with draft ages.
-  Settings holds fixed choices, kept in localStorage
+  in `ga-strat-display`, followed by exports, also a pill in Settings > Display > Columns) draws the members with draft ages.
+  Display (called Settings until 2026-12-25) holds fixed choices, kept in localStorage
   `ga-strat-display`: rock type (Sedimentary; Hard rocks shown as coming later), time-scale levels (Era, Period,
   Epoch, Age, All), AP megasequence and MFS columns, text size (Small 0.88, Medium, Large 1.15 for chart labels,
-  popups and panels; exports keep print sizes), Legend (Flat colour / Pattern and what is in view), and Reset
+  popups and panels; exports keep print sizes), and Reset
   (whole chart and first settings; edits are kept). Hidden time-scale columns are left out of exports too.
 - Find a formation searches unit and member names and, on a pick, adds the country, area and ages if needed,
   zooms to the unit, outlines it in orange and pins its popup.
@@ -303,7 +304,8 @@ the version as `base_version`). Keep the `downloads` capability declared, becaus
   boundaries, no shadows or gradients.
 - MFS lines when shown: dashed in Okabe-Ito colours by preservation (plate-wide `#D55E00`, sub-regional
   `#0072B2`, local `#009E73`), with a triangle where the MFS is identified in a country (hollow when uncertain).
-- Legend lists only what the current view holds, in a panel on screen and below the chart in exports.
+- Legend has its own toolbar icon (`pLegend` and `legendList` in `js/app.js`), with the Flat colour / Pattern choice on top. It
+  lists only what the current view holds, in a panel on screen (two columns on phones) and below the chart in exports.
 - Exports: what is in view, on white, at single column (89 mm), double column (183 mm) or full page
   (183 × 247 mm), with the logo small in the top-left corner, title, legend and source line (naming the Red Sea works when those areas show) saying that
   sub-column areas and lateral contacts are approximate. Only MFS lines that are on are drawn. SVG and PDF are
