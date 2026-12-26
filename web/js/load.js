@@ -1,5 +1,5 @@
 /* Files that the first chart does not need are read later, each once: the works and notes behind the popups and the
-   Data and Sources pages (data/strat-more.js), the Arabic names, the map and the PDF tool. A file that fails can be
+   Data and Sources pages (data/strat-more.js), the Arabic names, the map, the PDF tool and the review report. A file that fails can be
    asked for again. window.STRAT_FILES (written by scripts/stamp_version.py) holds the version of each file, so a
    changed file is never taken from an older visit. In a one-file copy everything is already in the page. */
 (function () {
@@ -26,6 +26,7 @@
     map: () => Promise.all([file('data/geo.js', () => !!window.STRAT_GEO), file('js/map.js', () => !!window.StratMap)]),
     // the second needs the first
     pdf: () => file('vendor/jspdf.umd.min.js', () => !!window.jspdf).then(() => file('vendor/svg2pdf.umd.min.js', () => !!window.svg2pdf)),
+    report: () => file('js/report.js', () => !!window.StratReport),
     arFont: () => file('vendor/fonts/plex-arabic-ttf.js', () => !!window.PLEX_AR_TTF).then(() => window.PLEX_AR_TTF)
   };
   // a script of the page itself that does not arrive: say so in place of the chart

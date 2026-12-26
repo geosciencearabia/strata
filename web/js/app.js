@@ -680,7 +680,7 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!rmenu.hidden) closeAreas(); else if (pinned) hideTip(); else if (panel) openPanel(null); } });
 
   const TITLES0 = {countries: ['Countries and areas', 'الدول والمناطق'], range: ['Age range', 'المدى العمري'], compare: ['Compare countries', 'مقارنة الدول'], map: ['Map', 'الخريطة'],
-    export: ['Export a figure', 'تصدير شكل'], edit: ['Edit contacts', 'تحرير التماسات'], search: ['Find a formation', 'البحث عن تكوين'], share: ['Share this view', 'مشاركة هذا العرض'], legend: ['Legend', 'المفتاح'], display: ['Display', 'العرض']};
+    export: ['Export', 'تصدير'], edit: ['Edit contacts', 'تحرير التماسات'], search: ['Find a formation', 'البحث عن تكوين'], share: ['Share this view', 'مشاركة هذا العرض'], legend: ['Legend', 'المفتاح'], display: ['Display', 'العرض']};
   const TITLES = new Proxy(TITLES0, {get: (o, k) => o[k] && _(o[k][0], o[k][1])});
   function openPanel(name, keepPin) {
     if (!keepPin) tlPin = null;
@@ -947,21 +947,163 @@
     try { await navigator.clipboard.writeText(i.value); m.textContent = ok; }
     catch (e) { i.select(); try { m.textContent = document.execCommand('copy') ? ok : sel; } catch (e2) { m.textContent = sel; } }
   }
-  const ex = {kind: 'pdf', size: 'double'};
+  // what: the figure in view, or a review report; job: a report being made {text, part}; end: how the last one ended
+  const ex = {what: 'fig', kind: 'pdf', size: 'double', job: null, end: ''};
   function pExport() {
     const v = visible();
+    const what = `<div class="seg" role="radiogroup" aria-label="${_('What to export', 'ما يُصدَّر')}">` + [['fig', _('Figure', 'الشكل')], ['rep', _('Review report', 'تقرير المراجعة')]].map(([k, l]) =>
+      `<button type="button" role="radio" data-what="${k}" aria-checked="${ex.what === k}">${esc(l)}</button>`).join('') + '</div>';
+    if (ex.what === 'rep') return what + pReport();
     const pills = (key, opts) => opts.map(([k, l]) => `<button type="button" class="pill" data-${key}="${k}" aria-pressed="${ex[key] === k}">${esc(l)}</button>`).join('');
     const note = I.ar
       ? `يعرض الشكل ما هو معروض الآن: ${v ? fmt(v.young) + '–' + fmt(v.old) + ' م.س' : 'لا شيء'}، ${nCountries(state.isos.length)}، على خلفية بيضاء مع المفتاح وسطر المصدر. تتبع المناطق والأعمدة والصخارية (${disp.lith === 'pattern' ? 'النقوش' : 'اللون المسطح'}) و${mfsOn.size ? arN(mfsOn.size, 'خط سطح غمر واحد', 'خطا سطح غمر', 'خطوط أسطح غمر', 'خط سطح غمر') : 'بلا خطوط أسطح غمر'} ما على الشاشة، والنص بالعربية. يحافظ النص على مقاسات الطباعة.`
       : `The figure shows what is in view now: ${v ? fmt(v.young) + '–' + fmt(v.old) + ' Ma' : 'nothing'}, ${state.isos.length} ${state.isos.length === 1 ? 'country' : 'countries'}, on white with the legend and source line. Areas, columns, lithology (${disp.lith === 'pattern' ? 'patterns' : 'flat colour'}) and ${mfsOn.size ? mfsOn.size + ' MFS line' + (mfsOn.size === 1 ? '' : 's') : 'no MFS lines'} follow the screen. Text keeps print sizes.`;
-    return `<p class="note">${note}</p>` +
+    return what + `<p class="note">${note}</p>` +
       `<div class="grp"><h3>${_('Format', 'الصيغة')}</h3><div class="pills">${pills('kind', [['svg', 'SVG'], ['png', _('PNG, 300 dpi', 'PNG، 300 نقطة في البوصة')], ['pdf', 'PDF']])}</div></div>` +
       `<div class="grp"><h3>${_('Size', 'المقاس')}</h3><div class="pills">${pills('size', Object.entries(StratExport.SIZES).map(([k, s]) => [k, _(s.label, s.ar)]))}</div></div>` +
       `<div class="row"><button type="button" class="btn primary" id="xgo"${v ? '' : ' disabled'}>${icon('download', 16)}${_('Export', 'تصدير')}</button></div><p class="msg" id="xmsg" role="status"></p>`;
   }
 
+  /* the review report: a PDF of the picked countries for others to check, made by js/report.js */
+  const nForms = n => _(`${n} ${n === 1 ? 'formation' : 'formations'}`, arN(n, 'تكوين واحد', 'تكوينان', 'تكوينات', 'تكوينًا'));
+  // what a reviewer should look at first in a unit: an approximate or uncertain age, values not known, sources that differ
+  const openPoints = u => {
+    const ms = D.memOf[u.id] || [], age = ['approximate', 'uncertain'].includes(u.age_quality), rock = !u.lith_primary, setting = !u.setting,
+      memAges = ms.filter(m => m.base_ma == null), memRocks = ms.filter(m => !m.lith_primary), differs = (D.srcOf[u.id] || []).some(s => s.differs && D.bib[s.bibliography_id]);
+    return {age, rock, setting, memAges, memRocks, differs, any: age || rock || setting || differs || !!memAges.length || !!memRocks.length, unknown: rock || setting || !!memAges.length || !!memRocks.length};
+  };
+  /* what the report holds, picked in its panel without touching the chart. It starts from the countries and areas on the chart and does so
+     again when those change (from). subs: {iso: [areas]}, a country without an entry has all; ages: names of periods, none for all ages */
+  const rf = {from: null, isos: [], subs: {}, ages: [], setting: '', only: false, areas: false};
+  function repStart() {
+    const from = JSON.stringify([state.isos, state.subs]);
+    if (rf.from === from) return;
+    rf.from = from; rf.isos = state.isos.slice(); rf.subs = clone(state.subs) || {};
+  }
+  const repPeriods = () => D.periods.filter(t => t.top_ma < D.oldest);
+  // [{young, old, name}], neighbouring periods joined; empty for all ages
+  function repAges() {
+    const L = [];
+    repPeriods().filter(t => rf.ages.includes(t.name)).sort((a, b) => a.top_ma - b.top_ma).forEach(t => {
+      const l = L[L.length - 1], old = Math.min(t.base_ma, D.oldest);
+      if (l && Math.abs(l.old - t.top_ma) < 0.01) { l.old = old; l.names.push(t.name); } else L.push({young: t.top_ma, old, names: [t.name]});
+    });
+    return L;
+  }
+  // the units chosen: {iso: Set of ids}, how many, and how many were left out because no work read gives their setting
+  function repPick() {
+    const ages = repAges(), by = {}, works = new Set(), up = (n, d) => Math.ceil(n / d), len = v => String(v || '').length;
+    let n = 0, left = 0, pages = 1;
+    // pages: an estimate from the length of what each unit says, laid out as js/report.js does (pt, on a page of about 500)
+    const tall = u => {
+      const src = srcFacts(u), also = alsoWorks(u), ms = D.memOf[u.id] || [];
+      src.forEach(s => works.add(s.b.id)); also.forEach(b => works.add(b.id));
+      const a = src.reduce((h, s) => h + 2 + 8.6 * up(len(s.b.short_citation) * 1.1 + len(s.pages) + len(s.drawn) + len(s.name) + len(s.setting) + len(s.age || 'age not given') + 8, 66), 0) + (also.length ? 4 + 8.6 * up(12 + also.reduce((k, b) => k + len(b.short_citation) + 2, 0), 66) : 0);
+      return 8 + Math.max(46, a, 38 + (u.age_quality === 'approximate' ? 46 : 0) + 8.6 * up(len(u.note), 32)) +
+        (ms.length ? 5 : 0) + ms.reduce((h, m) => { memWorks(m).forEach(w => works.add(w.b.id)); return h + 2 + 8.6 * up(len(m.name) + len(m.age_text) + len(m.age_note) + len(m.lith_note) + memWorks(m).reduce((k, w) => k + len(w.label) + 14, 0) + 60, 165); }, 0);
+    };
+    rf.isos.forEach(iso => {
+      const L = C.shownSubs(D, iso, rf.subs).map(s => s.sub_order), occ = (D.occ[iso] || []).filter(o => L.includes(o.sub_order)), out = by[iso] = new Set();
+      let rows = 60, check = 60;
+      new Set(occ.map(o => o.formation_id)).forEach(id => {
+        const u = D.unit[id], p = u && openPoints(u);
+        if (!u || (ages.length && !ages.some(a => u.base_ma > a.young + 1e-6 && u.top_ma < a.old - 1e-6)) || (rf.only && !p.any)) return;
+        if (rf.setting && !(u.setting || '').includes(rf.setting)) { if (!u.setting) left++; return; }
+        out.add(id); n++;
+        rows += tall(u);
+        check += (p.age ? 27 : 0) + (p.unknown ? 20 : 0) + (p.differs ? 8 + 10 * (D.srcOf[id] || []).filter(s => s.differs).length : 0);
+      });
+      if (!out.size) return;
+      rows += 14 * (new Set(occ.filter(o => out.has(o.formation_id)).map(o => o.formation_id + '|' + o.sub_order)).size - out.size) + 18 * L.length;
+      const deep = Math.max(...occ.map(o => o.base_left_ma));
+      pages += up(check, 470) + up(rows * 1.09, 480) + (ages.length ? ages.reduce((k, a) => k + (Math.min(a.old, deep) - a.young > 250 && Math.min(a.old, deep) > 300 ? 2 : 1), 0) : deep > 300 ? 2 : 1);
+    });
+    return {by, n, left, ages, pages: Math.max(4, Math.round(pages + works.size / 45 + 0.4))};
+  }
+  function pReport() {
+    if (!D.full) { needMore().then(() => { if (panel === 'export' && ex.what === 'rep') refreshPanel(); }, e => { const b = $('#prep'); if (b) b.innerHTML = failed(e); }); return `<div id="prep">${WAIT()}</div>`; }
+    repStart();
+    const pill = (attr, v, l, on) => `<button type="button" class="pill" data-${attr}="${esc(v)}" aria-pressed="${on}">${esc(l)}</button>`;
+    const grp = (h, inner) => `<div class="grp"><h3>${esc(h)}</h3>${inner}</div>`, pills = L => `<div class="pills">${L.join('')}</div>`, dis = ex.job ? ' disabled' : '';
+    const all = _('All', 'الكل'), multi = rf.isos.filter(iso => C.subsOf(D, iso).length > 1), some = multi.some(iso => (rf.subs[iso] || []).length);
+    const areas = !multi.length ? '' : `<details class="fold rar"${rf.areas ? ' open' : ''}><summary><h3>${esc(_('Areas', 'المناطق'))}: ${esc(some ? _('some', 'بعضها') : _('all', 'كلها'))}</h3></summary>` + multi.map(iso => {
+      const on = rf.subs[iso] || [];
+      return `<div class="area"><b>${esc(cn(iso))}</b>${pills([pill('rsub', iso + '|', all, !on.length)].concat(C.subsOf(D, iso).map(s => pill('rsub', iso + '|' + s.sub_order, I.tr('area', s.name), on.includes(s.sub_order)))))}</div>`;
+    }).join('') + '</details>';
+    const seg = (key, L, cur, label) => `<div class="seg sm" role="radiogroup" aria-label="${esc(label)}">` + L.map(([k, l]) => `<button type="button" role="radio" data-${key}="${k}" aria-checked="${cur === k}">${esc(l)}</button>`).join('') + '</div>';
+    const p = repPick(), j = ex.job;
+    return `<p class="note">${_('A PDF for others to review, with boxes to tick and room for comments. Choose what goes in it; the chart does not change.', 'ملف PDF ليراجعه آخرون، فيه مربعات للتأشير ومكان للتعليقات. اختر محتواه؛ ولا يتغير المخطط.')}</p><fieldset class="rf"${dis}>` +
+      grp(_('Countries', 'الدول'), pills([pill('riso', '', all, rf.isos.length === D.countries.length)].concat(D.countries.map(c => pill('riso', c.iso3, cn(c.iso3), rf.isos.includes(c.iso3))))) + areas) +
+      grp(_('Age', 'العمر'), pills([pill('rage', '', all, !rf.ages.length)].concat(repPeriods().map(t => pill('rage', t.name, I.tr('ts', t.name), rf.ages.includes(t.name)))))) +
+      grp(_('Setting', 'الموضع'), seg('rset', [['', all], ['O', setName('O')], ['S', setName('S')]], rf.setting, _('Setting', 'الموضع'))) +
+      grp(_('Formations', 'التكوينات'), seg('ronly', [['0', all], ['1', _('Only those to check', 'ما يحتاج مراجعة فقط')]], rf.only ? '1' : '0', _('Formations', 'التكوينات'))) + '</fieldset>' +
+      `<p class="rsum" role="status"><b>${esc(p.n ? nForms(p.n) : _('No formation fits these choices', 'لا تكوين يطابق هذه الاختيارات'))}</b>${p.n ? esc(_(`, about ${p.pages} pages`, `، نحو ${arN(p.pages, 'صفحة', 'صفحتين', 'صفحات', 'صفحة')}`)) : ''}` +
+      `${p.left ? `<small>${esc(leftOut(p.left))}</small>` : ''}</p>` +
+      `<div class="row"><button type="button" class="btn primary" id="xrep"${p.n && !j ? '' : ' disabled'}>${icon('download', 16)}${_('Export', 'تصدير')}</button></div>` +
+      `<progress class="pg" id="xbar" max="1" value="${j ? j.part : 0}"${j ? '' : ' hidden'} aria-label="${_('Progress', 'التقدم')}"></progress><p class="msg" id="xmsg" role="status">${esc(j ? j.text : ex.end)}</p>`;
+  }
+  const leftOut = n => _(`${n} more ${n === 1 ? 'formation is' : 'formations are'} left out, as the setting is not known.`, `استُبعد أيضًا ${arN(n, 'تكوين واحد', 'تكوينان', 'تكوينات', 'تكوينًا')} لأن الموضع غير معروف.`);
+  // a choice in the report's panel; the panel stays where it was scrolled
+  function repClick(t) {
+    const b = t.closest('[data-riso],[data-rsub],[data-rage],[data-rset],[data-ronly]');
+    if (!b) return false;
+    const d = b.dataset, flip = (L, v) => L.includes(v) ? L.filter(x => x !== v) : L.concat(v);
+    if (d.riso != null) rf.isos = d.riso ? inOrder(flip(rf.isos, d.riso)) : rf.isos.length === D.countries.length ? [] : allIsos();
+    else if (d.rsub != null) {
+      const [iso, o] = d.rsub.split('|'), L = o ? flip(rf.subs[iso] || [], +o) : [];
+      if (L.length && L.length < C.subsOf(D, iso).length) rf.subs[iso] = L; else delete rf.subs[iso];
+    } else if (d.rage != null) { const L = d.rage ? flip(rf.ages, d.rage) : []; rf.ages = L.length < repPeriods().length ? L : []; }
+    else if (d.rset != null) rf.setting = d.rset;
+    else rf.only = d.ronly === '1';
+    ex.end = '';
+    const box = $('#pbody'), y = box.scrollTop, key = Object.keys(d).find(k => k[0] === 'r'), v = d[key];
+    rf.areas = !!$('#pbody .rar[open]');
+    refreshPanel();
+    box.scrollTop = y;
+    const again = [...box.querySelectorAll(`[data-${key}]`)].find(e => e.dataset[key] === v);
+    if (again) again.focus({preventScroll: true});
+    return true;
+  }
+  // the names and facts of a unit as the popups give them
+  const FACTS = () => ({fmt, cn, uname, stageAt, ageBasis, drawnSrc, srcFacts, alsoWorks, memWorks, memAge, withPg, neighbour, contactText, slopeLine, settingName, lname, lc, norock: NOROCK, doiUrl, nForms, openPoints});
+  async function doReport() {
+    if (ex.job) return;
+    const job = ex.job = {part: 0, text: _('Starting…', 'بدء…')}, say = (part, text) => {
+      job.part = part; if (text != null) job.text = text;
+      const b = $('#xbar'), m = $('#xmsg');
+      if (b) b.value = part;
+      if (m && text != null && ex.what === 'rep') m.textContent = text;
+    };
+    const pick = repPick(), isos = rf.isos.slice(), subs = clone(rf.subs), lang = I.lang;
+    const had = isos.filter(iso => pick.by[iso].size), ageName = a => (a.names.length > 1 ? _(`${I.tr('ts', a.names[a.names.length - 1])} to ${I.tr('ts', a.names[0])}`, `من ${I.tr('ts', a.names[a.names.length - 1])} إلى ${I.tr('ts', a.names[0])}`) : I.tr('ts', a.names[0]));
+    // the choices as the cover lists them
+    const chosen = {n: pick.n, left: pick.left ? leftOut(pick.left) : '', ages: pick.ages.map(a => ({name: ageName(a), young: a.young, old: a.old})),
+      setting: rf.setting, settingName: rf.setting ? setName(rf.setting) : _('All: outcrop, subsurface and not known', 'الكل: المنكشف وتحت السطح وغير المعروف'), only: rf.only};
+    ex.end = '';
+    refreshPanel();
+    try {
+      const wait = StratExport.needPdf().then(ttf => Promise.all([ttf, needMore(), StratLoad.report()]).catch(() => { throw StratExport.notLoaded(); }));
+      const [[ttf], id] = await Promise.all([wait, pdfId('report', had)]);
+      const date = I.ar ? new Intl.DateTimeFormat('ar-EG-u-nu-latn', {timeZone: 'Asia/Riyadh', day: 'numeric', month: 'long', year: 'numeric'}).format(new Date())
+        : new Intl.DateTimeFormat('en-GB', {timeZone: 'Asia/Riyadh', day: 'numeric', month: 'long', year: 'numeric'}).format(new Date());
+      const r = await StratReport.make({D, F: FACTS(), isos, subs, by: pick.by, chosen, id, date, ttf, progress: say, view: {lith: disp.lith, cols: disp.cols, mfsOn: new Set(mfsOn), rock: disp.rock}});
+      const name = `${id}_review-report_${had.length === D.countries.length ? 'all' : had.join('-')}${lang === 'ar' ? '_ar' : ''}.pdf`;
+      const s = await StratExport.save(name, r.blob);
+      ex.end = s && s.status === 'declined' ? _('Saving was cancelled.', 'أُلغي الحفظ.') : _('Saved ', 'حُفظ ') + name;
+    } catch (e) {
+      console.error('The review report could not be made:', e);
+      ex.end = e && e.told ? e.message : _('The report could not be made. Try again, or pick fewer countries.', 'تعذر إنشاء التقرير. حاول مرة أخرى، أو اختر دولًا أقل.');
+    }
+    ex.job = null;
+    if (panel === 'export' && ex.what === 'rep') refreshPanel();
+  }
+
   $('#pbody').addEventListener('click', async e => {
     const t = e.target;
+    const wh = t.closest('[data-what]');
+    if (wh) { ex.what = wh.dataset.what; ex.end = ''; refreshPanel(); return; }
+    if (t.closest('#xrep')) { doReport(); return; }
+    if (repClick(t)) return;
     if (t.closest('[data-again]')) { refreshPanel(); return; }
     const one = t.closest('[data-one]');
     if (one) { setIsos([one.dataset.one]); mapIso = one.dataset.one; draw(true); return; }
@@ -1026,8 +1168,9 @@
     btn.disabled = true;
     $('#xmsg').textContent = _('Preparing the ' + ex.kind.toUpperCase() + ' file…', 'جارٍ تجهيز ملف ' + ex.kind.toUpperCase() + '…');
     try {
-      const r = await StratExport.exportFigure(ex.kind, D, Object.assign({isos: state.isos, subs: state.subs}, v), ex.size, base, {lith: disp.lith, mfsOn, cols: disp.cols, rock: disp.rock, members: !!disp.members, setting: disp.setting || ''});
-      $('#xmsg').textContent = r && r.status === 'declined' ? _('Saving was cancelled.', 'أُلغي الحفظ.') : _('Saved ', 'حُفظ ') + base + '_' + ex.size + (I.ar ? '_ar' : '') + '.' + ex.kind;
+      const id = ex.kind === 'pdf' ? await pdfId('figure', state.isos) : null;
+      const r = await StratExport.exportFigure(ex.kind, D, Object.assign({isos: state.isos, subs: state.subs}, v), ex.size, base, {id, lith: disp.lith, mfsOn, cols: disp.cols, rock: disp.rock, members: !!disp.members, setting: disp.setting || ''});
+      $('#xmsg').textContent = r && r.status === 'declined' ? _('Saving was cancelled.', 'أُلغي الحفظ.') : _('Saved ', 'حُفظ ') + r.name;
     } catch (err) {
       $('#xmsg').textContent = err.message || _('The file could not be made.', 'تعذر إنشاء الملف.');
     }
@@ -1292,16 +1435,21 @@
   };
   const ages = (b, t) => `${fmt(b)}–${fmt(t)} ${_('Ma', 'م.س')}`;
   // the members of a unit with their ages, in the order the source lists them (oldest first), shown with the oldest at the bottom
-  // the work that dates a member, then the work that lists it when the member was added after the book
-  const refPg = (b, pg) => ref1(b, pg ? b.short_citation.replace(/\)$/, `, ${/^\d/.test(pg) ? 'p. ' : ''}${pg})`) : b.short_citation);
-  const memRefs = m => {
-    const a = m.bibliography_id ? D.bib[m.bibliography_id] : null, l = m.list_bibliography_id ? D.bib[m.list_bibliography_id] : null;
-    const r = m.lith_bibliography_id ? D.bib[m.lith_bibliography_id] : null, was = [a && refPg(a, m.age_pages), l && refPg(l, m.list_pages), r && refPg(r, m.lith_pages)];
-    // one work can give the name, the age and the rock type: it is written once, with all that it gives
-    const what = [_('Age', 'العمر'), _('Name', 'الاسم'), _('Rock type', 'نوع الصخر')], got = [];
-    was.forEach((h, i) => { if (!h) return; const g = got.find(x => x.h === h); if (g) g.w.push(what[i]); else got.push({h, w: [what[i]]}); });
-    return got.map(g => `<span class="wh">${esc(g.w.map((w, i) => i && !I.ar ? w.toLowerCase() : w).join(_(', ', '، ')))}:</span> ${g.h}`).join('<br>');
+  // the work that dates a member, then the work that lists it when the member was added after the book, then the one that gives its rock type
+  const withPg = (b, pg) => pg ? b.short_citation.replace(/\)$/, `, ${/^\d/.test(pg) ? 'p. ' : ''}${pg})`) : b.short_citation;
+  const refPg = (b, pg) => ref1(b, withPg(b, pg));
+  // [{b, label, what}]: one work can give the name, the age and the rock type; it is written once, with all that it gives
+  const memWorks = m => {
+    const got = [];
+    [[m.bibliography_id, m.age_pages, _('Age', 'العمر')], [m.list_bibliography_id, m.list_pages, _('Name', 'الاسم')], [m.lith_bibliography_id, m.lith_pages, _('Rock type', 'نوع الصخر')]].forEach(([id, pg, w]) => {
+      const b = id ? D.bib[id] : null;
+      if (!b) return;
+      const label = withPg(b, pg), g = got.find(x => x.b === b && x.label === label);
+      if (g) g.w.push(w); else got.push({b, label, w: [w]});
+    });
+    return got.map(g => ({b: g.b, label: g.label, what: g.w.map((w, i) => i && !I.ar ? w.toLowerCase() : w).join(_(', ', '، '))}));
   };
+  const memRefs = m => memWorks(m).map(g => `<span class="wh">${esc(g.what)}:</span> ${ref1(g.b, g.label)}`).join('<br>');
   const memList = u => {
     const L = (D.memOf[u.id] || []).slice().reverse();
     return L.length ? `<table class="pt mt"><tbody>${L.map(m => `<tr><td>${esc(I.tr('member', m.name))}</td><td${m.base_ma == null ? ' class="nk"' : ''}>${esc(memAge(m))}</td></tr>`).join('')}</tbody></table>` : '';
@@ -1391,30 +1539,36 @@
   // the age a source gives, in its own words and in Ma on the chart's scale
   const srcAge = s => !s || s.base_ma == null ? esc(_('Not given', 'غير مذكور'))
     : (s.age_text ? (I.ar ? `<bdi dir="ltr" lang="en">${esc(s.age_text)}</bdi>` : esc(s.age_text)) + '<br>' : '') + esc(ages(s.base_ma, s.top_ma));
+  // {b, drawn, name, rank, setting, pages, age, dif: {age, name, rank}}: name only where the source has another one, rank only
+  // where it differs and the source's name does not hold it
+  const srcFacts = u => (D.srcOf[u.id] || []).filter(s => D.bib[s.bibliography_id]).sort((a, b) => (b.drawn - a.drawn) || (!!b.differs - !!a.differs)).map(s => {
+    const dif = k => new RegExp(k).test(s.differs || '');
+    // a rank that differs shows in the source's name for the unit (Ara Group), or on its own line where the name does not hold it
+    const name = s.name_in_source && s.name_in_source !== u.name ? s.name_in_source : '', rk = dif('rank'), inName = rk && (!s.rank_in_source || name.toLowerCase().includes(s.rank_in_source.toLowerCase()));
+    return {b: D.bib[s.bibliography_id], drawn: !s.drawn ? '' : u.age_quality === 'approximate' ? _('Used for the approximate position', 'استُخدم للموضع التقريبي') : _('Drawn on the chart', 'المرسوم على المخطط'),
+      name, rank: rk && s.rank_in_source && !inName ? I.tr('rank', s.rank_in_source) : '', setting: s.setting ? setName(s.setting) : '',
+      pages: String(s.pages || '').split(/[;,] ?/).filter(Boolean).join(', '), age: s.age_text || (s.base_ma != null ? ages(s.base_ma, s.top_ma) : ''), ageText: !!s.age_text,
+      dif: {age: dif('age'), name: dif('name') || inName, rank: rk}, any: !!s.differs};
+  });
   function sourceRows(u) {
-    const L = (D.srcOf[u.id] || []).filter(s => D.bib[s.bibliography_id]).sort((a, b) => (b.drawn - a.drawn) || (!!b.differs - !!a.differs));
+    const L = srcFacts(u);
     if (!L.length) return '';
-    const dif = (s, k) => new RegExp(k).test(s.differs || ''), o = (on, h) => on ? `<span class="df">${h}</span>` : h;
+    const o = (on, h) => on ? `<span class="df">${h}</span>` : h;
     const one = s => {
       const bits = [];
-      if (s.drawn) bits.push(esc(u.age_quality === 'approximate' ? _('Used for the approximate position', 'استُخدم للموضع التقريبي') : _('Drawn on the chart', 'المرسوم على المخطط')));
-      // a rank that differs shows in the source's name for the unit (Ara Group), or on its own line where the name does not hold it
-      const nm = s.name_in_source && s.name_in_source !== u.name ? s.name_in_source : '', rk = dif(s, 'rank'), inName = rk && (!s.rank_in_source || nm.toLowerCase().includes(s.rank_in_source.toLowerCase()));
-      if (nm) bits.push(o(dif(s, 'name') || inName, enT(nm)));
-      if (rk && s.rank_in_source && !inName) bits.push(`${esc(_('Rank', 'الرتبة'))}: ${o(true, esc(I.tr('rank', s.rank_in_source)))}`);
-      if (s.setting) bits.push(esc(setName(s.setting)));
-      const own = s.age_text ? enT(s.age_text) : s.base_ma != null ? esc(ages(s.base_ma, s.top_ma)) : '';
-      return `<tr><td>${ref1(D.bib[s.bibliography_id])}${bits.map(b => `<small>${b}</small>`).join('')}</td><td>${enT(String(s.pages || '').split(/[;,] ?/).filter(Boolean).join(', '))}</td>` +
-        `<td${own ? '' : ' class="nk"'}>${own ? o(dif(s, 'age'), own) : esc(_('Not given', 'غير مذكور'))}</td></tr>`;
+      if (s.drawn) bits.push(esc(s.drawn));
+      if (s.name) bits.push(o(s.dif.name, enT(s.name)));
+      if (s.rank) bits.push(`${esc(_('Rank', 'الرتبة'))}: ${o(true, esc(s.rank))}`);
+      if (s.setting) bits.push(esc(s.setting));
+      return `<tr><td>${ref1(s.b)}${bits.map(b => `<small>${b}</small>`).join('')}</td><td>${enT(s.pages)}</td>` +
+        `<td${s.age ? '' : ' class="nk"'}>${s.age ? o(s.dif.age, s.ageText ? enT(s.age) : esc(s.age)) : esc(_('Not given', 'غير مذكور'))}</td></tr>`;
     };
     return `<table class="pt st"><thead><tr><th>${esc(_('Source', 'المصدر'))}</th><th>${esc(_('Page', 'الصفحة'))}</th><th>${esc(_('Age', 'العمر'))}</th></tr></thead><tbody>${L.map(one).join('')}</tbody></table>` +
-      (L.some(s => s.differs) ? `<p class="ky"><span class="df">${esc(_('Orange', 'البرتقالي'))}</span>${esc(_(': differs from the chart', ': يختلف عن المخطط'))}</p>` : '');
+      (L.some(s => s.any) ? `<p class="ky"><span class="df">${esc(_('Orange', 'البرتقالي'))}</span>${esc(_(': differs from the chart', ': يختلف عن المخطط'))}</p>` : '');
   }
   // works the book cites for the unit that were not read for this table
-  function alsoCited(u) {
-    const has = new Set((D.srcOf[u.id] || []).map(s => s.bibliography_id));
-    return cites((u.refs || []).filter(b => !has.has(b.id)), '', true);
-  }
+  const alsoWorks = u => { const has = new Set((D.srcOf[u.id] || []).map(s => s.bibliography_id)); return (u.refs || []).filter(b => !has.has(b.id)); };
+  const alsoCited = u => cites(alsoWorks(u), '', true);
   const contactRows = (up, low) => row(_('Upper', 'العلوي'), up) + row(_('Lower', 'السفلي'), low);
   const srcPart = html => html ? `<section class="ps"><h4>${esc(_('Source', 'المصدر'))}</h4><p>${html}</p></section>` : '';
   function describe(key, occId) {
@@ -1597,6 +1751,19 @@
     } catch (e) { /* the counter stays hidden */ }
   })();
   I.on(showViews);
+  /* The number of a PDF: GA-20261226-0042, the day in Riyadh and a running number shared by all visitors. The web app gives it and
+     keeps a row for it (kind, countries, language and time; nothing about the visitor). Where it can't be reached within a few seconds
+     the time takes the number's place: GA-20261226-085937. */
+  async function pdfId(kind, isos) {
+    const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {timeZone: 'Asia/Riyadh', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'})
+      .formatToParts(new Date()).map(x => [x.type, x.value]));
+    const own = `GA-${p.year}${p.month}${p.day}-${p.hour}${p.minute}${p.second}`, stop = new AbortController(), t = setTimeout(() => stop.abort(), 5000);
+    try {
+      const q = new URLSearchParams({a: 'pdf', kind, c: isos.join('.'), lang: I.ar ? 'AR' : 'EN', own});
+      const j = await (await fetch(FORM_URL + '?' + q, {redirect: 'follow', signal: stop.signal})).json();
+      return j && j.ok && /^GA-\d{8}-\d{4,}$/.test(j.id) ? j.id : own;
+    } catch (e) { return own; } finally { clearTimeout(t); }
+  }
   const ADD_TYPES = ['Age', 'Lithology', 'Reference', 'Correction'];
   let formOpened = 0;
   function addForm(fb) {

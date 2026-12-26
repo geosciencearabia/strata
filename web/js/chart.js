@@ -723,7 +723,8 @@
   }
 
   /* One SVG with title, logo, headers, time scale, columns, legend and source line.
-     o: {young, old, isos}; W: total width; plotH: plot height (both in spec units). opts: {lith, mfsOn, idp, mm, minH} */
+     o: {young, old, isos}; W: total width; plotH: plot height (both in spec units). opts: {lith, mfsOn, idp, mm, minH, id};
+     id: the number of the PDF, written small below everything else */
   function figure(d, o, spec, W, plotH, opts) {
     opts = opts || {};
     const fs = spec.fs, m = fs.h * 1.2, idp = opts.idp || 'x';
@@ -754,7 +755,8 @@
       : 'Source: Sharland et al. (2001), Arabian Plate Sequence Stratigraphy, GeoArabia Special Publication 2' +
       (more ? '; for units not in it, the works listed with each unit on the site' : '') +
       '. Ages in Ma on the Gradstein and Ogg (1996) time scale. Sub-column areas and lateral contacts are approximate. Compiled by Geoscience Arabia.', fs.s, W - 2 * m, 6);
-    const H = Math.max(opts.minH || 0, srcY + src.length * fs.s * 1.3 + m * 0.6);
+    const H = Math.max(opts.minH || 0, srcY + src.length * fs.s * 1.3 + m * 0.6 + (opts.id ? fs.s * 1.5 : 0));
+    const idLine = opts.id ? T(m, H - m * 0.7, fs.s, _('PDF ID: ', 'رقم الملف: ') + opts.id, ' fill="#5A5F74"') : '';
     const ls = logoH / 547;
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${opts.mm ? f(W / 2.834646) + 'mm' : f(W)}" height="${opts.mm ? f(H / 2.834646) + 'mm' : f(H)}" viewBox="0 0 ${f(W)} ${f(H)}" font-family="${I.font}"${I.ar ? ' direction="ltr"' : ''}>` +
       `<title>${esc(title)}</title>` + (opts.lith === 'pattern' ? StratPatterns.defs(idp, d.lithologies, spec.pat) : '') + (opts.head || '') +
@@ -768,7 +770,7 @@
       `<g transform="translate(${f(m)} ${f(top)})">${axisBody(d, spec, g, null, opts)}</g>` +
       `<g transform="translate(${f(m + g.axisW)} ${f(top)})">${b.svg}</g>` +
       R(m, m + titleH, g.axisW + g.bodyW, g.headH + g.plotH, ` fill="none" stroke="${NAVY}" stroke-width="${spec.sw.frame}"`) +
-      leg + src.map((s, i) => T(m, srcY + i * fs.s * 1.3, fs.s, s, ' fill="#5A5F74"')).join(''), W) + '</svg>';
+      leg + src.map((s, i) => T(m, srcY + i * fs.s * 1.3, fs.s, s, ' fill="#5A5F74"')).join('') + idLine, W) + '</svg>';
     return {svg, width: W, height: H, g};
   }
 

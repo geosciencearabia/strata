@@ -17,8 +17,10 @@
   const I = window.StratI18n || {ar: false};
   // Arabic figures carry their font: embedded in SVG and PNG, registered with the PDF maker for PDF
   const AR_FAMILY = 'IBM Plex Sans Arabic';
-  const notLoaded = () => new Error(I.ar ? 'تعذر تحميل أداة التصدير. تحقق من الاتصال وحاول مرة أخرى.' : 'The export tool could not be loaded. Check your connection and try again.');
+  const notLoaded = () => Object.assign(new Error(I.ar ? 'تعذر تحميل أداة التصدير. تحقق من الاتصال وحاول مرة أخرى.' : 'The export tool could not be loaded. Check your connection and try again.'), {told: true});
   const loadArFont = () => StratLoad.arFont().catch(() => { throw notLoaded(); });
+  // the PDF tool and the Arabic font
+  const needPdf = () => Promise.all([loadArFont(), StratLoad.pdf().catch(() => { throw notLoaded(); })]).then(([ttf]) => ttf);
   const fontFace = t => `<style>@font-face{font-family:'${AR_FAMILY}';font-weight:400;src:url(data:font/ttf;base64,${t.regular}) format('truetype')}` +
     `@font-face{font-family:'${AR_FAMILY}';font-weight:700;src:url(data:font/ttf;base64,${t.bold}) format('truetype')}</style>`;
 
@@ -100,10 +102,10 @@
     return (c ^ 0xFFFFFFFF) >>> 0;
   }
 
-  async function pdf(svg, w, h, ttf) {
+  // a PDF whose first page is w x h pt, with the Arabic font and its number in the properties
+  function newPdf(w, h, ttf, meta) {
     const {jsPDF} = window.jspdf;
-    const mk = () => new jsPDF({orientation: w > h ? 'landscape' : 'portrait', unit: 'pt', format: [w, h], compress: true});
-    const doc = mk();
+    const doc = new jsPDF({orientation: w > h ? 'landscape' : 'portrait', unit: 'pt', format: [w, h], compress: true});
     if (ttf) {
       doc.addFileToVFS('IBMPlexSansArabic-Regular.ttf', ttf.regular); doc.addFont('IBMPlexSansArabic-Regular.ttf', AR_FAMILY, 'normal');
       doc.addFileToVFS('IBMPlexSansArabic-Bold.ttf', ttf.bold); doc.addFont('IBMPlexSansArabic-Bold.ttf', AR_FAMILY, 'bold');
@@ -120,7 +122,13 @@
         return text0.call(this, t, x, y, ar ? Object.assign({}, o, RTL) : o, ...rest);
       };
     }
-    doc.setProperties({title: I.ar ? 'طباقية الصفيحة العربية' : 'Arabian Plate stratigraphy', creator: I.ar ? 'علوم الأرض العربية' : 'Geoscience Arabia'});
+    const {title, id} = Object.assign({title: I.ar ? 'طباقية الصفيحة العربية' : 'Arabian Plate stratigraphy'}, meta);
+    doc.setProperties(Object.assign({title: title + (id ? ', ' + id : ''), creator: I.ar ? 'علوم الأرض العربية' : 'Geoscience Arabia'}, id ? {subject: id, keywords: id} : {}));
+    return doc;
+  }
+
+  /* Draw a figure on the current page at x, y, as vectors. False when that fails: the caller adds it as an image */
+  async function drawFigure(doc, svg, w, h, x, y) {
     const fn = window.svg2pdf && (window.svg2pdf.svg2pdf || window.svg2pdf);
     if (typeof fn === 'function') {
       const holder = document.createElement('div');
@@ -128,44 +136,53 @@
       holder.innerHTML = svg.replace(/width="[\d.]+mm" height="[\d.]+mm"/, `width="${w}" height="${h}"`);
       document.body.appendChild(holder);
       try {
-        await fn(holder.firstElementChild, doc, {x: 0, y: 0, width: w, height: h});
+        await fn(holder.firstElementChild, doc, {x, y, width: w, height: h});
         holder.remove();
-        return doc.output('blob');
+        return true;
       } catch (e) {
         holder.remove();
-        console.warn('Vector PDF failed, using a 300 dpi image instead', e);
+        console.warn('Vector PDF failed, using an image instead', e);
       }
     }
-    const c = await toCanvas(svg, w, h, 300);
-    const raster = mk();
-    raster.addImage(c.toDataURL('image/png'), 'PNG', 0, 0, w, h);
-    return raster.output('blob');
+    return false;
+  }
+
+  async function pdf(svg, w, h, ttf, id) {
+    let doc = newPdf(w, h, ttf, {id});
+    if (!await drawFigure(doc, svg, w, h, 0, 0)) {   // nothing half drawn stays under the image
+      doc = newPdf(w, h, ttf, {id});
+      doc.addImage((await toCanvas(svg, w, h, 300)).toDataURL('image/png'), 'PNG', 0, 0, w, h);
+    }
+    return doc.output('blob');
   }
 
   /* Under review: the two lines printed large and diagonal across the whole figure, over everything else */
-  function underReview(svg, w, h) {
+  function underReview(svg, w, h, op) {
     const f = v => Math.round(v * 100) / 100;
     const ang = -Math.atan2(h, w) * 180 / Math.PI;
     const diag = Math.hypot(w, h);
     const fs = Math.min(diag * 0.085, h * 0.2);
-    const mark = `<g transform="translate(${f(w / 2)} ${f(h / 2)}) rotate(${f(ang)})" fill="#C0392B" fill-opacity="0.3" text-anchor="middle" font-weight="bold">` +
+    const mark = `<g transform="translate(${f(w / 2)} ${f(h / 2)}) rotate(${f(ang)})" fill="#C0392B" fill-opacity="${op || 0.3}" text-anchor="middle" font-weight="bold">` +
       `<text x="0" y="${f(-fs * 0.12)}" font-size="${f(fs)}" font-family="${I.FONT_EN || 'Arial, Helvetica, sans-serif'}" letter-spacing="${f(fs * 0.04)}">UNDER REVIEW</text>` +
       `<text x="0" y="${f(fs * 1.02)}" font-size="${f(fs * 0.95)}" font-family="'${AR_FAMILY}'" direction="rtl">قيد المراجعة</text></g>`;
     const i = svg.lastIndexOf('</svg>');
     return svg.slice(0, i) + mark + svg.slice(i);
   }
 
+  // the name of the saved file comes back with the result; opts.id: the number of a PDF, which starts its file name
   async function exportFigure(kind, d, view, size, base, opts) {
+    opts = opts || {};
+    if (kind !== 'pdf') opts = Object.assign({}, opts, {id: null});
     // the Arabic font is needed in both languages, for the under review mark
-    const ttf = await loadArFont();
-    if (kind === 'pdf') await StratLoad.pdf().catch(() => { throw notLoaded(); });
+    const ttf = await (kind === 'pdf' ? needPdf() : loadArFont());
     const fig = compose(d, view, size, Object.assign({}, opts, kind !== 'pdf' ? {head: fontFace(ttf)} : {}));
     fig.svg = underReview(fig.svg, fig.width, fig.height);
-    const name = base + '_' + size + (I.ar ? '_ar' : '');
-    if (kind === 'svg') return save(name + '.svg', new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n' + fig.svg], {type: 'image/svg+xml'}));
-    if (kind === 'png') return save(name + '.png', await png(fig.svg, fig.width, fig.height));
-    if (kind === 'pdf') return save(name + '.pdf', await pdf(fig.svg, fig.width, fig.height, ttf));
+    const name = (opts.id ? opts.id + '_' : '') + base + '_' + size + (I.ar ? '_ar' : '') + '.' + kind;
+    const file = async blob => Object.assign({}, await save(name, blob), {name});
+    if (kind === 'svg') return file(new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n' + fig.svg], {type: 'image/svg+xml'}));
+    if (kind === 'png') return file(await png(fig.svg, fig.width, fig.height));
+    if (kind === 'pdf') return file(await pdf(fig.svg, fig.width, fig.height, ttf, opts.id));
   }
 
-  window.StratExport = {SIZES, compose, exportFigure, save, toCanvas, png, pdf, loadArFont, fontFace, underReview};
+  window.StratExport = {SIZES, compose, exportFigure, save, toCanvas, png, pdf, newPdf, drawFigure, loadArFont, needPdf, notLoaded, fontFace, underReview};
 })();

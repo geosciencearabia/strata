@@ -110,6 +110,19 @@ button, input, select { font: inherit; color: inherit; }
 .mapcap b { color: var(--navy); }
 .badge { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 999px; background: #FBEFD9; color: var(--orange-ink); margin-left: 6px; vertical-align: 1px; }
 .msg { font-size: 12.5px; color: var(--muted); min-height: 1.4em; margin-top: 8px; }
+/* the review report's choices */
+.rf { margin: 0; padding: 0; border: 0; min-width: 0; }
+.rf[disabled] { opacity: .55; }
+.rar { margin-top: 8px; border-top: 0; }
+.rar > summary { padding: 6px 0; }
+.rar .area { margin: 6px 0 10px; }
+.rsum { margin: 4px 0 10px; padding: 8px 10px; border-radius: 8px; background: var(--soft); color: var(--navy); font-size: 13px; }
+.rsum small { display: block; margin-top: 3px; color: var(--muted); font-size: 12px; }
+.pg { display: block; width: 100%; height: 6px; margin-top: 14px; border: 0; border-radius: 3px; overflow: hidden; background: #E2E0D9; -webkit-appearance: none; appearance: none; }
+.pg::-webkit-progress-bar { background: #E2E0D9; }
+.pg::-webkit-progress-value { background: var(--orange); }
+.pg::-moz-progress-bar { background: var(--orange); }
+.pg[hidden] { display: none; }
 
 /* legend and edit panel controls */
 .seg.sm { padding: 2px; }
