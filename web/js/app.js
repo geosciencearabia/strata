@@ -19,7 +19,7 @@
     get: k => { try { return JSON.parse(localStorage.getItem('ga-strat-' + k)); } catch (e) { return null; } },
     set: (k, v) => { try { localStorage.setItem('ga-strat-' + k, JSON.stringify(v)); } catch (e) { /* not available */ } }
   };
-  let D = null, G = null, lastSeen = null, panel = null, mapIso = null, mapSub = null, tlPin = null;
+  let D = null, G = null, lastSeen = null, panel = null;
   // settings, kept in this browser: lithology as flat colour (default) or pattern, MFS lines (all hidden until
   // switched on), the time-scale and AP/MFS columns shown, text size and rock type
   const COLS = ['era', 'per', 'epo', 'stg', 'apm', 'mfs'];
@@ -120,6 +120,7 @@
   $$('[data-icon]').forEach(e => { e.innerHTML = icon(e.dataset.icon, 16); });
   if (EDIT_TOOL) $$('[data-tool="edit"]').forEach(b => { b.hidden = false; });
   $('#pclose').innerHTML = icon('x', 18);
+  $('#mclose').innerHTML = icon('x', 18);
 
   /* ---------- routing ---------- */
   function route() {
@@ -128,7 +129,7 @@
     VIEWS.forEach(n => { $('#v-' + n).hidden = n !== v; });
     document.body.classList.toggle('cols', v === 'columns');
     $$('.tabs a').forEach(a => { if (a.getAttribute('href') === '#' + v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-    hideTip();
+    hideTip(); closeMap();
     if (!D) return;
     if (v === 'columns') draw(true);
     if (v === 'data') openData();
@@ -592,7 +593,7 @@
 
   /* ---------- toolbar and panels ---------- */
   function syncTools() {
-    $$('#toolbar [data-tool]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tool === panel)));
+    $$('#toolbar [data-tool]:not([data-tool="map"])').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tool === panel)));
     const m = $('#toolbar [data-act="mfs"]');
     if (m) { m.setAttribute('aria-pressed', String(mfsOn.size > 0)); m.dataset.tip = mfsOn.size ? _('Hide all MFS lines', 'إخفاء كل خطوط أسطح الغمر') : _('Show all MFS lines', 'إظهار كل خطوط أسطح الغمر'); }
     const mb = $('#toolbar [data-act="members"]');
@@ -687,6 +688,7 @@
   });
   function toolAct(b) {
     if (b.dataset.tool === 'edit' && !EDIT_TOOL) return;
+    if (b.dataset.tool === 'map') return openMap({});
     if (b.dataset.tool) return openPanel(panel === b.dataset.tool ? null : b.dataset.tool);
     if (b.dataset.act === 'all') { state.young = 0; state.old = D.oldest; setIsos(allIsos()); state.subs = {}; state.k = null; state.at = 0; G = null; draw(false); }
     if (b.dataset.act === 'mfs') toggleAllMfs();
@@ -695,11 +697,10 @@
   $('#pclose').addEventListener('click', () => openPanel(null));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!rmenu.hidden) closeAreas(); else if (pinned) hideTip(); else if (panel) openPanel(null); } });
 
-  const TITLES0 = {countries: ['Countries and areas', 'الدول والمناطق'], range: ['Age range', 'المدى العمري'], compare: ['Compare countries', 'مقارنة الدول'], map: ['Map', 'الخريطة'],
+  const TITLES0 = {countries: ['Countries and areas', 'الدول والمناطق'], range: ['Age range', 'المدى العمري'], compare: ['Compare countries', 'مقارنة الدول'],
     export: ['Export', 'تصدير'], edit: ['Edit contacts', 'تحرير التماسات'], search: ['Find a formation', 'البحث عن تكوين'], share: ['Share this view', 'مشاركة هذا العرض'], legend: ['Legend', 'المفتاح'], display: ['Display', 'العرض']};
   const TITLES = new Proxy(TITLES0, {get: (o, k) => o[k] && _(o[k][0], o[k][1])});
-  function openPanel(name, keepPin) {
-    if (!keepPin) tlPin = null;
+  function openPanel(name) {
     const wasEdit = ed.on;
     panel = name;
     ed.on = name === 'edit';
@@ -717,15 +718,9 @@
   function refreshPanel() {
     if (!panel) return;
     if (panel === 'search' && $('#sq')) return;   // keep what is typed
-    const P = {countries: pCountries, range: pRange, compare: pCompare, map: pMap, legend: pLegend, display: pDisplay, export: pExport, edit: pEdit, search: pSearch, share: pShare}[panel];
+    const P = {countries: pCountries, range: pRange, compare: pCompare, legend: pLegend, display: pDisplay, export: pExport, edit: pEdit, search: pSearch, share: pShare}[panel];
     $('#pbody').innerHTML = P();
     if (panel === 'legend') legendList();
-    if (panel === 'map' && !(D.full && window.STRAT_GEO && window.StratMap)) loadMap();
-  }
-  // the map and its outlines are read when the map is first opened
-  function loadMap() {
-    Promise.all([StratLoad.map(), needMore()]).then(() => { if (panel === 'map') refreshPanel(); },
-      e => { if (panel === 'map') $('#pbody').innerHTML = failed(e); });
   }
   const area = iso => I.tr('area', (D.colLoc[iso] || {}).area_name || '');
 
@@ -782,7 +777,7 @@
   rmenu.addEventListener('click', e => {
     if (!rIso) return;
     const iso = rIso;
-    if (e.target.closest('[data-rmap]')) { closeAreas(); pickSub(iso, null); openPanel('map'); return; }
+    if (e.target.closest('[data-rmap]')) { closeAreas(); openMap({iso}); return; }
     if (e.target.closest('[data-raall]')) { $$('#rmenu [data-ra]').forEach(x => { x.checked = true; }); const ok = $('#rmenu [data-raok]'); if (ok) ok.disabled = false; return; }
     if (e.target.closest('[data-raok]')) {
       const list = $$('#rmenu [data-ra]').filter(x => x.checked).map(x => +x.dataset.ra);
@@ -813,36 +808,114 @@
       `<li><label><input type="checkbox" value="${c.iso3}"${state.isos.includes(c.iso3) ? ' checked' : ''}><b>${esc(cn(c.iso3))}</b>${area(c.iso3) ? `<small>${esc(area(c.iso3))}</small>` : ''}</label></li>`).join('') +
       `</ul><div class="row"><button type="button" class="btn primary" id="capply">${_('Compare', 'قارن')}</button><button type="button" class="btn" id="cnone">${_('Clear', 'مسح')}</button></div><p class="msg" id="cmsg"></p>`;
   }
-  function pMap() {
-    if (!D.full || !window.STRAT_GEO || !window.StratMap) return WAIT();
-    const iso = mapIso || state.isos[0] || 'SAU';
-    const c = D.country[iso], loc = D.colLoc[iso];
-    const covered = c.covered_by_source !== 'no';
-    const subs = D.subs[iso] || [];
-    const pick = subs.length > 1 ? subs.find(x => x.sub_order === mapSub) : null;
-    let cap;
-    const badge = `<span class="badge">${_('approximate area', 'منطقة تقريبية')}</span>`, dot = _('.', '.');
-    if (!covered) cap = '<br>' + _('The source gives no column for this country.', 'لا يورد المصدر عمودًا لهذه الدولة.');
-    else if (pick) cap = ` ${badge}<br><b>${esc(I.tr('area', pick.name))}</b>${dot} ${esc(I.tr('basis', pick.basis || ''))}${dot}`;
-    else if (subs.length > 1) cap = '<br>' + _(`The column is split into ${subs.length} areas. Pick one on the map, below or in the chart heading.`,
-      `العمود مقسوم إلى ${arN(subs.length, 'منطقة واحدة', 'منطقتين', 'مناطق', 'منطقة')}. اختر واحدة على الخريطة أو في الأسفل أو في رأس المخطط.`);
-    else if (C.whole(D, iso)) cap = '';
-    else cap = loc ? ` ${badge}<br>${esc(I.tr('area', loc.area_name))}${dot} ${esc(I.tr('basis', loc.basis || ''))}${dot}` : '';
-    const pills = subs.length > 1 ? '<div class="pills" style="margin-top:10px">' + subs.map(x =>
-      `<button type="button" class="pill" data-msub="${x.sub_order}" aria-pressed="${pick ? pick.sub_order === x.sub_order : false}">${esc(I.tr('area', x.name))}</button>`).join('') + '</div>' : '';
-    let pinCap = '';
-    if (tlPin) {
-      const b = tlPin.bibliography_id ? D.bib[tlPin.bibliography_id] : null;
-      const ref = b ? ref1(b, tlPin.pages ? b.short_citation.replace(/\)$/, `, ${/^\d/.test(tlPin.pages) ? 'p. ' : ''}${tlPin.pages})`) : b.short_citation) : '';
-      pinCap = `<div class="tlcap">${icon('map-pin', 16)}<div><b>${_('Type locality of ', 'الموقع النموذجي ل')}${esc(tlPin.unit)}</b><br>` +
-        `<bdi${I.ar ? ' dir="ltr"' : ''}>${esc(tlPin.place)}</bdi><small>${_('Draft location, under review.', 'موقع مبدئي قيد المراجعة.')}${ref ? ' ' + _('Source: ', 'المصدر: ') + ref : ''}</small></div></div>`;
-    }
-    return `<div class="mapbox">${StratMap.render(iso, pick ? pick.sub_order : null, tlPin)}</div>${pinCap}<div class="mapcap"><b>${esc(cn(iso))}</b>${cap}</div>${pills}` +
-      '<p class="note">' + _('Click a country on the map or a column heading to switch. Outlines from Natural Earth (public domain).', 'انقر دولة على الخريطة أو رأس عمود للتبديل. الحدود من <bdi>Natural Earth</bdi> (ملكية عامة).') + '</p>';
+  /* ---------- the map ----------
+     A pop-up over the page with the whole map in view. A tap on a country with one column goes to that column; a country with
+     several areas is zoomed to first, and a tap on an area goes to its column. js/map.js draws the map and moves it. */
+  const mapDlg = $('#mapdlg'), mapPane = $('#mpane');
+  // at: {iso, sub, pin}: the country and area marked and the type locality pinned, each or none
+  let mapAt = null, mapCtl = null, mapBack = null;
+  function openMap(at) {
+    hideTip(); closeAreas(); closeMore();
+    if (phone() && panel) openPanel(null);
+    if (!mapAt) mapBack = document.activeElement;
+    if (mapCtl) { mapCtl.off(); mapCtl = null; }
+    mapAt = Object.assign({iso: null, sub: null, pin: null}, at);
+    mapDlg.hidden = false;
+    $('#mwhole').hidden = true;
+    drawMap();
+    $('#mclose').focus({preventScroll: true});
   }
-  function pickSub(iso, order) {
-    mapIso = iso; mapSub = order; selSub = order ? iso + '|' + order : null;
-    if (G) $('#heads').innerHTML = svgWrap(Math.ceil(G.bodyW), G.headH, C.mir(C.colHead(D, spec(), G, true, opts()), G.bodyW));
+  function closeMap() {
+    if (!mapAt) return;
+    mapAt = null;
+    if (mapCtl) { mapCtl.off(); mapCtl = null; }
+    mapDlg.hidden = true;
+    const b = mapBack && mapBack.isConnected && mapBack.offsetParent ? mapBack : vp;
+    mapBack = null;
+    b.focus({preventScroll: true});
+  }
+  function drawMap() {
+    if (!mapAt) return;
+    mapSide();
+    if (!(D.full && window.STRAT_GEO && window.StratMap)) {
+      // the map and its outlines are read when the map is first opened
+      mapPane.innerHTML = WAIT();
+      Promise.all([StratLoad.map(), needMore()]).then(() => { if (mapAt && !mapCtl) drawMap(); }, e => { if (mapAt && !mapCtl) mapPane.innerHTML = failed(e); });
+      return;
+    }
+    if (mapCtl) mapCtl.off();
+    mapPane.innerHTML = '';
+    mapCtl = StratMap.mount(mapPane, mapAt, {countries: D.country, pick: mapPick, moved: whole => { $('#mwhole').hidden = whole; },
+      pinLink: gmaps, pinLabel: p => _('Open in Google Maps: ', 'افتح في خرائط Google: ') + p.place});
+  }
+  const mapSubs = iso => iso ? D.subs[iso] || [] : [];
+  // order: the area tapped, or 0 for a country
+  function mapPick(iso, order) {
+    const subs = mapSubs(iso);
+    if (!subs.length) return;
+    if (order || subs.length === 1) return goColumn(iso, order || subs[0].sub_order);
+    if (mapAt.iso !== iso) { mapAt.iso = iso; mapAt.sub = null; mapCtl.set(mapAt); mapSide(); }
+    mapCtl.to(iso);
+  }
+  // a point in Google Maps, on a phone in its app where there is one
+  const gmaps = p => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.lat + ',' + p.lon);
+  // what stands beside the map, or under it on a phone
+  function mapSide() {
+    const {iso, sub, pin} = mapAt, subs = mapSubs(iso), pick = subs.length > 1 ? subs.find(x => x.sub_order === sub) : null, loc = iso ? D.colLoc[iso] : null;
+    $('#mtitle').textContent = iso ? cn(iso) : _('Map', 'الخريطة');
+    let h = '';
+    if (pin) {
+      const b = pin.bibliography_id && D.bib ? D.bib[pin.bibliography_id] : null;
+      const ref = b ? ref1(b, pin.pages ? b.short_citation.replace(/\)$/, `, ${/^\d/.test(pin.pages) ? 'p. ' : ''}${pin.pages})`) : b.short_citation) : '';
+      // a position taken from a gazetteer, or put right, is approximate
+      const own = /^(source$|Position of )/.test(pin.located_from || '');
+      h += `<div class="tlcap">${icon('map-pin', 16)}<div><b>${_('Type locality of ', 'الموقع النموذجي ل')}${esc(pin.unit)}</b>` +
+        `<a class="gm" href="${esc(gmaps(pin))}" target="_blank" rel="noopener"><bdi${I.ar ? ' dir="ltr"' : ''}>${esc(pin.place)}</bdi><span>${_('Open in Google Maps', 'افتح في خرائط Google')}</span></a>` +
+        `<small>${own ? _('Position as the source gives it.', 'الموضع كما يذكره المصدر.') : _('Approximate position.', 'موضع تقريبي.')} ${_('Draft location, under review.', 'موقع مبدئي قيد المراجعة.')}${ref ? ' ' + _('Source: ', 'المصدر: ') + ref : ''}</small></div></div>`;
+    }
+    const badge = `<span class="badge">${_('approximate area', 'منطقة تقريبية')}</span>`, basis = b => b ? ' ' + esc(I.tr('basis', b)) + '.' : '';
+    if (D.full && pick) h += `<p class="mapcap"><b>${esc(I.tr('area', pick.name))}</b>${badge}<br>${basis(pick.basis).trim()}</p>`;
+    else if (D.full && subs.length === 1 && !C.whole(D, iso) && loc) h += `<p class="mapcap"><b>${esc(I.tr('area', loc.area_name))}</b>${badge}<br>${basis(loc.basis).trim()}</p>`;
+    if (subs.length > 1) h += `<p class="mask">${_('Pick an area to go to its column.', 'اختر منطقة للانتقال إلى عمودها.')}</p><div class="pills">` + subs.map(x =>
+      `<button type="button" class="pill" data-msub="${x.sub_order}"${pick === x ? ' aria-current="true"' : ''}>${esc(I.tr('area', x.name))}</button>`).join('') + '</div>';
+    else h += `<p class="mask">${_('Pick a country to go to its column. If it has several areas, the map zooms to them first.', 'اختر دولة للانتقال إلى عمودها. وإن كانت لها عدة مناطق، تُكبَّر الخريطة عليها أولًا.')}</p>`;
+    $('#mside').innerHTML = h + `<p class="note">${_('Outlines from Natural Earth (public domain).', 'الحدود من <bdi>Natural Earth</bdi> (ملكية عامة).')}</p>`;
+    $('#mside').scrollTop = 0;
+  }
+  mapDlg.addEventListener('click', e => {
+    if (e.target === mapDlg || e.target.closest('#mclose')) return closeMap();
+    if (e.target.closest('#mwhole')) { mapCtl.whole(); $('#mclose').focus({preventScroll: true}); return; }
+    if (e.target.closest('[data-again]')) return drawMap();
+    const m = e.target.closest('[data-msub]');
+    if (m) goColumn(mapAt.iso, +m.dataset.msub);
+  });
+  // the keyboard stays in the pop-up while it is open; Escape closes it
+  document.addEventListener('keydown', e => {
+    if (!mapAt || !$('#notice').hidden) return;
+    if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); closeMap(); return; }
+    if (e.key !== 'Tab') return;
+    const L = $$('#mapdlg button, #mapdlg a[href], #mapdlg [tabindex="0"]').filter(x => x.getClientRects().length), a = document.activeElement;
+    if (!L.length) return;
+    const i = L.indexOf(a);
+    if (i < 0 || (e.shiftKey ? i === 0 : i === L.length - 1)) { e.preventDefault(); L[e.shiftKey ? L.length - 1 : 0].focus(); }
+  }, true);
+  /* From the map to a column: a country or area that is off is switched on beside the others, and the chart scrolls sideways
+     until the column is in the middle. The width of the columns, the ages in view and their zoom stay as they are. */
+  function goColumn(iso, order) {
+    closeMap();
+    const was = state.isos.length ? widths(spec()).fit * clampW(state.w) : 0, had = state.isos.join() + JSON.stringify(state.subs);
+    if (!state.isos.includes(iso)) state.isos = inOrder(state.isos.concat(iso));
+    const some = state.subs[iso], all = C.subsOf(D, iso).map(s => s.sub_order);
+    if (some && !some.includes(order)) { state.subs[iso] = all.filter(o => some.includes(o) || o === order); if (state.subs[iso].length === all.length) delete state.subs[iso]; }
+    selSub = iso + '|' + order;
+    if (had !== state.isos.join() + JSON.stringify(state.subs)) {
+      if (was) state.w = clampW(was / widths(spec()).fit);
+      draw(true);
+    } else redraw();
+    const pw = !phone() && panel ? $('#panel').offsetWidth : 0, half = (vp.clientWidth - G.axisW - pw) / 2;
+    // right to left: the panel is on the left and the columns are drawn mirrored
+    vp.scrollLeft = Math.max(0, I.ar ? gridOff() + G.bodyW - G.X(iso, order, 0.5) - pw - half : G.X(iso, order, 0.5) - half);
+    midAt = midX(); readout(); save();
   }
   /* display: fixed choices, kept in this browser */
   const SCALE0 = [['era', 'Era', 'الحقب'], ['per', 'Period', 'العصر'], ['epo', 'Epoch', 'العهد'], ['stg', 'Age', 'العمر']];
@@ -1122,7 +1195,7 @@
     if (repClick(t)) return;
     if (t.closest('[data-again]')) { refreshPanel(); return; }
     const one = t.closest('[data-one]');
-    if (one) { setIsos([one.dataset.one]); mapIso = one.dataset.one; draw(true); return; }
+    if (one) { setIsos([one.dataset.one]); draw(true); return; }
     const rng = t.closest('[data-rng]');
     if (rng) { const [a, b] = rng.dataset.rng.split(',').map(Number); setRange(a, b); return; }
     if (t.closest('#rapply')) {
@@ -1153,18 +1226,12 @@
     const tb = t.closest('[data-tbg]');
     if (tb) { disp.tbg = tb.dataset.tbg === '1'; saveDisp(); redraw(); return; }
     if (t.closest('[data-reset]')) { resetAll(); return; }
-    const mi = t.closest('[data-iso]');
-    if (mi) { pickSub(mi.dataset.iso, null); refreshPanel(); return; }
     const k = t.closest('[data-kind]'), s = t.closest('[data-size]');
     if (k) { ex.kind = k.dataset.kind; refreshPanel(); return; }
     if (s) { ex.size = s.dataset.size; refreshPanel(); return; }
     if (t.closest('#xgo')) doExport(t.closest('#xgo'));
     const lb = t.closest('[data-lith]');
     if (lb) { setLith(lb.dataset.lith); return; }
-    const ms = t.closest('[data-msub]');
-    if (ms) { pickSub(mapIso, +ms.dataset.msub); refreshPanel(); return; }
-    const sb = t.closest('[data-sub]');
-    if (sb) { pickSub(mapIso, +sb.dataset.sub); refreshPanel(); return; }
     editClick(t);
   });
   $('#pbody').addEventListener('change', e => {
@@ -1782,10 +1849,7 @@
     if (!loc) return;
     const m = key && key[0] === 'e' ? D.memById[key.slice(1)] : null;
     const u = m ? D.unit[m.formation_id] : key && key[0] === 'u' ? D.unit[key.slice(1)] : null;
-    tlPin = Object.assign({}, loc, {unit: m ? I.tr('member', m.name) : u ? uname(u) : ''});
-    hideTip();
-    pickSub(D.country[loc.country_iso3] ? loc.country_iso3 : (u ? u.country_iso3 : mapIso), null);
-    openPanel('map', true);
+    openMap({iso: D.country[loc.country_iso3] ? loc.country_iso3 : u ? u.country_iso3 : null, pin: Object.assign({}, loc, {unit: m ? I.tr('member', m.name) : u ? uname(u) : ''})});
   }
   /* share from a popup: copy the page link that opens this unit with its popup, or save the popup as a card (PNG) */
   async function copyTipLink(btn) {
@@ -2083,7 +2147,7 @@
     }
     // a tap anywhere on the country heading opens its menu: Show on map and the areas to show
     if (k[0] === 'r' || k[0] === 'c') { const iso = k.slice(1); hideTip(); if (rIso === iso) closeAreas(); else openAreas(iso, $(`#heads [data-k="r${iso}"]`) || g); return; }
-    if (k[0] === 's') { const [iso, ord] = k.slice(1).split('|'); hideTip(); pickSub(iso, (D.subs[iso] || []).length > 1 ? +ord : null); openPanel('map'); return; }
+    if (k[0] === 's') { const [iso, ord] = k.slice(1).split('|'); openMap({iso, sub: +ord}); return; }
     if (k[0] === 'M') { const code = k.slice(1); if (mfsOn.has(code)) mfsOn.delete(code); else mfsOn.add(code); saveDisp(); hideTip(); redraw(); return; }
     if (ed.on && k[0] === 'u' && g.dataset.o) { hideTip(); ed.sel = +g.dataset.o; redraw(); return; }
     backKey = [k, g.dataset.o];
@@ -2297,6 +2361,7 @@
       if (!$('#v-columns').hidden) { draw(true); if (!I.ar) vp.scrollLeft = 0; } else syncHash();
       if (!$('#v-data').hidden) openData();
       if (panel) { $('#ptitle').textContent = TITLES[panel]; refreshPanel(); }
+      if (mapAt) { if (mapCtl) { mapCtl.off(); mapCtl = null; } drawMap(); }
       syncTools();
     });
   });
