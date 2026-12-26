@@ -548,7 +548,7 @@
           `<button type="button" class="pill" data-areaall="${iso}">${_('All', 'الكل')}</button></div></div>`;
       }).join('') + '</div>' : '';
     return '<p class="note">' + _('Pick a country to show its column alone.', 'اختر دولة لعرض عمودها وحده.') + '</p><ul class="list">' + D.countries.map(c =>
-      `<li><button type="button" data-one="${c.iso3}"${state.isos.length === 1 && state.isos[0] === c.iso3 ? ' class="on"' : ''}><b>${esc(cn(c.iso3))}</b><small>${esc(area(c.iso3))}</small></button></li>`).join('') + '</ul>' + areas;
+      `<li><button type="button" data-one="${c.iso3}"${state.isos.length === 1 && state.isos[0] === c.iso3 ? ' class="on"' : ''}><b>${esc(cn(c.iso3))}</b>${area(c.iso3) ? `<small>${esc(area(c.iso3))}</small>` : ''}</button></li>`).join('') + '</ul>' + areas;
   }
   /* areas of a country to show: none listed means all; at least one stays on */
   function setAreas(iso, list) {
@@ -618,7 +618,7 @@
   }
   function pCompare() {
     return '<p class="note">' + _('Tick two or more countries to compare them side by side.', 'حدد دولتين أو أكثر لمقارنتهما جنبًا إلى جنب.') + '</p><ul class="list">' + D.countries.map(c =>
-      `<li><label><input type="checkbox" value="${c.iso3}"${state.isos.includes(c.iso3) ? ' checked' : ''}><b>${esc(cn(c.iso3))}</b><small>${esc(area(c.iso3))}</small></label></li>`).join('') +
+      `<li><label><input type="checkbox" value="${c.iso3}"${state.isos.includes(c.iso3) ? ' checked' : ''}><b>${esc(cn(c.iso3))}</b>${area(c.iso3) ? `<small>${esc(area(c.iso3))}</small>` : ''}</label></li>`).join('') +
       `</ul><div class="row"><button type="button" class="btn primary" id="capply">${_('Compare', 'قارن')}</button><button type="button" class="btn" id="cnone">${_('Clear', 'مسح')}</button></div><p class="msg" id="cmsg"></p>`;
   }
   function pMap() {
@@ -633,6 +633,7 @@
     else if (pick) cap = ` ${badge}<br><b>${esc(I.tr('area', pick.name))}</b>${dot} ${esc(I.tr('basis', pick.basis || ''))}${dot}`;
     else if (subs.length > 1) cap = '<br>' + _(`The column is split into ${subs.length} areas. Pick one on the map, below or in the chart heading.`,
       `العمود مقسوم إلى ${arN(subs.length, 'منطقة واحدة', 'منطقتين', 'مناطق', 'منطقة')}. اختر واحدة على الخريطة أو في الأسفل أو في رأس المخطط.`);
+    else if (C.whole(D, iso)) cap = '';
     else cap = loc ? ` ${badge}<br>${esc(I.tr('area', loc.area_name))}${dot} ${esc(I.tr('basis', loc.basis || ''))}${dot}` : '';
     const pills = subs.length > 1 ? '<div class="pills" style="margin-top:10px">' + subs.map(x =>
       `<button type="button" class="pill" data-msub="${x.sub_order}" aria-pressed="${pick ? pick.sub_order === x.sub_order : false}">${esc(I.tr('area', x.name))}</button>`).join('') + '</div>' : '';
@@ -1303,7 +1304,7 @@
     if (t === 'c' || t === 'n') {
       const c = D.country[id], loc = D.colLoc[id];
       if (!c) return '';
-      return card({title: cn(id), sub: c.covered_by_source === 'no' ? _('Not covered by the source', 'لا يغطيه المصدر') : (loc ? I.tr('area', loc.area_name) : '') + apx,
+      return card({title: cn(id), sub: c.covered_by_source === 'no' ? _('Not covered by the source', 'لا يغطيه المصدر') : C.whole(D, id) ? '' : (loc ? I.tr('area', loc.area_name) : '') + apx,
         rows: row(_('Click', 'انقر'), C.subsOf(D, id).length > 1 ? _('For the map and the areas to show', 'لعرض الخريطة والمناطق المعروضة') : _('For the map', 'لعرض الخريطة'))});
     }
     if (t === 'r') {
@@ -1319,7 +1320,7 @@
       if (!sb) return '';
       const many = (D.subs[iso] || []).length > 1;
       return card({title: cn(iso) + (many ? ': ' + I.tr('area', sb.name) : ''),
-        sub: D.country[iso].covered_by_source === 'no' ? _('Not covered by the source', 'لا يغطيه المصدر') : (many ? I.tr('basis', sb.basis) : I.tr('area', (D.colLoc[iso] || {}).area_name)) + apx,
+        sub: D.country[iso].covered_by_source === 'no' ? _('Not covered by the source', 'لا يغطيه المصدر') : C.whole(D, iso) ? '' : (many ? I.tr('basis', sb.basis) : I.tr('area', (D.colLoc[iso] || {}).area_name)) + apx,
         rows: row(_('Map', 'الخريطة'), _('Click to see it on the map', 'انقر لرؤيتها على الخريطة'))});
     }
     if (t === 't') {
@@ -1769,11 +1770,11 @@
         [_('Starts', 'البداية'), t => I.tr('start', t.start_age_text)], [_('Initiated by', 'بدأ بـ'), t => I.tr('event', t.initiating_event)], [_('Page', 'الصفحة'), t => t.source_page]],
       rows: () => D.tms, country: () => true},
     columns: {label: _('Column areas', 'مناطق الأعمدة'), file: 'column_locations.csv', group: 'places', icon: 'map-pin',
-      cols: [[_('Order', 'الترتيب'), c => c.column_order, 1], [_('Country', 'الدولة'), c => cn(c.iso3)], [_('Area', 'المنطقة'), c => I.tr('area', c.area_name)], [_('Basis', 'الأساس'), c => I.tr('basis', c.basis)],
+      cols: [[_('Order', 'الترتيب'), c => c.column_order, 1], [_('Country', 'الدولة'), c => cn(c.iso3)], [_('Area', 'المنطقة'), c => c.area_name ? I.tr('area', c.area_name) : ''], [_('Basis', 'الأساس'), c => I.tr('basis', c.basis)],
         [_('Approximate', 'تقريبي'), c => yesno(String(c.approximate) === 'true')], [_('Covered by source', 'يغطيه المصدر'), c => yesno(D.country[c.iso3].covered_by_source !== 'no')]],
       rows: () => D.column_locations.slice().sort((a, b) => a.column_order - b.column_order), country: (c, iso) => c.iso3 === iso},
     subcols: {label: _('Sub-columns', 'الأعمدة الفرعية'), file: 'sub_columns.csv', group: 'places', icon: 'columns-3',
-      cols: [[_('Country', 'الدولة'), c => cn(c.iso3)], [_('Order', 'الترتيب'), c => c.sub_order, 1], [_('Code', 'الرمز'), c => c.code], [_('Area', 'المنطقة'), c => I.tr('area', c.name)], [_('Basis', 'الأساس'), c => I.tr('basis', c.basis)],
+      cols: [[_('Country', 'الدولة'), c => cn(c.iso3)], [_('Order', 'الترتيب'), c => c.sub_order, 1], [_('Code', 'الرمز'), c => c.code], [_('Area', 'المنطقة'), c => C.whole(D, c.iso3) ? '' : I.tr('area', c.name)], [_('Basis', 'الأساس'), c => I.tr('basis', c.basis)],
         [_('Approximate', 'تقريبي'), c => yesno(c.approximate !== false)]],
       rows: () => D.sub_columns, country: (c, iso) => c.iso3 === iso},
     occurrences: {label: _('Unit placements', 'مواضع الوحدات'), file: 'unit_occurrences.csv', group: 'drawing', icon: 'grid-2x2',
@@ -1817,7 +1818,7 @@
     const b = s && D.bibliography.find(x => code === D.meta.source ? x.list === 'source' : x.reference === s.citation);
     return b ? b.short_citation : code || '';
   };
-  const subName = o => { const sb = (D.subs[o.country_iso3] || []).find(x => x.sub_order === o.sub_order); return sb ? I.tr('area', sb.name) : ''; };
+  const subName = o => { const sb = (D.subs[o.country_iso3] || []).find(x => x.sub_order === o.sub_order); return sb && !C.whole(D, o.country_iso3) ? I.tr('area', sb.name) : ''; };
   const occCountry = c => { const o = D.occById[c.occurrence_id]; return o ? cn(o.country_iso3) : ''; };
   const occUnit = c => { const o = D.occById[c.occurrence_id]; return o && D.unit[o.formation_id] ? uname(D.unit[o.formation_id]) + (subName(o) && (D.subs[o.country_iso3] || []).length > 1 ? ' (' + subName(o) + ')' : '') : ''; };
   const ds = Object.assign({tab: 'formations', q: '', iso: '', sort: null, dir: 1}, store.get('data') || {});

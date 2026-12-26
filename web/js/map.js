@@ -29,7 +29,7 @@
     const subs = (G.subs || []).filter(s => s.iso3 === iso && s.ring);
     const many = subs.length > 1;
     const pick = many ? (subs.find(s => s.order === sub) || null) : null;
-    const lab = I.tr('area', pick ? pick.name : (col && col.ring ? col.area : ''));
+    const area = pick ? pick.name : (col && col.ring ? col.area : ''), lab = area ? I.tr('area', area) : '';
     let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${VW.toFixed(0)} ${VH.toFixed(0)}" role="img" aria-label="${esc(sel ? _('Map of ', 'خريطة ') + nm(sel) + (lab ? _(', area ', '، منطقة ') + lab : '') : _('Map of the Arabian Plate area', 'خريطة منطقة الصفيحة العربية'))}" font-family="${I.font}"${I.ar ? ' direction="ltr"' : ''}>` +
       `<defs><clipPath id="mapclip"><rect width="${VW.toFixed(0)}" height="${VH.toFixed(0)}"/></clipPath>` +
       (sel ? `<clipPath id="mapcty"><path d="${path(sel.polys)}"/></clipPath>` : '') +
@@ -53,6 +53,9 @@
         const [lon, lat] = centre(b.ring);
         s += `<text x="${X(lon).toFixed(1)}" y="${Y(lat).toFixed(1)}" font-size="11" text-anchor="middle" fill="#4A4F66" pointer-events="none" paint-order="stroke" stroke="#FFFFFF" stroke-width="3">${esc(b.code)}</text>`;
       });
+    } else if (col && !col.area && sel) {
+      // the column stands for the whole country
+      s += `<path d="${path(sel.polys)}" fill="#F1A93B" fill-opacity="0.35" pointer-events="none"/><path d="${path(sel.polys)}" fill="url(#maphatch)" pointer-events="none"/>`;
     } else if (col && col.ring) {
       s += `<g clip-path="url(#mapcty)"><path d="${ring(col.ring)}" fill="#F1A93B" fill-opacity="0.35" stroke="#C77F12" stroke-width="1.3" stroke-dasharray="4 2.5" stroke-linejoin="round" pointer-events="none"/>` +
         `<path d="${ring(col.ring)}" fill="url(#maphatch)" pointer-events="none"/></g>`;

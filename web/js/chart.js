@@ -101,7 +101,13 @@
 
   /* ---------- geometry ---------- */
   function subsOf(d, iso) { return d.subs[iso] || [{sub_order: 1, name: d.country[iso].name}]; }
+  // a country whose column stands for the whole country, not for a part of it: it has no area name
+  function whole(d, iso) {
+    const loc = d.colLoc && d.colLoc[iso];
+    return subsOf(d, iso).length === 1 && !!loc && !loc.area_name;
+  }
   function subLabel(d, iso, s) {
+    if (whole(d, iso)) return '';
     const subs = subsOf(d, iso);
     if (subs.length === 1) {
       const loc = d.colLoc && d.colLoc[iso];
@@ -175,6 +181,7 @@
     let l2 = 1, upright = false, longest = 0;
     const subNames = subW >= fs.sub * 1.1;
     isos.forEach(iso => shown[iso].forEach(s => {
+      if (whole(d, iso)) return;
       const lab = subLabel(d, iso, s), lines = wrap(lab, fs.sub, subW - 6, 3);
       if (lines.some(l => !l || l.endsWith('…'))) upright = true;
       l2 = Math.max(l2, lines.length);
@@ -361,9 +368,11 @@
       const menu = clickable && g.menu(iso), nw = menu ? g.nameW(iso) : w, ncx = x + nw / 2;
       const {lines, size} = countryLines(d, iso, nw, fs);
       let s = '';
-      const y0 = g.h1 / 2 - (lines.length - 1) * size * 0.55 + size * 0.36;
+      // no area name below: the country name takes the full height of the heading
+      const one = whole(d, iso), ch = one ? g.headH : g.h1;
+      const y0 = ch / 2 - (lines.length - 1) * size * 0.55 + size * 0.36;
       lines.forEach((l, i) => { s += T(menu ? ncx : cx, y0 + i * size * 1.1, f(size), l, ` text-anchor="middle" font-weight="bold" fill="${NAVY}"`); });
-      out.push(`<g data-k="c${iso}"${clickable ? ' style="cursor:pointer"' : ''}><title>${esc(cname(d, iso))}</title>${R(x, 0, nw, g.h1, ' fill="#FFFFFF" class="hc"')}${s}</g>`);
+      out.push(`<g data-k="c${iso}"${clickable ? ' style="cursor:pointer"' : ''}><title>${esc(cname(d, iso))}</title>${R(x, 0, nw, ch, ' fill="#FFFFFF" class="hc"')}${s}</g>`);
       if (menu) {
         // a small menu button: which areas of the country to show (filled when only some are shown)
         const some = g.subs(iso).length < subsOf(d, iso).length, bx = x + w - g.menuW, a = fs.h * 0.3, my = g.h1 / 2;
@@ -371,6 +380,7 @@
           (some ? `<circle cx="${f(bx + g.menuW / 2)}" cy="${f(my)}" r="${f(fs.h * 0.62)}" fill="${ORANGE}"/>` : '') +
           `<path d="M${f(bx + g.menuW / 2 - a)} ${f(my - a * 0.45)}l${f(a)} ${f(a)}l${f(a)} ${f(-a)}" fill="none" stroke="${NAVY}" stroke-width="${f(sw.frame)}" stroke-linecap="round" stroke-linejoin="round"/></g>`);
       }
+      if (one) return;
       g.subs(iso).forEach((sb, si) => {
         const sx = g.X(iso, sb.sub_order, 0), lab = subLabel(d, iso, sb), sel = opts.selSub === iso + '|' + sb.sub_order;
         let t = '';
@@ -760,5 +770,5 @@
   }
 
   window.StratChart = {SPEC, MFS_STYLE, LOGO, NAVY, ORANGE, esc, mir, cname, tx, geom, axisHead, axisBody, colHead, body, legendItems, figure, tw,
-    corners, outline, unitName, subsOf, subLabel, shownSubs, withCols, scaled};
+    corners, outline, unitName, subsOf, subLabel, whole, shownSubs, withCols, scaled};
 })();
