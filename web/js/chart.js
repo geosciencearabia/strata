@@ -152,7 +152,7 @@
   }
 
   /* Geometry for a view. o: {young, old, isos, subs (areas shown, by country), k (units per Ma) or plotH,
-     width (available for axis + columns), menus (room for the area menu beside each country name)} */
+     width (available for axis + columns) or subW (the width of one area), menus (room for the area menu beside each country name)} */
   function geom(d, o, spec) {
     const young = Math.max(0, Math.min(o.young, o.old)), old = Math.max(o.young, o.old);
     const isos = d.countries.map(c => c.iso3).filter(i => o.isos.includes(i));
@@ -161,7 +161,7 @@
     const shown = {}, pos = {};
     isos.forEach(iso => { shown[iso] = shownSubs(d, iso, o.subs); pos[iso] = {}; shown[iso].forEach((s, i) => { pos[iso][s.sub_order] = i; }); });
     const nSub = Math.max(1, isos.reduce((n, iso) => n + shown[iso].length, 0));
-    const subW = Math.max(spec.subMin, ((o.width || 1000) - axisW) / nSub);
+    const subW = o.subW || Math.max(spec.subMin, ((o.width || 1000) - axisW) / nSub);
     const colX = {}, colW = {};
     let x = 0;
     isos.forEach(iso => { colX[iso] = x; colW[iso] = shown[iso].length * subW; x += colW[iso]; });

@@ -6,7 +6,7 @@
 <title data-ar="الأعمدة الطبقية للصفيحة العربية">Arabian Plate stratigraphic columns</title>
 <meta name="claude:search" content="An interactive chart of stratigraphic columns for the countries of the Arabian Plate, from Jordan, Syria, Iraq and Iran to Oman, Yemen, the UAE, Qatar, Bahrain, Saudi Arabia, Kuwait, Lebanon and Turkey, with era, period, epoch, stage, a Ma scale and the AP1 to AP11 megasequences. The time axis scrolls and zooms with a slider, pinch or the mouse wheel. Each country is split into named sub-columns, and clicking one shows its area on a map. Formations drawn in flat lithology colours (or patterns) with sloping tops and bases, interfingering, gradational and pinch-out contacts and wavy unconformities, maximum flooding surface lines you switch on per code, short citations to the works behind each unit and a full bibliography, a legend, a data table and exports as SVG, PNG or PDF at journal figure widths. Looks like a clean chronostratigraphic correlation chart with an icon toolbar.">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/site.css?v=1ff89ca9">
 </head>
 <body>
 <div class="review" id="review" role="note"><b data-ar="قيد المراجعة.">Under review.</b> <span data-ar="لم تُراجع هذه المنصة وبياناتها بعد. يُرجى عدم استخدامها أو الاستشهاد بها أو مشاركتها.">This platform and its data are not yet checked. Please don't use, cite or share them.</span></div>
@@ -51,6 +51,7 @@
         <div class="axis" id="axis"></div>
         <div class="body" id="body"></div>
       </div>
+      <p class="empty wait" id="loading" role="status" data-ar="جارٍ التحميل…">Loading…</p>
       <p class="empty" id="empty" hidden data-ar="اختر دولة واحدة على الأقل، أو اضغط عرض الكل.">Pick at least one country, or press Show all.</p>
     </div>
     <aside class="panel" id="panel" hidden aria-labelledby="ptitle">
@@ -134,7 +135,7 @@
   </ul>
   </details>
   <details class="fold"><summary><h2>Areas, contacts and map</h2></summary>
-  <p>Countries are split into areas where the source places units separately. Saudi Arabia adds the NW Red Sea (Midyan to Yanbu), SW Red Sea (Jizan and the Tihama) and Southwest (Wajid) areas, and Yemen the Western highlands and the Rub’ Al-Khali, from other works. Interfingering, gradational, pinch-out and unconformable contacts are drawn where the source describes them. Area outlines and contact shapes are approximate. Country outlines: <span class="geosrc">Natural Earth</span>.</p>
+  <p>Countries are split into areas where the source places units separately. Saudi Arabia adds the NW Red Sea (Midyan to Yanbu), SW Red Sea (Jizan and the Tihama) and Southwest (Wajid) areas, and Yemen the Western highlands and the Rub’ Al-Khali, from other works. Interfingering, gradational, pinch-out and unconformable contacts are drawn where the source describes them. Area outlines and contact shapes are approximate. Country outlines: <span class="geosrc">Natural Earth 1:50m admin 0 countries (public domain), via the world-atlas package</span>.</p>
   </details>
   <details class="fold"><summary><h2>Not covered yet</h2></summary>
   <ul>
@@ -250,19 +251,16 @@
     <button type="button" id="notice-ok" data-ar="فهمت">I understand</button>
   </div>
 </div>
-<script src="data/strat.js"></script>
-<script src="data/ar.js"></script>
-<script src="js/i18n.js"></script>
-<script src="js/notice.js"></script>
-<script src="data/geo.js"></script>
-<script src="vendor/jspdf.umd.min.js" defer></script>
-<script src="vendor/svg2pdf.umd.min.js" defer></script>
-<script src="js/icons.js"></script>
-<script src="js/datasource.js"></script>
-<script src="js/patterns.js"></script>
-<script src="js/chart.js"></script>
-<script src="js/map.js"></script>
-<script src="js/export.js"></script>
-<script src="js/app.js"></script>
+<script>window.STRAT_FILES = {"data/ar.js": "b616399d", "data/geo.js": "f1688006", "data/strat.js": "7e22b89d", "data/strat-more.js": "c6d24120", "js/map.js": "03d5439d", "vendor/jspdf.umd.min.js": "e53ce4fa", "vendor/svg2pdf.umd.min.js": "26839ff5", "vendor/fonts/plex-arabic-ttf.js": "f9c78688"}</script>
+<script src="js/load.js?v=dddf7bcb"></script>
+<script src="data/strat.js?v=7e22b89d"></script>
+<script src="js/i18n.js?v=8bbc7340"></script>
+<script src="js/notice.js?v=e13fdd4b"></script>
+<script src="js/icons.js?v=e3dea4bd"></script>
+<script src="js/datasource.js?v=44a9b851"></script>
+<script src="js/patterns.js?v=c719474c"></script>
+<script src="js/chart.js?v=0b0173eb"></script>
+<script src="js/export.js?v=4161fa3c"></script>
+<script src="js/app.js?v=6ceae3e0"></script>
 </body>
 </html>

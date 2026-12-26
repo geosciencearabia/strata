@@ -33,10 +33,41 @@
   applySize();
   const saveDisp = () => { disp.mfs = [...mfsOn]; store.set('display', disp); syncHash(); };
   const opts = () => ({lith: disp.lith, mfsOn, selSub, sel: ed.on ? ed.sel : null, rock: disp.rock, members: !!disp.members, setting: disp.setting || ''});
-  const saved = store.get('view3') || {};   // view3: opens on the whole chart until you change it
-  const state = {young: 0, old: null, isos: null, k: null, at: null, subs: {}};
+  // the countries a first visit opens on; the others are added in Countries and areas, or all with Show all
+  const FIRST = ['OMN', 'YEM', 'SAU'];
+  const isFirst = L => L.length === FIRST.length && L.every(i => FIRST.includes(i));
+  // view4: the view kept in this browser; isos is left out while the countries are those of a first visit
+  const saved = store.get('view4') || oldView();
+  // young, old: the age range; isos, subs: the countries and areas picked; k: px per Myr; at: the age at the top.
+  // focus: the one country in view while zoomed in on it (the picked countries stay as they are); w: the width of the
+  // columns, 1 when all of them fit the screen; p: how far the zoom has come towards a focus (1); x: the middle of the view
+  const state = {young: 0, old: null, isos: null, k: null, at: null, subs: {}, focus: null, p: 0, w: null, x: null};
   Object.assign(state, saved);
   if (!state.subs || typeof state.subs !== 'object') state.subs = {};
+  // a view kept before 26 December 2026 holds every country unless the reader picked some: only a pick is carried over
+  function oldView() {
+    const v = store.get('view3') || {};
+    if (Array.isArray(v.isos) && v.isos.length > 12) delete v.isos;
+    return v;
+  }
+  const viewIsos = () => state.focus ? [state.focus] : state.isos;
+  const allIsos = () => D.countries.map(c => c.iso3);
+  const inOrder = L => allIsos().filter(i => L.includes(i));
+  // back to all the picked countries side by side, before a change of countries, ages or settings
+  const overview = () => { state.focus = null; state.p = 0; state.w = null; state.x = null; };
+  const setIsos = L => { state.isos = inOrder(L); overview(); };
+  // the part read after the chart: works, pages and notes
+  let moreJob = null;
+  function needMore() {
+    if (D.full) return Promise.resolve();
+    if (!moreJob) moreJob = StratSource.more(D).catch(e => { moreJob = null; throw e; });
+    return moreJob;
+  }
+  const WAIT = () => `<p class="ld" role="status">${_('Loading…', 'جارٍ التحميل…')}</p>`;
+  // a file that did not arrive: a line with a button to try again (or to reload, when the site was updated meanwhile)
+  const failed = e => `<p class="ld" role="status">` + (e && e.code === 'changed'
+    ? `${_('The site has been updated.', 'حُدّثت المنصة.')} <button type="button" class="btn" data-reload>${_('Reload', 'أعد التحميل')}</button>`
+    : `${_('This could not be loaded. Check your connection and try again.', 'تعذر التحميل. تحقق من الاتصال وحاول مرة أخرى.')} <button type="button" class="btn" data-again>${_('Try again', 'حاول مرة أخرى')}</button>`) + '</p>';
 
   const fmt = n => n == null ? '' : (+n).toFixed(n < 10 ? 2 : 1).replace(/\.?0+$/, '');
   const stageAt = ma => {
@@ -91,16 +122,27 @@
     hideTip();
     if (!D) return;
     if (v === 'columns') draw(true);
-    if (v === 'data') renderTable();
+    if (v === 'data') openData();
+    if (v === 'sources') openBib();
   }
   // a link pasted into a tab where the site is open: its view, then its item
   window.addEventListener('hashchange', () => { if (D && location.hash.includes('?')) { readQuery(); G = null; } route(); openPending(); });
 
   /* ---------- the zoomable chart ---------- */
   const vp = $('#vp');
-  const avail = () => Math.max(160, vp.clientHeight - (G ? G.headH : 60) - 2 * PAD);
+  // a zoom of FOCUS times brings one country to the full width; it is left again once the zoom falls back by a quarter
+  const FOCUS = 2.2, LEAVE = 0.72, WIDEST = 360;
+  const lf = Math.log(FOCUS);
+  // room for the ages when all the picked countries are shown: the scale they fit at stays the same at every zoom
+  let head0 = {key: '', h: 60};
+  function headH0() {
+    const key = [vp.clientWidth, state.isos.join('.'), JSON.stringify(state.subs), disp.size, JSON.stringify(viewCols()), I.lang].join('|');
+    if (head0.key !== key) head0 = {key, h: geomAt({k: 1, w: 1, focus: null}).headH};
+    return head0.h;
+  }
+  const avail = () => Math.max(160, vp.clientHeight - (state.isos && state.isos.length ? headH0() : 60) - 2 * PAD);
   const kFit = () => avail() / Math.max(0.2, state.old - state.young);
-  const kMax = () => Math.max(kFit(), Math.min(400, 60000 / Math.max(0.2, state.old - state.young)));
+  const kMax = () => Math.max(kFit() * 4, Math.min(400, 60000 / Math.max(0.2, state.old - state.young)));
   const clampK = k => Math.min(kMax(), Math.max(kFit(), k));
   const maAt = py => state.young + (vp.scrollTop + py - G.headH - PAD) / state.k;  // py: px from the top of the viewport
 
@@ -108,14 +150,20 @@
     return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" font-family="${I.font}"${I.ar ? ' direction="ltr"' : ''}>${defs || ''}${inner}</svg>`;
   }
 
-  // columns fit the screen width when the whole age range is in view and widen as you zoom in, up to their normal width
-  function fitSpec() {
-    const sp = spec(), c = sp.col;
-    const axisW = c.era + c.per + c.epo + c.stg + c.ma + c.apm + c.mfs;
-    const nSub = Math.max(1, state.isos.reduce((n, iso) => n + C.shownSubs(D, iso, state.subs).length, 0));
-    const fitSub = Math.max(1, (vp.clientWidth - axisW - 1) / nSub);
-    const ratio = G && state.k ? Math.max(1, state.k / kFit()) : 1;
-    return Object.assign({}, sp, {subMin: Math.min(sp.subMin, fitSub * ratio)});
+  /* Column widths. All the picked countries fit the screen at w = 1. With no country in focus the columns widen with the
+     ages up to their normal width (natural); a country in focus fills the screen with its areas (fill), on a wide
+     screen up to a width that stays easy to read. */
+  const nAreas = L => Math.max(1, L.reduce((n, iso) => n + C.shownSubs(D, iso, state.subs).length, 0));
+  function widths(sp) {
+    const c = sp.col, axisW = c.era + c.per + c.epo + c.stg + c.ma + c.apm + c.mfs, room = Math.max(40, vp.clientWidth - 1 - axisW);
+    return {axisW, room, fit: room / nAreas(state.isos)};
+  }
+  const fill = (sp, W, iso) => Math.min(phone() ? Infinity : WIDEST * (SIZE[disp.size] || 1), W.room / nAreas([iso])) / W.fit;
+  const natural = (sp, W, k) => Math.max(1, Math.min(sp.subMin / W.fit, k / kFit()));
+  function geomAt(s) {
+    const sp = spec(), W = widths(sp);
+    return C.geom(D, {young: state.young, old: state.old, isos: s.focus ? [s.focus] : state.isos, subs: state.subs, menus: true, k: s.k, width: vp.clientWidth - 1,
+      subW: W.fit * (s.focus ? fill(sp, W, s.focus) : Math.max(1, s.w || 1))}, sp);
   }
   // keep the same columns in the middle of the screen when the column width changes
   function keepX(fn) {
@@ -126,13 +174,30 @@
   }
   // where the chart grid starts inside the scroll box (right to left, a side panel adds room on its left)
   const gridOff = () => $('#grid').getBoundingClientRect().left - vp.getBoundingClientRect().left + vp.scrollLeft;
+  // right to left: that room, or more where the columns are narrower than the screen, so the time scale stays at the right edge
+  const PANEL = 340;
+  const panRoom = () => !phone() && $('.stage').classList.contains('pan') ? PANEL : 0;
+  const offFor = g => { const gap = vp.clientWidth - g.axisW - Math.ceil(g.bodyW); return !I.ar ? 0 : Math.max(panRoom(), gap > 2 ? gap : 0); };
+  const padGrid = () => { $('#grid').style.marginLeft = I.ar && G ? offFor(G) + 'px' : ''; };
   // right to left: open at the right-hand end, where the first columns sit beside the time scale
   const toStart = () => { if (I.ar) vp.scrollLeft = vp.scrollWidth; };
+  // the middle of the view as a part of all the columns, counted from the first country in both languages
+  function midX() {
+    const v = (vp.scrollLeft - (I.ar ? gridOff() : 0) + (vp.clientWidth - G.axisW) / 2) / G.bodyW;
+    return Math.max(0, Math.min(1, I.ar ? 1 - v : v));
+  }
+  function toMid(x) { vp.scrollLeft = (I.ar ? gridOff() + (1 - x) * G.bodyW : x * G.bodyW) - (vp.clientWidth - G.axisW) / 2; }
 
-  function render() {
-    const sp = fitSpec();
-    const view = {young: state.young, old: state.old, isos: state.isos, subs: state.subs, menus: true, k: state.k, width: vp.clientWidth - 1};
-    G = C.geom(D, view, sp);
+  // g: a layout worked out already (after a zoom); otherwise the state's own
+  function render(g) {
+    const sp = spec();
+    if (!g) {
+      if (state.focus && (state.isos.length < 2 || !state.isos.includes(state.focus))) overview();
+      if (!state.focus && (!state.p || !state.w)) state.w = natural(sp, widths(sp), state.k);
+      g = geomAt(state);
+    }
+    G = g;
+    padGrid();
     const H = G.plotH + 2 * PAD;
     // right to left: the columns come first and the time scale sits on the right; each part is drawn mirrored
     $('#grid').style.gridTemplateColumns = I.ar ? `${Math.ceil(G.bodyW)}px ${G.axisW}px` : `${G.axisW}px ${Math.ceil(G.bodyW)}px`;
@@ -143,10 +208,11 @@
     renderAxis();
     const b = C.body(D, sp, G, 'c', opts());
     lastSeen = b.seen;
-    $('#body').innerHTML = svgWrap(Math.ceil(G.bodyW), Math.ceil(H), C.mir(`<g transform="translate(0 ${PAD})">${b.svg}</g><g id="edl" transform="translate(0 ${PAD})"></g>`, G.bodyW),
-      disp.lith === 'pattern' ? StratPatterns.defs('c', D.lithologies, sp.pat) : '');
+    $('#body').innerHTML = bodySvg(b.svg, G, 'c', sp);
     drawHandles(); markHl(); fitBar();
   }
+  const bodySvg = (svg, g, idp, sp) => svgWrap(Math.ceil(g.bodyW), Math.ceil(g.plotH + 2 * PAD), C.mir(`<g transform="translate(0 ${PAD})">${svg}</g>${idp === 'c' ? `<g id="edl" transform="translate(0 ${PAD})"></g>` : ''}`, g.bodyW),
+    disp.lith === 'pattern' ? StratPatterns.defs(idp, D.lithologies, sp.pat) : '');
   // the unit found by search keeps an orange outline until another is picked
   function markHl() {
     $$('#body .hl').forEach(e => e.classList.remove('hl'));
@@ -170,27 +236,102 @@
   let araf = 0;
   const axisSoon = () => { if (!araf) araf = requestAnimationFrame(() => { araf = 0; renderAxis(); }); };
 
-  function zoomTo(k, py) {
-    if (!G || !state.isos.length) return;
-    py = py == null ? vp.clientHeight / 2 : py;
-    // zoomed all the way out: draw afresh, as on opening, so the whole age range fits under the headings
-    // (their height changes with the column width, which would otherwise leave the oldest ages below the screen)
-    if (k <= kFit() * 1.001) { state.k = null; state.at = state.young; G = null; draw(false); syncZoom(); readout(); save(); return; }
-    const ma = maAt(py);
-    state.k = clampK(k);
-    keepX(render);
-    vp.scrollTop = (ma - state.young) * state.k + G.headH + PAD - py;
+  /* ---------- zooming ----------
+     The age and the country under the fingers or the pointer stay where they are while the ages stretch and the columns
+     widen with them. As the zoom goes on that country grows to the full width of the screen; there the others are left out
+     (state.focus). Zooming out goes the same way back and brings them all in again.
+     zoomFrom() keeps the view a zoom starts from; target() works out the view at a scale; showView() draws it. */
+  const zoomFrom = () => ({k: state.k, p: state.p, w: state.w || 1, focus: state.focus, G, sl: vp.scrollLeft, st: vp.scrollTop, off: offFor(G)});
+  // the left and right edge of a country on the screen, px from the left of the chart box
+  function edges(g, off, sl, iso) {
+    const l = I.ar ? off + g.bodyW - g.colX[iso] - g.colW[iso] - sl : g.axisW + g.colX[iso] - sl;
+    return [l, l + g.colW[iso]];
+  }
+  // the country at a place on the screen, or the nearest one
+  function isoAt(s, x) {
+    let best = null, d = Infinity;
+    s.G.isos.forEach(iso => { const [a, b] = edges(s.G, s.off, s.sl, iso), e = Math.max(a - x, x - b, 0); if (e < d) { d = e; best = iso; } });
+    return best;
+  }
+  // the middle of the columns in view, beside an open side panel
+  function midView() {
+    const pw = !phone() && panel ? $('#panel').offsetWidth : 0, w = vp.clientWidth - G.axisW - pw;
+    return {x: (I.ar ? pw : G.axisW) + Math.max(0, w) / 2, y: vp.clientHeight / 2};
+  }
+  // s: from zoomFrom; want: the scale asked for; o: {x0, y0} where the zoom began, {x, y} where it is now, iso: the country there
+  function target(s, want, o) {
+    const sp = spec(), W = widths(sp), f = kFit(), k = clampK(want), q = Math.log(want / s.k) / lf;
+    let {p, w, focus} = s, near = null;
+    if (state.isos.length < 2) { p = 0; w = 1; focus = null; }
+    else if (q >= 0 && focus) p = s.p + Math.log(k / s.k) / lf;
+    else if (q >= 0) {
+      const wf = fill(sp, W, o.iso), a = wf / s.w, t = Math.min(1, q / (1 - s.p));
+      p = s.p + q;
+      w = s.w * Math.pow(a, t);
+      near = Math.abs(a - 1) < 0.02 ? t : (w / s.w - 1) / (a - 1);
+      if (p >= 1) focus = o.iso;
+    } else {
+      // on the way out p falls with the zoom, and reaches 0 no later than the ages all fit
+      const room = Math.log(s.k / f), left = room > 1e-3 ? Math.log(k / f) / room : 1;
+      p = Math.max(0, Math.min(s.p + q, s.p * left));
+      if (!focus || p < LEAVE) {
+        const from = focus ? LEAVE : s.p, w0 = focus ? fill(sp, W, focus) : s.w, t = from > 0 ? Math.min(1, (from - p) / from) : 1;
+        w = Math.pow(w0, 1 - t) * Math.pow(natural(sp, W, k), t);
+        focus = null;
+      }
+    }
+    const g = geomAt({k, w, focus}), off = offFor(g);
+    // the age under the fingers
+    const ym = s.G.headH + PAD, y0 = Math.max(ym, o.y0), ma = state.young + (s.st + y0 - ym) / s.k;
+    const st = Math.max(0, Math.min(g.headH + Math.ceil(g.plotH + 2 * PAD) - vp.clientHeight, (ma - state.young) * k + g.headH + PAD - (y0 + o.y - o.y0)));
+    // the country under them
+    const max = Math.max(0, (I.ar ? off : panRoom()) + g.axisW + Math.ceil(g.bodyW) - vp.clientWidth);
+    let sl;
+    if (focus && s.focus) sl = s.sl;
+    else if (focus) sl = I.ar ? max : 0;
+    else {
+      const iso = s.focus || o.iso, [l0, r0] = edges(s.G, s.off, s.sl, iso);
+      let l;
+      if (near != null) l = (l0 + o.x - o.x0) * (1 - near) + near * (I.ar ? vp.clientWidth - g.axisW - fill(sp, W, iso) * W.fit * nAreas([iso]) : g.axisW);
+      else l = o.x - Math.max(0, Math.min(1, (o.x0 - l0) / (r0 - l0))) * g.colW[iso];
+      sl = I.ar ? off + g.bodyW - g.colX[iso] - g.colW[iso] - l : g.axisW + g.colX[iso] - l;
+    }
+    return {k, p, w, focus, G: g, off, st, sl: Math.max(0, Math.min(max, sl))};
+  }
+  function showView(t) {
+    const was = state.focus;
+    Object.assign(state, {k: t.k, p: t.p, w: t.w, focus: t.focus});
+    render(t.G);
+    vp.scrollTop = t.st; vp.scrollLeft = t.sl;
     renderAxis(); syncZoom(); readout(); save();
+    if (was !== t.focus && (panel === 'legend' || panel === 'export')) refreshPanel();
   }
-  let raf = 0, pendK = null, pendY = null;
-  function zoomSoon(k, py) {
-    pendK = k; pendY = py;
-    if (!raf) raf = requestAnimationFrame(() => { raf = 0; zoomTo(pendK, pendY); });
+  // x, y: px from the top left of the chart box; the middle of the view when left out
+  function zoomTo(want, x, y) {
+    if (!G || !state.isos.length) return;
+    const m = midView(), s = zoomFrom();
+    x = x == null ? m.x : x; y = y == null ? m.y : y;
+    const t = target(s, want, {x0: x, y0: y, x, y, iso: isoAt(s, x)});
+    if (Math.abs(t.k / s.k - 1) < 1e-6 && t.focus === s.focus && Math.abs(t.w / s.w - 1) < 1e-6) { state.p = t.p; return; }
+    showView(t);
   }
-  // fit an interval into the view and scroll to it
-  function fitInterval(top, base, smooth) {
-    state.k = clampK(avail() / Math.max(0.05, base - top));
-    keepX(render);
+  let raf = 0, pend = null;
+  function zoomSoon(k, x, y) {
+    pend = [k, x, y];
+    if (!raf) raf = requestAnimationFrame(() => { raf = 0; zoomTo(...pend); });
+  }
+  // fit an interval into the view and scroll to it. A country in focus stays in focus; iso: bring this one in focus
+  // when the interval is close enough (Find and the links to a unit)
+  function fitInterval(top, base, smooth, iso) {
+    const span = Math.max(0.05, base - top), k0 = state.k;
+    if (iso) {
+      overview();
+      if (state.isos.length > 1 && avail() / span >= kFit() * FOCUS) { state.focus = iso; state.p = Math.log(clampK(avail() / span) / kFit()) / lf; }
+    }
+    const h = state.focus ? Math.max(160, vp.clientHeight - geomAt({k: 1, focus: state.focus}).headH - 2 * PAD) : avail();
+    state.k = clampK(h / span);
+    if (!state.focus) { state.p = 0; state.w = null; } else if (!iso) state.p = Math.max(1, state.p + Math.log(state.k / k0) / lf);
+    keepX(() => render());
     const y = (top - state.young) * state.k;
     vp.scrollTo({top: Math.max(0, y), behavior: smooth ? 'smooth' : 'auto'});
     syncZoom(); readout(); save();
@@ -206,30 +347,36 @@
     syncTools();
     if (!state.isos.length) { G = null; lastSeen = null; readout(); refreshPanel(); return; }
     const at = keepScroll && G ? maAt(G.headH + PAD) : state.at, fresh = !G;
-    if (!G) { G = C.geom(D, {young: state.young, old: state.old, isos: state.isos, subs: state.subs, menus: true, k: 1, width: vp.clientWidth - 1}, fitSpec()); }
-    if (state.fitTo) { const f = state.fitTo; state.fitTo = null; fitInterval(f[0], f[1], false); if (fresh) toStart(); refreshPanel(); return; }
-    if (state.zf) { state.k = kFit() * state.zf; state.zf = null; }
+    if (fresh) head0.key = '';
+    if (state.zf) { state.k = kFit() * state.zf; if (state.focus) state.p = Math.max(1, Math.log(state.zf) / lf); state.zf = null; }
+    if (!state.k) overview();
     state.k = clampK(state.k || kFit());
-    render();
-    if (fresh) toStart();
+    const x = state.x;
+    if (fresh) { render(); toStart(); if (x != null && G.bodyW > vp.clientWidth) toMid(x); } else keepX(() => render());
+    $('#loading').hidden = true;
     if (at != null) vp.scrollTop = (at - state.young) * state.k;
     renderAxis(); syncZoom(); readout(); save(); refreshPanel();
   }
   function save() {
-    if (G && state.isos.length) state.at = maAt(G.headH + PAD);
-    store.set('view3', {young: state.young, old: state.old, isos: state.isos, subs: state.subs, k: state.k, at: state.at});
+    if (G && state.isos.length) { state.at = maAt(G.headH + PAD); state.x = midX(); }
+    store.set('view4', {young: state.young, old: state.old, isos: isFirst(state.isos) ? null : state.isos, subs: state.subs, k: state.k, at: state.at,
+      focus: state.focus, p: state.p, w: state.w, x: state.x});
     syncHash();
   }
   /* ---------- share links: the address after #columns? holds the view and the settings ---------- */
   const num = n => +(+n).toFixed(2);
-  function viewQuery() {
+  // the countries are always named: c=OMN.YEM.SAU or c=all (links made before 26 December 2026 leave them out when all are shown).
+  // bare: for the address bar, which stays plain while the view is that of a first visit
+  function viewQuery(bare) {
     if (!D || !state.isos) return '';
-    const q = [], all = D.countries.map(c => c.iso3);
-    if (state.isos.length !== all.length) q.push('c=' + state.isos.join('.'));
+    const q = ['c=' + (state.isos.length === D.countries.length ? 'all' : state.isos.join('.'))];
+    if (state.focus) q.push('fo=' + state.focus);
     const a = Object.entries(state.subs || {}).filter(([iso, L]) => state.isos.includes(iso) && L && L.length).map(([iso, L]) => iso + '-' + L.join('-'));
     if (a.length) q.push('a=' + a.join('.'));
     if (state.young !== 0 || state.old !== D.oldest) q.push('y=' + num(state.young), 'o=' + num(state.old));
     if (G && state.k) { const z = state.k / kFit(); if (z > 1.05) q.push('z=' + num(z)); }
+    if (G && !state.focus && state.p > 0.02) q.push('p=' + num(state.p), 'w=' + num(state.w));
+    if (G && !state.focus && state.w > 1.02 && state.x != null) q.push('x=' + num(state.x));
     if (state.at != null && state.at > state.young + 0.01) q.push('t=' + num(state.at));
     const hid = COLS.filter(k => !disp.cols[k]);
     if (hid.length) q.push('h=' + hid.join('.'));
@@ -238,6 +385,7 @@
     if (disp.members) q.push('mem=1');
     if (disp.setting) q.push('f=' + disp.setting);
     if (disp.size !== 'm') q.push('s=' + disp.size);
+    if (bare && q.length === 1 && isFirst(state.isos)) q.pop();
     if (I.ar) q.push('lang=ar');
     return q.join('&');
   }
@@ -247,16 +395,22 @@
   }
   function syncHash() {
     if (!D || $('#v-columns').hidden) return;
-    const q = viewQuery(), h = '#columns' + (q ? '?' + q : '');
+    const q = viewQuery(true), h = '#columns' + (q ? '?' + q : '');
     if (location.hash !== h) { try { history.replaceState(null, '', h); } catch (e) { /* not allowed here */ } }
   }
   // read a shared address; values not in it keep this browser's settings
   function readQuery() {
     const i = location.hash.indexOf('?');
     if (i < 0) return;
-    const p = new URLSearchParams(location.hash.slice(i + 1)), all = D.countries.map(c => c.iso3);
+    const p = new URLSearchParams(location.hash.slice(i + 1)), all = allIsos();
     const n = k => { const v = parseFloat(p.get(k)); return isFinite(v) ? v : null; };
-    if (p.has('c')) { const L = p.get('c').split('.').filter(x => all.includes(x)); if (L.length) state.isos = L; } else state.isos = all;
+    // a link that names no countries was made with all of them, unless it only gives the language
+    const own = p.has('c') ? (p.get('c') === 'all' ? all : inOrder(p.get('c').split('.'))) : [...p.keys()].every(k => k === 'lang') ? state.isos : all;
+    if (own.length) state.isos = own;
+    overview();
+    if (state.isos.length > 1 && state.isos.includes(p.get('fo'))) { state.focus = p.get('fo'); state.p = 1; }
+    else if (n('p') > 0 && n('p') < 1 && n('w') >= 1) { state.p = n('p'); state.w = Math.min(40, n('w')); }
+    if (n('x') != null) state.x = Math.max(0, Math.min(1, n('x')));
     state.subs = {};
     if (p.has('a')) p.get('a').split('.').forEach(x => { const [iso, ...L] = x.split('-'); if (all.includes(iso)) state.subs[iso] = L.map(Number).filter(v => v > 0); });
     const y = n('y'), o = n('o');
@@ -334,7 +488,7 @@
   }
   function readout() {
     const v = visible();
-    $('#readout').textContent = v ? _(`${fmt(v.young)}–${fmt(v.old)} Ma in view · `, `${fmt(v.young)}–${fmt(v.old)} م.س معروضة · `) + nCountries(state.isos.length) : '';
+    $('#readout').textContent = v ? _(`${fmt(v.young)}–${fmt(v.old)} Ma in view · `, `${fmt(v.young)}–${fmt(v.old)} م.س معروضة · `) + (state.focus ? cn(state.focus) : nCountries(state.isos.length)) : '';
   }
   // zoom slider on a log scale between the fitted view and the closest zoom
   function syncZoom() {
@@ -358,43 +512,67 @@
     e.preventDefault();
     const r = vp.getBoundingClientRect();
     const dy = Math.max(-50, Math.min(50, e.deltaMode ? e.deltaY * 16 : e.deltaY));
-    zoomSoon(clampK((pendK && raf ? pendK : state.k) * Math.exp(-dy * 0.01)), e.clientY - r.top);
+    zoomSoon((pend && raf ? pend[0] : state.k) * Math.exp(-dy * 0.01), e.clientX - r.left, e.clientY - r.top);
   }, {passive: false});
-  // two-finger pinch on touch screens
+  /* Two-finger pinch on touch screens. While the fingers move, the drawn chart is only stretched to where the redrawn
+     one will be (cheap, so no move is lost on a slow phone); it is drawn again when the fingers lift, in the same place.
+     The second finger takes the gesture away from the browser's own scrolling, so Android Chrome passes every move here. */
   let pinch = null;
   const dist = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
-  // the second finger takes the gesture away from the browser's own scrolling, so Android Chrome passes every move here
-  // While the fingers move, the drawn chart is only stretched (cheap, so no move is lost on a slow phone);
-  // it is drawn again at the new scale when the fingers lift.
-  const stretched = () => [$('#body'), $('#axis')];
+  const centre = t => { const r = vp.getBoundingClientRect(); return {x: (t[0].clientX + t[1].clientX) / 2 - r.left, y: (t[0].clientY + t[1].clientY) / 2 - r.top}; };
+  const parts = () => [$('#body'), $('#axis'), $('#heads')];
   vp.addEventListener('touchstart', e => {
-    if (e.touches.length === 2 && G) {
-      e.preventDefault();
-      const r = vp.getBoundingClientRect(), y = (e.touches[0].clientY + e.touches[1].clientY) / 2 - r.top;
-      pinch = {d: Math.max(10, dist(e.touches)), k0: state.k, k: state.k, y, oy: vp.scrollTop + y - G.headH};
-      hideTip();
-    }
+    if (e.touches.length !== 2 || !G || pinch) return;
+    e.preventDefault();
+    const s = zoomFrom(), c = centre(e.touches);
+    pinch = {s, d: Math.max(10, dist(e.touches)), o: {x0: c.x, y0: c.y, x: c.x, y: c.y, iso: isoAt(s, c.x)}, want: s.k, raf: 0, shown: {G, k: s.k}, t: null};
+    // kept as a picture while it is stretched, not drawn anew at every step
+    parts().forEach(el => { el.style.willChange = 'transform'; });
+    hideTip();
   }, {passive: false});
   vp.addEventListener('touchmove', e => {
     if (!pinch || e.touches.length !== 2) return;
     if (e.cancelable) e.preventDefault();
-    pinch.k = clampK(pinch.k0 * dist(e.touches) / pinch.d);
-    const sc = pinch.k / pinch.k0;
-    stretched().forEach(el => { el.style.transformOrigin = `50% ${pinch.oy}px`; el.style.transform = `scaleY(${sc})`; });
+    const c = centre(e.touches);
+    pinch.want = pinch.s.k * dist(e.touches) / pinch.d;
+    pinch.o.x = c.x; pinch.o.y = c.y;
+    if (!pinch.raf) pinch.raf = requestAnimationFrame(() => { if (pinch) { pinch.raf = 0; stretch(pinch); } });
   }, {passive: false});
+  // move and scale what is drawn (pz.shown) onto the view the fingers ask for
+  function stretch(pz) {
+    const t = pz.t = target(pz.s, pz.want, pz.o), s = pz.s;
+    // leaving a country in focus: the others are drawn beside it now. The old drawing is hidden, not taken away, since a
+    // phone sends the rest of the gesture to the element that was touched first
+    if (!t.focus && pz.shown.G.isos.length < t.G.isos.length) {
+      const sp = spec(), over = (el, svg) => { [...el.children].forEach(c => { c.style.visibility = 'hidden'; }); el.insertAdjacentHTML('beforeend', `<div class="over">${svg}</div>`); };
+      over($('#body'), bodySvg(C.body(D, sp, t.G, 'z', opts()).svg, t.G, 'z', sp));
+      over($('#heads'), svgWrap(Math.ceil(t.G.bodyW), t.G.headH, C.mir(C.colHead(D, sp, t.G, true, opts()), t.G.bodyW)));
+      pz.shown = {G: t.G, k: t.k};
+    }
+    const g = pz.shown.G, iso = t.focus || g.isos[0], xl = I.ar ? g.bodyW - g.colX[iso] - g.colW[iso] : g.colX[iso];
+    const sx = t.G.subW / g.subW, down = k => { const sy = t.k / k; return [t.G.headH - t.st + PAD * (1 - sy) - s.G.headH + s.st, sy]; };
+    const tx = edges(t.G, t.off, t.sl, iso)[0] - (I.ar ? s.off : s.G.axisW) + s.sl - sx * xl;
+    const [ty, sy] = down(pz.shown.k), [ay, as] = down(s.k);   // the time scale keeps its first drawing
+    const [body, axis, heads] = parts();
+    parts().forEach(el => { el.style.transformOrigin = '0 0'; });
+    body.style.transform = `translate(${tx}px, ${ty}px) scale(${sx}, ${sy})`;
+    axis.style.transform = `translateY(${ay}px) scaleY(${as})`;
+    heads.style.transform = `translateX(${tx}px) scaleX(${sx})`;
+  }
   const endPinch = e => {
-    if (e.touches.length >= 2 || !pinch) return;
+    if (!pinch || (e.type === 'touchend' && e.touches.length >= 2)) return;
     const pz = pinch;
     pinch = null;
-    stretched().forEach(el => { el.style.transform = ''; el.style.transformOrigin = ''; });
-    if (Math.abs(pz.k - pz.k0) > 1e-6) zoomTo(pz.k, pz.y);
+    cancelAnimationFrame(pz.raf);
+    parts().forEach(el => { el.style.transform = el.style.transformOrigin = el.style.willChange = ''; });
+    if (pz.t || pz.want !== pz.s.k) showView(target(pz.s, pz.want, pz.o));
   };
   vp.addEventListener('touchend', endPinch);
   vp.addEventListener('touchcancel', endPinch);
-  // Safari trackpad gestures
+  // Safari trackpad gestures; on an iPhone they come along with the touches, which are handled above
   let g0 = null;
-  vp.addEventListener('gesturestart', e => { e.preventDefault(); g0 = state.k; });
-  vp.addEventListener('gesturechange', e => { e.preventDefault(); if (g0) zoomSoon(clampK(g0 * e.scale), e.clientY - vp.getBoundingClientRect().top); });
+  vp.addEventListener('gesturestart', e => { e.preventDefault(); g0 = pinch ? null : state.k; });
+  vp.addEventListener('gesturechange', e => { e.preventDefault(); if (!g0 || pinch) return; const r = vp.getBoundingClientRect(); zoomSoon(g0 * e.scale, e.clientX - r.left, e.clientY - r.top); });
   vp.addEventListener('keydown', e => {
     if (e.key === '+' || e.key === '=') { e.preventDefault(); zoomTo(state.k * 1.4); }
     if (e.key === '-' || e.key === '_') { e.preventDefault(); zoomTo(state.k / 1.4); }
@@ -502,7 +680,7 @@
   function toolAct(b) {
     if (b.dataset.tool === 'edit' && !EDIT_TOOL) return;
     if (b.dataset.tool) return openPanel(panel === b.dataset.tool ? null : b.dataset.tool);
-    if (b.dataset.act === 'all') { state.young = 0; state.old = D.oldest; state.isos = D.countries.map(c => c.iso3); state.subs = {}; state.k = null; state.at = 0; G = null; draw(false); }
+    if (b.dataset.act === 'all') { state.young = 0; state.old = D.oldest; setIsos(allIsos()); state.subs = {}; state.k = null; state.at = 0; G = null; draw(false); }
     if (b.dataset.act === 'in') zoomTo(state.k * 1.5);
     if (b.dataset.act === 'out') zoomTo(state.k / 1.5);
     if (b.dataset.act === 'mfs') toggleAllMfs();
@@ -524,6 +702,7 @@
     $('#panel').hidden = !name;
     const off0 = I.ar ? gridOff() : 0;
     $('.stage').classList.toggle('pan', !!name);   // room to scroll the last columns out from under the side panel
+    padGrid();
     if (I.ar) vp.scrollLeft += gridOff() - off0;   // right to left that room is on the left: keep the same columns in view
     syncTools();
     if (name) { $('#ptitle').textContent = TITLES[name]; refreshPanel(); }
@@ -535,6 +714,12 @@
     const P = {countries: pCountries, range: pRange, compare: pCompare, map: pMap, legend: pLegend, display: pDisplay, export: pExport, edit: pEdit, search: pSearch, share: pShare}[panel];
     $('#pbody').innerHTML = P();
     if (panel === 'legend') legendList();
+    if (panel === 'map' && !(D.full && window.STRAT_GEO && window.StratMap)) loadMap();
+  }
+  // the map and its outlines are read when the map is first opened
+  function loadMap() {
+    Promise.all([StratLoad.map(), needMore()]).then(() => { if (panel === 'map') refreshPanel(); },
+      e => { if (panel === 'map') $('#pbody').innerHTML = failed(e); });
   }
   const area = iso => I.tr('area', (D.colLoc[iso] || {}).area_name || '');
 
@@ -547,8 +732,9 @@
           `<button type="button" class="pill" data-area="${iso}|${s.sub_order}" aria-pressed="${on.includes(s.sub_order)}">${esc(I.tr('area', s.name))}</button>`).join('') +
           `<button type="button" class="pill" data-areaall="${iso}">${_('All', 'الكل')}</button></div></div>`;
       }).join('') + '</div>' : '';
-    return '<p class="note">' + _('Pick a country to show its column alone.', 'اختر دولة لعرض عمودها وحده.') + '</p><ul class="list">' + D.countries.map(c =>
-      `<li><button type="button" data-one="${c.iso3}"${state.isos.length === 1 && state.isos[0] === c.iso3 ? ' class="on"' : ''}><b>${esc(cn(c.iso3))}</b>${area(c.iso3) ? `<small>${esc(area(c.iso3))}</small>` : ''}</button></li>`).join('') + '</ul>' + areas;
+    const one = state.isos.length === 1;   // at least one country stays on
+    return '<p class="note">' + _('Tick the countries to show. Pick a name to show that country alone.', 'حدد الدول المراد عرضها. اختر اسم دولة لعرضها وحدها.') + '</p><ul class="list cty">' + D.countries.map(c =>
+      `<li><input type="checkbox" data-tick="${c.iso3}" aria-label="${esc(cn(c.iso3))}"${state.isos.includes(c.iso3) ? ' checked' + (one ? ' disabled' : '') : ''}><button type="button" data-one="${c.iso3}"${state.isos.length === 1 && state.isos[0] === c.iso3 ? ' class="on"' : ''}><b>${esc(cn(c.iso3))}</b>${area(c.iso3) ? `<small>${esc(area(c.iso3))}</small>` : ''}</button></li>`).join('') + '</ul>' + areas;
   }
   /* areas of a country to show: none listed means all; at least one stays on */
   function setAreas(iso, list) {
@@ -622,7 +808,8 @@
       `</ul><div class="row"><button type="button" class="btn primary" id="capply">${_('Compare', 'قارن')}</button><button type="button" class="btn" id="cnone">${_('Clear', 'مسح')}</button></div><p class="msg" id="cmsg"></p>`;
   }
   function pMap() {
-    const iso = mapIso || state.isos[0] || 'SAU';
+    if (!D.full || !window.STRAT_GEO || !window.StratMap) return WAIT();
+    const iso = mapIso || viewIsos()[0] || 'SAU';
     const c = D.country[iso], loc = D.colLoc[iso];
     const covered = c.covered_by_source !== 'no';
     const subs = D.subs[iso] || [];
@@ -665,7 +852,7 @@
       `<div class="grp"><h3>${_('Columns', 'الأعمدة')}</h3><div class="pills">${pill(['apm', _('AP megasequences', 'التتابعات الكبرى AP')])}${pill(['mfs', 'MFS'])}<button type="button" class="pill" data-mem="1" aria-pressed="${!!disp.members}">${_('Members (draft ages)', 'الأعضاء (أعمار مبدئية)')}</button></div></div>` +
       `<div class="grp"><h3>${_('Text size', 'حجم النص')}</h3>${seg('fz', [['s', _('Small', 'صغير')], ['m', _('Medium', 'متوسط')], ['l', _('Large', 'كبير')]], disp.size, _('Text size', 'حجم النص'))}</div>` +
       '<div class="row"><button type="button" class="btn" data-reset="1">' + icon('rotate-ccw', 16) + _('Reset', 'إعادة الضبط') + '</button></div>' +
-      '<p class="note">' + (EDIT_TOOL ? _('Reset returns to the whole chart with the first settings. Edits to contacts are kept.', 'تعيد إعادة الضبط المخطط كاملًا بالإعدادات الأولى. تبقى تعديلات التماسات محفوظة.') : _('Reset returns to the whole chart with the first settings.', 'تعيد إعادة الضبط المخطط كاملًا بالإعدادات الأولى.')) + '</p>';
+      '<p class="note">' + (EDIT_TOOL ? _('Reset returns to the first view and settings. Edits to contacts are kept.', 'تعيد إعادة الضبط العرض الأول والإعدادات الأولى. تبقى تعديلات التماسات محفوظة.') : _('Reset returns to the first view and settings.', 'تعيد إعادة الضبط العرض الأول والإعدادات الأولى.')) + '</p>';
   }
   /* legend: flat colour or pattern, and what the current view holds */
   function pLegend() {
@@ -691,7 +878,7 @@
   }
   function resetAll() {
     Object.assign(disp, DEF()); mfsOn.clear(); applySize();
-    state.young = 0; state.old = D.oldest; state.isos = D.countries.map(c => c.iso3); state.subs = {}; state.k = null; state.at = 0;
+    state.young = 0; state.old = D.oldest; setIsos(FIRST); state.subs = {}; state.k = null; state.at = 0;
     hl = null; G = null; saveDisp(); draw(false);
   }
   /* search: formations and their members by name */
@@ -727,17 +914,18 @@
   function goUnit(fid) {
     const u = D.unit[fid], occs = D.unit_occurrences.filter(o => o.formation_id === fid);
     if (!u || !occs.length) return;
-    const all = D.countries.map(c => c.iso3), o = occs[0], iso = o.country_iso3;
-    if (!state.isos.includes(iso)) state.isos = all.filter(i => state.isos.includes(i) || i === iso);
+    const o = occs[0], iso = o.country_iso3;
+    if (!state.isos.includes(iso)) state.isos = inOrder(state.isos.concat(iso));
     const want = state.subs[iso];
     if (want && !want.includes(o.sub_order)) state.subs[iso] = want.concat(o.sub_order);
     const top = Math.min(...occs.map(x => Math.min(x.top_left_ma, x.top_right_ma))), base = Math.max(...occs.map(x => Math.max(x.base_left_ma, x.base_right_ma)));
     if (top < state.young || base > state.old) { state.young = 0; state.old = D.oldest; G = null; }
     hl = o.id;
     if (phone()) openPanel(null);
+    if (state.focus !== iso) overview();
     draw(true);
     const pad = Math.max((base - top) * 0.8, 0.5);
-    fitInterval(Math.max(state.young, top - pad), Math.min(state.old, base + pad), false);
+    fitInterval(Math.max(state.young, top - pad), Math.min(state.old, base + pad), false, iso);
     // centre it in the part of the chart that the side panel leaves open
     const pw = !phone() && panel ? $('#panel').offsetWidth : 0;
     if (I.ar) {
@@ -774,8 +962,8 @@
     const v = visible();
     const pills = (key, opts) => opts.map(([k, l]) => `<button type="button" class="pill" data-${key}="${k}" aria-pressed="${ex[key] === k}">${esc(l)}</button>`).join('');
     const note = I.ar
-      ? `يعرض الشكل ما هو معروض الآن: ${v ? fmt(v.young) + '–' + fmt(v.old) + ' م.س' : 'لا شيء'}، ${nCountries(state.isos.length)}، على خلفية بيضاء مع المفتاح وسطر المصدر. تتبع المناطق والأعمدة والصخارية (${disp.lith === 'pattern' ? 'النقوش' : 'اللون المسطح'}) و${mfsOn.size ? arN(mfsOn.size, 'خط سطح غمر واحد', 'خطا سطح غمر', 'خطوط أسطح غمر', 'خط سطح غمر') : 'بلا خطوط أسطح غمر'} ما على الشاشة، والنص بالعربية. يحافظ النص على مقاسات الطباعة.`
-      : `The figure shows what is in view now: ${v ? fmt(v.young) + '–' + fmt(v.old) + ' Ma' : 'nothing'}, ${state.isos.length} ${state.isos.length === 1 ? 'country' : 'countries'}, on white with the legend and source line. Areas, columns, lithology (${disp.lith === 'pattern' ? 'patterns' : 'flat colour'}) and ${mfsOn.size ? mfsOn.size + ' MFS line' + (mfsOn.size === 1 ? '' : 's') : 'no MFS lines'} follow the screen. Text keeps print sizes.`;
+      ? `يعرض الشكل ما هو معروض الآن: ${v ? fmt(v.young) + '–' + fmt(v.old) + ' م.س' : 'لا شيء'}، ${nCountries(viewIsos().length)}، على خلفية بيضاء مع المفتاح وسطر المصدر. تتبع المناطق والأعمدة والصخارية (${disp.lith === 'pattern' ? 'النقوش' : 'اللون المسطح'}) و${mfsOn.size ? arN(mfsOn.size, 'خط سطح غمر واحد', 'خطا سطح غمر', 'خطوط أسطح غمر', 'خط سطح غمر') : 'بلا خطوط أسطح غمر'} ما على الشاشة، والنص بالعربية. يحافظ النص على مقاسات الطباعة.`
+      : `The figure shows what is in view now: ${v ? fmt(v.young) + '–' + fmt(v.old) + ' Ma' : 'nothing'}, ${viewIsos().length} ${viewIsos().length === 1 ? 'country' : 'countries'}, on white with the legend and source line. Areas, columns, lithology (${disp.lith === 'pattern' ? 'patterns' : 'flat colour'}) and ${mfsOn.size ? mfsOn.size + ' MFS line' + (mfsOn.size === 1 ? '' : 's') : 'no MFS lines'} follow the screen. Text keeps print sizes.`;
     return `<p class="note">${note}</p>` +
       `<div class="grp"><h3>${_('Format', 'الصيغة')}</h3><div class="pills">${pills('kind', [['svg', 'SVG'], ['png', _('PNG, 300 dpi', 'PNG، 300 نقطة في البوصة')], ['pdf', 'PDF']])}</div></div>` +
       `<div class="grp"><h3>${_('Size', 'المقاس')}</h3><div class="pills">${pills('size', Object.entries(StratExport.SIZES).map(([k, s]) => [k, _(s.label, s.ar)]))}</div></div>` +
@@ -784,8 +972,9 @@
 
   $('#pbody').addEventListener('click', async e => {
     const t = e.target;
+    if (t.closest('[data-again]')) { refreshPanel(); return; }
     const one = t.closest('[data-one]');
-    if (one) { state.isos = [one.dataset.one]; mapIso = one.dataset.one; draw(true); return; }
+    if (one) { setIsos([one.dataset.one]); mapIso = one.dataset.one; draw(true); return; }
     const rng = t.closest('[data-rng]');
     if (rng) { const [a, b] = rng.dataset.rng.split(',').map(Number); setRange(a, b); return; }
     if (t.closest('#rapply')) {
@@ -796,7 +985,7 @@
     if (t.closest('#capply')) {
       const pick = $$('#pbody input[type=checkbox]:checked').map(i => i.value);
       if (pick.length < 2) { $('#cmsg').textContent = _('Tick at least two countries.', 'حدد دولتين على الأقل.'); return; }
-      state.isos = D.countries.map(c => c.iso3).filter(i => pick.includes(i)); draw(true); return;
+      setIsos(pick); draw(true); return;
     }
     if (t.closest('#cnone')) { $$('#pbody input[type=checkbox]').forEach(i => { i.checked = false; }); return; }
     const ar = t.closest('[data-area]');
@@ -828,18 +1017,26 @@
     if (sb) { pickSub(mapIso, +sb.dataset.sub); refreshPanel(); return; }
     editClick(t);
   });
-  $('#pbody').addEventListener('change', e => editChange(e.target));
+  $('#pbody').addEventListener('change', e => {
+    const c = e.target.closest('[data-tick]');
+    if (!c) return editChange(e.target);
+    const iso = c.dataset.tick;
+    setIsos(c.checked ? state.isos.concat(iso) : state.isos.filter(i => i !== iso));
+    draw(true);
+    const b = $(`#pbody [data-tick="${iso}"]`);   // the list is written again: the tick keeps the keyboard's place
+    if (b) b.focus({preventScroll: true});
+  });
   function setRange(a, b) {
-    state.young = a; state.old = b; state.k = null; state.at = a; G = null; draw(false);
+    state.young = a; state.old = b; state.k = null; state.at = a; overview(); G = null; draw(false);
   }
   async function doExport(btn) {
     const v = visible();
     if (!v) return;
-    const base = 'arabian-plate-columns_' + fmt(v.young) + '-' + fmt(v.old) + 'Ma_' + (state.isos.length === D.countries.length ? 'all' : state.isos.join('-'));
+    const base = 'arabian-plate-columns_' + fmt(v.young) + '-' + fmt(v.old) + 'Ma_' + (viewIsos().length === D.countries.length ? 'all' : viewIsos().join('-'));
     btn.disabled = true;
     $('#xmsg').textContent = _('Preparing the ' + ex.kind.toUpperCase() + ' file…', 'جارٍ تجهيز ملف ' + ex.kind.toUpperCase() + '…');
     try {
-      const r = await StratExport.exportFigure(ex.kind, D, Object.assign({isos: state.isos, subs: state.subs}, v), ex.size, base, {lith: disp.lith, mfsOn, cols: disp.cols, rock: disp.rock, members: !!disp.members, setting: disp.setting || ''});
+      const r = await StratExport.exportFigure(ex.kind, D, Object.assign({isos: viewIsos(), subs: state.subs}, v), ex.size, base, {lith: disp.lith, mfsOn, cols: disp.cols, rock: disp.rock, members: !!disp.members, setting: disp.setting || ''});
       $('#xmsg').textContent = r && r.status === 'declined' ? _('Saving was cancelled.', 'أُلغي الحفظ.') : _('Saved ', 'حُفظ ') + base + '_' + ex.size + (I.ar ? '_ar' : '') + '.' + ex.kind;
     } catch (err) {
       $('#xmsg').textContent = err.message || _('The file could not be made.', 'تعذر إنشاء الملف.');
@@ -899,7 +1096,7 @@
     const g = $('#edl');
     if (!g) return;
     const base = ed.on && ed.sel != null ? D.occById[ed.sel] : null;
-    if (!base || !G || !state.isos.includes(base.country_iso3)) { g.innerHTML = ''; return; }
+    if (!base || !G || !viewIsos().includes(base.country_iso3)) { g.innerHTML = ''; return; }
     const o = drag ? drag.tmp : base, cons = drag ? drag.cons : (D.contactOf[o.id] || {});
     const ol = C.outline(G, o, cons), r = phone() ? 9 : 6.5;
     let h = `<path d="${ol.path}" fill="none" stroke="#F1A93B" stroke-width="2.6" stroke-linejoin="round" pointer-events="none"/>`;
@@ -1120,7 +1317,7 @@
     return L.length ? `<table class="pt mt"><tbody>${L.map(m => `<tr><td>${esc(I.tr('member', m.name))}</td><td${m.base_ma == null ? ' class="nk"' : ''}>${esc(memAge(m))}</td></tr>`).join('')}</tbody></table>` : '';
   };
   // the occurrence a popup describes when none was clicked: the first one in a country on screen
-  const firstOcc = fid => { const L = D.piecesOf[fid] || []; return L.find(p => state.isos.includes(p.country_iso3)) || L[0] || null; };
+  const firstOcc = fid => { const L = D.piecesOf[fid] || []; return L.find(p => viewIsos().includes(p.country_iso3)) || L[0] || null; };
   /* upper and lower contacts: what lies directly above or below a unit in its column area. The neighbour is the unit
      whose base (or top) meets this unit's top (or base) at the middle of its edge; a hiatus that starts there comes first
      when no unit meets the edge. How they meet comes from the contact drawn on that edge. */
@@ -1350,11 +1547,25 @@
     if (top < 8) top = Math.min(innerHeight - r.height - 8, y + 18);
     tip.style.left = left + 'px'; tip.style.top = Math.max(8, top) + 'px';
   }
+  let again = null;
+  function waitCard(key) {
+    const t = key[0], id = key.slice(1).split('|')[0], u = t === 'u' ? D.unit[id] : null, m = t === 'e' ? D.memById[id] : null, h = t === 'h' ? D.hiatuses.find(x => String(x.id) === id) : null;
+    const head = u ? {title: uname(u), sub: cn(u.country_iso3), chip: lc(u.lith_primary), age: ages(u.base_ma, u.top_ma)}
+      : m ? {title: I.tr('member', m.name), sub: D.unit[m.formation_id] ? uname(D.unit[m.formation_id]) : '', chip: lc(m.lith_primary), age: memAge(m)}
+      : h ? {title: cn(h.country_iso3), age: ages(h.base_ma, h.top_ma)} : t === 'a' ? {title: _('Megasequence ', 'التتابع الكبير ') + id} : {title: 'MFS ' + id};
+    return card(head) + WAIT();
+  }
   function show(key, x, y, pin, occId) {
     addCtx = null;
-    const html = describe(key, occId);
+    // the works, pages and notes are read just after the chart; a popup opened before that fills in as soon as they arrive
+    const wait = !D.full && 'uehmoMa'.includes(key[0]);
+    const html = wait ? waitCard(key) : describe(key, occId);
     if (!html) return hideTip();
     tipKey = key;
+    if (wait) {
+      const mine = () => !tip.hidden && tipKey === key && pinned === !!pin && tip.querySelector('.ld');
+      needMore().then(() => { if (mine()) show(key, x, y, pin, occId); }, e => { if (mine()) { tip.querySelector('.ld').outerHTML = failed(e); again = () => show(key, x, y, pin, occId); keepIn(); } });
+    }
     const tl = pin ? tlOf(key) : [];
     tip.innerHTML = (pin ? `<div class="hb">${tl.length ? pinBtn(tl.length) : ''}${closeBtn()}</div>` : '') + `<div class="z">${html}</div>`;
     if (tl.length > 1) {
@@ -1624,6 +1835,7 @@
   let backKey = null;
   tip.addEventListener('click', e => {
     if (e.target.closest('.x')) return hideTip();
+    if (e.target.closest('[data-again]')) { if (again) again(); return; }
     const pb = e.target.closest('.pin');
     if (pb) {
       const tl = tlOf(tipKey);
@@ -1845,6 +2057,15 @@
     }).join('');
     $('#dcountry').innerHTML = `<option value="">${_('All countries', 'كل الدول')}</option>` + D.countries.map(c => `<option value="${c.iso3}">${esc(cn(c.iso3))}</option>`).join('');
   }
+  // the Data page needs every table: it fills in when they have been read
+  let dataUp = false;
+  function openData() {
+    if (D.full) { if (!dataUp) { dataUp = true; setupData(); } $('#v-data').classList.remove('waits'); renderTable(); return; }
+    $('#v-data').classList.add('waits');
+    $('#dcount').innerHTML = WAIT();
+    needMore().then(() => { if (!$('#v-data').hidden) openData(); }, e => { $('#dcount').innerHTML = failed(e); });
+  }
+  $('#dcount').addEventListener('click', e => { if (e.target.closest('[data-again]')) openData(); });
   function setupData() {
     dataLabels();
     $('#tabs').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b) { ds.tab = b.dataset.t; ds.sort = null; renderTable(); } });
@@ -1891,6 +2112,13 @@
   }
 
   /* ---------- bibliography ---------- */
+  let bibLang = null;
+  function openBib() {
+    if (D.full) { if (bibLang !== I.lang) { bibLang = I.lang; renderBib(); } return; }
+    $('#bibnote').innerHTML = WAIT();
+    needMore().then(() => { if (!$('#v-sources').hidden) openBib(); }, e => { $('#bibnote').innerHTML = failed(e); });
+  }
+  $('#bibnote').addEventListener('click', e => { if (e.target.closest('[data-again]')) openBib(); });
   function renderBib() {
     const B = D.bibliography.slice().sort((a, b) => a.reference.localeCompare(b.reference, 'en', {sensitivity: 'base'}));
     const li = b => `<li id="ref${b.id}">${esc(b.reference)}${b.doi ? ` <a href="${esc(doiUrl(b.doi))}" target="_blank" rel="noopener">doi:${esc(b.doi)}</a>` : ''}</li>`;
@@ -1908,38 +2136,56 @@
   // the Arabic font must be in place before text is measured for the chart
   const fontsReady = () => !I.ar || !document.fonts ? Promise.resolve() :
     Promise.all(['400', '700'].map(w => document.fonts.load(`${w} 12px "IBM Plex Sans Arabic"`, 'عربي'))).catch(() => {}).then(() => {});
-  $$('[data-lang-set]').forEach(b => b.addEventListener('click', () => { if (b.dataset.langSet !== I.lang) I.set(b.dataset.langSet); }));
+  $$('[data-lang-set]').forEach(b => b.addEventListener('click', () => { 
+    const l = b.dataset.langSet;
+    if (l === I.lang) return;
+    if (l !== 'ar') return I.set(l);
+    // the Arabic names come first, so that the page never shows half of each language
+    StratLoad.ar().then(() => I.set(l), () => {
+      const h = $('#mhint');
+      h.textContent = 'Arabic could not be loaded. Check your connection and try again.';
+      h.hidden = false;
+      clearTimeout(mhT); mhT = setTimeout(() => { h.hidden = true; }, 6000);
+    });
+  }));
   I.on(() => {
     if (!D) return;
     hideTip(); closeAreas();
-    TABS = liveTabs(); dataLabels(); renderBib();
+    TABS = liveTabs();
+    if (dataUp) dataLabels();
+    if (!$('#v-sources').hidden) openBib();
     fontsReady().then(() => {
       G = null;   // new text widths and, right to left, a mirrored layout
       if (!$('#v-columns').hidden) { draw(true); if (!I.ar) vp.scrollLeft = 0; } else syncHash();
-      if (!$('#v-data').hidden) renderTable();
+      if (!$('#v-data').hidden) openData();
       if (panel) { $('#ptitle').textContent = TITLES[panel]; refreshPanel(); }
       syncTools();
     });
   });
 
   /* ---------- start ---------- */
-  StratSource.load().then(d => {
-    D = d;
-    BASE = {o: clone(d.unit_occurrences), c: clone(d.contacts)};
-    // edits kept in this browser from the editor apply only while the editor is on; they stay stored for when it comes back
-    if (EDIT_TOOL && edits.length) rebuild();
-    const s = d.sources[0];
-    $('#cite').textContent = $('#cite-ar').textContent = s.citation + ' ' + s.publisher + ', ' + s.year + '.';
-    renderBib();
-    $$('[data-lang="en"] .geosrc').forEach(e => { e.textContent = StratMap.source() || 'Natural Earth'; });
-    $$('[data-lang="ar"] .geosrc').forEach(e => { e.textContent = 'Natural Earth'; });
-    if (!Array.isArray(state.isos)) state.isos = d.countries.map(c => c.iso3);
-    state.isos = d.countries.map(c => c.iso3).filter(i => state.isos.includes(i));
-    if (state.old == null || state.old <= state.young) { state.young = 0; state.old = d.oldest; state.k = null; state.at = 0; }
-    readQuery();
-    setupData();
-    fontsReady().then(() => { route(); openPending(); });
-  }).catch(e => {
-    document.querySelector('main').insertAdjacentHTML('afterbegin', `<p class="cite">${_('The data could not be loaded: ', 'تعذر تحميل البيانات: ')}${esc(e.message)}</p>`);
-  });
+  function start() {
+    Promise.all([StratSource.load(), I.ready()]).then(([d]) => {
+      D = d;
+      $('#cite').textContent = $('#cite-ar').textContent = d.meta && d.meta.cite || '';
+      state.isos = inOrder(Array.isArray(state.isos) ? state.isos : FIRST);
+      if (state.old == null || state.old <= state.young) { state.young = 0; state.old = d.oldest; state.k = null; state.at = 0; }
+      readQuery();
+      // edits kept in this browser from the editor apply only while the editor is on; they stay stored for when it comes back
+      if (EDIT_TOOL) { BASE = {o: clone(d.unit_occurrences), c: clone(d.contacts)}; if (edits.length) rebuild(); }
+      return fontsReady().then(() => {
+        route(); openPending();
+        // then the works, pages and notes behind the popups; if they fail here, the first popup asks again
+        setTimeout(() => needMore().catch(() => {}), 60);
+      });
+    }).catch(e => {
+      const box = $('#loading');
+      console.error(e);
+      box.hidden = false;
+      box.className = 'empty';
+      box.innerHTML = failed(e);
+    });
+  }
+  $('#loading').addEventListener('click', e => { if (e.target.closest('[data-again]')) { $('#loading').textContent = _('Loading…', 'جارٍ التحميل…'); start(); } });
+  start();
 }

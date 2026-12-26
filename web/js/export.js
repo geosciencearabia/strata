@@ -17,18 +17,8 @@
   const I = window.StratI18n || {ar: false};
   // Arabic figures carry their font: embedded in SVG and PNG, registered with the PDF maker for PDF
   const AR_FAMILY = 'IBM Plex Sans Arabic';
-  let arFont = null;
-  function loadArFont() {
-    if (window.PLEX_AR_TTF) return Promise.resolve(window.PLEX_AR_TTF);
-    if (!arFont) arFont = new Promise((res, rej) => {
-      const s = document.createElement('script');
-      s.src = 'vendor/fonts/plex-arabic-ttf.js';
-      s.onload = () => window.PLEX_AR_TTF ? res(window.PLEX_AR_TTF) : rej(new Error('The Arabic font did not load.'));
-      s.onerror = () => { arFont = null; rej(new Error('The Arabic font did not load.')); };
-      document.head.appendChild(s);
-    });
-    return arFont;
-  }
+  const notLoaded = () => new Error(I.ar ? 'تعذر تحميل أداة التصدير. تحقق من الاتصال وحاول مرة أخرى.' : 'The export tool could not be loaded. Check your connection and try again.');
+  const loadArFont = () => StratLoad.arFont().catch(() => { throw notLoaded(); });
   const fontFace = t => `<style>@font-face{font-family:'${AR_FAMILY}';font-weight:400;src:url(data:font/ttf;base64,${t.regular}) format('truetype')}` +
     `@font-face{font-family:'${AR_FAMILY}';font-weight:700;src:url(data:font/ttf;base64,${t.bold}) format('truetype')}</style>`;
 
@@ -168,15 +158,13 @@
   async function exportFigure(kind, d, view, size, base, opts) {
     // the Arabic font is needed in both languages, for the under review mark
     const ttf = await loadArFont();
+    if (kind === 'pdf') await StratLoad.pdf().catch(() => { throw notLoaded(); });
     const fig = compose(d, view, size, Object.assign({}, opts, kind !== 'pdf' ? {head: fontFace(ttf)} : {}));
     fig.svg = underReview(fig.svg, fig.width, fig.height);
     const name = base + '_' + size + (I.ar ? '_ar' : '');
     if (kind === 'svg') return save(name + '.svg', new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n' + fig.svg], {type: 'image/svg+xml'}));
     if (kind === 'png') return save(name + '.png', await png(fig.svg, fig.width, fig.height));
-    if (kind === 'pdf') {
-      if (!window.jspdf) throw new Error(I.ar ? 'أداة PDF لم تُحمَّل بعد. حاول مرة أخرى بعد لحظة.' : 'The PDF tool has not loaded yet. Try again in a moment.');
-      return save(name + '.pdf', await pdf(fig.svg, fig.width, fig.height, ttf));
-    }
+    if (kind === 'pdf') return save(name + '.pdf', await pdf(fig.svg, fig.width, fig.height, ttf));
   }
 
   window.StratExport = {SIZES, compose, exportFigure, save, toCanvas, png, pdf, loadArFont, fontFace, underReview};

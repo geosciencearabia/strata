@@ -8,7 +8,6 @@
   let stored = null;
   try { stored = JSON.parse(localStorage.getItem(KEY)); } catch (e) { /* not available */ }
   let lang = fromHash() || (stored === 'ar' ? 'ar' : 'en');
-  const AR = window.STRAT_AR || {};
   const AR_RE = /[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/;
   const subs = [];
   const FONT_EN = 'Arial, Helvetica, sans-serif';
@@ -45,7 +44,7 @@
     // a name or term from the data in the language in use (English when no Arabic is given)
     tr(group, en) {
       if (lang !== 'ar' || en == null || en === '') return en;
-      const g = AR[group];
+      const g = (window.STRAT_AR || {})[group];
       return g && g[en] != null ? g[en] : en;
     },
     has: s => AR_RE.test(String(s || '')),
@@ -65,6 +64,9 @@
     on: f => subs.push(f),
     applyStatic
   };
+  // the Arabic names are read only when Arabic is in use
+  I.ready = () => (lang === 'ar' ? StratLoad.ar() : Promise.resolve());
+  if (lang === 'ar') I.ready().catch(() => {});
   window.StratI18n = I;
   applyStatic();
 })();

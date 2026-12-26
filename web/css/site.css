@@ -65,6 +65,16 @@ button, input, select { font: inherit; color: inherit; }
 .body path.u:hover { filter: brightness(.93); }
 .heads [data-k^="s"]:hover rect.hs { fill: #FCF1DD; }
 .empty { padding: 32px; color: var(--muted); }
+/* a wait shows only when it is long enough to notice */
+.empty.wait, .ld { animation: waitin .2s .4s both; }
+@keyframes waitin { from { opacity: 0; } }
+.ld { margin: 0; color: var(--muted); font-size: 12.5px; }
+.ld .btn, .empty .btn { height: 30px; padding: 0 10px; font-size: 12.5px; margin-inline-start: 6px; }
+.tip .ld { margin: 0 14px; padding: 9px 0 11px; border-top: 1px solid var(--line); }
+.page.waits .filters, .page.waits .tablewrap { display: none; }
+/* while two fingers leave a country in focus, the others are drawn over the old drawing */
+.body { position: relative; }
+.over { position: absolute; top: 0; left: 0; }
 
 .panel { position: absolute; top: 0; right: 0; bottom: 0; z-index: 10; width: 340px; max-width: 100%; border-left: 1px solid var(--line); background: var(--paper);
   display: flex; flex-direction: column; min-height: 0; box-shadow: -10px 0 28px rgba(27, 31, 60, .10); animation: slidein .18s ease-out; }
@@ -82,6 +92,9 @@ button, input, select { font: inherit; color: inherit; }
 .list b { font-weight: 600; color: var(--navy); min-width: 0; }
 .list small { color: var(--muted); font-size: 12px; margin-left: auto; text-align: right; }
 .list .on { background: #EDEEF3; }
+.list.cty li { display: flex; align-items: center; gap: 4px; }
+.list.cty input { flex: none; width: 17px; height: 17px; margin: 0 2px; cursor: pointer; }
+.list.cty input:disabled { cursor: default; }
 .list input { accent-color: var(--navy); }
 .grp { margin: 4px 0 14px; }
 .grp h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-bottom: 6px; }
@@ -310,7 +323,7 @@ html[lang="ar"] [data-lang="en"], html[lang="en"] [data-lang="ar"] { display: no
 [dir="rtl"] td { text-align: right; }
 [dir="rtl"] .bib { text-align: left; }
 [dir="rtl"] .erow > span:first-child { padding-bottom: 8px; }
-@media (min-width: 761px) { [dir="rtl"] .stage.pan .grid { margin-right: 0; margin-left: 340px; } }
+@media (min-width: 761px) { [dir="rtl"] .stage.pan .grid { margin-right: 0; } }   /* its room on the left is set in js/app.js (padGrid) */
 @media (max-width: 760px) {
   [dir="rtl"] .panel { left: 0; right: 0; border-right: 0; box-shadow: 0 -8px 28px rgba(27,31,60,.14); animation-name: slideup; }
   .lang button { padding: 3px 6px; }
