@@ -401,7 +401,13 @@
   });
   let rt = 0;
   // redraw only when the chart's box really changed size since the last drawing, so an open popup stays
-  new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(() => { if (vp.clientWidth !== drawnAt[0] || vp.clientHeight !== drawnAt[1]) draw(true); }, 120); }).observe(vp);
+  // (scroll bars that appear after a zoom, or a phone keyboard, change that size: a popup opened by the reader is put back)
+  new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(() => {
+    if (vp.clientWidth === drawnAt[0] && vp.clientHeight === drawnAt[1]) return;
+    const keep = !tip.hidden && pinned ? {key: tipKey, cls: tip.className} : null;
+    draw(true);
+    if (keep) { tip.hidden = false; pinned = true; tipKey = keep.key; tip.className = keep.cls; keepIn(); }
+  }, 120); }).observe(vp);
 
   /* ---------- toolbar and panels ---------- */
   function syncTools() {
@@ -1630,11 +1636,12 @@
     if (e.target.closest('.back') && backKey) { const r = tip.getBoundingClientRect(); show(backKey[0], r.left - 14, r.top - 14, true, backKey[1]); }
   });
   // a part that opens makes the popup taller: move it up so that all of it stays on screen; a longer one scrolls inside
-  tip.addEventListener('toggle', () => {
-    if (tip.hidden || !pinned) return;
+  function keepIn() {
     const r = tip.getBoundingClientRect();
     tip.style.top = Math.max(8, Math.min(r.top, innerHeight - r.height - 8)) + 'px';
-  }, true);
+    tip.style.left = Math.max(8, Math.min(r.left, innerWidth - r.width - 8)) + 'px';
+  }
+  tip.addEventListener('toggle', () => { if (!tip.hidden && pinned) keepIn(); }, true);
   tip.addEventListener('submit', async e => {
     e.preventDefault();
     const f = e.target, c = addCtx;
