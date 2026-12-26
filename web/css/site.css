@@ -310,7 +310,8 @@ html[lang="ar"] [data-lang="en"], html[lang="en"] [data-lang="ar"] { display: no
 [dir="rtl"] .readout { margin-left: 0; margin-right: auto; padding-left: 0; padding-right: 10px; }
 [dir="rtl"] .tool[data-tool="countries"][data-tip]:hover::after { left: auto; right: 0; }
 /* the chart scrolls as before; the time scale stands on the right and the columns to its left */
-[dir="rtl"] .vp { direction: ltr; }
+/* the place of the upright scroll bar is kept, so the time scale beside it does not move when the bar comes or goes */
+[dir="rtl"] .vp { direction: ltr; scrollbar-gutter: stable; }
 [dir="rtl"] .vp .empty { direction: rtl; }
 [dir="rtl"] .corner { grid-column: 2; left: auto; right: 0; }
 [dir="rtl"] .heads { grid-column: 1; }

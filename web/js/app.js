@@ -35,7 +35,7 @@
   const opts = () => ({lith: disp.lith, mfsOn, selSub, sel: ed.on ? ed.sel : null, rock: disp.rock, members: !!disp.members, setting: disp.setting || '', tbg: !!disp.tbg});
   // the countries a first visit opens on; the others are added in Countries and areas, or all with Show all
   const FIRST = ['OMN', 'YEM', 'SAU'];
-  const isFirst = L => L.length === FIRST.length && L.every(i => FIRST.includes(i));
+  const isFirst = L => L.length === FIRST.length && L.every((x, i) => x === FIRST[i]);
   // view5: the view kept in this browser; isos is left out while the countries are those of a first visit
   const saved = store.get('view5') || morningView() || oldView();
   // young, old: the age range; isos, subs: the countries and areas picked; at: the age at the top; x: the middle of the view.
@@ -62,8 +62,13 @@
   }
   const allIsos = () => D.countries.map(c => c.iso3);
   const inOrder = L => allIsos().filter(i => L.includes(i));
+  // known countries, each once, in the order given: countries added beside those in view can stand out of the usual order (see beside)
+  const known = L => { const all = allIsos(); return L.filter((x, i) => all.includes(x) && L.indexOf(x) === i); };
+  // what a change made in place keeps until a new view is started (see inPlace): k and w outside their usual
+  // limits, the height of the headings, and tail, the px of room after the last column
+  let hold = {}, tail = 0;
   // back to all the picked countries side by side, before a change of countries, ages or settings
-  const overview = () => { state.w = 1; state.x = null; delete state.wf; };
+  const overview = () => { state.w = 1; state.x = null; delete state.wf; hold = {}; tail = 0; };
   const setIsos = L => { state.isos = inOrder(L); overview(); };
   // the part read after the chart: works, pages and notes
   let moreJob = null;
@@ -146,17 +151,19 @@
   let head0 = {key: '', h: 60};
   function headH0() {
     const key = [vp.clientWidth, state.isos.join('.'), JSON.stringify(state.subs), disp.size, JSON.stringify(viewCols()), I.lang].join('|');
-    if (head0.key !== key) head0 = {key, h: geomAt({k: 1, w: 1}).headH};
+    if (head0.key !== key) head0 = {key, h: geomAt({k: 1, w: 1}, true).headH};
     return head0.h;
   }
-  const avail = () => Math.max(160, vp.clientHeight - (state.isos && state.isos.length ? headH0() : 60) - 2 * PAD);
+  // one px is left over: a chart that is a part of a px too high brings up scroll bars, which shrink the chart, so they go again,
+  // without end, in browsers whose scroll bars take room
+  const avail = () => Math.max(160, vp.clientHeight - (state.isos && state.isos.length ? headH0() : 60) - 2 * PAD - 1);
   const kFit = () => avail() / Math.max(0.2, state.old - state.young);
   const kMax = () => Math.max(kFit() * 4, Math.min(400, 60000 / Math.max(0.2, state.old - state.young)));
-  const clampK = k => Math.min(kMax(), Math.max(kFit(), k));
+  const clampK = k => Math.min(Math.max(kMax(), hold.k || 0), Math.max(Math.min(kFit(), hold.k || Infinity), k));
   const maAt = py => state.young + (vp.scrollTop + py - G.headH - PAD) / state.k;  // py: px from the top of the viewport
 
   function svgWrap(w, h, inner, defs) {
-    return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" font-family="${I.font}"${I.ar ? ' direction="ltr"' : ''}>${defs || ''}${inner}</svg>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" font-family="${I.font}"${I.ar ? ' direction="ltr"' : ''}>${defs || ''}${inner}</svg>`;
   }
 
   /* Column widths. All the picked countries fit the screen at w = 1, and one area fills it at the widest (wMax). Every column
@@ -168,10 +175,13 @@
     return {axisW, room, fit: room / nAreas(state.isos)};
   }
   const wMax = () => nAreas(state.isos);
-  const clampW = w => Math.min(wMax(), Math.max(1, w || 1));
+  const clampW = w => Math.min(Math.max(wMax(), hold.w || 0), Math.max(Math.min(1, hold.w || 1), w || 1));
   const fill = (sp, W, iso) => Math.max(1, Math.min(phone() ? Infinity : WIDEST * (SIZE[disp.size] || 1), W.room / nAreas([iso])) / W.fit);
-  function geomAt(s) {
-    const sp = spec(), W = widths(sp);
+  // the headings are at least as high as before a change made in place, while the columns keep that width
+  const headKey = w => [w, disp.size, I.lang, vp.clientWidth].join('|');
+  function geomAt(s, free) {
+    const sp = Object.assign({}, spec()), W = widths(sp);
+    if (!free && hold.head && hold.head.key === headKey(clampW(s.w))) sp.headMin = Math.max(sp.headMin || 0, hold.head.h);
     return C.geom(D, {young: state.young, old: state.old, isos: state.isos, subs: state.subs, menus: true, k: s.k, width: vp.clientWidth - 1, subW: W.fit * clampW(s.w)}, sp);
   }
   // keep the same columns in the middle of the screen when the column width changes
@@ -186,8 +196,9 @@
   // right to left: that room, or more where the columns are narrower than the screen, so the time scale stays at the right edge
   const PANEL = 340;
   const panRoom = () => !phone() && $('.stage').classList.contains('pan') ? PANEL : 0;
-  const offFor = g => { const gap = vp.clientWidth - g.axisW - Math.ceil(g.bodyW); return !I.ar ? 0 : Math.max(panRoom(), gap > 2 ? gap : 0); };
-  const padGrid = () => { $('#grid').style.marginLeft = I.ar && G ? offFor(G) + 'px' : ''; };
+  const farRoom = g => { const gap = vp.clientWidth - g.axisW - Math.ceil(g.bodyW); return Math.max(panRoom(), gap > 2 ? gap : 0); };
+  const offFor = g => !I.ar ? 0 : farRoom(g) + tail;
+  const padGrid = () => { const e = $('#grid').style; e.marginLeft = I.ar && G ? offFor(G) + 'px' : ''; e.marginRight = !I.ar && G && tail ? farRoom(G) + tail + 'px' : ''; };
   // right to left: open at the right-hand end, where the first columns sit beside the time scale
   const toStart = () => { if (I.ar) vp.scrollLeft = vp.scrollWidth; };
   // the middle of the view as a part of all the columns, counted from the first country in both languages
@@ -267,18 +278,20 @@
   // s: from zoomFrom; k, w: the scales asked for; o: {x0, y0} where the zoom began, {x, y} where it is now
   function target(s, k, w, o) {
     k = clampK(k); w = clampW(w);
-    const g = geomAt({k, w}), off = offFor(g);
+    const g = geomAt({k, w}), far = farRoom(g), off = I.ar ? far : 0;
     // the age under the fingers
     const ym = s.G.headH + PAD, y0 = Math.max(ym, o.y0), ma = (s.st + y0 - ym) / s.k;
     const st = Math.max(0, Math.min(g.headH + Math.ceil(g.plotH + 2 * PAD) - vp.clientHeight, ma * k + g.headH + PAD - (y0 + o.y - o.y0)));
     // the place under them across the columns
-    const max = Math.max(0, (I.ar ? off : panRoom()) + g.axisW + Math.ceil(g.bodyW) - vp.clientWidth);
+    const max = Math.max(0, far + g.axisW + Math.ceil(g.bodyW) - vp.clientWidth);
     const part = Math.max(0, Math.min(1, (o.x0 - edge(s.G, s.off, s.sl)) / s.G.bodyW));
     const sl = (I.ar ? off : g.axisW) - (o.x - part * g.bodyW) - (part <= 0 || part >= 1 ? edge(s.G, s.off, s.sl) + part * s.G.bodyW - o.x0 : 0);
-    return {k, w, G: g, off, st, sl: Math.max(0, Math.min(max, sl))};
+    // room after the last column left by a change made in place: as much of it as the view still needs
+    const more = Math.max(0, Math.min(tail, I.ar ? -sl : sl - max));
+    return {k, w, G: g, off: I.ar ? off + more : 0, tail: more, st, sl: I.ar ? Math.max(0, Math.min(max, sl) + more) : Math.max(0, Math.min(max + more, sl))};
   }
   function showView(t) {
-    state.k = t.k; state.w = t.w;
+    state.k = t.k; state.w = t.w; tail = t.tail;
     render(t.G);
     vp.scrollTop = t.st; vp.scrollLeft = t.sl;
     put = {G, want: [t.st, t.sl], now: [vp.scrollTop, vp.scrollLeft]};
@@ -293,6 +306,58 @@
     if (Math.abs(t.k / s.k - 1) < 1e-6 && Math.abs(t.w / s.w - 1) < 1e-6) return;
     showView(t);
   }
+  /* ---------- countries and areas added or taken out in place ----------
+     The columns in view stay where they are on the screen, at the same width and at the same ages; the rest is reached by
+     scrolling. Places are counted along the reading direction from the time scale, in px: a column at x in the layout stands
+     at x - S, where S is how far the columns are scrolled. */
+  // the columns of a layout: their key, country and place
+  const colsOf = g => g.isos.flatMap(iso => g.subs(iso).map(s => ({key: iso + '|' + s.sub_order, iso, x: g.X(iso, s.sub_order, 0)})));
+  // the countries in L with add beside those in seen, never between them: on the side nearer to their usual place
+  function beside(L, add, seen) {
+    const all = allIsos(), at = i => all.indexOf(i), S = L.filter(i => seen.includes(i));
+    const put = (list, i) => { const n = list.findIndex(x => at(x) > at(i)); list.splice(n < 0 ? list.length : n, 0, i); };
+    const cut = S.length ? L.indexOf(S[0]) : 0, end = S.length ? L.indexOf(S[S.length - 1]) + 1 : 0;
+    const a = L.slice(0, cut), b = L.slice(end);
+    inOrder(add).filter(i => !L.includes(i)).forEach(i => put(S.filter(x => at(x) < at(i)).length < S.length / 2 ? a : b, i));
+    return a.concat(L.slice(cut, end), b);
+  }
+  // change: changes state.isos or state.subs, given the countries in view; iso: the country whose areas change, held first
+  function inPlace(change, iso) {
+    if (!G || !state.isos.length) { change([]); draw(true); return; }
+    if (vp.clientWidth !== drawnAt[0] || vp.clientHeight !== drawnAt[1]) draw(true);   // the window has just changed size
+    const g0 = G, k = state.k, px = g0.subW, st0 = exact(0), sl0 = exact(1), cw = vp.clientWidth;
+    const S0 = I.ar ? offFor(g0) + g0.bodyW + g0.axisW - cw - sl0 : sl0;
+    const V = Math.max(1, cw - g0.axisW - (!phone() && panel ? $('#panel').offsetWidth : 0));
+    const old = colsOf(g0).map(c => Object.assign(c, {u: c.x - S0, part: Math.min(c.x - S0 + px, V) - Math.max(c.x - S0, 0)})), seen = old.filter(c => c.part > 1);
+    change([...new Set(seen.map(c => c.iso))]);
+    hideTip();
+    // drawn again when scroll bars came or went with the new size, so that the resize that follows finds nothing to do
+    for (let n = 0; n < 3; n++) {
+      const size = [vp.clientWidth, vp.clientHeight];
+      hold = {k};
+      hold.w = state.w = px / widths(spec()).fit;
+      hold.head = {key: headKey(clampW(state.w)), h: g0.headH};
+      const g = geomAt(state), now = colsOf(g), xOf = Object.fromEntries(now.map(c => [c.key, c.x]));
+      // columns that keep their places beside each other share one S: the S that holds the most of what was in view
+      const L = [];
+      const tally = cs => cs.forEach(c => { const S = xOf[c.key] - c.u, e = L.find(e => Math.abs(e.S - S) < 0.5); if (e) e.part += c.part; else L.push({S, part: c.part}); });
+      const kept = seen.filter(c => c.key in xOf), half = Math.min(px, V) / 2 - 0.5, own = kept.filter(c => c.iso === iso && c.part >= half);
+      tally(own.length ? own : kept);
+      const best = L.reduce((a, e) => !a || e.part > a.part + 0.5 ? e : a, null), end = Math.max(0, farRoom(g) + g.axisW + Math.ceil(g.bodyW) - size[0]);
+      let S;
+      if (best && best.part >= half) S = Math.max(0, best.S);
+      else {
+        // none of the columns in view is left: the next one takes the place, or the last one when there is none after it
+        const i = seen.length ? old.indexOf(seen[0]) : 0, next = old.slice(i).find(c => c.key in xOf);
+        S = next ? Math.max(0, Math.min(end, xOf[next.key] - Math.max(0, old[i].u))) : end;
+      }
+      const more = Math.max(0, S - end), far = farRoom(g) + more;
+      fitAt = kFit(); drawnAt = size;
+      showView({k, w: clampW(state.w), G: g, tail: more, st: Math.max(0, st0 + g.headH - g0.headH), sl: Math.max(0, I.ar ? far + g.bodyW + g.axisW - size[0] - S : S)});
+      if (vp.clientWidth === size[0] && vp.clientHeight === size[1]) break;
+    }
+    syncTools(); refreshPanel();
+  }
   let raf = 0, pend = null;
   function zoomSoon(k, w, x, y) {
     pend = [k, w, x, y];
@@ -305,7 +370,7 @@
   function fitInterval(top, base, smooth, iso) {
     const span = Math.max(0.05, base - top);
     if (iso) { const sp = spec(); state.w = clampW(Math.max(state.w, fill(sp, widths(sp), iso))); }
-    state.k = clampK(Math.max(160, vp.clientHeight - geomAt({k: 1, w: state.w}).headH - 2 * PAD) / span);
+    state.k = clampK(Math.max(160, vp.clientHeight - geomAt({k: 1, w: state.w}).headH - 2 * PAD - 1) / span);
     keepX(() => render());
     const y = (top - state.young) * state.k;
     vp.scrollTo({top: Math.max(0, y), behavior: smooth ? 'smooth' : 'auto'});
@@ -317,6 +382,8 @@
     if (!D || $('#v-columns').hidden) return;
     const turned = drawnAt[0] && vp.clientWidth !== drawnAt[0];
     const wasFit = keepScroll && G && fitAt && state.k <= fitAt * 1.0001;   // all the ages were in view: they stay so in the new size
+    if (vp.clientHeight !== drawnAt[1] || turned || !G) delete hold.k;
+    if (turned || !G) { tail = 0; delete hold.head; }
     drawnAt = [vp.clientWidth, vp.clientHeight];
     hideTip();
     $('#empty').hidden = state.isos.length > 0;
@@ -350,11 +417,11 @@
   }
   /* ---------- share links: the address after #columns? holds the view and the settings ---------- */
   const num = n => +(+n).toFixed(2);
-  // the countries are always named: c=OMN.YEM.SAU or c=all (links made before 26 December 2026 leave them out when all are shown).
+  // the countries are always named, in the order shown: c=OMN.YEM.SAU, or c=all for all in the usual order (links made before 26 December 2026 leave them out when all are shown).
   // bare: for the address bar, which stays plain while the view is that of a first visit
   function viewQuery(bare) {
     if (!D || !state.isos) return '';
-    const q = ['c=' + (state.isos.length === D.countries.length ? 'all' : state.isos.join('.'))];
+    const q = ['c=' + (state.isos.join() === allIsos().join() ? 'all' : state.isos.join('.'))];
     const a = Object.entries(state.subs || {}).filter(([iso, L]) => state.isos.includes(iso) && L && L.length).map(([iso, L]) => iso + '-' + L.join('-'));
     if (a.length) q.push('a=' + a.join('.'));
     if (state.young !== 0 || state.old !== D.oldest) q.push('y=' + num(state.young), 'o=' + num(state.old));
@@ -392,7 +459,7 @@
     const p = new URLSearchParams(location.hash.slice(i + 1)), all = allIsos();
     const n = k => { const v = parseFloat(p.get(k)); return isFinite(v) ? v : null; };
     // a link that names no countries was made with all of them, unless it only gives the language
-    const own = p.has('c') ? (p.get('c') === 'all' ? all : inOrder(p.get('c').split('.'))) : [...p.keys()].every(k => k === 'lang') ? state.isos : all;
+    const own = p.has('c') ? (p.get('c') === 'all' ? all : known(p.get('c').split('.'))) : [...p.keys()].every(k => k === 'lang') ? state.isos : all;
     if (own.length) state.isos = own;
     overview();
     // links made before the two zooms give fo (the country that filled the screen), w, or z alone, when the columns widened with the ages
@@ -482,8 +549,8 @@
     $('#readout').textContent = v ? _(`${fmt(v.young)}–${fmt(v.old)} Ma in view · `, `${fmt(v.young)}–${fmt(v.old)} م.س معروضة · `) + nCountries(state.isos.length) : '';
   }
   // the two sliders, each on a log scale: the ages from all in view to the closest zoom, the columns from all of them side by
-  // side to one area as wide as the screen. The same two are in the Settings menu while the toolbar has no room for them
-  const SL = {zoom: () => [Math.log(kFit()), Math.log(kMax()), Math.log(state.k)], zoomx: () => [0, Math.log(wMax()), Math.log(state.w)]};
+  // side (or narrower, after a country or area was taken out) to one area as wide as the screen. The same two are in the Settings menu while the toolbar has no room for them
+  const SL = {zoom: () => [Math.log(clampK(0)), Math.log(clampK(Infinity)), Math.log(state.k)], zoomx: () => [Math.log(clampW(1e-9)), Math.log(wMax()), Math.log(state.w)]};
   function syncZoom() {
     Object.keys(SL).forEach(id => {
       const [a, b, v] = SL[id](), none = b - a < 1e-6;
@@ -690,7 +757,7 @@
     if (b.dataset.tool === 'edit' && !EDIT_TOOL) return;
     if (b.dataset.tool === 'map') return openMap({});
     if (b.dataset.tool) return openPanel(panel === b.dataset.tool ? null : b.dataset.tool);
-    if (b.dataset.act === 'all') { state.young = 0; state.old = D.oldest; setIsos(allIsos()); state.subs = {}; state.k = null; state.at = 0; G = null; draw(false); }
+    if (b.dataset.act === 'all') inPlace(seen => { state.isos = beside(state.isos, allIsos(), seen); state.subs = {}; });
     if (b.dataset.act === 'mfs') toggleAllMfs();
     if (b.dataset.act === 'members') toggleMembers();
   }
@@ -725,7 +792,7 @@
   const area = iso => I.tr('area', (D.colLoc[iso] || {}).area_name || '');
 
   function pCountries() {
-    const multi = state.isos.filter(iso => C.subsOf(D, iso).length > 1);
+    const multi = inOrder(state.isos).filter(iso => C.subsOf(D, iso).length > 1);
     const areas = multi.length ? '<div class="grp" style="margin-top:16px"><h3>' + _('Areas shown', 'المناطق المعروضة') + '</h3><p class="note" style="margin-top:0">' + _('Also from the country name in the chart.', 'أو من اسم الدولة في المخطط.') + '</p>' +
       multi.map(iso => {
         const on = C.shownSubs(D, iso, state.subs).map(s => s.sub_order);
@@ -742,8 +809,7 @@
     const all = C.subsOf(D, iso).map(s => s.sub_order);
     list = all.filter(o => list.includes(o));
     if (!list.length) return false;
-    if (list.length === all.length) delete state.subs[iso]; else state.subs[iso] = list;
-    draw(true);
+    inPlace(() => { if (list.length === all.length) delete state.subs[iso]; else state.subs[iso] = list; }, iso);
     return true;
   }
   function toggleArea(iso, order) {
@@ -903,14 +969,14 @@
      until the column is in the middle. The width of the columns, the ages in view and their zoom stay as they are. */
   function goColumn(iso, order) {
     closeMap();
-    const was = state.isos.length ? widths(spec()).fit * clampW(state.w) : 0, had = state.isos.join() + JSON.stringify(state.subs);
-    if (!state.isos.includes(iso)) state.isos = inOrder(state.isos.concat(iso));
-    const some = state.subs[iso], all = C.subsOf(D, iso).map(s => s.sub_order);
-    if (some && !some.includes(order)) { state.subs[iso] = all.filter(o => some.includes(o) || o === order); if (state.subs[iso].length === all.length) delete state.subs[iso]; }
+    const some = state.subs[iso], all = C.subsOf(D, iso).map(s => s.sub_order), off = some && !some.includes(order);
     selSub = iso + '|' + order;
-    if (had !== state.isos.join() + JSON.stringify(state.subs)) {
-      if (was) state.w = clampW(was / widths(spec()).fit);
-      draw(true);
+    if (off || !state.isos.includes(iso)) {
+      inPlace(() => {
+        state.isos = beside(state.isos, [iso], []);
+        if (off) { state.subs[iso] = all.filter(o => some.includes(o) || o === order); if (state.subs[iso].length === all.length) delete state.subs[iso]; }
+      });
+      if (G && tail) { tail = 0; padGrid(); }
     } else redraw();
     const pw = !phone() && panel ? $('#panel').offsetWidth : 0, half = (vp.clientWidth - G.axisW - pw) / 2;
     // right to left: the panel is on the left and the columns are drawn mirrored
@@ -995,7 +1061,7 @@
     const u = D.unit[fid], occs = D.unit_occurrences.filter(o => o.formation_id === fid);
     if (!u || !occs.length) return;
     const o = occs[0], iso = o.country_iso3;
-    if (!state.isos.includes(iso)) state.isos = inOrder(state.isos.concat(iso));
+    if (!state.isos.includes(iso)) state.isos = beside(state.isos, [iso], []);
     const want = state.subs[iso];
     if (want && !want.includes(o.sub_order)) state.subs[iso] = want.concat(o.sub_order);
     const top = Math.min(...occs.map(x => Math.min(x.top_left_ma, x.top_right_ma))), base = Math.max(...occs.map(x => Math.max(x.base_left_ma, x.base_right_ma)));
@@ -1067,7 +1133,7 @@
   function repStart() {
     const from = JSON.stringify([state.isos, state.subs]);
     if (rf.from === from) return;
-    rf.from = from; rf.isos = state.isos.slice(); rf.subs = clone(state.subs) || {};
+    rf.from = from; rf.isos = inOrder(state.isos); rf.subs = clone(state.subs) || {};
   }
   const repPeriods = () => D.periods.filter(t => t.top_ma < D.oldest);
   // [{young, old, name}], neighbouring periods joined; empty for all ages
@@ -1238,8 +1304,7 @@
     const c = e.target.closest('[data-tick]');
     if (!c) return editChange(e.target);
     const iso = c.dataset.tick;
-    setIsos(c.checked ? state.isos.concat(iso) : state.isos.filter(i => i !== iso));
-    draw(true);
+    inPlace(seen => { state.isos = c.checked ? beside(state.isos, [iso], seen) : state.isos.filter(i => i !== iso); });
     const b = $(`#pbody [data-tick="${iso}"]`);   // the list is written again: the tick keeps the keyboard's place
     if (b) b.focus({preventScroll: true});
   });
@@ -2371,7 +2436,7 @@
     Promise.all([StratSource.load(), I.ready()]).then(([d]) => {
       D = d;
       $('#cite').textContent = $('#cite-ar').textContent = d.meta && d.meta.cite || '';
-      state.isos = inOrder(Array.isArray(state.isos) ? state.isos : FIRST);
+      state.isos = known(Array.isArray(state.isos) ? state.isos : FIRST);
       if (state.old == null || state.old <= state.young) { state.young = 0; state.old = d.oldest; state.k = null; state.at = 0; }
       readQuery();
       // edits kept in this browser from the editor apply only while the editor is on; they stay stored for when it comes back

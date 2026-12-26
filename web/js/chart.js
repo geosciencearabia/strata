@@ -158,7 +158,7 @@
      width (available for axis + columns) or subW (the width of one area), menus (room for the area menu beside each country name)} */
   function geom(d, o, spec) {
     const young = Math.max(0, Math.min(o.young, o.old)), old = Math.max(o.young, o.old);
-    const isos = d.countries.map(c => c.iso3).filter(i => o.isos.includes(i));
+    const isos = o.isos.filter((x, i, L) => d.country[x] && L.indexOf(x) === i);   // in the order given
     const c = spec.col;
     const axisW = c.era + c.per + c.epo + c.stg + c.ma + c.apm + c.mfs;
     const shown = {}, pos = {};
