@@ -23,7 +23,7 @@
   // settings, kept in this browser: lithology as flat colour (default) or pattern, MFS lines (all hidden until
   // switched on), the time-scale and AP/MFS columns shown, text size and rock type
   const COLS = ['era', 'per', 'epo', 'stg', 'apm', 'mfs'];
-  const DEF = () => ({lith: 'flat', members: false, mfs: [], cols: {era: true, per: true, epo: true, stg: true, apm: true, mfs: true}, size: 'm', rock: 'sedimentary', setting: ''});
+  const DEF = () => ({lith: 'flat', members: false, mfs: [], cols: {era: true, per: true, epo: true, stg: true, apm: true, mfs: true}, size: 'm', tbg: false, rock: 'sedimentary', setting: ''});
   const disp = DEF(), d0 = store.get('display') || {};
   Object.assign(disp, d0, {cols: Object.assign(DEF().cols, d0.cols || {})});
   const mfsOn = new Set(disp.mfs);
@@ -32,21 +32,28 @@
   const applySize = () => document.documentElement.style.setProperty('--fz', SIZE[disp.size] || 1);
   applySize();
   const saveDisp = () => { disp.mfs = [...mfsOn]; store.set('display', disp); syncHash(); };
-  const opts = () => ({lith: disp.lith, mfsOn, selSub, sel: ed.on ? ed.sel : null, rock: disp.rock, members: !!disp.members, setting: disp.setting || ''});
+  const opts = () => ({lith: disp.lith, mfsOn, selSub, sel: ed.on ? ed.sel : null, rock: disp.rock, members: !!disp.members, setting: disp.setting || '', tbg: !!disp.tbg});
   // the countries a first visit opens on; the others are added in Countries and areas, or all with Show all
   const FIRST = ['OMN', 'YEM', 'SAU'];
   const isFirst = L => L.length === FIRST.length && L.every(i => FIRST.includes(i));
-  // view4: the view kept in this browser; isos is left out while the countries are those of a first visit
-  const saved = store.get('view4') || oldView();
-  // young, old: the age range; isos, subs: the countries and areas picked; k: px per Myr; at: the age at the top.
-  // w: the width of the columns, 1 when all of them fit the screen; by: the country zoomed in on, whose areas together are
-  // as wide as the screen (every column has that width); p: how far the zoom has come towards that (1); x: the middle of the view
-  const state = {young: 0, old: null, isos: null, k: null, at: null, subs: {}, by: null, p: 0, w: null, x: null};
+  // view5: the view kept in this browser; isos is left out while the countries are those of a first visit
+  const saved = store.get('view5') || morningView() || oldView();
+  // young, old: the age range; isos, subs: the countries and areas picked; at: the age at the top; x: the middle of the view.
+  // k: the vertical zoom, px per Myr (none: all the ages fit); w: the horizontal zoom, the width of the columns, 1 when all of
+  // them fit the screen. Neither changes the other. wf: a width to work out at the next drawing (see draw)
+  const state = {young: 0, old: null, isos: null, k: null, at: null, subs: {}, w: 1, x: null};
   Object.assign(state, saved);
-  // a view kept on the morning of 26 December 2026 showed that country alone: open at it
-  if (state.focus) { state.by = state.focus; state.x = null; }
-  delete state.focus;
   if (!state.subs || typeof state.subs !== 'object') state.subs = {};
+  // a view kept on 26 December 2026, when one zoom changed both: it opens as it was left
+  function morningView() {
+    const v = store.get('view4');
+    if (!v) return null;
+    if (v.focus || v.by) v.wf = v.focus || v.by;
+    if (v.focus) v.x = null;
+    if (!(v.w >= 1)) v.w = 1;
+    ['focus', 'by', 'p'].forEach(k => delete v[k]);
+    return v;
+  }
   // a view kept before 26 December 2026 holds every country unless the reader picked some: only a pick is carried over
   function oldView() {
     const v = store.get('view3') || {};
@@ -56,7 +63,7 @@
   const allIsos = () => D.countries.map(c => c.iso3);
   const inOrder = L => allIsos().filter(i => L.includes(i));
   // back to all the picked countries side by side, before a change of countries, ages or settings
-  const overview = () => { state.by = null; state.p = 0; state.w = null; state.x = null; };
+  const overview = () => { state.w = 1; state.x = null; delete state.wf; };
   const setIsos = L => { state.isos = inOrder(L); overview(); };
   // the part read after the chart: works, pages and notes
   let moreJob = null;
@@ -107,7 +114,7 @@
     return phone() ? Object.assign({}, sp, {headMin: Math.ceil(4 + 24 + 5 + C.tw(_('Ma', 'م.س'), sp.fs.s, true) + 3)}) : sp; };
 
   // icons
-  const ICON = {countries: 'globe', range: 'hourglass', compare: 'columns-3', all: 'maximize-2', in: 'zoom-in', out: 'zoom-out', map: 'map', export: 'download',
+  const ICON = {countries: 'globe', range: 'hourglass', compare: 'columns-3', all: 'maximize-2', zoom: 'move-vertical', zoomx: 'move-horizontal', map: 'map', export: 'download',
     mfs: 'waves', members: 'list-tree', setting: 'filter', edit: 'pencil', search: 'search', share: 'link', legend: 'layout-list', display: 'sliders-horizontal', more: 'settings'};
   $$('#toolbar .tool').forEach(b => { b.insertAdjacentHTML('afterbegin', icon(ICON[b.dataset.tool || b.dataset.act], 20)); });
   $$('[data-icon]').forEach(e => { e.innerHTML = icon(e.dataset.icon, 16); });
@@ -132,10 +139,9 @@
 
   /* ---------- the zoomable chart ---------- */
   const vp = $('#vp');
-  // a zoom of FULL times brings the country under the fingers to the full width of the screen
-  const FULL = 2.2, WIDEST = 360;
-  const lf = Math.log(FULL);
-  // room for the ages when all the picked countries are shown: the scale they fit at stays the same at every zoom
+  // a country found by name gets columns up to this wide on a wide screen
+  const WIDEST = 360;
+  // room for the ages under the headings of columns that all fit: the scale the ages fit at stays the same at every width
   let head0 = {key: '', h: 60};
   function headH0() {
     const key = [vp.clientWidth, state.isos.join('.'), JSON.stringify(state.subs), disp.size, JSON.stringify(viewCols()), I.lang].join('|');
@@ -152,20 +158,20 @@
     return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" font-family="${I.font}"${I.ar ? ' direction="ltr"' : ''}>${defs || ''}${inner}</svg>`;
   }
 
-  /* Column widths. All the picked countries fit the screen at w = 1. The columns widen with the ages up to their normal
-     width (natural), and further while the reader zooms in on a country, until its areas fill the screen (fill), on a wide
-     screen up to a width that stays easy to read. The other countries keep the same width beside it, reached by scrolling. */
+  /* Column widths. All the picked countries fit the screen at w = 1, and one area fills it at the widest (wMax). Every column
+     has the same width. fill: the width at which the areas of one country fill the screen, on a wide screen up to a width
+     that stays easy to read. */
   const nAreas = L => Math.max(1, L.reduce((n, iso) => n + C.shownSubs(D, iso, state.subs).length, 0));
   function widths(sp) {
     const c = sp.col, axisW = c.era + c.per + c.epo + c.stg + c.ma + c.apm + c.mfs, room = Math.max(40, vp.clientWidth - 1 - axisW);
     return {axisW, room, fit: room / nAreas(state.isos)};
   }
+  const wMax = () => nAreas(state.isos);
+  const clampW = w => Math.min(wMax(), Math.max(1, w || 1));
   const fill = (sp, W, iso) => Math.max(1, Math.min(phone() ? Infinity : WIDEST * (SIZE[disp.size] || 1), W.room / nAreas([iso])) / W.fit);
-  const natural = (sp, W, k) => Math.max(1, Math.min(sp.subMin / W.fit, k / kFit()));
   function geomAt(s) {
     const sp = spec(), W = widths(sp);
-    return C.geom(D, {young: state.young, old: state.old, isos: state.isos, subs: state.subs, menus: true, k: s.k, width: vp.clientWidth - 1,
-      subW: W.fit * (s.by ? fill(sp, W, s.by) : Math.max(1, s.w || 1))}, sp);
+    return C.geom(D, {young: state.young, old: state.old, isos: state.isos, subs: state.subs, menus: true, k: s.k, width: vp.clientWidth - 1, subW: W.fit * clampW(s.w)}, sp);
   }
   // keep the same columns in the middle of the screen when the column width changes
   function keepX(fn) {
@@ -190,12 +196,13 @@
   }
   function toMid(x) { vp.scrollLeft = (I.ar ? gridOff() + (1 - x) * G.bodyW : x * G.bodyW) - (vp.clientWidth - G.axisW) / 2; }
 
+  // how much of the columns and of the ages is in view: names longer apart than this repeat
+  const inView = () => ({vw: Math.max(80, vp.clientWidth - G.axisW), vh: Math.max(80, vp.clientHeight - G.headH)});
   // g: a layout worked out already (after a zoom); otherwise the state's own
   function render(g) {
     const sp = spec();
     if (!g) {
-      if (state.by && (state.isos.length < 2 || !state.isos.includes(state.by))) overview();
-      if (!state.by && (!state.p || !state.w)) state.w = natural(sp, widths(sp), state.k);
+      state.w = clampW(state.w);
       g = geomAt(state);
     }
     G = g;
@@ -206,9 +213,9 @@
     $('#grid').style.gridTemplateRows = `${G.headH}px ${Math.ceil(H)}px`;
     $('#corner').innerHTML = svgWrap(G.axisW, G.headH, C.mir(C.axisHead(sp, G), G.axisW)) +
       (phone() && AGE_FOLD.some(k => disp.cols[k]) ? `<button type="button" class="agex" style="${agexAt(sp)}" aria-expanded="${ageOpen}" aria-label="${ageOpen ? _('Hide era, period, epoch and stage', 'إخفاء الحقب والعصر والفترة والطابق') : _('Show era, period, epoch and stage', 'إظهار الحقب والعصر والفترة والطابق')}">${icon(ageOpen !== I.ar ? 'chevron-left' : 'chevron-right', 16)}</button>` : '');
-    $('#heads').innerHTML = svgWrap(Math.ceil(G.bodyW), G.headH, C.mir(C.colHead(D, sp, G, true, opts()), G.bodyW));
+    $('#heads').innerHTML = svgWrap(Math.ceil(G.bodyW), G.headH, C.mir(C.colHead(D, sp, G, true, Object.assign(opts(), inView())), G.bodyW));
     renderAxis();
-    const b = C.body(D, sp, G, 'c', opts());
+    const b = C.body(D, sp, G, 'c', Object.assign(opts(), inView()));
     lastSeen = b.seen;
     $('#body').innerHTML = bodySvg(b.svg, G, 'c', sp);
     drawHandles(); markHl(); fitBar();
@@ -241,104 +248,74 @@
   const axisSoon = () => { if (!araf && vp.scrollTop !== axisTop) araf = requestAnimationFrame(() => { araf = 0; renderAxis(); }); };
 
   /* ---------- zooming ----------
-     The age and the country under the fingers or the pointer stay where they are while the ages stretch and the columns
-     widen with them, until that country is as wide as the screen. The other countries stay beside it, off the screen, and
-     the chart scrolls to them. Zooming out goes the same way back until all of them fit again.
-     zoomFrom() keeps the view a zoom starts from; target() works out the view at a scale; showView() draws it. */
-  const zoomFrom = () => ({k: state.k, p: state.p, w: state.by ? G.subW / widths(spec()).fit : state.w || 1, by: state.by, G, sl: vp.scrollLeft, st: vp.scrollTop, off: offFor(G)});
-  // the left and right edge of a country on the screen, px from the left of the chart box
-  function edges(g, off, sl, iso) {
-    const l = I.ar ? off + g.bodyW - g.colX[iso] - g.colW[iso] - sl : g.axisW + g.colX[iso] - sl;
-    return [l, l + g.colW[iso]];
-  }
-  // the country at a place on the screen, or the nearest one
-  function isoAt(s, x) {
-    let best = null, d = Infinity;
-    s.G.isos.forEach(iso => { const [a, b] = edges(s.G, s.off, s.sl, iso), e = Math.max(a - x, x - b, 0); if (e < d) { d = e; best = iso; } });
-    return best;
-  }
+     Two zooms, each on its own: the ages (k, up and down) and the width of the columns (w, left and right). What is under the
+     fingers or the pointer stays there on both sides; the scale that is not asked for stays exactly as it was. Nothing is
+     hidden or snapped: the chart is as wide and as long as its columns and ages, and scrolls.
+     zoomFrom() keeps the view a zoom starts from; target() works out the view at two scales; showView() draws it. */
+  const zoomFrom = () => ({k: state.k, w: state.w, G, sl: exact(1), st: exact(0), off: offFor(G)});
+  // where the last zoom put the view. The browser rounds a scroll place to whole px; many small steps would add that up
+  let put = null;
+  const exact = i => { const now = i ? vp.scrollLeft : vp.scrollTop; return put && put.G === G && Math.abs(put.now[i] - now) < 0.01 ? put.want[i] : now; };
+  // where the first column edge on the left is on the screen, px from the left of the chart box
+  const edge = (g, off, sl) => (I.ar ? off : g.axisW) - sl;
   // the middle of the columns in view, beside an open side panel
   function midView() {
     const pw = !phone() && panel ? $('#panel').offsetWidth : 0, w = vp.clientWidth - G.axisW - pw;
     return {x: (I.ar ? pw : G.axisW) + Math.max(0, w) / 2, y: vp.clientHeight / 2};
   }
-  // s: from zoomFrom; want: the scale asked for; o: {x0, y0} where the zoom began, {x, y} where it is now, iso: the country there
-  function target(s, want, o) {
-    const sp = spec(), W = widths(sp), f = kFit(), k = clampK(want), q = Math.log(want / s.k) / lf;
-    let {p, w, by} = s, near = null;
-    if (state.isos.length < 2) { p = 0; w = 1; by = null; }
-    else if (q >= 0 && by) p = s.p + Math.log(k / s.k) / lf;
-    else if (q >= 0) {
-      const a = fill(sp, W, o.iso) / s.w, t = Math.min(1, q / (1 - s.p));
-      p = s.p + q;
-      w = s.w * Math.pow(a, t);
-      near = Math.abs(a - 1) < 0.02 ? t : (w / s.w - 1) / (a - 1);
-      if (p >= 1) by = o.iso;
-    } else {
-      // on the way out p falls with the zoom, and reaches 0 no later than the ages all fit
-      const room = Math.log(s.k / f), left = room > 1e-3 ? Math.log(k / f) / room : 1, from = Math.min(1, s.p);
-      p = Math.max(0, Math.min(s.p + q, s.p * left));
-      if (!by || p < 1) {
-        const t = from > 0 ? Math.min(1, (from - p) / from) : 1;
-        w = Math.pow(s.w, 1 - t) * Math.pow(natural(sp, W, k), t);
-        by = null;
-      }
-    }
-    const g = geomAt({k, w, by}), off = offFor(g);
+  // s: from zoomFrom; k, w: the scales asked for; o: {x0, y0} where the zoom began, {x, y} where it is now
+  function target(s, k, w, o) {
+    k = clampK(k); w = clampW(w);
+    const g = geomAt({k, w}), off = offFor(g);
     // the age under the fingers
-    const ym = s.G.headH + PAD, y0 = Math.max(ym, o.y0), ma = state.young + (s.st + y0 - ym) / s.k;
-    const st = Math.max(0, Math.min(g.headH + Math.ceil(g.plotH + 2 * PAD) - vp.clientHeight, (ma - state.young) * k + g.headH + PAD - (y0 + o.y - o.y0)));
-    // the country under them, at the same part of its width; when it grows to the full width it ends up wholly in view (near)
+    const ym = s.G.headH + PAD, y0 = Math.max(ym, o.y0), ma = (s.st + y0 - ym) / s.k;
+    const st = Math.max(0, Math.min(g.headH + Math.ceil(g.plotH + 2 * PAD) - vp.clientHeight, ma * k + g.headH + PAD - (y0 + o.y - o.y0)));
+    // the place under them across the columns
     const max = Math.max(0, (I.ar ? off : panRoom()) + g.axisW + Math.ceil(g.bodyW) - vp.clientWidth);
-    const [l0, r0] = edges(s.G, s.off, s.sl, o.iso), part = Math.max(0, Math.min(1, (o.x0 - l0) / (r0 - l0)));
-    let l = o.x - part * g.colW[o.iso];
-    if (near != null) {
-      const full = fill(sp, W, o.iso) * W.fit * nAreas([o.iso]), lo = I.ar ? 0 : g.axisW, hi = lo + vp.clientWidth - g.axisW - full;
-      l = (l0 + o.x - o.x0) * (1 - near) + near * Math.max(lo, Math.min(hi, o.x - part * full));
-    }
-    const sl = I.ar ? off + g.bodyW - g.colX[o.iso] - g.colW[o.iso] - l : g.axisW + g.colX[o.iso] - l;
-    return {k, p, w, by, G: g, off, st, sl: Math.max(0, Math.min(max, sl))};
+    const part = Math.max(0, Math.min(1, (o.x0 - edge(s.G, s.off, s.sl)) / s.G.bodyW));
+    const sl = (I.ar ? off : g.axisW) - (o.x - part * g.bodyW) - (part <= 0 || part >= 1 ? edge(s.G, s.off, s.sl) + part * s.G.bodyW - o.x0 : 0);
+    return {k, w, G: g, off, st, sl: Math.max(0, Math.min(max, sl))};
   }
   function showView(t) {
-    Object.assign(state, {k: t.k, p: t.p, w: t.w, by: t.by});
+    state.k = t.k; state.w = t.w;
     render(t.G);
     vp.scrollTop = t.st; vp.scrollLeft = t.sl;
+    put = {G, want: [t.st, t.sl], now: [vp.scrollTop, vp.scrollLeft]};
     renderAxis(); syncZoom(); readout(); save();
   }
   // x, y: px from the top left of the chart box; the middle of the view when left out
-  function zoomTo(want, x, y) {
+  function zoomTo(k, w, x, y) {
     if (!G || !state.isos.length) return;
     const m = midView(), s = zoomFrom();
     x = x == null ? m.x : x; y = y == null ? m.y : y;
-    const t = target(s, want, {x0: x, y0: y, x, y, iso: isoAt(s, x)});
-    if (Math.abs(t.k / s.k - 1) < 1e-6 && t.by === s.by && Math.abs(t.w / s.w - 1) < 1e-6) { state.p = t.p; return; }
+    const t = target(s, k, w, {x0: x, y0: y, x, y});
+    if (Math.abs(t.k / s.k - 1) < 1e-6 && Math.abs(t.w / s.w - 1) < 1e-6) return;
     showView(t);
   }
   let raf = 0, pend = null;
-  function zoomSoon(k, x, y) {
-    pend = [k, x, y];
+  function zoomSoon(k, w, x, y) {
+    pend = [k, w, x, y];
     if (!raf) raf = requestAnimationFrame(() => { raf = 0; zoomTo(...pend); });
   }
-  // fit an interval into the view and scroll to it. Zoomed in on a country, the columns keep their width; iso: give them
-  // the width that brings this country to the full screen when the interval is close enough (Find and the links to a unit)
+  // the scales asked for last, also when they are not drawn yet
+  const asked = () => pend && raf ? pend : [state.k, state.w];
+  // fit an interval into the view and scroll to it; the columns keep their width. iso: widen them until this country fills
+  // the screen, unless they are wider already (Find and the links to a unit)
   function fitInterval(top, base, smooth, iso) {
-    const span = Math.max(0.05, base - top), k0 = state.k;
-    if (iso) {
-      overview();
-      if (state.isos.length > 1 && avail() / span >= kFit() * FULL) { state.by = iso; state.p = Math.log(clampK(avail() / span) / kFit()) / lf; }
-    }
-    const h = state.by ? Math.max(160, vp.clientHeight - geomAt({k: 1, by: state.by}).headH - 2 * PAD) : avail();
-    state.k = clampK(h / span);
-    if (!state.by) { state.p = 0; state.w = null; } else if (!iso) state.p = Math.max(1, state.p + Math.log(state.k / k0) / lf);
+    const span = Math.max(0.05, base - top);
+    if (iso) { const sp = spec(); state.w = clampW(Math.max(state.w, fill(sp, widths(sp), iso))); }
+    state.k = clampK(Math.max(160, vp.clientHeight - geomAt({k: 1, w: state.w}).headH - 2 * PAD) / span);
     keepX(() => render());
     const y = (top - state.young) * state.k;
     vp.scrollTo({top: Math.max(0, y), behavior: smooth ? 'smooth' : 'auto'});
     syncZoom(); readout(); save();
   }
 
-  let drawnAt = [0, 0];
+  let drawnAt = [0, 0], fitAt = 0, midAt = null;
   function draw(keepScroll) {
     if (!D || $('#v-columns').hidden) return;
+    const turned = drawnAt[0] && vp.clientWidth !== drawnAt[0];
+    const wasFit = keepScroll && G && fitAt && state.k <= fitAt * 1.0001;   // all the ages were in view: they stay so in the new size
     drawnAt = [vp.clientWidth, vp.clientHeight];
     hideTip();
     $('#empty').hidden = state.isos.length > 0;
@@ -347,19 +324,27 @@
     if (!state.isos.length) { G = null; lastSeen = null; readout(); refreshPanel(); return; }
     const at = keepScroll && G ? maAt(G.headH + PAD) : state.at, fresh = !G;
     if (fresh) head0.key = '';
-    if (state.zf) { state.k = kFit() * state.zf; if (state.by) state.p = Math.max(1, Math.log(state.zf) / lf); state.zf = null; }
-    if (!state.k) overview();
-    state.k = clampK(state.k || kFit());
-    const x = state.x;
-    if (fresh) { render(); toStart(); if (x != null) toMid(x); else if (state.by) toMid((G.colX[state.by] + G.colW[state.by] / 2) / G.bodyW); } else keepX(() => render());
+    if (state.zf) { state.k = kFit() * state.zf; state.zf = null; }
+    fitAt = kFit();
+    state.k = clampK(wasFit ? fitAt : state.k || fitAt);
+    let x = state.x, mid = null;
+    if (state.wf) {
+      // links and views from before the two zooms: a country that filled the screen, or columns that had widened with the ages
+      const sp = spec(), W = widths(sp);
+      if (state.isos.includes(state.wf)) { state.w = fill(sp, W, state.wf); mid = state.wf; } else state.w = Math.max(1, Math.min(sp.subMin / W.fit, state.k / fitAt));
+      delete state.wf;
+    }
+    if (fresh) { render(); toStart(); if (x != null) toMid(x); else if (mid) toMid((G.colX[mid] + G.colW[mid] / 2) / G.bodyW); }
+    else if (turned && midAt != null) { const m = midAt; render(); toMid(m); }   // another width of the window: the same columns stay in the middle
+    else keepX(() => render());
     $('#loading').hidden = true;
     if (at != null) vp.scrollTop = (at - state.young) * state.k;
     renderAxis(); syncZoom(); readout(); save(); refreshPanel();
   }
   function save() {
-    if (G && state.isos.length) { state.at = maAt(G.headH + PAD); state.x = midX(); }
-    store.set('view4', {young: state.young, old: state.old, isos: isFirst(state.isos) ? null : state.isos, subs: state.subs, k: state.k, at: state.at,
-      by: state.by, p: state.p, w: state.w, x: state.x});
+    if (G && state.isos.length) { state.at = maAt(G.headH + PAD); state.x = midX(); if (vp.clientWidth === drawnAt[0]) midAt = state.x; }
+    store.set('view5', {young: state.young, old: state.old, isos: isFirst(state.isos) ? null : state.isos, subs: state.subs, k: state.k <= fitAt * 1.0001 ? null : state.k, at: state.at,
+      w: state.w, x: state.x});
     syncHash();
   }
   /* ---------- share links: the address after #columns? holds the view and the settings ---------- */
@@ -369,13 +354,14 @@
   function viewQuery(bare) {
     if (!D || !state.isos) return '';
     const q = ['c=' + (state.isos.length === D.countries.length ? 'all' : state.isos.join('.'))];
-    if (state.by) q.push('fo=' + state.by);
     const a = Object.entries(state.subs || {}).filter(([iso, L]) => state.isos.includes(iso) && L && L.length).map(([iso, L]) => iso + '-' + L.join('-'));
     if (a.length) q.push('a=' + a.join('.'));
     if (state.young !== 0 || state.old !== D.oldest) q.push('y=' + num(state.young), 'o=' + num(state.old));
-    if (G && state.k) { const z = state.k / kFit(); if (z > 1.05) q.push('z=' + num(z)); }
-    if (G && !state.by && state.p > 0.02) q.push('p=' + num(state.p), 'w=' + num(state.w));
-    if (G && (state.by || state.w > 1.02) && state.x != null) q.push('x=' + (+state.x).toFixed(4));
+    // z: the vertical zoom; cw: the horizontal one, the width of the columns (named beside z too, so the link is not read as an older one)
+    const z = G && state.k ? state.k / kFit() : 1, wide = G && state.w > 1.005;
+    if (z > 1.01) q.push('z=' + num(z));
+    if (z > 1.01 || wide) q.push('cw=' + +state.w.toFixed(3));
+    if (wide && state.x != null) q.push('x=' + (+state.x).toFixed(4));
     if (state.at != null && state.at > state.young + 0.01) q.push('t=' + num(state.at));
     const hid = COLS.filter(k => !disp.cols[k]);
     if (hid.length) q.push('h=' + hid.join('.'));
@@ -384,6 +370,7 @@
     if (disp.members) q.push('mem=1');
     if (disp.setting) q.push('f=' + disp.setting);
     if (disp.size !== 'm') q.push('s=' + disp.size);
+    if (disp.tbg) q.push('b=1');
     if (bare && q.length === 1 && isFirst(state.isos)) q.pop();
     if (I.ar) q.push('lang=ar');
     return q.join('&');
@@ -407,8 +394,11 @@
     const own = p.has('c') ? (p.get('c') === 'all' ? all : inOrder(p.get('c').split('.'))) : [...p.keys()].every(k => k === 'lang') ? state.isos : all;
     if (own.length) state.isos = own;
     overview();
-    if (state.isos.length > 1 && state.isos.includes(p.get('fo'))) { state.by = p.get('fo'); state.p = 1; }
-    else if (n('p') > 0 && n('p') < 1 && n('w') >= 1) { state.p = n('p'); state.w = Math.min(40, n('w')); }
+    // links made before the two zooms give fo (the country that filled the screen), w, or z alone, when the columns widened with the ages
+    if (n('cw') >= 1) state.w = Math.min(40, n('cw'));
+    else if (state.isos.length > 1 && state.isos.includes(p.get('fo'))) state.wf = p.get('fo');
+    else if (n('w') >= 1) state.w = Math.min(40, n('w'));
+    else if (n('z') > 1) state.wf = 'ages';
     if (n('x') != null) state.x = Math.max(0, Math.min(1, n('x')));
     state.subs = {};
     if (p.has('a')) p.get('a').split('.').forEach(x => { const [iso, ...L] = x.split('-'); if (all.includes(iso)) state.subs[iso] = L.map(Number).filter(v => v > 0); });
@@ -424,6 +414,7 @@
     if (p.has('mem')) disp.members = p.get('mem') === '1';   // a link without mem keeps this browser's choice
     disp.setting = ['O', 'S'].includes(p.get('f')) ? p.get('f') : '';
     disp.size = SIZE[p.get('s')] ? p.get('s') : 'm';
+    disp.tbg = p.get('b') === '1';
     applySize();
     disp.mfs = [...mfsOn]; store.set('display', disp);
     // an item to open from a page link: a formation (u=id), a flooding surface (mfs=code) or a megasequence (ap=code)
@@ -489,42 +480,53 @@
     const v = visible();
     $('#readout').textContent = v ? _(`${fmt(v.young)}–${fmt(v.old)} Ma in view · `, `${fmt(v.young)}–${fmt(v.old)} م.س معروضة · `) + nCountries(state.isos.length) : '';
   }
-  // zoom slider on a log scale between the fitted view and the closest zoom
+  // the two sliders, each on a log scale: the ages from all in view to the closest zoom, the columns from all of them side by
+  // side to one area as wide as the screen. The same two are in the Settings menu while the toolbar has no room for them
+  const SL = {zoom: () => [Math.log(kFit()), Math.log(kMax()), Math.log(state.k)], zoomx: () => [0, Math.log(wMax()), Math.log(state.w)]};
   function syncZoom() {
-    const a = Math.log(kFit()), b = Math.log(kMax());
-    $('#zoom').value = b - a < 1e-6 ? 0 : Math.round((Math.log(state.k) - a) / (b - a) * 1000);
+    Object.keys(SL).forEach(id => {
+      const [a, b, v] = SL[id](), none = b - a < 1e-6;
+      $$(`#${id}, #more [data-z="${id}"]`).forEach(e => { e.value = none ? 0 : Math.round((v - a) / (b - a) * 1000); e.disabled = none; });
+    });
   }
-  $('#zoom').addEventListener('input', e => {
-    const a = Math.log(kFit()), b = Math.log(kMax());
-    zoomSoon(Math.exp(a + (b - a) * e.target.value / 1000));
-  });
+  function slide(id, v) {
+    const [a, b] = SL[id](), to = Math.exp(a + (b - a) * v / 1000), [k, w] = asked();
+    zoomSoon(id === 'zoom' ? to : k, id === 'zoom' ? w : to);
+  }
+  Object.keys(SL).forEach(id => $('#' + id).addEventListener('input', e => slide(id, +e.target.value)));
 
   let st = 0;
   vp.addEventListener('scroll', () => {
     if (!pinned) hideTip();
+    if (G && vp.clientWidth === drawnAt[0]) midAt = midX();
     axisSoon();
     clearTimeout(st); st = setTimeout(() => { readout(); save(); if (panel === 'export' || panel === 'share') refreshPanel(); if (panel === 'legend') legendList(); }, 120);
   }, {passive: true});
-  // Ctrl or Cmd and the wheel, and trackpad pinch, zoom; the plain wheel scrolls
+  // Ctrl or Cmd and the wheel, and trackpad pinch, zoom the ages; with Shift as well, the columns; the plain wheel scrolls
   vp.addEventListener('wheel', e => {
     if (!(e.ctrlKey || e.metaKey) || !G) return;
     e.preventDefault();
-    const r = vp.getBoundingClientRect();
-    const dy = Math.max(-50, Math.min(50, e.deltaMode ? e.deltaY * 16 : e.deltaY));
-    zoomSoon((pend && raf ? pend[0] : state.k) * Math.exp(-dy * 0.01), e.clientX - r.left, e.clientY - r.top);
+    const r = vp.getBoundingClientRect(), cols = e.shiftKey, [k, w] = asked();
+    // with Shift many browsers turn the wheel into a sideways one
+    const d = cols && Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY, dy = Math.max(-50, Math.min(50, e.deltaMode ? d * 16 : d)), f = Math.exp(-dy * 0.01);
+    zoomSoon(cols ? k : clampK(k * f), cols ? clampW(w * f) : w, e.clientX - r.left, e.clientY - r.top);
   }, {passive: false});
-  /* Two-finger pinch on touch screens. While the fingers move, the drawn chart is only stretched to where the redrawn
-     one will be (cheap, so no move is lost on a slow phone); it is drawn again when the fingers lift, in the same place.
-     The second finger takes the gesture away from the browser's own scrolling, so Android Chrome passes every move here. */
+  /* Two-finger pinch on touch screens. The line between the fingers picks the zoom, once for each pinch, when they have moved
+     apart or together by START px: within 30 degrees of upright the ages, within 30 degrees of level the columns, between
+     these both. So a slightly crooked pinch leaves the other zoom alone, and turning the fingers later changes nothing. While
+     the fingers move, the drawn chart is only stretched to where the redrawn one will be (cheap, so no move is lost on a slow
+     phone); it is drawn again when the fingers lift, in the same place. The second finger takes the gesture away from the
+     browser's own scrolling, so Android Chrome passes every move here. */
+  const START = 8;
   let pinch = null;
-  const dist = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+  const span = t => [Math.abs(t[0].clientX - t[1].clientX), Math.abs(t[0].clientY - t[1].clientY)];
   const centre = t => { const r = vp.getBoundingClientRect(); return {x: (t[0].clientX + t[1].clientX) / 2 - r.left, y: (t[0].clientY + t[1].clientY) / 2 - r.top}; };
   const parts = () => [$('#body'), $('#axis'), $('#heads')];
   vp.addEventListener('touchstart', e => {
     if (e.touches.length !== 2 || !G || pinch) return;
     e.preventDefault();
     const s = zoomFrom(), c = centre(e.touches);
-    pinch = {s, d: Math.max(10, dist(e.touches)), o: {x0: c.x, y0: c.y, x: c.x, y: c.y, iso: isoAt(s, c.x)}, want: s.k, raf: 0, t: null};
+    pinch = {s, v0: span(e.touches), d: 0, ages: false, cols: false, o: {x0: c.x, y0: c.y, x: c.x, y: c.y}, k: s.k, w: s.w, raf: 0, t: null};
     // kept as a picture while it is stretched, not drawn anew at every step
     parts().forEach(el => { el.style.willChange = 'transform'; });
     hideTip();
@@ -532,17 +534,22 @@
   vp.addEventListener('touchmove', e => {
     if (!pinch || e.touches.length !== 2) return;
     if (e.cancelable) e.preventDefault();
-    const c = centre(e.touches);
-    pinch.want = pinch.s.k * dist(e.touches) / pinch.d;
+    const c = centre(e.touches), v = span(e.touches), d = Math.hypot(...v), d0 = Math.hypot(...pinch.v0);
+    if (!pinch.d && Math.abs(d - d0) >= START) {
+      const [x, y] = d > d0 ? v : pinch.v0, a = Math.atan2(y, x) * 180 / Math.PI;   // the longer line tells the direction better
+      pinch.d = Math.max(10, d); pinch.ages = a > 30; pinch.cols = a < 60;
+    }
+    const f = pinch.d ? d / pinch.d : 1;
+    if (pinch.ages) pinch.k = pinch.s.k * f;
+    if (pinch.cols) pinch.w = pinch.s.w * f;
     pinch.o.x = c.x; pinch.o.y = c.y;
     if (!pinch.raf) pinch.raf = requestAnimationFrame(() => { if (pinch) { pinch.raf = 0; stretch(pinch); } });
   }, {passive: false});
   // move and scale what is drawn onto the view the fingers ask for
   function stretch(pz) {
-    const t = pz.t = target(pz.s, pz.want, pz.o), s = pz.s;
-    const g = s.G, iso = pz.o.iso, xl = I.ar ? g.bodyW - g.colX[iso] - g.colW[iso] : g.colX[iso];
-    const sx = t.G.subW / g.subW, sy = t.k / s.k, ty = t.G.headH - t.st + PAD * (1 - sy) - g.headH + s.st;
-    const tx = edges(t.G, t.off, t.sl, iso)[0] - (I.ar ? s.off : g.axisW) + s.sl - sx * xl;
+    const t = pz.t = target(pz.s, pz.k, pz.w, pz.o), s = pz.s, g = s.G;
+    const sx = t.G.bodyW / g.bodyW, sy = t.k / s.k, ty = t.G.headH - t.st + PAD * (1 - sy) - g.headH + s.st;
+    const tx = edge(t.G, t.off, t.sl) - edge(g, s.off, s.sl);
     const [body, axis, heads] = parts();
     parts().forEach(el => { el.style.transformOrigin = '0 0'; });
     body.style.transform = `translate(${tx}px, ${ty}px) scale(${sx}, ${sy})`;
@@ -555,17 +562,23 @@
     pinch = null;
     cancelAnimationFrame(pz.raf);
     parts().forEach(el => { el.style.transform = el.style.transformOrigin = el.style.willChange = ''; });
-    if (pz.t || pz.want !== pz.s.k) showView(target(pz.s, pz.want, pz.o));
+    if (pz.t || pz.d) showView(target(pz.s, pz.k, pz.w, pz.o));
   };
   vp.addEventListener('touchend', endPinch);
   vp.addEventListener('touchcancel', endPinch);
-  // Safari trackpad gestures; on an iPhone they come along with the touches, which are handled above
+  // Safari trackpad gestures, which have no direction: the ages, with Shift the columns; on an iPhone they come along with the
+  // touches, which are handled above
   let g0 = null;
-  vp.addEventListener('gesturestart', e => { e.preventDefault(); g0 = pinch ? null : state.k; });
-  vp.addEventListener('gesturechange', e => { e.preventDefault(); if (!g0 || pinch) return; const r = vp.getBoundingClientRect(); zoomSoon(g0 * e.scale, e.clientX - r.left, e.clientY - r.top); });
+  vp.addEventListener('gesturestart', e => { e.preventDefault(); g0 = pinch ? null : {k: state.k, w: state.w, cols: e.shiftKey}; });
+  vp.addEventListener('gesturechange', e => { e.preventDefault(); if (!g0 || pinch) return; const r = vp.getBoundingClientRect(); zoomSoon(g0.cols ? g0.k : g0.k * e.scale, g0.cols ? g0.w * e.scale : g0.w, e.clientX - r.left, e.clientY - r.top); });
+  // + and - zoom the ages; with Shift, the columns (on many keyboards + is typed with Shift on the = key, so = stands for + here)
   vp.addEventListener('keydown', e => {
-    if (e.key === '+' || e.key === '=') { e.preventDefault(); zoomTo(state.k * 1.4); }
-    if (e.key === '-' || e.key === '_') { e.preventDefault(); zoomTo(state.k / 1.4); }
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const f = '+='.includes(e.key) ? 1.4 : '-_'.includes(e.key) ? 1 / 1.4 : 0;
+    if (!f) return;
+    e.preventDefault();
+    const [k, w] = asked();
+    zoomTo(e.shiftKey ? k : k * f, e.shiftKey ? w * f : w);
   });
   let rt = 0;
   // redraw only when the chart's box really changed size since the last drawing, so an open popup stays
@@ -600,7 +613,8 @@
     const h = $('#mhint');
     if (!h || !disp.members || $('#v-columns').hidden || $('#body text.ml')) return;
     if (!$('#body [data-k^="e"]')) return;
-    h.textContent = _('Members shown. Zoom in to read their names.', 'الأعضاء معروضة. كبّر لقراءة أسمائها.');
+    h.textContent = phone() ? _('Members shown. Pinch up and down to read their names.', 'الأعضاء معروضة. باعد بين إصبعيك رأسيًا لقراءة أسمائها.')
+      : _('Members shown. Zoom the ages to read their names.', 'الأعضاء معروضة. كبّر الأعمار لقراءة أسمائها.');
     h.hidden = false;
     clearTimeout(mhT); mhT = setTimeout(() => { h.hidden = true; }, 4000);
   }
@@ -615,7 +629,7 @@
     keepX(() => redraw());
   });
   // the toolbar keeps the everyday tools and the rest sit in the menu behind the Settings gear, with their names: on a phone
-  // five icons stay beside it; on a narrow desktop window Show all and then the zoom tools also move into that menu (fitBar)
+  // five icons stay beside it; on a narrow desktop window Show all and then the two zooms also move into that menu (fitBar)
   const MORE_PHONE = ['members', 'range', 'compare', 'map', 'all', 'share', 'export', 'display'];
   const MORE_DESK = ['members', 'range', 'compare', 'map', 'share', 'export', 'display'];
   let barOver = [];
@@ -627,16 +641,19 @@
     if (phone() || !bar.offsetWidth) return;
     const full = () => bar.scrollWidth > bar.clientWidth + 1;
     if (full()) { $('#toolbar [data-act="all"]').classList.add('over'); barOver.push('all'); }
-    if (full()) { $$('#toolbar .zs').forEach(e => e.classList.add('over')); barOver.push('out', 'in'); }
+    if (full()) { $$('#toolbar .zs').forEach(e => e.classList.add('over')); barOver.push('zoom', 'zoomx'); }
   }
   const moreMenu = $('#more');
   function closeMore() { if (!moreMenu.hidden) { moreMenu.hidden = true; $$('#toolbar [aria-haspopup="menu"]').forEach(b => b.setAttribute('aria-expanded', 'false')); } }
   function openMore(btn) {
-    moreMenu.innerHTML = '<ul>' + moreList().map(k => { const b = $(`#toolbar [data-tool="${k}"], #toolbar [data-act="${k}"]`);
+    moreMenu.innerHTML = '<ul>' + moreList().map(k => {
+      if (SL[k]) return `<li><label class="zrow">${icon(ICON[k], 18)}<span>${k === 'zoom' ? _('Vertical zoom', 'تكبير رأسي') : _('Horizontal zoom', 'تكبير أفقي')}</span><input type="range" min="0" max="1000" data-z="${k}" aria-label="${esc($('#' + k).getAttribute('aria-label'))}"></label></li>`;
+      const b = $(`#toolbar [data-tool="${k}"], #toolbar [data-act="${k}"]`);
       const sw = k === 'members', on = sw && !!disp.members;
       return `<li><button type="button" ${b.dataset.tool ? 'data-tool' : 'data-act'}="${k}"${sw ? ` role="menuitemcheckbox" aria-checked="${on}"` : ' role="menuitem"'}>${icon(ICON[k], 18)}<span>${esc(b.getAttribute('aria-label'))}</span>${on ? `<span class="on">${icon('check', 16)}</span>` : ''}</button></li>`; }).join('') + '</ul>';
     moreMenu.dataset.of = 'more';
     moreMenu.setAttribute('aria-label', _('Settings', 'الإعدادات'));
+    if (G) syncZoom();
     placeMenu(btn);
   }
   // the filter's three choices open from its own icon, in the same small menu
@@ -655,6 +672,7 @@
     moreMenu.style.top = (phone() ? Math.max(8, r.top - m.height - 6) : Math.min(innerHeight - m.height - 8, r.bottom + 6)) + 'px';
     moreMenu.querySelector('button').focus();
   }
+  moreMenu.addEventListener('input', e => { if (e.target.dataset.z) slide(e.target.dataset.z, +e.target.value); });
   moreMenu.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; closeMore(); if (b.dataset.set != null) setSetting(b.dataset.set); else toolAct(b); });
   document.addEventListener('pointerdown', e => { if (!moreMenu.hidden && !e.target.closest('#more') && !e.target.closest('#toolbar [aria-haspopup="menu"]')) closeMore(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !moreMenu.hidden) { e.stopImmediatePropagation(); closeMore(); } }, true);
@@ -671,8 +689,6 @@
     if (b.dataset.tool === 'edit' && !EDIT_TOOL) return;
     if (b.dataset.tool) return openPanel(panel === b.dataset.tool ? null : b.dataset.tool);
     if (b.dataset.act === 'all') { state.young = 0; state.old = D.oldest; setIsos(allIsos()); state.subs = {}; state.k = null; state.at = 0; G = null; draw(false); }
-    if (b.dataset.act === 'in') zoomTo(state.k * 1.5);
-    if (b.dataset.act === 'out') zoomTo(state.k / 1.5);
     if (b.dataset.act === 'mfs') toggleAllMfs();
     if (b.dataset.act === 'members') toggleMembers();
   }
@@ -841,6 +857,7 @@
       `<div class="grp"><h3>${_('Time scale', 'المقياس الزمني')}</h3><div class="pills">${scaleL().map(pill).join('')}<button type="button" class="pill" data-colall="1" aria-pressed="${allScale}">${_('All', 'الكل')}</button></div></div>` +
       `<div class="grp"><h3>${_('Columns', 'الأعمدة')}</h3><div class="pills">${pill(['apm', _('AP megasequences', 'التتابعات الكبرى AP')])}${pill(['mfs', 'MFS'])}<button type="button" class="pill" data-mem="1" aria-pressed="${!!disp.members}">${_('Members (draft ages)', 'الأعضاء (أعمار مبدئية)')}</button></div></div>` +
       `<div class="grp"><h3>${_('Text size', 'حجم النص')}</h3>${seg('fz', [['s', _('Small', 'صغير')], ['m', _('Medium', 'متوسط')], ['l', _('Large', 'كبير')]], disp.size, _('Text size', 'حجم النص'))}</div>` +
+      `<div class="grp"><h3>${_('Text background', 'خلفية النص')}</h3>${seg('tbg', [['0', _('Off', 'إيقاف')], ['1', _('On', 'تشغيل')]], disp.tbg ? '1' : '0', _('Text background', 'خلفية النص'))}</div>` +
       '<div class="row"><button type="button" class="btn" data-reset="1">' + icon('rotate-ccw', 16) + _('Reset', 'إعادة الضبط') + '</button></div>' +
       '<p class="note">' + (EDIT_TOOL ? _('Reset returns to the first view and settings. Edits to contacts are kept.', 'تعيد إعادة الضبط العرض الأول والإعدادات الأولى. تبقى تعديلات التماسات محفوظة.') : _('Reset returns to the first view and settings.', 'تعيد إعادة الضبط العرض الأول والإعدادات الأولى.')) + '</p>';
   }
@@ -912,7 +929,6 @@
     if (top < state.young || base > state.old) { state.young = 0; state.old = D.oldest; G = null; }
     hl = o.id;
     if (phone()) openPanel(null);
-    overview();
     draw(true);
     const pad = Math.max((base - top) * 0.8, 0.5);
     fitInterval(Math.max(state.young, top - pad), Math.min(state.old, base + pad), false, iso);
@@ -1086,7 +1102,7 @@
       const [[ttf], id] = await Promise.all([wait, pdfId('report', had)]);
       const date = I.ar ? new Intl.DateTimeFormat('ar-EG-u-nu-latn', {timeZone: 'Asia/Riyadh', day: 'numeric', month: 'long', year: 'numeric'}).format(new Date())
         : new Intl.DateTimeFormat('en-GB', {timeZone: 'Asia/Riyadh', day: 'numeric', month: 'long', year: 'numeric'}).format(new Date());
-      const r = await StratReport.make({D, F: FACTS(), isos, subs, by: pick.by, chosen, id, date, ttf, progress: say, view: {lith: disp.lith, cols: disp.cols, mfsOn: new Set(mfsOn), rock: disp.rock}});
+      const r = await StratReport.make({D, F: FACTS(), isos, subs, by: pick.by, chosen, id, date, ttf, progress: say, view: {lith: disp.lith, cols: disp.cols, mfsOn: new Set(mfsOn), rock: disp.rock, tbg: !!disp.tbg}});
       const name = `${id}_review-report_${had.length === D.countries.length ? 'all' : had.join('-')}${lang === 'ar' ? '_ar' : ''}.pdf`;
       const s = await StratExport.save(name, r.blob);
       ex.end = s && s.status === 'declined' ? _('Saving was cancelled.', 'أُلغي الحفظ.') : _('Saved ', 'حُفظ ') + name;
@@ -1134,6 +1150,8 @@
     if (t.closest('[data-mem]')) { toggleMembers(); return; }
     const fz = t.closest('[data-fz]');
     if (fz) { disp.size = fz.dataset.fz; applySize(); saveDisp(); keepX(() => redraw()); return; }
+    const tb = t.closest('[data-tbg]');
+    if (tb) { disp.tbg = tb.dataset.tbg === '1'; saveDisp(); redraw(); return; }
     if (t.closest('[data-reset]')) { resetAll(); return; }
     const mi = t.closest('[data-iso]');
     if (mi) { pickSub(mi.dataset.iso, null); refreshPanel(); return; }
@@ -1159,7 +1177,7 @@
     if (b) b.focus({preventScroll: true});
   });
   function setRange(a, b) {
-    state.young = a; state.old = b; state.k = null; state.at = a; overview(); G = null; draw(false);
+    state.young = a; state.old = b; state.k = null; state.at = a; G = null; draw(false);
   }
   async function doExport(btn) {
     const v = visible();
@@ -1169,7 +1187,7 @@
     $('#xmsg').textContent = _('Preparing the ' + ex.kind.toUpperCase() + ' file…', 'جارٍ تجهيز ملف ' + ex.kind.toUpperCase() + '…');
     try {
       const id = ex.kind === 'pdf' ? await pdfId('figure', state.isos) : null;
-      const r = await StratExport.exportFigure(ex.kind, D, Object.assign({isos: state.isos, subs: state.subs}, v), ex.size, base, {id, lith: disp.lith, mfsOn, cols: disp.cols, rock: disp.rock, members: !!disp.members, setting: disp.setting || ''});
+      const r = await StratExport.exportFigure(ex.kind, D, Object.assign({isos: state.isos, subs: state.subs}, v), ex.size, base, {id, lith: disp.lith, mfsOn, cols: disp.cols, rock: disp.rock, members: !!disp.members, setting: disp.setting || '', tbg: !!disp.tbg});
       $('#xmsg').textContent = r && r.status === 'declined' ? _('Saving was cancelled.', 'أُلغي الحفظ.') : _('Saved ', 'حُفظ ') + r.name;
     } catch (err) {
       $('#xmsg').textContent = err.message || _('The file could not be made.', 'تعذر إنشاء الملف.');
@@ -1467,7 +1485,7 @@
     if (n.gap && n.h && n.h.kind === 'unconformity') w.push(_(`unconformable (hiatus ${y} Myr)`, `غير متوافق (فجوة ترسيبية ${y} مليون سنة)`));
     else {
       if (n.rel) w.push(relName(n.rel));
-      if (n.gap) w.push(_(`gap in the compiled record (${y} Myr)`, `فجوة في السجل المجمّع (${y} مليون سنة)`));
+      if (n.gap) w.push(_(`gap in the compiled record (${y} Myr)`, `فجوة في السجل المجموع (${y} مليون سنة)`));
     }
     return w.join(_(', ', '، '));
   }))].join(_('; ', '؛ '));

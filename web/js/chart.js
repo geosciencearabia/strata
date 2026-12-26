@@ -86,17 +86,20 @@
   const R = (x, y, w, h, a) => `<rect x="${f(x)}" y="${f(y)}" width="${f(Math.max(0, w))}" height="${f(Math.max(0, h))}"${a || ''}/>`;
   const Ln = (x1, y1, x2, y2, a) => `<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}"${a || ''}/>`;
   const P = pts => pts.map((p, i) => (i ? 'L' : 'M') + f(p[0]) + ' ' + f(p[1])).join('');
-  // a wavy line between two points (unconformity)
-  function wavyPts(a, b, amp, step) {
+  // a wavy line between two points (unconformity), written short, since it can be as long as a wide column
+  function wavy(a, b, amp, step) {
     const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy);
-    if (L < 1e-6) return [a, b];
-    const ux = dx / L, uy = dy / L, nx = uy, ny = -ux;
-    const n = Math.max(2, Math.round(L / step)), out = [];
-    for (let i = 0; i <= n * 8; i++) {
-      const t = i / (n * 8), s = Math.sin(t * n * Math.PI * 2) * amp;
-      out.push([a[0] + ux * L * t + nx * s, a[1] + uy * L * t + ny * s]);
-    }
-    return out;
+    if (L < 1e-6) return P([a, b]);
+    const n = 2 * Math.max(2, Math.round(L / step)), hx = dx / n, hy = dy / n, nx = dy / L * 2 * amp, ny = -dx / L * 2 * amp;
+    const r = v => +v.toFixed(4), end = r(hx) + ' ' + r(hy), up = `q${r(hx / 2 + nx)} ${r(hy / 2 + ny)} ${end}`, down = `q${r(hx / 2 - nx)} ${r(hy / 2 - ny)} ${end}`;
+    return `M${f(a[0])} ${f(a[1])}` + (up + down).repeat(n / 2);
+  }
+
+  // the middles of the names along a side from a to b: one, or on the screen (view: what can be seen of that side) as many as
+  // it takes for a name to stay in view when the side is longer than the screen
+  function middles(a, b, view) {
+    const n = view ? Math.max(1, Math.ceil((b - a) / (view * 1.2))) : 1;
+    return Array.from({length: n}, (_, i) => a + (b - a) * (i + 0.5) / n);
   }
 
   /* ---------- geometry ---------- */
@@ -371,7 +374,8 @@
       // no area name below: the country name takes the full height of the heading
       const one = whole(d, iso), ch = one ? g.headH : g.h1;
       const y0 = ch / 2 - (lines.length - 1) * size * 0.55 + size * 0.36;
-      lines.forEach((l, i) => { s += T(menu ? ncx : cx, y0 + i * size * 1.1, f(size), l, ` text-anchor="middle" font-weight="bold" fill="${NAVY}"`); });
+      const at = lines.length === 1 ? middles(x, x + nw, opts.vw) : [menu ? ncx : cx];
+      lines.forEach((l, i) => at.forEach(xm => { s += T(xm, y0 + i * size * 1.1, f(size), l, ` text-anchor="middle" font-weight="bold" fill="${NAVY}"`); }));
       out.push(`<g data-k="c${iso}"${clickable ? ' style="cursor:pointer"' : ''}><title>${esc(cname(d, iso))}</title>${R(x, 0, nw, ch, ' fill="#FFFFFF" class="hc"')}${s}</g>`);
       if (menu) {
         // a small menu button: which areas of the country to show (filled when only some are shown)
@@ -455,13 +459,14 @@
     return res;
   }
 
-  /* The country columns. opts: {lith: 'flat' | 'pattern', mfsOn: Set of codes, sel: occurrence id}.
+  /* The country columns. opts: {lith: 'flat' | 'pattern', mfsOn: Set of codes, sel: occurrence id, tbg: a light box behind each
+     name, vw, vh: the size of the chart in view, so that long names repeat (left out for files)}.
      setting: '' | 'O' | 'S' fades the units not known in outcrop or in the subsurface.
      Returns {svg, seen} where seen lists what the legend must show. */
   function body(d, spec, g, idp, opts) {
     opts = opts || {};
     const lith = opts.lith === 'pattern' ? 'pattern' : 'flat', on = opts.mfsOn || new Set();
-    const fs = spec.fs, sw = spec.sw, back = [], fills = [], strokes = [], deco = [], over = [], labels = [], mem = [], mlabels = [], defs = [];
+    const fs = spec.fs, sw = spec.sw, back = [], fills = [], strokes = [], deco = [], over = [], labels = [], mem = [], mline = [], mlabels = [], defs = [];
     const seen = {lith: new Set(), mfs: new Set(), unc: false, uq: false, apx: false, occ: false, occq: false, nocov: false, zig: false, pinch: false, curve: false, nc: false, mem: false, undated: false, bare: false, mix: new Set()};
     const fillOf = code => !code ? BARE : lith === 'pattern' ? `url(#${idp}p-${code})` : (d.lith[code].flat_colour || d.lith[code].colour);
     // the second rock is striped across the main one; one tile for each pair of rocks in view
@@ -485,6 +490,13 @@
       const xs = Object.values(ol.k).filter(Array.isArray), ex = g.subW * 0.3;
       return hatch(o, `${idp}s${o.id}`, [Math.min(...xs.map(p => p[0])) - ex, Math.max(...xs.map(p => p[0])) + ex,
         Math.max(0, Math.min(...xs.map(p => p[1]))), Math.min(g.plotH, Math.max(...xs.map(p => p[1])))], `<path d="${ol.path}"/>`, op);
+    };
+    // Text background: a light box behind a name, as big as the name (w by h, in the middle at x, y) and inside its unit
+    // (room); it lies under the contact lines and never takes a click
+    const PADX = fs.l * 0.22;
+    const boxed = (x, y, w, h, roomW, roomH, op) => {
+      const bw = Math.min(w + 2 * PADX, roomW - 1), bh = Math.min(h, roomH - 1);
+      return R(x - bw / 2, y - bh / 2, bw, bh, ` rx="${f(fs.l * 0.16)}" fill="#FFFFFF" fill-opacity="0.82" class="tb" pointer-events="none"${op || ''}`);
     };
     const fades = u => !!opts.setting && !(u.setting || '').includes(opts.setting);
     back.push(R(0, 0, g.bodyW, g.plotH, ' fill="#FFFFFF"'));
@@ -511,7 +523,7 @@
             seen.nc = true;
             const fx0 = g.X(iso, free[0].sub_order, 0), fx1 = g.X(iso, free[free.length - 1].sub_order, 1);
             const nm = h.status === 'unnamed' ? _('No named unit', 'لا وحدة مسماة') : _('Not compiled', 'لم يُجمع');
-            if (tw(nm, fs.s) <= fx1 - fx0 - 4) labels.push(T((fx0 + fx1) / 2, ly, fs.s, nm, ' text-anchor="middle" fill="#9A9DAA"'));
+            if (tw(nm, fs.s) <= fx1 - fx0 - 4) middles(fx0, fx1, opts.vw).forEach(x => labels.push(T(x, ly, fs.s, nm, ' text-anchor="middle" fill="#9A9DAA"')));
           }
         }
       });
@@ -569,7 +581,7 @@
           if (c && c.type === 'unconformity') {
             seen.unc = true;
             const amp0 = Math.min((c.amplitude || 0.05) * g.subW, fs.s * 0.32), amp = amp0 * 0.45;
-            deco.push(`<path d="${P(wavyPts(A, B, amp, Math.max(amp0 * 3.2, 3)))}" fill="none" stroke="${NAVY}" stroke-width="${sw.unc}"${op}/>`);
+            deco.push(`<path d="${wavy(A, B, amp, Math.max(amp0 * 3.2, 3))}" fill="none" stroke="${NAVY}" stroke-width="${sw.unc}"${op}/>`);
           }
         });
         if (sp && !split) strokes.push({z: o.draw_order, s: `<path d="${sp}" fill="none" stroke="${LINE}" stroke-width="${sw.unit}" stroke-linejoin="round"${dash}${op}/>`});
@@ -608,7 +620,7 @@
           slices.push({id: r.m.id, plain, cid, lx, lw, y0, y1, op, name: I.ar ? I.tr('member', r.m.name).replace(/^عضو /, '').replace(/ عضو$/, '') : r.m.name.replace(/ (Member|Mbr|Formation)\b/, '')});
         });
       });
-      slices.forEach(q => mem.push(R(q.lx, q.y0, q.lw, q.y1 - q.y0, ` fill="none" stroke="${NAVY}" stroke-width="${f(sw.thin * 1.3)}" pointer-events="none"${q.plain ? '' : ` clip-path="url(#${q.cid})"`}${q.op}`)));
+      slices.forEach(q => mline.push(R(q.lx, q.y0, q.lw, q.y1 - q.y0, ` fill="none" stroke="${NAVY}" stroke-width="${f(sw.thin * 1.3)}" pointer-events="none"${q.plain ? '' : ` clip-path="url(#${q.cid})"`}${q.op}`)));
       // labels: one per connected group of pieces of a unit, in its largest open rectangle
       const groups = {};
       order.forEach(o => (groups[o.formation_id] = groups[o.formation_id] || []).push(o));
@@ -644,14 +656,20 @@
         const best = cands.sort((a, b) => (b.x1 - b.x0) * (b.y1 - b.y0) - (a.x1 - a.x0) * (a.y1 - a.y0))[0];
         const q = ps.some(o => o.age_quality === 'uncertain');
         const name = unitName(u.name) + (q ? _(' ?', ' ؟') : ''), nw = tw(name, fs.l);
-        const w = best.x1 - best.x0, h = best.y1 - best.y0, mx = (best.x0 + best.x1) / 2, my = (best.y0 + best.y1) / 2;
+        const w = best.x1 - best.x0, h = best.y1 - best.y0;
+        const mxs = middles(best.x0, best.x1, opts.vw), mys = middles(best.y0, best.y1, opts.vh), z = ps[0].draw_order;
         const op = fades(u) ? ` opacity="${FADE * 1.6}"` : '';
-        const level = (t, tw0) => {
+        const each = fn => mxs.forEach(mx => mys.forEach(my => fn(mx, my)));
+        const level = (t, tw0) => each((mx, my) => {
+          if (opts.tbg) fills.push({z, s: boxed(mx, my, tw0, fs.l * 1.2, w, h, op)});
           labels.push(T(mx, my + fs.l * 0.36, fs.l, t, ` text-anchor="middle" fill="${TEXT}" pointer-events="none"${op}`));
-        };
+        });
         if (h >= fs.l * 1.15 && nw <= w - 4) level(name, nw);
         else if (w >= fs.l * 1.15 && nw <= h - 4) {
+          each((mx, my) => {
+          if (opts.tbg) fills.push({z, s: boxed(mx, my, fs.l * 1.2 - 2 * PADX, nw + 2 * PADX, w, h, op)});
           labels.push(`<text transform="translate(${f(mx + fs.l * 0.36)} ${f(my)}) rotate(-90)" text-anchor="middle" font-size="${f(fs.l)}" fill="${TEXT}" pointer-events="none"${op}>${tx(name)}</text>`);
+          });
         } else if (h >= fs.l * 1.15 && w > fs.l * 2.5) {
           const t = fit(name, fs.l, w - 4);
           if (t) level(t, tw(t, fs.l));
@@ -661,12 +679,18 @@
       const ms0 = fs.s * 0.92;
       slices.forEach(sl => {
         const top = Math.max(0, sl.y0), bot = Math.min(g.plotH, sl.y1);
-        const nm = tw(sl.name, ms0), at = ` text-anchor="middle" fill="${TEXT}" class="ml" pointer-events="none"${sl.op}`;
-        if (bot - top >= ms0 * 1.3 && (nm <= sl.lw - 4 || (nm > bot - top - 4 && sl.lw >= ms0 * 3))) {
-          const t = fit(sl.name, ms0, sl.lw - 4);
-          if (t) mlabels.push(T(sl.lx + sl.lw / 2, (top + bot) / 2 + ms0 * 0.35, ms0, t, at));
-        } else if (sl.lw >= ms0 * 1.2 && nm <= bot - top - 4)
-          mlabels.push(`<text transform="translate(${f(sl.lx + sl.lw / 2 + ms0 * 0.35)} ${f((top + bot) / 2)}) rotate(-90)" font-size="${f(ms0)}"${at}>${tx(sl.name)}</text>`);
+        const nm = tw(sl.name, ms0), at = ` text-anchor="middle" fill="${TEXT}" class="ml" pointer-events="none"${sl.op}`, H = bot - top;
+        const each = fn => middles(sl.lx, sl.lx + sl.lw, opts.vw).forEach(x => middles(top, bot, opts.vh).forEach(y => fn(x, y)));
+        if (H >= ms0 * 1.3 && (nm <= sl.lw - 4 || (nm > H - 4 && sl.lw >= ms0 * 3))) {
+          const t = fit(sl.name, ms0, sl.lw - 4), nt = t && opts.tbg ? tw(t, ms0) : 0;
+          if (t) each((x, y) => {
+            if (opts.tbg) mem.push(boxed(x, y, nt, ms0 * 1.2, sl.lw, H, sl.op));
+            mlabels.push(T(x, y + ms0 * 0.35, ms0, t, at));
+          });
+        } else if (sl.lw >= ms0 * 1.2 && nm <= H - 4) each((x, y) => {
+          if (opts.tbg) mem.push(boxed(x, y, ms0 * 1.2 - 2 * PADX, nm + 2 * PADX, sl.lw, H, sl.op));
+          mlabels.push(`<text transform="translate(${f(x + ms0 * 0.35)} ${f(y)}) rotate(-90)" font-size="${f(ms0)}"${at}>${tx(sl.name)}</text>`);
+        });
       });
       // MFS identified in this country, at the right edge of its column, for the lines that are on
       const occ = {};
@@ -692,7 +716,7 @@
     const zs = [...new Set(fills.map(x => x.z))].sort((a, b) => a - b);
     const layered = zs.map(z => fills.filter(x => x.z === z).map(x => x.s).join('') + strokes.filter(x => x.z === z).map(x => x.s).join('')).join('');
     const clip = `<clipPath id="${idp}clip"><rect width="${f(g.bodyW)}" height="${f(g.plotH)}"/></clipPath>`;
-    return {svg: `<defs>${clip}${defs.join('')}</defs>` + back.join('') + `<g clip-path="url(#${idp}clip)">${layered}${deco.join('')}${mem.join('')}</g>` + over.join('') + frame + labels.join('') + mlabels.join(''), seen};
+    return {svg: `<defs>${clip}${defs.join('')}</defs>` + back.join('') + `<g clip-path="url(#${idp}clip)">${layered}${deco.join('')}${mem.join('')}${mline.join('')}</g>` + over.join('') + frame + labels.join('') + mlabels.join(''), seen};
   }
 
   /* Legend entries for what is in view; each swatch is drawn in a w x h box */
@@ -706,7 +730,7 @@
     const a = h * 0.32;
     if (seen.occ) it.push({sw: `<path d="M${f(w * 0.7)} ${f(h / 2)} l${f(-a * 1.7)} ${f(-a)} l0 ${f(2 * a)} Z" fill="${NAVY}"/>`, t: _('MFS found in the country', 'سطح غمر أقصى موجود في الدولة')});
     if (seen.occq) it.push({sw: `<path d="M${f(w * 0.7)} ${f(h / 2)} l${f(-a * 1.7)} ${f(-a)} l0 ${f(2 * a)} Z" fill="#FFFFFF" stroke="${NAVY}" stroke-width="${sw.thin * 1.5}"/>`, t: _('MFS uncertain in the country', 'سطح غمر أقصى غير مؤكد في الدولة')});
-    if (seen.unc) it.push({sw: `<path d="${P(wavyPts([0, h * 0.55], [w, h * 0.55], h * 0.08, h * 0.55))}" fill="none" stroke="${NAVY}" stroke-width="${sw.unc}"/>`, t: _('Unconformity (gap left blank)', 'عدم توافق (الفجوة متروكة بيضاء)')});
+    if (seen.unc) it.push({sw: `<path d="${wavy([0, h * 0.55], [w, h * 0.55], h * 0.08, h * 0.55)}" fill="none" stroke="${NAVY}" stroke-width="${sw.unc}"/>`, t: _('Unconformity (gap left blank)', 'عدم توافق (الفجوة متروكة بيضاء)')});
     if (seen.zig) {
       const z = [[0, 0], [w * 0.5, 0]];
       for (let i = 0; i < 3; i++) z.push([w * 0.62, h * (i / 3 + 1 / 6)], [w * 0.5, h * (i + 1) / 3]);

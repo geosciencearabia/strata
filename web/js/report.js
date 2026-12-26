@@ -256,6 +256,9 @@
     });
   }
 
+  // where a reviewed report is sent
+  const SEND_TO = 'info@geosciencearabia.com', SEND_CC = 'abdullah.alqubalee@kfupm.edu.sa';
+
   /* ---------- the report ---------- */
   // between pieces of work the page can redraw; a message is used because timers slow down in a page left in the background
   const tick = () => new Promise(r => { const c = new MessageChannel(); c.port1.onmessage = () => r(); c.port2.postMessage(0); });
@@ -465,7 +468,7 @@
 
     /* charts: the figure as the site exports it. A long record is drawn in two parts so that its names can be read */
     async function charts(c) {
-      const opts = {lith: view.lith, mfsOn: view.mfsOn, cols: view.cols, rock: view.rock, members: false, setting: chosen.setting};
+      const opts = {lith: view.lith, mfsOn: view.mfsOn, cols: view.cols, rock: view.rock, members: false, setting: chosen.setting, tbg: view.tbg};
       const spans = chosen.ages.length ? chosen.ages.map(a => [a.young, a.old]) : [[0, 1e4]], cut = D.eras.find(e => e.name === 'Mesozoic').base_ma;
       // only the parts of the ages that hold a chosen unit, and none older than the country's record
       const areas = c.areas.map(a => a.sub_order), deep = Math.max(...D.occ[c.iso].filter(o => areas.includes(o.sub_order)).map(o => Math.max(o.base_left_ma, o.base_right_ma)));
@@ -570,7 +573,28 @@
       });
       // the reviewer's name and date follow in the same column where they fit (references read left to right in both languages)
       const x = M + col * (w + gap);
-      if (room() > 84) { y += 14; signOff(x, w); } else if (!col) { y = top; signOff(M + w + gap, w); } else { newPage(true, _('Reviewer', 'المراجعة')); signOff(ar ? page.w - M - 580 : M, 580); }
+      if (room() > 14 + 74 + after(w).h) { y += 14; signOff(x, w); } else if (!col) { y = top; signOff(M + w + gap, w); } else { newPage(true, _('Reviewer', 'المراجعة')); signOff(ar ? page.w - M - 580 : M, 580); }
+    }
+    // what to do with the report after the review: a box w wide, {h, draw(x, y)}. An address opens a message that has both addresses and the report's number
+    function after(w) {
+      const url = `mailto:${SEND_TO}?cc=${SEND_CC}&subject=${encodeURIComponent(id)}`, mail = t => ({t, ltr: true, url, c: '#2B4C9B'}), tx = t => ({t});
+      const steps = [[tx(_('Write your name and the date.', 'اكتب اسمك والتاريخ.'))],
+        [tx(_('Save the PDF, or scan or photograph the pages if you marked them on paper.', 'احفظ ملف PDF، أو امسح الصفحات ضوئيًا أو صوّرها إذا كتبت ملاحظاتك على الورق.'))],
+        [tx(_('Email it to ', 'أرسله بالبريد الإلكتروني إلى ')), mail(SEND_TO), tx(_(', cc ', '، مع نسخة إلى ')), mail(SEND_CC), tx(_(', with the report ID as the subject: ', '، واكتب رقم التقرير في عنوان الرسالة: ')), {t: id, ltr: true, b: true}, tx('.')],
+        [tx(_('The Geoscience Arabia team checks your comments and updates the site.', 'يراجع فريق علوم الأرض العربية ملاحظاتك ويحدّث الموقع.'))]];
+      const pad = 12, nw = 14, iw = w - 2 * pad, o = {size: 9.5, lead: 13};
+      const hd = T.para([{t: _('After your review', 'بعد المراجعة'), b: true, c: NAVY}], iw, {size: 11, lead: 16})[0];
+      const L = steps.map((s, i) => ({n: T.para([{t: i + 1 + '.', b: true, c: NAVY}], nw, o)[0], t: T.para(s, iw - nw, o)})), h = 9 + hd.h + 2 + L.reduce((n, s) => n + s.t.length * 13 + 1, 0) + 8;
+      return {h, draw(x, y0) {
+        page.rect(x, y0, w, h, '#FFF8EC', ORANGE, 0.8);
+        let v = y0 + 9;
+        page.text(T, hd, x + pad, v, iw); v += hd.h + 2;
+        L.forEach(s => {
+          page.text(T, s.n, ar ? x + w - pad - nw : x + pad, v, nw);
+          s.t.forEach(l => { page.text(T, l, ar ? x + pad : x + pad + nw, v, iw - nw); v += l.h; });
+          v += 1;
+        });
+      }};
     }
     // the reviewer's name and date in a box x..x+w
     function signOff(x0, w0) {
@@ -583,25 +607,37 @@
         page.rect(X(x, w), y + 13, w, 24, '#FFFFFF', '#9A9DAA', 0.6);
         page.fields.push({type: 'text', size: 11, name: 'reviewer_' + k, label: _('Reviewer', 'المراجعة') + ': ' + label, rect: [X(x, w) + 1, y + 14, w - 2, 22]});
       });
-      y += 40;
+      y += 48;
+      const a = after(w0);
+      a.draw(x0, y); y += a.h;
     }
 
-    /* the cover: filled in last, when the page of each country is known */
+    /* the cover: filled in last, when the page of each country is known. It stays one page: with many countries it is set closer */
     function cover(p) {
-      page = p; y = 70;
+      const n = pages.length;
+      for (let t = 0; t < 3; t++) {
+        page = p; p.ops = []; p.links = []; pages.length = n;
+        coverAt(p, t);
+        if (pages.length === n) return;
+      }
+      pages.splice(1, 0, ...pages.splice(n));
+    }
+    function coverAt(p, tight) {
+      const g = (a, b) => tight ? b : a, f = v => tight > 1 ? v - 1 : v;
+      y = g(70, 42);
       const lw = 58;
       drawLogo(p, ar ? p.w - M - lw : M, y, lw);
       const bx = lw + 14, bw = CW() - bx, bl = (s, dy, o) => T.para([s], bw, o).forEach(l => { p.text(T, l, ar ? M : M + bx, y + dy, bw); });
       bl({t: _('Geoscience Arabia', 'علوم الأرض العربية'), b: true, c: NAVY}, 6, {size: 17, lead: 22});
       bl({t: _('Arabian Plate stratigraphic columns', 'الأعمدة الطبقية للصفيحة العربية'), c: MUTED}, 29, {size: 11, lead: 15});
-      y += 66;
+      y += g(66, 58);
       p.rect(M, y, CW(), 2, ORANGE);
-      y += 26;
-      put([{t: _('Review report', 'تقرير المراجعة'), b: true, c: NAVY}], {size: 26, lead: 34, after: 10});
+      y += g(26, 12);
+      put([{t: _('Review report', 'تقرير المراجعة'), b: true, c: NAVY}], {size: g(26, 22), lead: g(34, 28), after: g(10, 6)});
       const kv = [[_('Report ID', 'رقم التقرير'), id], [_('Date', 'التاريخ'), date]];
       kv.forEach(([k, v], i) => { const w = 220, l1 = T.para([{t: k, c: MUTED}], w, {size: 8.5, lead: 12})[0], l2 = T.para([{t: v, b: true, c: NAVY, ltr: !I.has(v)}], w, {size: 12, lead: 16})[0], x = ar ? p.w - M - i * w - w : M + i * w;
         p.text(T, l1, x, y, w); p.text(T, l2, x, y + 12, w); });
-      y += 42;
+      y += g(42, 36);
       // the under review box, in both languages
       const note = T.para([{t: _("This platform and its data are not yet checked. Please don't use, cite or share them.", 'لم تُراجع هذه المنصة وبياناتها بعد. يُرجى عدم استخدامها أو الاستشهاد بها أو مشاركتها.'), c: INK}], CW() - 28, {size: 9.5, lead: 13});
       const bh = 34 + note.length * 13;
@@ -609,7 +645,7 @@
       T.para([{t: 'UNDER REVIEW', b: true, c: RED}], 300, {size: 13, lead: 18, rtl: false}).forEach(l => p.text(T, l, M + 14, y + 9, 300));
       T.para([{t: 'قيد المراجعة', b: true, c: RED}], 200, {size: 13, lead: 18, rtl: true}).forEach(l => p.text(T, l, p.w - M - 214, y + 9, 200));
       note.forEach((l, i) => p.text(T, l, M + 14, y + 28 + i * 13, CW() - 28));
-      y += bh + 20;
+      y += bh + g(20, 12);
       put([{t: _('What this report covers', 'محتوى هذا التقرير'), b: true, c: NAVY}], {size: 12, lead: 17, after: 4});
       const of = (a) => en(F.fmt(a.old) + dash + F.fmt(a.young));
       [[_('Formations', 'التكوينات'), [{t: `${total}: ${chosen.only ? _('only those with points to check', 'ما فيه نقاط للمراجعة فقط') : _('all that fit the choices below', 'كل ما يطابق الاختيارات أدناه')}`}]],
@@ -620,12 +656,14 @@
         L.forEach(l => { p.text(T, l, ar ? M : M + kw, y, CW() - kw); y += l.h; });
         y += 2;
       });
-      y += 8;
+      y += g(8, 4);
       put(_('In the last column of the table, tick Correct or Change and write what to change, on screen or on paper. Your name and the date go on the last page.',
-        'في العمود الأخير من الجدول، ضع علامة على «صحيح» أو «يحتاج تعديلًا» واكتب ما يلزم تعديله، على الشاشة أو على الورق. ويُكتب اسمك والتاريخ في الصفحة الأخيرة.'), {size: 9.5, lead: 14, after: 12});
+        'في العمود الأخير من الجدول، ضع علامة على «صحيح» أو «يحتاج تعديلًا» واكتب ما يلزم تعديله، على الشاشة أو على الورق. ويُكتب اسمك والتاريخ في الصفحة الأخيرة.'), {size: 9.5, lead: g(14, 13), after: g(10, 6)});
+      const a = after(CW());
+      a.draw(M, y); y += a.h + g(12, 8);
       const t = table([{t: _('Country', 'الدولة'), w: 110}, {t: _('Areas', 'المناطق'), w: 227}, {t: _('Formations', 'التكوينات'), w: 66}, {t: _('With points to check', 'فيها نقاط للمراجعة'), w: 80}, {t: _('Page', 'الصفحة'), w: 44.28}], '');
       t.start();
-      plan.forEach(c => { const y0 = y; t.row([[P([{t: c.name, b: true, c: NAVY}], {size: 9})], [P(c.one ? _('Whole country', 'الدولة كاملة') : I.list(c.areas.map(a => C.subLabel(D, c.iso, a))), {size: 8.5})], [P(String(c.units.length), {size: 9})], [P(c.ck ? String(c.ck.n) : dash, {size: 9})], [P(c.page ? String(c.page) : dash, {size: 9})]]);
+      plan.forEach(c => { const y0 = y; t.row([[P([{t: c.name, b: true, c: NAVY}], {size: f(9)})], [P(c.one ? _('Whole country', 'الدولة كاملة') : I.list(c.areas.map(a => C.subLabel(D, c.iso, a))), {size: f(8.5)})], [P(String(c.units.length), {size: f(9)})], [P(c.ck ? String(c.ck.n) : dash, {size: f(9)})], [P(c.page ? String(c.page) : dash, {size: f(9)})]]);
         if (c.page) p.links.push([M, y0, CW(), y - y0, {pageNumber: c.page}]); });
     }
 
