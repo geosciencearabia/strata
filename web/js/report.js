@@ -513,7 +513,7 @@
           const rock = !u.lith_primary ? [P([{t: F.norock(), c: DIFF}], {chip: F.lc(null)})] : [P(F.lname(u.lith_primary), {chip: F.lc(u.lith_primary)}),
             u.lith_secondary ? P([{t: F.lname(u.lith_secondary)}, {t: ' ' + _('(secondary)', '(ثانوي)'), c: MUTED}], {chip: F.lc(u.lith_secondary), gap: 1.5}) : null];
           rock.push(P([{t: _('Setting: ', 'الموضع: '), c: MUTED}, {t: F.settingName(u), c: u.setting ? INK : DIFF}], {gap: 4}));
-          const side = (k, label) => { const L = byArea(r, many, o => F.contactText(F.neighbour(o, k)));
+          const side = (k, label) => { const L = byArea(r, many, o => F.contactText(o, k));
             return (L.length ? L : [{t: _('not given', 'غير مذكور'), a: ''}]).map((x, i) => P([i ? null : {t: label + ': ', c: MUTED}, x.a ? {t: x.a + ': ', c: MUTED} : null, {t: x.t}].filter(Boolean), {gap: !i && k === 'base' ? 3 : 0})); };
           const ms = (D.memOf[u.id] || []).slice().reverse(), mem = [];
           ms.forEach((m, i) => {

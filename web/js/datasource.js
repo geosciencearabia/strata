@@ -118,9 +118,102 @@
     });
     Object.values(d.occ).forEach(L => L.sort((a, b) => (a.draw_order - b.draw_order) || (b.base_left_ma - a.base_left_ma)));
     (d.contacts || []).forEach(c => { (d.contactOf[c.occurrence_id] = d.contactOf[c.occurrence_id] || {})[c.side] = c; });
+    d.stackOf = {};
+  }
+
+  /* What truly lies above and below a unit in one area. The area is cut into vertical strips at every side of a unit; in
+     each strip the units are put in order, youngest first, as the chart shows them:
+     - where two ages overlap a little, the younger unit lies on the older one, so they stay neighbours;
+     - a unit drawn as a lens cuts through the longer unit around it, which then lies above and below it;
+     - a unit covered whole by such a lens lies under it.
+     The same order is read from both sides, so when A gives B above it, B gives A below it. */
+  const NEAR = 0.3;     // Myr: two edges closer than this meet
+  const LITTLE = 0.2;   // units that share less than this part of the shorter one lie on each other; more, and they are of the same age
+  function stacks(d, iso, sub) {
+    const key = iso + sub;
+    if (d.stackOf[key]) return d.stackOf[key];
+    const L = (d.occ[iso] || []).filter(o => o.sub_order === sub), r6 = x => Math.round(x * 1e6) / 1e6;
+    const xs = [...new Set(L.flatMap(o => [r6(o.x_tl), r6(o.x_tr)]))].sort((a, b) => a - b);
+    const strips = [];
+    for (let i = 1; i < xs.length; i++) {
+      if (xs[i] - xs[i - 1] < 1e-3) continue;
+      const x = (xs[i] + xs[i - 1]) / 2, at = (o, a, b) => a + (b - a) * (x - o.x_tl) / (o.x_tr - o.x_tl);
+      strips.push({all: L.filter(o => o.x_tl < x && o.x_tr > x).map(o => ({o, f: o.formation_id, t: at(o, o.top_left_ma, o.top_right_ma), b: at(o, o.base_left_ma, o.base_right_ma)})), list: []});
+    }
+    // the older first, each younger one over it, the lenses last
+    const lay = (s, z0, thin) => {
+      const out = [], z = Object.assign({}, z0);
+      s.list.forEach(g => {
+        if (g.b <= z.t || g.t >= z.b) { out.push(g); return; }
+        if (g.t < z.t) out.push(Object.assign({}, g, {b: z.t}));
+        if (g.b > z.b && g.b - z.b > thin * (g.b - g.t)) out.push(Object.assign({}, g, {t: z.b})); else z.b = Math.max(z.b, g.b);
+      });
+      out.push(z);
+      s.list = out;
+    };
+    strips.forEach(s => s.all.slice().sort((p, q) => (p.o.draw_order - q.o.draw_order) || ((q.t + q.b) - (p.t + p.b))).forEach(z => lay(s, z, 0)));
+    const seen = new Set(strips.flatMap(s => s.list.map(g => g.f)));
+    strips.forEach(s => s.all.filter(z => !seen.has(z.f)).forEach(z => lay(s, z, LITTLE)));
+    // the parts of one unit that follow each other are one; first and last keep the drawn piece at its top and base
+    return d.stackOf[key] = strips.map(s => {
+      const m = [];
+      s.list.filter(g => g.b - g.t > 1e-6).sort((p, q) => p.t - q.t).forEach(g => {
+        const p = m[m.length - 1];
+        if (p && p.f === g.f && g.t - p.b < 1e-6) { p.b = g.b; p.last = g.o; } else m.push({f: g.f, first: g.o, last: g.o, t: g.t, b: g.b});
+      });
+      return m;
+    });
+  }
+  /* How two units that follow each other meet: the contact drawn between them; else interfingering or gradational where that
+     is drawn at their sides; else conformable where the book gives both and they meet without a gap. Nothing is said of the
+     others, nor of two units that share much of their age. a is the younger piece, b the older one. */
+  function meeting(d, a, b, gap) {
+    const F = [a.formation_id, b.formation_id], u = d.unit[F[0]], v = d.unit[F[1]], book = x => x && x.source === d.meta.source;
+    const over = Math.min(u.base_ma, v.base_ma) - Math.max(u.top_ma, v.top_ma);
+    const same = over > NEAR && over >= LITTLE * Math.min(u.base_ma - u.top_ma, v.base_ma - v.top_ma);
+    const own = [(d.contactOf[a.id] || {}).base, (d.contactOf[b.id] || {}).top].find(c => {
+      const n = c && c.neighbour_occurrence_id != null ? d.occById[c.neighbour_occurrence_id] : null;
+      return c && (n ? F.includes(n.formation_id) : !same);
+    });
+    if (own && (!gap || own.type === 'unconformity')) return own.type;
+    if (gap) return null;
+    for (const [f, g] of [F, F.slice().reverse()]) for (const p of d.piecesOf[f] || []) {
+      if (p.country_iso3 !== a.country_iso3 || p.sub_order !== a.sub_order) continue;
+      for (const sd of ['left', 'right']) {
+        const c = (d.contactOf[p.id] || {})[sd], n = c && c.neighbour_occurrence_id != null ? d.occById[c.neighbour_occurrence_id] : null;
+        if (n && n.formation_id === g && n.sub_order === p.sub_order && (c.type === 'zigzag' || c.type === 'curved')) return c.type;
+      }
+    }
+    return book(u) && book(v) && !same ? 'straight' : null;
+  }
+  /* The upper (side 'top') or lower ('base') neighbours of a unit in the area of its piece o, from the left of the area to
+     the right: [{q, rel, gap, h}] with the neighbour's piece, how they meet, the gap between them in Myr (0 where they
+     meet) and the interval of the gaps table that is this same gap; [{h}] where the younger record is not compiled yet. */
+  function neighbours(d, o, side) {
+    const up = side === 'top', out = [], C = d.hiatuses.filter(h => h.country_iso3 === o.country_iso3);
+    stacks(d, o.country_iso3, o.sub_order).forEach(m => {
+      const at = m.map((g, i) => g.f === o.formation_id ? i : -1).filter(i => i >= 0);
+      if (!at.length) return;
+      const i = up ? at[0] : at[at.length - 1], me = m[i], n = m[up ? i - 1 : i + 1];
+      if (!n) {
+        const h = up && C.find(z => z.kind === 'not-compiled' && Math.abs(z.base_ma - me.t) <= NEAR);
+        if (h && !out.some(e => e.h === h && !e.q)) out.push({h});
+        return;
+      }
+      const y = up ? n : me, z = up ? me : n;
+      let gap = z.t - y.b > NEAR ? z.t - y.b : 0, h = null;
+      if (gap) h = C.find(k => Math.abs(k.top_ma - y.b) <= NEAR && Math.abs(k.base_ma - z.t) <= NEAR) || null;
+      if (h && h.status === 'no break') { gap = 0; h = null; }
+      let rel = meeting(d, y.last, z.first, gap);
+      // a named unconformity that falls inside the gap
+      if (gap && !rel && C.some(k => k.kind === 'unconformity' && k.top_ma >= y.b - NEAR && k.base_ma <= z.t + NEAR)) rel = 'unconformity';
+      if (!out.some(e => e.q && e.q.formation_id === n.f && e.rel === rel && Math.abs(e.gap - gap) < 0.05)) out.push({q: up ? n.last : n.first, rel, gap, h});
+    });
+    // no word on the part of an edge with nothing beyond it when a unit lies on the rest
+    return out.some(e => e.q) ? out.filter(e => e.q) : out;
   }
 
   const cfg = window.STRAT_CONFIG || {source: 'local'};
   const src = cfg.source === 'api' ? api(cfg.baseUrl) : local;
-  window.StratSource = {name: src.name, load: () => src.load().then(index), more: d => d.full ? Promise.resolve(d) : src.more(d.raw).then(raw => complete(d, raw)), reindexOcc};
+  window.StratSource = {name: src.name, load: () => src.load().then(index), more: d => d.full ? Promise.resolve(d) : src.more(d.raw).then(raw => complete(d, raw)), reindexOcc, neighbours};
 })();

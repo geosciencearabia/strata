@@ -1065,7 +1065,7 @@
     return true;
   }
   // the names and facts of a unit as the popups give them
-  const FACTS = () => ({fmt, cn, uname, stageAt, ageBasis, drawnSrc, srcFacts, alsoWorks, memWorks, memAge, withPg, neighbour, contactText, slopeLine, settingName, lname, lc, norock: NOROCK, doiUrl, nForms, openPoints});
+  const FACTS = () => ({fmt, cn, uname, stageAt, ageBasis, drawnSrc, srcFacts, alsoWorks, memWorks, memAge, withPg, contactText, slopeLine, settingName, lname, lc, norock: NOROCK, doiUrl, nForms, openPoints});
   async function doReport() {
     if (ex.job) return;
     const job = ex.job = {part: 0, text: _('Starting…', 'بدء…')}, say = (part, text) => {
@@ -1456,58 +1456,21 @@
   };
   // the occurrence a popup describes when none was clicked: the first one in a country on screen
   const firstOcc = fid => { const L = D.piecesOf[fid] || []; return L.find(p => state.isos.includes(p.country_iso3)) || L[0] || null; };
-  /* upper and lower contacts: what lies directly above or below a unit in its column area. The neighbour is the unit
-     whose base (or top) meets this unit's top (or base) at the middle of its edge; a hiatus that starts there comes first
-     when no unit meets the edge. How they meet comes from the contact drawn on that edge. */
+  /* upper and lower contacts: what lies directly above or below a unit in its area, read from the order of the units there
+     (StratSource.neighbours). Where an edge meets several units side by side, all are named, from left to right (mirrored in
+     Arabic). The popup, the card, the members and the review report all take their words from contactText. */
   const REL0 = {unconformity: ['unconformable', 'غير متوافق'], zigzag: ['interfingering', 'متداخل'], curved: ['gradational', 'متدرج']};
   const relName = t => REL0[t] ? _(REL0[t][0], REL0[t][1]) : _('conformable', 'متوافق');
-  function edgeAt(q, side, x) {
-    const [xa, xb, a, b] = side === 'top' ? [q.x_tl, q.x_tr, q.top_left_ma, q.top_right_ma] : [q.x_bl, q.x_br, q.base_left_ma, q.base_right_ma];
-    if (x < Math.min(xa, xb) - 1e-6 || x > Math.max(xa, xb) + 1e-6) return null;
-    return Math.abs(xb - xa) < 1e-9 ? (a + b) / 2 : a + (b - a) * (x - xa) / (xb - xa);
-  }
-  function neighbour(o, side) {
-    const up = side === 'top';
-    // a unit drawn in steps: its topmost (or lowest) part in this area meets the unit above (or below)
-    (D.piecesOf[o.formation_id] || []).forEach(p => {
-      if (p.country_iso3 !== o.country_iso3 || p.sub_order !== o.sub_order) return;
-      if (up ? p.top_left_ma < o.top_left_ma - 1e-6 : p.base_left_ma > o.base_left_ma + 1e-6) o = p;
-    });
-    const x = up ? (o.x_tl + o.x_tr) / 2 : (o.x_bl + o.x_br) / 2;
-    const age = up ? (o.top_left_ma + o.top_right_ma) / 2 : (o.base_left_ma + o.base_right_ma) / 2;
-    const own = (D.contactOf[o.id] || {})[side];
-    let q = own && own.neighbour_occurrence_id != null ? D.occById[own.neighbour_occurrence_id] : null, gap = 0;
-    if (!q) {
-      let best = null;
-      (D.occ[o.country_iso3] || []).forEach(p => {
-        if (p.sub_order !== o.sub_order || p.formation_id === o.formation_id) return;
-        const e = edgeAt(p, up ? 'base' : 'top', x);
-        if (e == null) return;
-        const d = up ? age - e : e - age;   // how far beyond this unit's edge the other unit's edge lies
-        if (d < -0.3) return;
-        if (!best || d < best.d) best = {p, d};
-      });
-      if (best) { q = best.p; gap = best.d; }
+  const contactText = (o, side) => !o ? '' : [...new Set(StratSource.neighbours(D, o, side).map(n => {
+    if (!n.q) return _('Younger record not compiled yet', 'لم يُجمع السجل الأحدث بعد');
+    const u = D.unit[n.q.formation_id], y = fmt(Math.round(n.gap * 100) / 100), w = [uname(u)];
+    if (n.gap && n.h && n.h.kind === 'unconformity') w.push(_(`unconformable (hiatus ${y} Myr)`, `غير متوافق (فجوة ترسيبية ${y} مليون سنة)`));
+    else {
+      if (n.rel) w.push(relName(n.rel));
+      if (n.gap) w.push(_(`gap in the compiled record (${y} Myr)`, `فجوة في السجل المجمّع (${y} مليون سنة)`));
     }
-    const h = D.hiatuses.find(z => z.country_iso3 === o.country_iso3 && Math.abs((up ? z.base_ma : z.top_ma) - age) <= 0.3);
-    if (h && h.status !== 'no break' && (!q || gap > 0.3)) return {h};
-    if (!q) return null;
-    const c = own || (D.contactOf[q.id] || {})[up ? 'base' : 'top'];
-    // two units of the book in contact read as conformable; for a unit from another work only its neighbour is given
-    const book = x => (D.unit[x.formation_id] || {}).source === D.meta.source;
-    return {q, rel: c ? c.type : book(o) && book(q) ? 'straight' : null};
-  }
-  function contactText(n) {
-    if (!n) return '';
-    if (n.h) {
-      const y = fmt(n.h.base_ma - n.h.top_ma);
-      return n.h.kind === 'unconformity' ? _(`Unconformity (hiatus ${y} Myr)`, `عدم توافق (فجوة ترسيبية ${y} مليون سنة)`)
-        : n.h.kind === 'gap' ? _(`Gap in the compiled record (${y} Myr)`, `فجوة في السجل المجمّع (${y} مليون سنة)`)
-        : _('Younger record not compiled yet', 'لم يُجمع السجل الأحدث بعد');
-    }
-    const u = D.unit[n.q.formation_id];
-    return u ? uname(u) + (n.rel ? _(', ', '، ') + relName(n.rel) : '') : '';
-  }
+    return w.join(_(', ', '، '));
+  }))].join(_('; ', '؛ '));
   // a sloping unit: its top and base ages from the left of the column area to the right (mirrored in Arabic)
   function slopeLine(o) {
     if (!o || (o.top_left_ma === o.top_right_ma && o.base_left_ma === o.base_right_ma)) return '';
@@ -1589,7 +1552,7 @@
       return card({title: uname(u), en: u.name, sub, enSub, chip: lc(u.lith_primary),
         age: ages(u.base_ma, u.top_ma), ageNote: s0 === s1 ? s1 : _(`${s0} to ${s1}`, `من ${s0} إلى ${s1}`), slope: slopeLine(o),
         rows: part(_('Description', 'الوصف'), rowH(_('Lithology', 'الصخارية'), lith) + row(_('Setting', 'الموضع'), settingName(u)) + noteRow(u.note)) +
-          part(_('Contacts', 'التماسات'), contactRows(o ? contactText(neighbour(o, 'top')) : '', o ? contactText(neighbour(o, 'base')) : '')) +
+          part(_('Contacts', 'التماسات'), contactRows(contactText(o, 'top'), contactText(o, 'base'))) +
           part(_('Sequence and age', 'التتابع والعمر'), rowH(_('Sequence', 'التتابع'), seq ? `<span class="pills">${seq}</span>` : '') + row(_('Age basis', 'أساس العمر'), ageBasis(u)) +
             rowH(_('Source age', 'عمر المصدر'), u.age_quality === 'approximate' ? srcAge(drawnSrc(u)) : '')) +
           fold(_('Members', 'الأعضاء'), memList(u)) +
@@ -1604,8 +1567,8 @@
       // the member above and below in the order the source lists them; the top and bottom members take the formation's contacts
       const o = occId != null ? D.occById[occId] : firstOcc(u.id);
       const L = D.memOf[u.id] || [], i = L.indexOf(m), mn = x => I.tr('member', x.name);
-      const above = i >= 0 && L[i + 1] ? mn(L[i + 1]) : o ? contactText(neighbour(o, 'top')) : '';
-      const below = i > 0 ? mn(L[i - 1]) : o ? contactText(neighbour(o, 'base')) : '';
+      const above = i >= 0 && L[i + 1] ? mn(L[i + 1]) : contactText(o, 'top');
+      const below = i > 0 ? mn(L[i - 1]) : contactText(o, 'base');
       return card({title: mn(m), en: m.name, sub: uname(u), enSub: u.name,
         chip: lc(m.lith_primary), age: memAge(m),
         ageNote: m.base_ma == null ? '' : s0 === s1 ? s1 : _(`${s0} to ${s1}`, `من ${s0} إلى ${s1}`),
