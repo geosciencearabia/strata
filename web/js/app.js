@@ -1109,7 +1109,11 @@
   const refPg = (b, pg) => ref1(b, pg ? b.short_citation.replace(/\)$/, `, ${/^\d/.test(pg) ? 'p. ' : ''}${pg})`) : b.short_citation);
   const memRefs = m => {
     const a = m.bibliography_id ? D.bib[m.bibliography_id] : null, l = m.list_bibliography_id ? D.bib[m.list_bibliography_id] : null;
-    return [a && refPg(a, m.age_pages), l && (l !== a || m.list_pages !== m.age_pages) && refPg(l, m.list_pages)].filter(Boolean).join('<br>');
+    const r = m.lith_bibliography_id ? D.bib[m.lith_bibliography_id] : null, was = [a && refPg(a, m.age_pages), l && refPg(l, m.list_pages), r && refPg(r, m.lith_pages)];
+    // one work can give the name, the age and the rock type: it is written once, with all that it gives
+    const what = [_('Age', 'العمر'), _('Name', 'الاسم'), _('Rock type', 'نوع الصخر')], got = [];
+    was.forEach((h, i) => { if (!h) return; const g = got.find(x => x.h === h); if (g) g.w.push(what[i]); else got.push({h, w: [what[i]]}); });
+    return got.map(g => `<span class="wh">${esc(g.w.map((w, i) => i && !I.ar ? w.toLowerCase() : w).join(_(', ', '، ')))}:</span> ${g.h}`).join('<br>');
   };
   const memList = u => {
     const L = (D.memOf[u.id] || []).slice().reverse();
@@ -1182,6 +1186,12 @@
   // rock colour and name; a unit whose rock type the works read do not give has a plain pale fill
   const NOROCK = () => _('Rock type not given in the works read', 'نوع الصخر غير مذكور في الأعمال المقروءة');
   const lc = code => code ? D.lith[code].flat_colour || D.lith[code].colour : '#EDEEF2';
+  // the main rock and, where the source describes a mix, the second one, each with its colour
+  const rockOf = x => {
+    const one = code => sw(lc(code)) + esc(lname(code));
+    return !x.lith_primary ? `<div>${sw(lc(null))}${esc(NOROCK())}</div>`
+      : `<div>${one(x.lith_primary)}</div>` + (x.lith_secondary ? `<div>${one(x.lith_secondary)} <span style="color:var(--muted)">${_('(secondary)', '(ثانوي)')}</span></div>` : '');
+  };
   const settingName = u => u.setting ? setName(u.setting) : _('Not known', 'غير معروف');
   const DIFF0 = {age: ['age', 'العمر'], name: ['name', 'الاسم'], rank: ['rank', 'الرتبة']};
   const difName = v => I.list(String(v || '').split(';').filter(Boolean).map(k => _(DIFF0[k][0], DIFF0[k][1])));
@@ -1226,14 +1236,13 @@
     if (t === 'u') {
       const u = D.unit[id];
       if (!u) return '';
-      const L = D.lith, lp = u.lith_primary ? L[u.lith_primary] : null, ls = u.lith_secondary ? L[u.lith_secondary] : null;
       const o = occId != null ? D.occById[occId] : firstOcc(u.id);
       const subs = D.subs[u.country_iso3] || [], many = subs.length > 1;
       const sb = o && many ? subs.find(x => x.sub_order === o.sub_order) : null;
       // the country, and the area only where the country has several
       const sub = [cn(u.country_iso3), sb ? I.tr('area', sb.name) : ''].filter(Boolean).join(dot);
       const enSub = [D.country[u.country_iso3].name, sb ? sb.name : ''].filter(Boolean).join(dot);
-      const lith = !lp ? `<div>${sw(lc(null))}${esc(NOROCK())}</div>` : `<div>${sw(lc(lp.code))}${esc(lname(lp.code))}</div>` + (ls ? `<div>${sw(ls.flat_colour || ls.colour)}${esc(lname(ls.code))} <span style="color:var(--muted)">${_('(secondary)', '(ثانوي)')}</span></div>` : '');
+      const lith = rockOf(u);
       const s0 = stageAt(u.base_ma - 0.001), s1 = stageAt(u.top_ma + 0.001), also = alsoCited(u);
       const seq = (u.tms ? `<span class="pill ap">${esc(u.tms)}</span>` : '') + (u.mfs || []).slice().sort((a, b) => ((D.mfsByCode[b] || {}).age_ma || 0) - ((D.mfsByCode[a] || {}).age_ma || 0)).map(c => `<span class="pill">${esc(c)}</span>`).join('');
       return card({title: uname(u), en: u.name, sub, enSub, chip: lc(u.lith_primary),
@@ -1257,10 +1266,11 @@
       const above = i >= 0 && L[i + 1] ? mn(L[i + 1]) : o ? contactText(neighbour(o, 'top')) : '';
       const below = i > 0 ? mn(L[i - 1]) : o ? contactText(neighbour(o, 'base')) : '';
       return card({title: mn(m), en: m.name, sub: uname(u), enSub: u.name,
-        chip: lc(u.lith_primary), age: memAge(m),
+        chip: lc(m.lith_primary), age: memAge(m),
         ageNote: m.base_ma == null ? '' : s0 === s1 ? s1 : _(`${s0} to ${s1}`, `من ${s0} إلى ${s1}`),
-        rows: part(_('Contacts', 'التماسات'), contactRows(above, below)) +
-          part(_('Age', 'العمر'), rowH(_('Age basis', 'أساس العمر'), enT(m.age_text)) + noteRow(m.age_note)) +
+        rows: part(_('Description', 'الوصف'), rowH(_('Lithology', 'الصخارية'), rockOf(m)) + noteRow(I.tr('note', m.lith_note))) +
+          part(_('Contacts', 'التماسات'), contactRows(above, below)) +
+          part(_('Age', 'العمر'), rowH(_('Age basis', 'أساس العمر'), enT(m.age_text)) + noteRow(I.tr('note', m.age_note))) +
           srcPart(memRefs(m)),
         add: {kind: 'Member', id: m.id, fid: m.formation_id}});
     }
@@ -1750,11 +1760,14 @@
       rows: () => (D.unit_sources || []).filter(s => D.unit[s.formation_id]), country: (s, iso) => D.unit[s.formation_id].country_iso3 === iso, go: s => s.formation_id},
     members: {label: _('Members', 'الأعضاء'), file: 'members.csv', group: 'units', icon: 'list-tree',
       cols: [[_('Country', 'الدولة'), m => cn(D.unit[m.formation_id].country_iso3)], [_('Member', 'العضو'), m => I.tr('member', m.name)], [_('Formation', 'التكوين'), m => uname(D.unit[m.formation_id])],
+        [_('Lithology', 'الصخارية'), m => !m.lith_primary ? NOROCK() : lname(m.lith_primary) + (m.lith_secondary ? _(', ', '، ') + lname(m.lith_secondary) : ''), 0, m => lc(m.lith_primary)],
         [_('Base Ma', 'القاعدة م.س'), m => m.base_ma, 1, m => m.base_ma == null ? null : ageColour(m.base_ma - 0.001)], [_('Top Ma', 'القمة م.س'), m => m.top_ma, 1, m => m.top_ma == null ? null : ageColour(m.top_ma + 0.001)],
         [_('Status', 'الحالة'), m => m.base_ma == null ? _('Age not known', 'عمر غير معروف') : m.age_status === 'draft' ? DRAFT() : _('Checked', 'مُراجَع'), 0, null, m => m.age_status === 'draft' ? 'draft' : m.base_ma == null ? 'nk' : ''],
         [_('Age in the source', 'العمر في المصدر'), m => m.age_text || ''], [_('Confidence', 'درجة الثقة'), m => confName(m.age_confidence)], [_('First- or second-hand', 'مباشر أم منقول'), m => handName(m.age_hand)],
         [_('Source', 'المصدر'), m => { const b = D.bib[m.bibliography_id || m.list_bibliography_id]; return b ? b.short_citation : ''; }], [_('Pages', 'الصفحات'), m => m.bibliography_id ? m.age_pages || '' : m.list_pages || ''],
-        [_('Taken from', 'منقول عن'), m => m.age_via || ''], [_('Note', 'ملاحظة'), m => m.age_note || '']].concat(I.ar ? [['الاسم بالإنجليزية', m => m.name]] : []),
+        [_('Taken from', 'منقول عن'), m => m.age_via || ''], [_('Note', 'ملاحظة'), m => m.age_note ? I.tr('note', m.age_note) : ''],
+        [_('Rock in the source', 'الصخر في المصدر'), m => m.lith_text || ''], [_('Source of the rock type', 'مصدر نوع الصخر'), m => m.lith_bibliography_id && D.bib[m.lith_bibliography_id] ? D.bib[m.lith_bibliography_id].short_citation : ''],
+        [_('Pages', 'الصفحات'), m => m.lith_pages || ''], [_('Note', 'ملاحظة'), m => m.lith_note ? I.tr('note', m.lith_note) : '']].concat(I.ar ? [['الاسم بالإنجليزية', m => m.name]] : []),
       rows: () => D.members.filter(m => D.unit[m.formation_id]), country: (m, iso) => D.unit[m.formation_id].country_iso3 === iso, go: m => m.formation_id},
     mfs: {label: _('Flooding surfaces', 'أسطح الغمر'), file: 'mfs.csv', group: 'units', icon: 'waves',
       cols: [[_('Code', 'الرمز'), m => m.code], [_('Age Ma', 'العمر م.س'), m => m.age_ma, 1, m => ageColour(m.age_ma)], [_('Age', 'العمر'), m => I.tr('mfsage', m.age_text)], [_('Megasequence', 'التتابع الكبير'), m => m.tms], [_('Preservation', 'الحفظ'), m => PRES[m.preservation]],

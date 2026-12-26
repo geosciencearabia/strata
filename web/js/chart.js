@@ -473,17 +473,18 @@
       return `url(#${id})`;
     };
     // files: stripes as plain shapes cut to the unit, and a plain fill under symbols, since viewers show seams between small tiles
-    const stripe = (o, ol, op) => {
-      const a = o.lith_primary, b = o.lith_secondary, xs = Object.values(ol.k).filter(Array.isArray);
-      const x0 = Math.min(...xs.map(p => p[0])) - g.subW * 0.3, x1 = Math.max(...xs.map(p => p[0])) + g.subW * 0.3;
-      const y0 = Math.max(0, Math.min(...xs.map(p => p[1]))), y1 = Math.min(g.plotH, Math.max(...xs.map(p => p[1])));
-      const P1 = 13 * (spec.pat || 1), wd = P1 * 0.36;
+    const hatch = (o, id, box, shape, op) => {
+      const a = o.lith_primary, b = o.lith_secondary, [x0, x1, y0, y1] = box, P1 = 13 * (spec.pat || 1), wd = P1 * 0.36;
       let s = '';
       for (let c = Math.floor((x0 + y0) / P1) * P1; c < x1 + y1; c += P1) s += `M${f(c - y0)} ${f(y0)}H${f(c + wd - y0)}L${f(c + wd - y1)} ${f(y1)}H${f(c - y1)}Z`;
-      const id = `${idp}s${o.id}`;
-      defs.push(`<clipPath id="${id}"><path d="${ol.path}"/></clipPath>`);
+      defs.push(`<clipPath id="${id}">${shape}</clipPath>`);
       seen.mix.has(a + '-' + b) || fillFor(o);
       return `<g clip-path="url(#${id})"${op}><path d="${s}" fill="${fillOf(b)}"/></g>`;
+    };
+    const stripe = (o, ol, op) => {
+      const xs = Object.values(ol.k).filter(Array.isArray), ex = g.subW * 0.3;
+      return hatch(o, `${idp}s${o.id}`, [Math.min(...xs.map(p => p[0])) - ex, Math.max(...xs.map(p => p[0])) + ex,
+        Math.max(0, Math.min(...xs.map(p => p[1]))), Math.min(g.plotH, Math.max(...xs.map(p => p[1])))], `<path d="${ol.path}"/>`, op);
     };
     const fades = u => !!opts.setting && !(u.setting || '').includes(opts.setting);
     back.push(R(0, 0, g.bodyW, g.plotH, ' fill="#FFFFFF"'));
@@ -589,15 +590,17 @@
         const cid = `${idp}m${o.id}`;
         defs.push(`<clipPath id="${cid}"><path d="${shapes[o.id].path}"/></clipPath>`);
         rs.forEach(r => {
-          // a light band with solid edges, at least 2 units tall, so a member shows even in the full view
+          // the member's own rock type, plain and pale where the works read do not give it; at least 2 units tall, so it shows even in the full view
           const lx = x0 + r.lane * lw, ym = (g.yu(r.t) + g.yu(r.b)) / 2, hh = Math.max(2, g.yu(r.b) - g.yu(r.t)), y0 = ym - hh / 2, y1 = ym + hh / 2;
+          const la = r.m.lith_primary, lb = r.m.lith_secondary, two = la && lb && la !== lb, flat = lith === 'flat';
           seen.mem = true;
-          if (o.lith_primary) { seen.lith.add(o.lith_primary); if (o.lith_secondary) seen.lith.add(o.lith_secondary); }
-          const op = fades(d.unit[o.formation_id]) ? ` opacity="${FADE}"` : '';
-          // the rock colour is the formation's
+          [la, lb].forEach(c => c && seen.lith.add(c));
+          if (!la) seen.bare = true;
+          const op = fades(d.unit[o.formation_id]) ? ` opacity="${FADE}"` : '', box = fill => R(lx, y0, lw, y1 - y0, ` fill="${fill}"`);
           mem.push(`<g data-k="e${r.m.id}" data-o="${o.id}" style="cursor:pointer" clip-path="url(#${cid})"${op}>` +
-            (opts.mm && o.lith_primary ? R(lx, y0, lw, y1 - y0, ` fill="${lith === 'pattern' ? d.lith[o.lith_primary].colour : fillOf(o.lith_primary)}"`) : '') +
-            R(lx, y0, lw, y1 - y0, ` fill="${fillFor(o)}"`) + R(lx, y0, lw, y1 - y0, ' fill="#FFFFFF" fill-opacity="0.4" class="ms"') + '</g>');
+            (opts.mm && la && !flat ? box(d.lith[la].colour) : '') +
+            (opts.mm && two && flat ? box(fillOf(la)) + hatch(r.m, `${idp}s${o.id}e${r.m.id}`, [lx, lx + lw, y0, y1], R(lx, y0, lw, y1 - y0), '') : box(fillFor(r.m))) +
+            (opts.mm ? '' : R(lx, y0, lw, y1 - y0, ` fill="${NAVY}" fill-opacity="0" class="ms"`)) + '</g>');
           // one outline and one name for a member that runs on into the next area
           const plain = (shapes[o.id].path.match(/L/g) || []).length <= 4;
           const last = plain && slices.find(q => q.id === r.m.id && q.plain && Math.abs(q.lx + q.lw - lx) < 0.5 && Math.abs(q.y0 - y0) < 0.5 && Math.abs(q.y1 - y1) < 0.5);
@@ -711,7 +714,7 @@
     }
     if (seen.pinch) it.push({sw: R(0, 0, w, h, ' fill="#E3E4EA"') + `<path d="M0 ${f(h * 0.15)}L${f(w * 0.45)} ${f(h * 0.15)}L${f(w * 0.9)} ${f(h * 0.5)}L${f(w * 0.45)} ${f(h * 0.85)}L0 ${f(h * 0.85)}Z" fill="#9FA3B3" stroke="${LINE}" stroke-width="${sw.unit}"/>`, t: _('Pinch-out', 'تلاشٍ')});
     if (seen.curve) it.push({sw: R(0, 0, w, h, ' fill="#E3E4EA"') + `<path d="M0 ${f(h)}L0 ${f(h * 0.6)}Q${f(w / 2)} ${f(-h * 0.1)} ${f(w)} ${f(h * 0.6)}L${f(w)} ${f(h)}Z" fill="#9FA3B3" stroke="${LINE}" stroke-width="${sw.unit}"/>`, t: _('Gradational contact', 'تماس متدرج')});
-    if (seen.mem) it.push({sw: R(0, 0, w, h, ' fill="#9FA3B3"') + R(0, h * 0.25, w, h * 0.5, ` fill="#FFFFFF" fill-opacity="0.4" stroke="${NAVY}" stroke-width="${sw.thin * 1.3}"`), t: _('Member, draft age', 'عضو، عمر مبدئي')});
+    if (seen.mem) it.push({sw: R(0, 0, w, h, ` fill="${UNDATED}"`) + R(0, h * 0.25, w, h * 0.5, ` fill="#FFFFFF" stroke="${NAVY}" stroke-width="${sw.thin * 1.3}"`), t: _('Member, draft age', 'عضو، عمر مبدئي')});
     if (seen.undated) it.push({sw: R(0, 0, w, h, ` fill="${UNDATED}"`), t: _('Members not dated', 'أعضاء غير مؤرخة')});
     if (seen.uq) it.push({sw: R(0.3, 0.3, w - 0.6, h - 0.6, ` fill="none" stroke="${LINE}" stroke-width="${sw.unit}" stroke-dasharray="${spec.dash}"`), t: _('Age uncertain (?)', 'عمر غير مؤكد (؟)')});
     if (seen.apx) it.push({sw: R(0.3, 0.3, w - 0.6, h - 0.6, ` fill="none" stroke="${LINE}" stroke-width="${sw.unit}" stroke-dasharray="${spec.mdash}"`), t: _('Approximate position', 'موضع تقريبي')});
