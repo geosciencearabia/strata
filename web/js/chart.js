@@ -14,14 +14,6 @@
   // Okabe-Ito colours, safe for colour-blind readers
   const BARE = '#EDEEF2', UNDATED = '#E6E7EB';   // no rock type in the works read; the part of a unit whose members have no age
   const FADE = 0.16;                             // units outside the chosen setting (outcrop or subsurface)
-  // the letters beside a unit's name: O seen in outcrop, S in the subsurface
-  const MARK = {O: ['O', 'م'], S: ['S', 'ت']};
-  const markOf = u => (u.setting || '').split('').map(c => MARK[c] ? _(MARK[c][0], MARK[c][1]) : '').join(_('', ' '));
-  // the "sources differ" sign, drawn so that every export has it: s wide, its middle left at x, y; turned with upright text
-  const neq = (x, y, s, a, up) => {
-    const k = I.ar && !up ? -1 : 1, h = s / 2, d = `M${f(-h)} ${f(-s * 0.2)}H${f(h)}M${f(-h)} ${f(s * 0.2)}H${f(h)}M${f(-k * s * 0.28)} ${f(s * 0.55)}L${f(k * s * 0.28)} ${f(-s * 0.55)}`;
-    return `<path transform="translate(${f(x + (up ? 0 : h))} ${f(y)})${up ? ' rotate(-90)' : ''}" d="${d}" fill="none" stroke="${NAVY}" stroke-width="${f(s * 0.15)}" class="ne" pointer-events="none"${a || ''}/>`;
-  };
   const MFS_STYLE = {
     1: {colour: '#D55E00', label: 'MFS, plate-wide', ar: 'سطح غمر أقصى على امتداد الصفيحة'},
     2: {colour: '#0072B2', label: 'MFS, sub-regional', ar: 'سطح غمر أقصى شبه إقليمي'},
@@ -459,8 +451,8 @@
   function body(d, spec, g, idp, opts) {
     opts = opts || {};
     const lith = opts.lith === 'pattern' ? 'pattern' : 'flat', on = opts.mfsOn || new Set();
-    const fs = spec.fs, sw = spec.sw, back = [], fills = [], strokes = [], deco = [], over = [], labels = [], mem = [], mlabels = [], defs = [], ubox = [];
-    const seen = {lith: new Set(), mfs: new Set(), unc: false, uq: false, apx: false, occ: false, occq: false, nocov: false, zig: false, pinch: false, curve: false, nc: false, mem: false, undated: false, bare: false, mark: false, differ: false, mix: new Set()};
+    const fs = spec.fs, sw = spec.sw, back = [], fills = [], strokes = [], deco = [], over = [], labels = [], mem = [], mlabels = [], defs = [];
+    const seen = {lith: new Set(), mfs: new Set(), unc: false, uq: false, apx: false, occ: false, occq: false, nocov: false, zig: false, pinch: false, curve: false, nc: false, mem: false, undated: false, bare: false, mix: new Set()};
     const fillOf = code => !code ? BARE : lith === 'pattern' ? `url(#${idp}p-${code})` : (d.lith[code].flat_colour || d.lith[code].colour);
     // the second rock is striped across the main one; one tile for each pair of rocks in view
     const fillFor = o => {
@@ -639,31 +631,16 @@
         const best = cands.sort((a, b) => (b.x1 - b.x0) * (b.y1 - b.y0) - (a.x1 - a.x0) * (a.y1 - a.y0))[0];
         const q = ps.some(o => o.age_quality === 'uncertain');
         const name = unitName(u.name) + (q ? _(' ?', ' ؟') : ''), nw = tw(name, fs.l);
-        // the setting letters follow the name in smaller type; the name gives way to them where room is short
-        const mk = markOf(u), df = (u.differs || []).length > 0, ms = fs.l * 0.8, gp = fs.l * 0.32, ns = fs.l * 0.5;
-        const lw = mk ? tw(mk, ms, true) + gp : 0, mw = lw + (df ? ns + gp * 0.8 : 0);
         const w = best.x1 - best.x0, h = best.y1 - best.y0, mx = (best.x0 + best.x1) / 2, my = (best.y0 + best.y1) / 2;
         const op = fades(u) ? ` opacity="${FADE * 1.6}"` : '';
         const level = (t, tw0) => {
-          const x0 = mx - (tw0 + mw) / 2;
-          labels.push(T(x0, my + fs.l * 0.36, fs.l, t, ` fill="${TEXT}" pointer-events="none"${op}`));
-          if (mk) labels.push(T(x0 + tw0 + gp, my + fs.l * 0.36, f(ms), mk, ` fill="${NAVY}" fill-opacity="0.75" font-weight="bold" class="om" pointer-events="none"${op}`));
-          if (df) labels.push(neq(x0 + tw0 + lw + gp * 0.8, my + fs.l * 0.06, ns, op));
-          ubox.push([x0, my - fs.l * 0.6, x0 + tw0 + mw, my + fs.l * 0.6]);
-          if (mk) seen.mark = true;
-          if (df) seen.differ = true;
+          labels.push(T(mx, my + fs.l * 0.36, fs.l, t, ` text-anchor="middle" fill="${TEXT}" pointer-events="none"${op}`));
         };
-        if (h >= fs.l * 1.15 && nw + mw <= w - 4) level(name, nw);
-        else if (w >= fs.l * 1.15 && nw + mw <= h - 4) {
-          // upright text runs from the bottom up; Arabic runs from the top down, so its letters come below the name
-          const dir = I.ar ? 1 : -1, yn = my - dir * mw / 2, ym = my + dir * ((nw + mw) / 2 - (mw - lw) - (lw - gp) / 2);
-          const up = (yy, sz, t, a) => labels.push(`<text transform="translate(${f(mx + fs.l * 0.36)} ${f(yy)}) rotate(-90)" text-anchor="middle" font-size="${f(sz)}"${a} pointer-events="none"${op}>${tx(t)}</text>`);
-          up(yn, fs.l, name, ` fill="${TEXT}"`);
-          if (mk) { up(ym, ms, mk, ` fill="${NAVY}" fill-opacity="0.75" font-weight="bold" class="om"`); seen.mark = true; }
-          if (df) { labels.push(neq(mx + fs.l * 0.06, my + dir * ((nw + mw) / 2 - ns / 2), ns, op, true)); seen.differ = true; }
-          ubox.push([mx - fs.l * 0.6, my - (nw + mw) / 2, mx + fs.l * 0.6, my + (nw + mw) / 2]);
+        if (h >= fs.l * 1.15 && nw <= w - 4) level(name, nw);
+        else if (w >= fs.l * 1.15 && nw <= h - 4) {
+          labels.push(`<text transform="translate(${f(mx + fs.l * 0.36)} ${f(my)}) rotate(-90)" text-anchor="middle" font-size="${f(fs.l)}" fill="${TEXT}" pointer-events="none"${op}>${tx(name)}</text>`);
         } else if (h >= fs.l * 1.15 && w > fs.l * 2.5) {
-          const t = fit(name, fs.l, w - 4 - mw);
+          const t = fit(name, fs.l, w - 4);
           if (t) level(t, tw(t, fs.l));
         }
       });
@@ -712,8 +689,6 @@
     d.lithologies.filter(l => seen.lith.has(l.code)).forEach(l => it.push({sw: R(0, 0, w, h, ` fill="${pat ? `url(#${idp}p-${l.code})` : (l.flat_colour || l.colour)}" stroke="${LINE}" stroke-width="${sw.thin}"`), t: I.tr('lithology', l.name)}));
     if (seen.mix.size) it.push({sw: R(0, 0, w, h, ` fill="url(#${idp}x-${[...seen.mix][0]})" stroke="${LINE}" stroke-width="${sw.thin}"`), t: _('Stripes: the second rock type', 'الخطوط المائلة: الصخر الثاني')});
     if (seen.bare) it.push({sw: R(0, 0, w, h, ` fill="${BARE}" stroke="${LINE}" stroke-width="${sw.thin}"`), t: _('Rock type not given', 'نوع الصخر غير مذكور')});
-    if (seen.mark) it.push({sw: T(w / 2, h * 0.5 + spec.fs.l * 0.3, f(spec.fs.l * 0.82), _('O  S', 'م  ت'), ` text-anchor="middle" font-weight="bold" fill="${NAVY}"`), t: _('O outcrop, S subsurface', 'م منكشف، ت تحت السطح')});
-    if (seen.differ) it.push({sw: neq(w / 2 - spec.fs.l * 0.35, h / 2, spec.fs.l * 0.7), t: _('Sources differ (see the unit)', 'المصادر مختلفة (انظر الوحدة)')});
     [1, 2, 3].filter(p => seen.mfs.has(p)).forEach(p => it.push({sw: Ln(0, h / 2, w, h / 2, ` stroke="${MFS_STYLE[p].colour}" stroke-width="${sw.mfs * 1.3}" stroke-dasharray="${spec.dash}"`), t: _(MFS_STYLE[p].label, MFS_STYLE[p].ar)}));
     const a = h * 0.32;
     if (seen.occ) it.push({sw: `<path d="M${f(w * 0.7)} ${f(h / 2)} l${f(-a * 1.7)} ${f(-a)} l0 ${f(2 * a)} Z" fill="${NAVY}"/>`, t: _('MFS found in the country', 'سطح غمر أقصى موجود في الدولة')});

@@ -1055,8 +1055,15 @@
   const pinBtn = n => `<button class="rb pin" type="button" title="${_('Type locality', 'الموقع النموذجي')}" aria-label="${_('Type locality', 'الموقع النموذجي')}"${n > 1 ? ' aria-haspopup="menu" aria-expanded="false"' : ''}>${icon('map-pin', 16)}</button>`;
   function row(k, v) { return v ? `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>` : ''; }
   function rowH(k, html) { return html ? `<dt>${esc(k)}</dt><dd>${html}</dd>` : ''; }
-  // a long row takes the full width, under its label
-  function wide(k, html) { return html ? `<dt class="w">${esc(k)}</dt><dd class="w">${html}</dd>` : ''; }
+  // English text kept as it is; right to left it is held as a left-to-right piece
+  const enT = v => !v ? '' : I.ar ? `<bdi dir="ltr" lang="en">${esc(v)}</bdi>` : esc(v);
+  // a note: beside its label when short, across the popup under its label when long
+  const LONG = 90;
+  const noteRow = v => { if (!v) return ''; const w = v.length > LONG ? ' class="w"' : '', h = I.has(v) ? esc(v) : enT(v); return `<dt${w}>${esc(_('Note', 'ملاحظة'))}</dt><dd${w}>${h}</dd>`; };
+  // the parts of a popup: a heading with its labelled rows, always open; and a long part (members, sources) that opens on a tap
+  // anywhere on its heading, closed until then
+  const part = (h, rows) => rows ? `<section class="ps"><h4>${esc(h)}</h4><dl>${rows}</dl></section>` : '';
+  const fold = (h, html) => html ? `<details class="ps"><summary><h4>${esc(h)}</h4><span class="cv">${icon('chevron-down', 16)}</span></summary>${html}</details>` : '';
   const pills = a => a.length ? `<span class="pills">${a.map(x => `<span class="pill">${esc(x)}</span>`).join('')}</span>` : '';
   const sw = c => `<span class="sw" style="background:${esc(c)}"></span>`;
   // one popup layout: header (chip, title, subtitle), optional age band, labelled rows, optional footer to send feedback or submit new information
@@ -1067,7 +1074,7 @@
     const enLine = I.ar && en && en !== title ? `<small class="en" dir="ltr" lang="en">${esc(en)}</small>` : '';
     return `<div class="th">${chip ? `<span class="chip" style="background:${esc(chip)}"></span>` : ''}<div><b>${esc(title)}</b>${enLine}${sub ? `<small>${esc(sub)}</small>` : ''}</div></div>` +
       (age ? `<div class="age"><strong>${esc(age)}</strong>${draft ? `<span class="draft">${esc(DRAFT())}</span>` : ''}${ageNote ? `<span>${esc(ageNote)}</span>` : ''}${slope ? `<small class="sl">${esc(slope)}</small>` : ''}</div>` : '') +
-      (rows ? `<dl>${rows}</dl>` : '') +
+      (!rows ? '' : rows.startsWith('<dt') ? `<dl>${rows}</dl>` : rows) +
       (add ? `<div class="tf">${TIP_ACT()}</div>` : '');
   }
   // references as Author (year) or Author et al. (year), each linked to its DOI where one is known;
@@ -1097,7 +1104,10 @@
     const a = m.bibliography_id ? D.bib[m.bibliography_id] : null, l = m.list_bibliography_id ? D.bib[m.list_bibliography_id] : null;
     return [a && refPg(a, m.age_pages), l && (l !== a || m.list_pages !== m.age_pages) && refPg(l, m.list_pages)].filter(Boolean).join('<br>');
   };
-  const memList = u => (D.memOf[u.id] || []).slice().reverse().map(m => `<div>${esc(I.tr('member', m.name))}: ${esc(memAge(m))}</div>`).join('');
+  const memList = u => {
+    const L = (D.memOf[u.id] || []).slice().reverse();
+    return L.length ? `<table class="pt mt"><tbody>${L.map(m => `<tr><td>${esc(I.tr('member', m.name))}</td><td${m.base_ma == null ? ' class="nk"' : ''}>${esc(memAge(m))}</td></tr>`).join('')}</tbody></table>` : '';
+  };
   // the occurrence a popup describes when none was clicked: the first one in a country on screen
   const firstOcc = fid => { const L = D.piecesOf[fid] || []; return L.find(p => state.isos.includes(p.country_iso3)) || L[0] || null; };
   /* upper and lower contacts: what lies directly above or below a unit in its column area. The neighbour is the unit
@@ -1169,7 +1179,7 @@
   const DIFF0 = {age: ['age', 'العمر'], name: ['name', 'الاسم'], rank: ['rank', 'الرتبة']};
   const difName = v => I.list(String(v || '').split(';').filter(Boolean).map(k => _(DIFF0[k][0], DIFF0[k][1])));
   // what each work says of a unit: the work with its pages, its name for the unit where it is another one, its age, and
-  // where it saw the unit. The work the chart follows comes first; a work that differs from the chart carries the mark.
+  // where it saw the unit. The work the chart follows comes first; what differs from the chart is orange.
   // what the works say of an interval with no unit
   const GAP0 = {gap: ['Confirmed gap', 'فجوة مؤكدة'], 'no break': ['No break in the work cited: the units are in contact', 'لا انقطاع في العمل المذكور: الوحدتان متلامستان'],
     unnamed: ['Rocks with no formation name', 'صخور بلا اسم تكوين'], 'not known': ['Not known', 'غير معروف']};
@@ -1178,26 +1188,31 @@
   const srcAge = s => !s || s.base_ma == null ? esc(_('Not given', 'غير مذكور'))
     : (s.age_text ? (I.ar ? `<bdi dir="ltr" lang="en">${esc(s.age_text)}</bdi>` : esc(s.age_text)) + '<br>' : '') + esc(ages(s.base_ma, s.top_ma));
   function sourceRows(u) {
-    const L = (D.srcOf[u.id] || []).slice().sort((a, b) => (b.drawn - a.drawn) || (!!b.differs - !!a.differs));
+    const L = (D.srcOf[u.id] || []).filter(s => D.bib[s.bibliography_id]).sort((a, b) => (b.drawn - a.drawn) || (!!b.differs - !!a.differs));
+    if (!L.length) return '';
+    const dif = (s, k) => new RegExp(k).test(s.differs || ''), o = (on, h) => on ? `<span class="df">${h}</span>` : h;
     const one = s => {
-      const b = D.bib[s.bibliography_id];
-      if (!b) return '';
-      const wrapAr = v => I.ar ? `<bdi dir="ltr" lang="en">${esc(v)}</bdi>` : esc(v);
       const bits = [];
-      if (s.drawn) bits.push(esc(u.age_quality === 'approximate' ? _('used for the approximate position', 'استُخدم للموضع التقريبي') : _('drawn on the chart', 'المرسوم على المخطط')));
-      if (s.name_in_source && s.name_in_source !== u.name) bits.push(wrapAr(s.name_in_source));
-      if (s.age_text) bits.push(wrapAr(s.age_text)); else if (s.drawn && s.base_ma != null) bits.push(esc(ages(s.base_ma, s.top_ma)));
+      if (s.drawn) bits.push(esc(u.age_quality === 'approximate' ? _('Used for the approximate position', 'استُخدم للموضع التقريبي') : _('Drawn on the chart', 'المرسوم على المخطط')));
+      // a rank that differs shows in the source's name for the unit (Ara Group), or on its own line where the name does not hold it
+      const nm = s.name_in_source && s.name_in_source !== u.name ? s.name_in_source : '', rk = dif(s, 'rank'), inName = rk && (!s.rank_in_source || nm.toLowerCase().includes(s.rank_in_source.toLowerCase()));
+      if (nm) bits.push(o(dif(s, 'name') || inName, enT(nm)));
+      if (rk && s.rank_in_source && !inName) bits.push(`${esc(_('Rank', 'الرتبة'))}: ${o(true, esc(I.tr('rank', s.rank_in_source)))}`);
       if (s.setting) bits.push(esc(setName(s.setting)));
-      return `<div class="srow">${s.differs ? `<span class="ne" title="${esc(_('Differs from the chart: ', 'يختلف عن المخطط: ') + difName(s.differs))}">≠</span>` : ''}${refPg(b, String(s.pages || '').split(/[;,] ?/).filter(Boolean).join(', '))}<small>${bits.join(_('; ', '؛ '))}${s.differs ? `<br><em>${esc(_('Differs in ', 'يختلف في ') + difName(s.differs))}</em>` : ''}</small></div>`;
+      const own = s.age_text ? enT(s.age_text) : s.base_ma != null ? esc(ages(s.base_ma, s.top_ma)) : '';
+      return `<tr><td>${ref1(D.bib[s.bibliography_id])}${bits.map(b => `<small>${b}</small>`).join('')}</td><td>${enT(String(s.pages || '').split(/[;,] ?/).filter(Boolean).join(', '))}</td>` +
+        `<td${own ? '' : ' class="nk"'}>${own ? o(dif(s, 'age'), own) : esc(_('Not given', 'غير مذكور'))}</td></tr>`;
     };
-    const h = L.map(one).filter(Boolean), n = 4;
-    return h.length <= n + 1 ? h.join('') : h.slice(0, n).join('') + `<details class="smore"><summary>${esc(_(`${h.length - n} more`, `${h.length - n} أخرى`))}</summary>${h.slice(n).join('')}</details>`;
+    return `<table class="pt st"><thead><tr><th>${esc(_('Source', 'المصدر'))}</th><th>${esc(_('Page', 'الصفحة'))}</th><th>${esc(_('Age', 'العمر'))}</th></tr></thead><tbody>${L.map(one).join('')}</tbody></table>` +
+      (L.some(s => s.differs) ? `<p class="ky"><span class="df">${esc(_('Orange', 'البرتقالي'))}</span>${esc(_(': differs from the chart', ': يختلف عن المخطط'))}</p>` : '');
   }
   // works the book cites for the unit that were not read for this table
   function alsoCited(u) {
     const has = new Set((D.srcOf[u.id] || []).map(s => s.bibliography_id));
     return cites((u.refs || []).filter(b => !has.has(b.id)), '', true);
   }
+  const contactRows = (up, low) => row(_('Upper', 'العلوي'), up) + row(_('Lower', 'السفلي'), low);
+  const srcPart = html => html ? `<section class="ps"><h4>${esc(_('Source', 'المصدر'))}</h4><p>${html}</p></section>` : '';
   function describe(key, occId) {
     const t = key[0], id = key.slice(1);
     const dot = ' · ', cm = _(', ', '، '), apx = _(' (approximate)', ' (تقريبي)');
@@ -1212,21 +1227,16 @@
       const sub = [cn(u.country_iso3), sb ? I.tr('area', sb.name) : ''].filter(Boolean).join(dot);
       const enSub = [D.country[u.country_iso3].name, sb ? sb.name : ''].filter(Boolean).join(dot);
       const lith = !lp ? `<div>${sw(lc(null))}${esc(NOROCK())}</div>` : `<div>${sw(lc(lp.code))}${esc(lname(lp.code))}</div>` + (ls ? `<div>${sw(ls.flat_colour || ls.colour)}${esc(lname(ls.code))} <span style="color:var(--muted)">${_('(secondary)', '(ثانوي)')}</span></div>` : '');
-      const s0 = stageAt(u.base_ma - 0.001), s1 = stageAt(u.top_ma + 0.001);
+      const s0 = stageAt(u.base_ma - 0.001), s1 = stageAt(u.top_ma + 0.001), also = alsoCited(u);
       const seq = (u.tms ? `<span class="pill ap">${esc(u.tms)}</span>` : '') + (u.mfs || []).slice().sort((a, b) => ((D.mfsByCode[b] || {}).age_ma || 0) - ((D.mfsByCode[a] || {}).age_ma || 0)).map(c => `<span class="pill">${esc(c)}</span>`).join('');
       return card({title: uname(u), en: u.name, sub, enSub, chip: lc(u.lith_primary),
         age: ages(u.base_ma, u.top_ma), ageNote: s0 === s1 ? s1 : _(`${s0} to ${s1}`, `من ${s0} إلى ${s1}`), slope: slopeLine(o),
-        rows: rowH(_('Lithology', 'الصخارية'), lith) +
-          row(_('Setting', 'الموضع'), settingName(u)) +
-          row(_('Upper contact', 'التماس العلوي'), o ? contactText(neighbour(o, 'top')) : '') +
-          row(_('Lower contact', 'التماس السفلي'), o ? contactText(neighbour(o, 'base')) : '') +
-          rowH(_('Members', 'الأعضاء'), memList(u)) +
-          rowH(_('Sequence stratigraphy', 'الطبقية التتابعية'), seq ? `<span class="pills">${seq}</span>` : '') +
-          row(_('Age basis', 'أساس العمر'), ageBasis(u)) +
-          rowH(_('Age in its source', 'العمر في مصدرها'), u.age_quality === 'approximate' ? srcAge(drawnSrc(u)) : '') +
-          wide(_('Sources', 'المصادر'), sourceRows(u)) +
-          wide(_('Also cited', 'مراجع أخرى'), alsoCited(u)) +
-          rowH(_('Note', 'ملاحظة'), u.note ? (I.ar ? `<bdi dir="ltr" lang="en">${esc(u.note)}</bdi>` : esc(u.note)) : ''),
+        rows: part(_('Description', 'الوصف'), rowH(_('Lithology', 'الصخارية'), lith) + row(_('Setting', 'الموضع'), settingName(u)) + noteRow(u.note)) +
+          part(_('Contacts', 'التماسات'), contactRows(o ? contactText(neighbour(o, 'top')) : '', o ? contactText(neighbour(o, 'base')) : '')) +
+          part(_('Sequence and age', 'التتابع والعمر'), rowH(_('Sequence', 'التتابع'), seq ? `<span class="pills">${seq}</span>` : '') + row(_('Age basis', 'أساس العمر'), ageBasis(u)) +
+            rowH(_('Source age', 'عمر المصدر'), u.age_quality === 'approximate' ? srcAge(drawnSrc(u)) : '')) +
+          fold(_('Members', 'الأعضاء'), memList(u)) +
+          fold(_('Sources', 'المصادر'), sourceRows(u) + (also ? `<p class="ac"><b>${esc(_('Also cited', 'مراجع أخرى'))}</b>${also}</p>` : '')),
         add: {kind: 'Formation', id: u.id}});
     }
     if (t === 'e') {
@@ -1234,7 +1244,6 @@
       const u = m && D.unit[m.formation_id];
       if (!u) return '';
       const s0 = m.base_ma != null ? stageAt(m.base_ma - 0.001) : '', s1 = m.base_ma != null ? stageAt(m.top_ma + 0.001) : '';
-      const en = v => v ? (I.ar ? `<bdi dir="ltr" lang="en">${esc(v)}</bdi>` : esc(v)) : '';
       // the member above and below in the order the source lists them; the top and bottom members take the formation's contacts
       const o = occId != null ? D.occById[occId] : firstOcc(u.id);
       const L = D.memOf[u.id] || [], i = L.indexOf(m), mn = x => I.tr('member', x.name);
@@ -1243,10 +1252,9 @@
       return card({title: mn(m), en: m.name, sub: uname(u), enSub: u.name,
         chip: lc(u.lith_primary), age: memAge(m),
         ageNote: m.base_ma == null ? '' : s0 === s1 ? s1 : _(`${s0} to ${s1}`, `من ${s0} إلى ${s1}`),
-        rows: row(_('Upper contact', 'التماس العلوي'), above) + row(_('Lower contact', 'التماس السفلي'), below) +
-          rowH(_('Age basis', 'أساس العمر'), en(m.age_text)) +
-          rowH(_('References', 'المراجع'), memRefs(m)) +
-          rowH(_('Note', 'ملاحظة'), en(m.age_note)),
+        rows: part(_('Contacts', 'التماسات'), contactRows(above, below)) +
+          part(_('Age', 'العمر'), rowH(_('Age basis', 'أساس العمر'), enT(m.age_text)) + noteRow(m.age_note)) +
+          srcPart(memRefs(m)),
         add: {kind: 'Member', id: m.id, fid: m.formation_id}});
     }
     if (t === 'h') {
@@ -1255,9 +1263,9 @@
       const hb = h.bibliography_id ? D.bib[h.bibliography_id] : null;
       return card({title: h.kind === 'not-compiled' ? _('Not compiled', 'لم يُجمع') : I.tr('hiatus', h.name), sub: cn(h.country_iso3),
         age: ages(h.base_ma, h.top_ma), ageNote: _('missing interval', 'فترة مفقودة'),
-        rows: row(_('Type', 'النوع'), h.kind === 'unconformity' ? _('Unconformity with hiatus', 'عدم توافق مع فجوة ترسيبية') : h.kind === 'gap' ? _('No unit compiled for this interval', 'لم تُجمع وحدة لهذه الفترة') : _('Younger record not compiled yet', 'لم يُجمع السجل الأحدث بعد')) +
-          rowH(_('Megasequence', 'التتابع الكبير'), h.tms ? pills([h.tms]) : '') +
-          row(_('Status', 'الحالة'), gapState(h)) + row(_('Note', 'ملاحظة'), I.tr('note', h.note)) + rowH(_('Reference', 'المرجع'), hb ? refPg(hb, h.pages) : '')});
+        rows: part(_('Description', 'الوصف'), row(_('Type', 'النوع'), h.kind === 'unconformity' ? _('Unconformity with hiatus', 'عدم توافق مع فجوة ترسيبية') : h.kind === 'gap' ? _('No unit compiled for this interval', 'لم تُجمع وحدة لهذه الفترة') : _('Younger record not compiled yet', 'لم يُجمع السجل الأحدث بعد')) +
+            row(_('Status', 'الحالة'), gapState(h)) + rowH(_('Sequence', 'التتابع'), h.tms ? pills([h.tms]) : '') + noteRow(I.tr('note', h.note))) +
+          srcPart(hb ? refPg(hb, h.pages) : '')});
     }
     if (t === 'm' || t === 'o' || t === 'M') {
       const [code, iso] = id.split('|');
@@ -1270,19 +1278,20 @@
         extra = row(_('Found in', 'موجود في'), here.map(o => (o.formation_id && D.unit[o.formation_id] ? uname(D.unit[o.formation_id]) : I.tr('mfsarea', o.area_label) || _('unnamed unit', 'وحدة غير مسماة')) +
           (o.position ? ' (' + I.tr('mfspos', o.position) + ')' : '') + (o.status === 'uncertain' ? _(', uncertain', '، غير مؤكد') : '')).join(_('; ', '؛ ')));
       } else {
-        extra = row(_('Identified in', 'حُدد في'), I.list([...new Set(occ.map(o => o.country_iso3))].map(cn)));
+        extra = row(_('Found in', 'موجود في'), I.list([...new Set(occ.map(o => o.country_iso3))].map(cn)));
       }
       if (t === 'M') extra += row(_('Line', 'الخط'), mfsOn.has(code) ? _('Shown. Click the code to hide it', 'ظاهر. انقر الرمز لإخفائه') : _('Hidden. Click the code to show it', 'مخفي. انقر الرمز لإظهاره'));
       return card({title: 'MFS ' + m.code, sub: iso ? cn(iso) : PRES[m.preservation], enSub: iso ? D.country[iso].name : PRES0[m.preservation], chip: StratChart.MFS_STYLE[m.preservation].colour,
         age: fmt(m.age_ma) + _(' Ma', ' م.س'), ageNote: I.tr('mfsage', m.age_text),
-        rows: rowH(_('Megasequence', 'التتابع الكبير'), m.tms ? pills([m.tms]) : '') + (iso ? row(_('Preservation', 'الحفظ'), PRES[m.preservation]) : '') + extra + rowH(_('Reference', 'المرجع'), srcRef(m.source_page)),
+        rows: part(_('Description', 'الوصف'), rowH(_('Sequence', 'التتابع'), m.tms ? pills([m.tms]) : '') + (iso ? row(_('Preserved', 'الحفظ'), PRES[m.preservation]) : '') + extra) +
+          srcPart(srcRef(m.source_page)),
         add: {kind: 'MFS', id: m.code}});
     }
     if (t === 'a') {
       const a = D.tms.find(x => x.code === id);
       if (!a) return '';
       return card({title: _('Megasequence ', 'التتابع الكبير ') + a.code, en: 'Megasequence ' + a.code, sub: I.tr('setting', a.plate_setting), enSub: a.plate_setting, age: ages(a.base_ma, a.top_ma), ageNote: I.tr('start', a.start_age_text),
-        rows: row(_('Initiated by', 'بدأ بـ'), I.tr('event', a.initiating_event)) + rowH(_('Reference', 'المرجع'), srcRef(a.source_page)),
+        rows: part(_('Description', 'الوصف'), row(_('Started by', 'بدأ بـ'), I.tr('event', a.initiating_event))) + srcPart(srcRef(a.source_page)),
         add: {kind: 'Megasequence', id: a.code}});
     }
     if (t === 'c' || t === 'n') {
@@ -1341,6 +1350,7 @@
     pinned = !!pin;
     tip.classList.toggle('pinned', pinned);
     tip.classList.toggle('haspin', !!tl.length);
+    tip.classList.toggle('full', !!tip.querySelector('details.ps'));
     place(x, y);
   }
   /* "+" and feedback in a popup: a short form that sends to the Geoscience Arabia sheet through its web app;
@@ -1467,7 +1477,8 @@
       return out;
     };
     // right to left, each run of Latin letters and numbers is kept as one left-to-right piece (an age range, a code, a reference)
-    const iso = t => ar ? String(t).replace(/[A-Za-z0-9][A-Za-z0-9 .,:;()'’&\/–-]*[A-Za-z0-9).]|[A-Za-z0-9]/g, m => '\u2066' + m + '\u2069') : t;
+    // a line with no Arabic in it is one such piece
+    const iso = t => !ar ? t : !I.has(t) ? '\u2066' + t + '\u2069' : String(t).replace(/[\p{Script=Latin}0-9][\p{Script=Latin}0-9 .,:;()'’&\/–-]*[\p{Script=Latin}0-9).]|[\p{Script=Latin}0-9]/gu, m => '\u2066' + m + '\u2069');
     const T = (x, y, size, t, a) => `<text x="${f(x)}" y="${f(y)}" font-size="${size}"${ar ? ' direction="rtl" text-anchor="start"' : ''}${a || ''}>${esc(iso(t))}</text>`;
     let y = m, b = '';
     // brand
@@ -1503,38 +1514,77 @@
       lines.forEach(([t, sz, bold, col]) => { yy += sz * 1.45; b += T(ar ? xs - 24 : xs + 24, yy - sz * 0.35, sz, t, ` fill="${col}"${bold ? ' font-weight="bold"' : ''}`); });
       y += hh + 18;
     }
-    // rows: label above, value below; each block line of a value on its own line
-    const dts = [...z.querySelectorAll('dl > dt')];
-    dts.forEach(dt => {
+    // the parts of the popup under their headings, open or closed there: labelled rows, the members table, the sources table
+    const FZ = 24, LH = 33, OR = '#A34700', off = d => ar ? xs - d : xs + d;
+    // the text of an element as lines, broken where the popup breaks them; [text, size, colour, bold]
+    const linesOf = (el, w, size, col, bold) => {
+      const c = el.cloneNode(true);
+      c.querySelectorAll('br').forEach(x => x.replaceWith('\n'));
+      return c.textContent.split('\n').flatMap(t => wrapT(t, size, w, bold)).map(t => [t, size, col, bold]);
+    };
+    // a table cell: its text, then its small lines, with what differs from the chart in orange
+    const cell = (td, w) => {
+      const c = td.cloneNode(true), sm = [...c.querySelectorAll('small')];
+      sm.forEach(x => x.remove());
+      const L = linesOf(c, w, FZ, c.querySelector('.df') ? OR : td.classList.contains('nk') ? MUTED : INK, false);
+      sm.forEach(x => L.push(...linesOf(x, w, 20, x.querySelector('.df') ? OR : MUTED, false)));
+      return L;
+    };
+    const put = (d, L, y0) => { let yy = y0; L.forEach(([t, sz, col, bold]) => { yy += sz === FZ ? LH : 27; b += T(off(d), yy, sz, t, ` fill="${col}"${bold ? ' font-weight="bold"' : ''}`); }); return yy; };
+    const LAB = 150, full = W - 2 * m;
+    const dlRows = dl => [...dl.querySelectorAll(':scope > dt')].forEach(dt => {
       const dd = dt.nextElementSibling;
       if (!dd) return;
-      y += 34;
-      b += T(xs, y, 19, ar ? dt.textContent : dt.textContent.toUpperCase(), ` font-weight="bold" fill="${MUTED}"${ar ? '' : ' letter-spacing="1"'}`);
-      const pills = dd.querySelectorAll('.pill');
-      if (pills.length) {
-        y += 14;
-        let px = 0, rowY = y;
-        [...pills].forEach(pl => {
-          const t = pl.textContent, w = C.tw(t, 22, false) + 28;
-          if (px + w > W - 2 * m) { px = 0; rowY += 44; }
-          const x0 = ar ? W - m - px - w : m + px;
-          b += `<rect x="${f(x0)}" y="${f(rowY)}" width="${f(w)}" height="36" rx="18" fill="${pl.classList.contains('ap') ? '#FFFFFF' : '#EEF0F5'}" stroke="${pl.classList.contains('ap') ? NAVY : 'none'}" stroke-width="1.5"/>` +
-            `<text x="${f(x0 + w / 2)}" y="${f(rowY + 25)}" font-size="22" text-anchor="middle" fill="${NAVY}" direction="ltr">${esc(t)}</text>`;
-          px += w + 10;
+      const wide = dt.classList.contains('w'), d = wide ? 0 : LAB, w = full - d, y0 = y;
+      let yl = put(0, wrapT(dt.textContent, FZ, wide ? full : LAB - 10).map(t => [t, FZ, MUTED]), y0), yv = wide ? yl : y0;
+      const pl = dd.querySelectorAll('.pill');
+      if (pl.length) {
+        let px = 0, rowY = yv + 7;
+        [...pl].forEach(q => {
+          const t = q.textContent, pw = C.tw(t, 22, false) + 28;
+          if (px + pw > w) { px = 0; rowY += 44; }
+          const x0 = ar ? off(d) - px - pw : off(d) + px, ap = q.classList.contains('ap');
+          b += `<rect x="${f(x0)}" y="${f(rowY)}" width="${f(pw)}" height="36" rx="18" fill="${ap ? '#FFFFFF' : '#EEF0F5'}" stroke="${ap ? NAVY : 'none'}" stroke-width="1.5"/>` +
+            `<text x="${f(x0 + pw / 2)}" y="${f(rowY + 25)}" font-size="22" text-anchor="middle" fill="${NAVY}" direction="ltr">${esc(t)}</text>`;
+          px += pw + 10;
         });
-        y = rowY + 36;
-        return;
+        yv = rowY + 36;
+      } else {
+        const bs = [...dd.querySelectorAll(':scope > div')];
+        (bs.length ? bs : [dd]).forEach(bl => {
+          const swc = bl.querySelector('.sw'), ind = swc ? 34 : 0;
+          if (swc) b += `<rect x="${f(ar ? off(d) - 22 : off(d))}" y="${f(yv + LH - 20)}" width="22" height="22" rx="4" fill="${esc(swc.style.background)}" stroke="rgba(0,0,0,.2)"/>`;
+          yv = put(d + ind, linesOf(bl, w - ind, FZ, INK), yv);
+        });
       }
-      const blocks = dd.querySelectorAll(':scope > div').length ? [...dd.querySelectorAll(':scope > div')] : [dd];
-      blocks.forEach(bl => {
-        const swc = bl.querySelector('.sw');
-        const ind = swc ? 34 : 0;
-        wrapT(bl.textContent, 26, W - 2 * m - ind).forEach((l, i) => {
-          y += 38;
-          if (swc && !i) b += `<rect x="${f(ar ? xs - 22 : xs)}" y="${f(y - 21)}" width="22" height="22" rx="4" fill="${esc(swc.style.background)}" stroke="rgba(0,0,0,.2)"/>`;
-          b += T(ar ? xs - ind : xs + ind, y, 26, l, ` fill="${INK}"`);
+      y = Math.max(yl, yv) + 8;
+    });
+    const table = tb => {
+      const cs = tb.classList.contains('st') ? [0, full * 0.44, full * 0.64] : [0, full * 0.5];
+      tb.querySelectorAll('tr').forEach((tr, i) => {
+        const y0 = y;
+        if (i) b += `<rect x="${m}" y="${f(y + 4)}" width="${full}" height="1.5" fill="${LINE}"/>`;
+        [...tr.children].forEach((td, k) => {
+          const w = (cs[k + 1] || full) - cs[k] - 18;
+          y = Math.max(y, put(cs[k], td.tagName === 'TH' ? wrapT(td.textContent, 20, w).map(t => [t, 20, MUTED]) : cell(td, w), y0 + 4));
         });
+        y += 8;
       });
+    };
+    z.querySelectorAll(':scope > dl').forEach(dlRows);
+    z.querySelectorAll(':scope > .ps').forEach(ps => {
+      b += `<rect x="${m}" y="${f(y + 6)}" width="${full}" height="1.5" fill="${LINE}"/>`;
+      y += 46;
+      b += `<rect x="${f(ar ? xs - 6 : xs)}" y="${f(y - 21)}" width="6" height="25" rx="3" fill="#F1A93B"/>` + T(off(18), y, 26, ps.querySelector('h4').textContent, ` font-weight="bold" fill="${NAVY}"`);
+      y += 6;
+      ps.querySelectorAll(':scope > dl, :scope > table, :scope > p').forEach(e => {
+        if (e.tagName === 'DL') return dlRows(e);
+        if (e.tagName === 'TABLE') return table(e);
+        const c = e.cloneNode(true), h = c.querySelector('b');
+        if (h) { y = put(0, [[h.textContent, 20, MUTED]], y + 4); h.remove(); }
+        y = put(0, linesOf(c, full, e.classList.contains('ky') ? 20 : FZ, e.classList.contains('ky') ? OR : INK), y) + 8;
+      });
+      y += 8;
     });
     // site address at the bottom
     y += 46;
@@ -1579,6 +1629,12 @@
     if (e.target.closest('.add')) return addForm(false);
     if (e.target.closest('.back') && backKey) { const r = tip.getBoundingClientRect(); show(backKey[0], r.left - 14, r.top - 14, true, backKey[1]); }
   });
+  // a part that opens makes the popup taller: move it up so that all of it stays on screen; a longer one scrolls inside
+  tip.addEventListener('toggle', () => {
+    if (tip.hidden || !pinned) return;
+    const r = tip.getBoundingClientRect();
+    tip.style.top = Math.max(8, Math.min(r.top, innerHeight - r.height - 8)) + 'px';
+  }, true);
   tip.addEventListener('submit', async e => {
     e.preventDefault();
     const f = e.target, c = addCtx;
