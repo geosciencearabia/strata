@@ -554,3 +554,24 @@ tr.go:hover td { background: #F1EFE8; }
 }
 @media (orientation: landscape) and (max-width: 760px) { .mapbox { --side: 240px; } }
 @media (prefers-reduced-motion: reduce) { .mapbox { animation: none; } }
+
+/* Tablets (class "tablet", set in index.html): one top bar with the logo, the tools, the pages and the language; a thinner
+   review strip; no footer on Columns (it stays on Data and Sources). The time scale and the area names: js/app.js, js/chart.js */
+.tablet { --topH: 44px; }
+.tablet .review { padding: 2px 12px; font-size: 12px; line-height: 1.35; }
+.tablet body.cols { --footH: 0px; }
+.tablet body.cols .foot { display: none; }
+.tablet .top { gap: 8px; padding: 0 12px; }
+.tablet .top > * { flex: none; }
+.tablet body.cols .top { z-index: 32; }   /* the tool labels show over the chart */
+.tablet body:not(.cols) .top .bar { display: none; }
+.tablet .top .bar { flex: 1 1 0; min-width: 0; height: 100%; padding: 0; border: 0; }
+.tablet .top .bar > * { flex: none; }
+.tablet .top .sep { margin: 0 4px; }
+.tablet .top .readout { flex: 0 1 auto; padding: 0 10px; }
+.tablet .top.fitting .readout { flex: none; padding: 0 22px; }
+.tablet .top.noread .readout, .tablet body.cols .top.noname .brand span { display: none; }
+.tablet .top.noread .tool.more { margin-inline-start: auto; }
+.tablet .top.slim .zw input { width: 72px; }
+.tablet .top .tool[data-tip]:hover::after, .tablet .top .zw[data-tip]:hover::after { bottom: auto; top: calc(100% + 6px); }
+@media (hover: none) { .tablet .top .tool[data-tip]:hover::after, .tablet .top .zw[data-tip]:hover::after { display: none; } }

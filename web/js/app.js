@@ -108,15 +108,17 @@
   const PRES0 = {1: 'Plate-wide', 2: 'Sub-regional', 3: 'Local'};
   const PRES = new Proxy(PRES0, {get: (o, k) => I.tr('term', o[k])});
   const phone = () => matchMedia('(max-width: 760px)').matches;
-  // on a phone the age strip shows Ma, AP and MFS; the > button at its top opens Era, Period, Epoch and Stage
+  const tablet = () => !!window.isTablet && window.isTablet();   // the test is in index.html
+  // on a phone and a tablet the age strip shows Ma, AP and MFS; the > button at its top opens Era, Period, Epoch and Stage
+  const folds = () => phone() || tablet();
   const AGE_FOLD = ['era', 'per', 'epo', 'stg'];
   let ageOpen = store.get('ageOpen') === true;
-  const viewCols = () => phone() && !ageOpen ? Object.assign({}, disp.cols, Object.fromEntries(AGE_FOLD.map(k => [k, false]))) : disp.cols;
+  const viewCols = () => folds() && !ageOpen ? Object.assign({}, disp.cols, Object.fromEntries(AGE_FOLD.map(k => [k, false]))) : disp.cols;
   // the > button: centred over the Ma column at the top of its heading (the strip is mirrored in Arabic)
   const agexAt = sp => { const w = 24, x = G.xs.ma + (sp.col.ma - w) / 2; return `left:${Math.round(I.ar ? G.axisW - x - w : x)}px`; };
-  // on a phone the headings leave room for the > button above the Ma label
+  // there the headings leave room for the > button above the Ma label; across: a tablet's area names read across (js/chart.js)
   const spec = () => { const sp = C.scaled(C.withCols(phone() ? C.SPEC.compact : C.SPEC.screen, viewCols()), SIZE[disp.size] || 1);
-    return phone() ? Object.assign({}, sp, {headMin: Math.ceil(4 + 24 + 5 + C.tw(_('Ma', 'م.س'), sp.fs.s, true) + 3)}) : sp; };
+    return folds() ? Object.assign({}, sp, {across: tablet(), headMin: Math.ceil(4 + 24 + 5 + C.tw(_('Ma', 'م.س'), sp.fs.s, true) + 3)}) : sp; };
 
   // icons
   const ICON = {countries: 'globe', range: 'hourglass', compare: 'columns-3', all: 'maximize-2', zoom: 'move-vertical', zoomx: 'move-horizontal', map: 'map', export: 'download',
@@ -150,7 +152,7 @@
   // room for the ages under the headings of columns that all fit: the scale the ages fit at stays the same at every width
   let head0 = {key: '', h: 60};
   function headH0() {
-    const key = [vp.clientWidth, state.isos.join('.'), JSON.stringify(state.subs), disp.size, JSON.stringify(viewCols()), I.lang].join('|');
+    const key = [vp.clientWidth, state.isos.join('.'), JSON.stringify(state.subs), disp.size, JSON.stringify(viewCols()), I.lang, tablet()].join('|');
     if (head0.key !== key) head0 = {key, h: geomAt({k: 1, w: 1}, true).headH};
     return head0.h;
   }
@@ -224,7 +226,7 @@
     $('#grid').style.gridTemplateColumns = I.ar ? `${Math.ceil(G.bodyW)}px ${G.axisW}px` : `${G.axisW}px ${Math.ceil(G.bodyW)}px`;
     $('#grid').style.gridTemplateRows = `${G.headH}px ${Math.ceil(H)}px`;
     $('#corner').innerHTML = svgWrap(G.axisW, G.headH, C.mir(C.axisHead(sp, G), G.axisW)) +
-      (phone() && AGE_FOLD.some(k => disp.cols[k]) ? `<button type="button" class="agex" style="${agexAt(sp)}" aria-expanded="${ageOpen}" aria-label="${ageOpen ? _('Hide era, period, epoch and stage', 'إخفاء الحقب والعصر والفترة والطابق') : _('Show era, period, epoch and stage', 'إظهار الحقب والعصر والفترة والطابق')}">${icon(ageOpen !== I.ar ? 'chevron-left' : 'chevron-right', 16)}</button>` : '');
+      (folds() && AGE_FOLD.some(k => disp.cols[k]) ? `<button type="button" class="agex" style="${agexAt(sp)}" aria-expanded="${ageOpen}" aria-label="${ageOpen ? _('Hide era, period, epoch and stage', 'إخفاء الحقب والعصر والفترة والطابق') : _('Show era, period, epoch and stage', 'إظهار الحقب والعصر والفترة والطابق')}">${icon(ageOpen !== I.ar ? 'chevron-left' : 'chevron-right', 16)}</button>` : '');
     $('#heads').innerHTML = svgWrap(Math.ceil(G.bodyW), G.headH, C.mir(C.colHead(D, sp, G, true, Object.assign(opts(), inView())), G.bodyW));
     renderAxis();
     const b = C.body(D, sp, G, 'c', Object.assign(opts(), inView()));
@@ -545,8 +547,9 @@
     return {young: +top.toFixed(1), old: +Math.max(top + 0.1, base).toFixed(1)};
   }
   function readout() {
-    const v = visible();
-    $('#readout').textContent = v ? _(`${fmt(v.young)}–${fmt(v.old)} Ma in view · `, `${fmt(v.young)}–${fmt(v.old)} م.س معروضة · `) + nCountries(state.isos.length) : '';
+    const v = visible(), box = $('#readout'), long = box.textContent.length;
+    box.textContent = v ? _(`${fmt(v.young)}–${fmt(v.old)} Ma in view · `, `${fmt(v.young)}–${fmt(v.old)} م.س معروضة · `) + nCountries(state.isos.length) : '';
+    if (tablet() && box.textContent.length !== long) fitBar();   // it shows only where the one bar has room for all of it
   }
   // the two sliders, each on a log scale: the ages from all in view to the closest zoom, the columns from all of them side by
   // side (or narrower, after a country or area was taken out) to one area as wide as the screen. The same two are in the Settings menu while the toolbar has no room for them
@@ -697,17 +700,34 @@
     keepX(() => redraw());
   });
   // the toolbar keeps the everyday tools and the rest sit in the menu behind the Settings gear, with their names: on a phone
-  // five icons stay beside it; on a narrow desktop window Show all and then the two zooms also move into that menu (fitBar)
+  // five icons stay beside it; on a tablet held upright the two zooms are in it; on a narrow desktop window Show all and then the two zooms also move into that menu (fitBar)
   const MORE_PHONE = ['members', 'range', 'compare', 'map', 'all', 'share', 'export', 'display'];
   const MORE_DESK = ['members', 'range', 'compare', 'map', 'share', 'export', 'display'];
   let barOver = [];
   const moreList = () => phone() ? MORE_PHONE : barOver.concat(MORE_DESK);
+  // on a tablet the tools stand in the top bar, between the logo and the pages: one bar in place of two
+  function placeBar() {
+    const bar = $('#toolbar'), up = tablet();
+    if (up === (bar.parentElement === $('.top'))) return;
+    if (up) $('.top .tabs').before(bar); else $('#v-columns').prepend(bar);
+  }
   function fitBar() {
-    const bar = $('#toolbar');
+    placeBar();
+    const bar = $('#toolbar'), top = $('.top');
     $$('#toolbar .over').forEach(e => e.classList.remove('over'));
+    top.classList.remove('noread', 'noname', 'slim');
     barOver = [];
     if (phone() || !bar.offsetWidth) return;
     const full = () => bar.scrollWidth > bar.clientWidth + 1;
+    if (tablet()) {
+      // held upright, the two zooms are in the menu. For want of room these go first: the ages in view, the name beside the
+      // logo, some of the length of the sliders
+      if (matchMedia('(orientation: portrait)').matches) { $$('#toolbar .zs').forEach(e => e.classList.add('over')); barOver.push('zoom', 'zoomx'); }
+      top.classList.add('fitting');
+      for (const c of ['noread', 'noname', 'slim']) if (full()) top.classList.add(c);
+      top.classList.remove('fitting');
+      if (barOver.length) { if (full()) { $('#toolbar [data-act="all"]').classList.add('over'); barOver.unshift('all'); } return; }
+    }
     if (full()) { $('#toolbar [data-act="all"]').classList.add('over'); barOver.push('all'); }
     if (full()) { $$('#toolbar .zs').forEach(e => e.classList.add('over')); barOver.push('zoom', 'zoomx'); }
   }
@@ -1018,8 +1038,8 @@
   }
   function setCols(k, on) {
     if (k === 'all') SCALE.forEach(([c]) => { disp.cols[c] = true; }); else disp.cols[k] = on;
-    // on a phone, switching on a folded column in Display opens the age strip so that it shows
-    if (phone() && !ageOpen && (k === 'all' || (on && AGE_FOLD.includes(k)))) { ageOpen = true; store.set('ageOpen', true); }
+    // on a phone and a tablet, switching on a folded column in Display opens the age strip so that it shows
+    if (folds() && !ageOpen && (k === 'all' || (on && AGE_FOLD.includes(k)))) { ageOpen = true; store.set('ageOpen', true); }
     saveDisp(); keepX(() => redraw());
   }
   function resetAll() {

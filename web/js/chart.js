@@ -181,9 +181,23 @@
     let l1 = 1;
     isos.forEach(iso => { if (countryLines(d, iso, nameW(iso), fs).lines.length > 1) l1 = 2; });
     const h1 = fs.h * (l1 === 1 ? 1.75 : 2.9);
-    let l2 = 1, upright = false, longest = 0;
+    let l2 = 1, upright = false, longest = 0, subFs = fs.sub, room = 0;
     const subNames = subW >= fs.sub * 1.1;
-    isos.forEach(iso => shown[iso].forEach(s => {
+    if (spec.across) {
+      // on a tablet: across in as many short lines as the names take, all at one size, a little smaller where that keeps the
+      // longest word whole. In columns too narrow for that, upright in as many lines as fit side by side. Never cut short
+      const L = isos.flatMap(iso => whole(d, iso) ? [] : shown[iso].map(s => subLabel(d, iso, s)));
+      const word = Math.max(1, ...L.flatMap(t => t.split(' ').map(w => tw(w, fs.sub))));
+      room = subW - (word <= subW - 6 ? 6 : 4);
+      const lines = (size, w) => Math.max(1, ...L.map(t => wrap(t, size, w, 9).length));
+      subFs = Math.min(fs.sub, Math.floor(fs.sub * room / word * 20) / 20);
+      if (subFs < Math.min(fs.sub, 9)) {
+        upright = true; subFs = fs.sub;
+        const side = Math.max(1, Math.floor(subW / (fs.sub * 1.12)));
+        longest = Math.ceil(word);
+        while (lines(fs.sub, longest) > side) longest += 2;
+      } else l2 = lines(subFs, room);
+    } else isos.forEach(iso => shown[iso].forEach(s => {
       if (whole(d, iso)) return;
       const lab = subLabel(d, iso, s), lines = wrap(lab, fs.sub, subW - 6, 3);
       if (lines.some(l => !l || l.endsWith('…'))) upright = true;
@@ -191,14 +205,14 @@
       longest = Math.max(longest, tw(lab, fs.sub));
     }));
     // too narrow for names: a thin row that still marks the sub-columns (names are in the tooltips and the data)
-    let h2 = !subNames ? fs.sub * 0.9 : upright ? Math.min(longest + fs.sub * 1.4, fs.sub * 16) : l2 * fs.sub * 1.22 + fs.sub * 0.9;
+    let h2 = !subNames ? fs.sub * 0.9 : upright ? Math.min(longest + fs.sub * 1.4, spec.across ? Infinity : fs.sub * 16) : l2 * subFs * 1.22 + fs.sub * 0.9;
     // tall enough for the upright time-scale headings
     const headH = Math.max(spec.headMin || 0, h1 + h2, Math.max(tw(_('PERIOD', 'العصر'), fs.s, true), tw(_('PERIOD', 'التتابع'), fs.s, true)) + fs.s * 1.6);
     h2 = headH - h1;
     const xs = {}; let ax = 0;
     ['era', 'per', 'epo', 'stg', 'ma', 'apm', 'mfs'].forEach(key => { xs[key] = ax; ax += c[key]; });
     const yu = ma => (ma - young) * k;
-    return {young, old, isos, headH, h1, h2, l1, upright, subNames, axisW, subW, colX, colW, bodyW, plotH, k, xs, menuW, menu, nameW,
+    return {young, old, isos, headH, h1, h2, l1, upright, subNames, subFs, across: spec.across ? {room, up: longest} : null, axisW, subW, colX, colW, bodyW, plotH, k, xs, menuW, menu, nameW,
       y: ma => (Math.min(old, Math.max(young, ma)) - young) * k, yu,
       subs: iso => shown[iso], shows: (iso, sub) => pos[iso] != null && pos[iso][sub] != null,
       X: (iso, sub, xx) => colX[iso] + (pos[iso][sub] != null ? pos[iso][sub] : sub - 1) * subW + xx * subW,
@@ -389,12 +403,17 @@
         const sx = g.X(iso, sb.sub_order, 0), lab = subLabel(d, iso, sb), sel = opts.selSub === iso + '|' + sb.sub_order;
         let t = '';
         if (!g.subNames) t = '';
-        else if (g.upright) {
+        else if (g.upright && g.across) {
+          const ls = wrap(lab, fs.sub, g.across.up, 9);
+          const long = Math.max(...ls.map(l => tw(l, fs.sub)));
+          if (I.ar) ls.reverse();   // the drawing is mirrored: turned round, the first line stands on the left in both languages, and all begin at one height
+          ls.forEach((l, i) => { t += `<text transform="translate(${f(sx + g.subW / 2 + (i - (ls.length - 1) / 2) * fs.sub * 1.12 + fs.sub * 0.35)} ${f(g.headH - 4 - (I.ar ? long - tw(l, fs.sub) : 0))}) rotate(-90)" font-size="${fs.sub}" fill="${TEXT}">${tx(l)}</text>`; });
+        } else if (g.upright) {
           t = `<text transform="translate(${f(sx + g.subW / 2 + fs.sub * 0.35)} ${f(g.headH - 4)}) rotate(-90)" font-size="${fs.sub}" fill="${TEXT}">${tx(fit(lab, fs.sub, g.h2 - 7))}</text>`;
         } else {
-          const ls = wrap(lab, fs.sub, g.subW - 6, 3);
-          const yt = g.h1 + g.h2 / 2 - (ls.length - 1) * fs.sub * 0.61 + fs.sub * 0.36;
-          ls.forEach((l, i) => { t += T(sx + g.subW / 2, yt + i * fs.sub * 1.22, fs.sub, l, ` text-anchor="middle" fill="${TEXT}"`); });
+          const sz = g.subFs, ls = g.across ? wrap(lab, sz, g.across.room, 9) : wrap(lab, sz, g.subW - 6, 3);
+          const yt = g.h1 + g.h2 / 2 - (ls.length - 1) * sz * 0.61 + sz * 0.36;
+          ls.forEach((l, i) => { t += T(sx + g.subW / 2, yt + i * sz * 1.22, sz, l, ` text-anchor="middle" fill="${TEXT}"`); });
         }
         out.push(`<g data-k="s${iso}|${sb.sub_order}"${clickable ? ' style="cursor:pointer"' : ''}><title>${esc(cname(d, iso) + _(': ', ': ') + lab)}</title>` +
           R(sx, g.h1, g.subW, g.h2, ` fill="${sel ? '#FCE9C8' : '#FFFFFF'}" class="hs"`) + t + '</g>');
