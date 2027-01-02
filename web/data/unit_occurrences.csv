@@ -484,7 +484,7 @@ id,formation_id,country_iso3,sub_column_id,sub_order,piece,x_tl,x_tr,x_bl,x_br,t
 483,131,ARE,22,3,1,0,1,0,1,66,66,69,69,SH,MRL,bracketed,0,true,Region in source: Foredeep; drawn in 3 steps beside overlapping units,Sharland2001,45;280;282,true
 484,131,ARE,22,3,2,0,0.5,0,0.5,69,69,71.3,71.3,SH,MRL,bracketed,0,true,Region in source: Foredeep; drawn in 3 steps beside overlapping units,Sharland2001,45;280;282,true
 485,131,ARE,22,3,3,0,1,0,1,71.3,71.3,84,84,SH,MRL,bracketed,0,true,Region in source: Foredeep; drawn in 3 steps beside overlapping units,Sharland2001,45;280;282,true
-486,132,ARE,22,3,1,0,1,0,1,65,65,72,72,LST,,one-mfs,1,true,Region in source: Onshore and outcrop; drawn as a lens within Fiqa Formation,Sharland2001,54;282,true
+486,132,ARE,22,3,1,0,1,0,1,65,65,69,69,LST,,one-mfs,1,true,Region in source: Onshore and outcrop; drawn as a lens within Fiqa Formation; drawn in 2 steps beside overlapping units,Sharland2001,54;282,true
 487,136,ARE,22,3,1,0,1,0,1,23.8,23.8,33.5,33.5,LST,,one-mfs,0,false,Region in source: North UAE,Sharland2001,54;293,true
 488,139,ARE,22,3,1,0.5,1,0.5,1,8,8,11.2,11.2,MRL,LST,one-mfs,0,true,Region in source: North UAE; drawn in 2 steps beside overlapping units,Sharland2001,55;301,true
 489,139,ARE,22,3,2,0,1,0,1,11.2,11.2,12.5,12.5,MRL,LST,one-mfs,0,true,Region in source: North UAE; drawn in 2 steps beside overlapping units,Sharland2001,55;301,true
@@ -943,7 +943,7 @@ id,formation_id,country_iso3,sub_column_id,sub_order,piece,x_tl,x_tr,x_bl,x_br,t
 942,503,YEM,34,4,1,0,1,0,1,256.1,256.1,320,320,SST,SH,published,0,false,Region in source: Rub’ Al-Khali,PEPA,Geological settings,true
 943,504,YEM,34,4,1,0,1,0,1,241.7,241.7,248.2,248.2,SH,,approximate,0,false,Region in source: Rub’ Al-Khali,PEPA,Geological settings,true
 944,462,ARE,20,1,1,0,1,0,1,6,6,8,8,SST,CGL,published,0,false,Region in source: Abu Dhabi,Bibi2006,2A,true
-945,456,ARE,21,2,1,0,0.5,0,0.5,72.52,72.52,74.96,74.96,SH,CGL,published,0,true,Region in source: Dubai and north,MEGL,Juweiza Fm,true
+945,456,ARE,21,2,1,0,0.5,0,0.5,72.52,72.52,74.96,74.96,SH,CGL,published,0,true,Region in source: Dubai and north,MEGL,Juwaiza Fm,true
 946,459,ARE,21,2,1,0,1,0,1,33.7,33.7,40,40,MRL,SH,published,0,true,Region in source: Dubai and north; drawn in 3 steps beside overlapping units,Searle2014,"141, 152, 161",true
 947,459,ARE,21,2,2,0,0.5,0,0.5,40,40,59,59,MRL,SH,published,0,true,Region in source: Dubai and north; drawn in 3 steps beside overlapping units,Searle2014,"141, 152, 161",true
 948,459,ARE,21,2,3,0,1,0,1,59,59,65,65,MRL,SH,published,0,true,Region in source: Dubai and north; drawn in 3 steps beside overlapping units,Searle2014,"141, 152, 161",true
@@ -1007,8 +1007,8 @@ id,formation_id,country_iso3,sub_column_id,sub_order,piece,x_tl,x_tr,x_bl,x_br,t
 1006,411,SAU,25,5,1,0,0.5,0,0.5,105.55,105.55,111.5,111.5,SST,SH,published,0,true,Region in source: Central Arabia outcrop; drawn in 2 steps beside overlapping units,MEGL,Huraysan Fm,true
 1007,411,SAU,25,5,2,0,1,0,1,111.5,111.5,113.96,113.96,SST,SH,published,0,true,Region in source: Central Arabia outcrop; drawn in 2 steps beside overlapping units,MEGL,Huraysan Fm,true
 1008,412,SAU,25,5,1,0,0.5,0,0.5,97.82,97.82,102.89,102.89,SST,SH,published,0,true,Region in source: Central Arabia outcrop,MEGL,Majma Fm,true
-1009,413,SAU,25,5,1,0,0.5,0,0.5,95.66,95.66,97.82,97.82,SH,LST,published,0,true,Region in source: Central Arabia outcrop,MEGL,Qibah Fm,true
-1010,414,SAU,25,5,1,0,0.5,0,0.5,94.31,94.31,95.66,95.66,SH,SST,published,0,true,Region in source: Central Arabia outcrop,MEGL,Malihah Fm,true
+1009,413,SAU,25,5,1,0,0.5,0,0.5,95.66,95.66,97.82,97.82,SH,LST,published,0,true,Region in source: Central Arabia outcrop,MEGL,Qiba Fm,true
+1010,414,SAU,25,5,1,0,0.5,0,0.5,94.31,94.31,95.66,95.66,SH,SST,published,0,true,Region in source: Central Arabia outcrop,MEGL,Maliha Fm,true
 1011,418,SAU,25,5,1,0,1,0,1,1.8,1.8,23.8,23.8,LST,CGL,published,0,false,Region in source: Central Arabia outcrop,Powers1966,"D91, D7, D13",true
 1012,417,SAU,26,6,1,0,1,0,1,1.39,1.39,10.79,10.79,SST,MRL,published,0,false,Region in source: Eastern Province,MEGL,Hofuf Fm,true
 1013,419,KWT,27,1,1,0,1,0,1,255,255,256.1,256.1,SST,SH,approximate,0,false,Region in source: Subsurface,Tanoli2008,"15, 37",true
@@ -1045,3 +1045,4 @@ id,formation_id,country_iso3,sub_column_id,sub_order,piece,x_tl,x_tr,x_bl,x_br,t
 1044,632,TUR,29,1,1,0.5,1,0.5,1,7.1,7.1,11.2,11.2,VOL,,approximate,0,true,Region in source: Adiyaman and Gaziantep,Sahbaz2018,"19, 20, 24",true
 1045,619,TUR,30,2,1,0,1,0,1,370,370,391,391,SST,,published,0,false,Region in source: Hakkari,MEGL,Yiginli Fm,true
 1046,623,TUR,30,2,1,0,1,0,1,78.4,78.4,83,83,LST,CHT,approximate,0,false,Region in source: Southeast Turkey,Mulayim2016,49,true
+1047,132,ARE,22,3,2,0,0.5,0,0.5,69,69,72,72,LST,,one-mfs,1,true,Region in source: Onshore and outcrop; drawn as a lens within Fiqa Formation; drawn in 2 steps beside overlapping units,Sharland2001,54;282,true

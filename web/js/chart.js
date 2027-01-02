@@ -7,7 +7,7 @@
    The same code draws the screen parts (sticky time scale, sticky headers, scrolling body) and the single-SVG
    figure used for exports. Sizes come from a spec: SPEC.screen in px, SPEC.print in pt. */
 (function () {
-  const NAVY = '#1B1F3C', ORANGE = '#F1A93B', LINE = '#2F3448', SOFT = '#9EA2B0', TEXT = '#14182B';
+  const NAVY = '#1B1F3C', ORANGE = '#F1A93B', LINE = '#2F3448', SOFT = '#9EA2B0', TEXT = '#14182B', CODE = '#50556A';   // CODE: small grey text, 6.7 : 1 on the page colour
   const FONT = 'Arial, Helvetica, sans-serif';
   const I = window.StratI18n || {ar: false, font: FONT, _: e => e, tr: (g, e) => e, svg: x => x, list: a => a.join(', ')};
   const _ = I._;
@@ -24,8 +24,9 @@
       col: {era: 22, per: 22, epo: 22, stg: 84, ma: 36, apm: 30, mfs: 42}, subMin: 72, tick: 30, pat: 1},
     compact: {fs: {h: 11.5, sub: 9.5, l: 10, s: 9}, sw: {thin: 0.6, unit: 0.6, frame: 1.2, heavy: 1.5, mfs: 1.1, unc: 1.4}, dash: '4 3', mdash: '2 2',
       col: {era: 15, per: 15, epo: 15, stg: 58, ma: 36, apm: 22, mfs: 34}, subMin: 60, tick: 28, pat: 0.9},
-    print: {fs: {h: 7, sub: 5.4, l: 5.6, s: 5.4}, sw: {thin: 0.3, unit: 0.3, frame: 0.65, heavy: 0.8, mfs: 0.6, unc: 0.7}, dash: '3 1.6', mdash: '1 1',
-      col: {era: 9, per: 9, epo: 9, stg: 42, ma: 19, apm: 13, mfs: 19}, subMin: 0, tick: 14, pat: 0.5}
+    // min: no text in a printed figure is smaller than this
+    print: {min: 6, fs: {h: 7, sub: 6, l: 6, s: 6}, sw: {thin: 0.3, unit: 0.3, frame: 0.65, heavy: 0.8, mfs: 0.6, unc: 0.7}, dash: '3 1.6', mdash: '1 1',
+      col: {era: 9, per: 9, epo: 9, stg: 55, ma: 22, apm: 13, mfs: 21}, subMin: 0, tick: 14, pat: 0.5}
   };
   const LOGO = `<g fill="none" stroke="${NAVY}" stroke-width="27" stroke-linecap="round">` +
     '<path d="M33 232 C 100 224 175 190 249 152"/><path d="M441 152 Q 488 190 525 232"/>' +
@@ -119,13 +120,15 @@
     return I.tr('area', s.name);
   }
 
-  // a country name in its header: full name, then the short name, then a smaller size, then two lines
-  function countryLines(d, iso, w, fs) {
+  // a country name in its header: full name, then the short name, then a smaller size, then two lines. min: the smallest size
+  // allowed (printed figures); a name that needs less is written upright
+  function countryLines(d, iso, w, fs, min) {
     const room = w - 4, nm = cname(d, iso), alt = (I.ar ? SHORT_AR[iso] : SHORT[iso]) || nm;
     for (const t of [nm, alt]) if (tw(t, fs.h, true) <= room) return {lines: [t], size: fs.h};
-    for (const t of [nm, alt]) { const sz = fs.h * room / tw(t, fs.h, true); if (sz >= fs.h * 0.72) return {lines: [t], size: sz}; }
-    const sz = fs.h * 0.8, two = wrap(alt, sz, room, 2, true);
+    for (const t of [nm, alt]) { const sz = fs.h * room / tw(t, fs.h, true); if (sz >= Math.max(fs.h * 0.72, min || 0)) return {lines: [t], size: sz}; }
+    const sz = Math.max(fs.h * 0.8, min || 0), two = wrap(alt, sz, room, 2, true);
     if (!two.some(l => !l || l.endsWith('…'))) return {lines: two, size: sz};
+    if (min) return {lines: [alt], size: min, up: true};
     // very narrow: the three-letter code, as large as fits
     const sc = Math.min(fs.h, fs.h * room / tw(iso, fs.h, true));
     return {lines: [sc >= fs.h * 0.3 ? iso : ''], size: Math.max(sc, fs.h * 0.3)};
@@ -154,6 +157,25 @@
     return Object.assign({}, spec, {fs, col, subMin: Math.round(spec.subMin * f)});
   }
 
+  /* Country names where some are written upright because their columns are narrow (printed figures only): each stands as near
+     the middle of its columns as the others allow, with a line to them where it had to move. Returns {h, lead, at: {iso: x}} */
+  function upNames(L, bodyW) {
+    const need = L.map(e => e.q.up ? e.q.size * 1.2 : Math.max(...e.q.lines.map(l => tw(l, e.q.size, true))) + 4);
+    const sum = need.reduce((a, b) => a + b, 0), part = Math.min(1, bodyW / sum);
+    // least moves that keep the order and the room of each name: neighbours that would touch are moved as one block
+    let x = 0;
+    const off = need.map(w => { const o = x + w * part / 2; x += w * part; return o; }), B = [];
+    L.forEach((e, i) => {
+      B.push({s: e.c - off[i], n: 1});
+      while (B.length > 1 && B[B.length - 2].s / B[B.length - 2].n > B[B.length - 1].s / B[B.length - 1].n) { const b = B.pop(), a = B[B.length - 1]; a.s += b.s; a.n += b.n; }
+    });
+    const at = {}, end = Math.max(0, bodyW - x);
+    let i = 0;
+    B.forEach(b => { const q = Math.max(0, Math.min(end, b.s / b.n)); for (let n = 0; n < b.n; n++, i++) at[L[i].iso] = q + off[i]; });
+    const lead = L.some(e => Math.abs(at[e.iso] - e.c) > 1) ? 9 : 0;
+    return {at, lead, h: Math.max(...L.filter(e => e.q.up).map(e => tw(e.q.lines[0], e.q.size, true))) + 6 + lead};
+  }
+
   /* Geometry for a view. o: {young, old, isos, subs (areas shown, by country), k (units per Ma) or plotH,
      width (available for axis + columns) or subW (the width of one area), menus (room for the area menu beside each country name)} */
   function geom(d, o, spec) {
@@ -179,8 +201,10 @@
     const fs = spec.fs;
     // row 1: country names; row 2: sub-column names, read across when they fit, upright otherwise
     let l1 = 1;
-    isos.forEach(iso => { if (countryLines(d, iso, nameW(iso), fs).lines.length > 1) l1 = 2; });
-    const h1 = fs.h * (l1 === 1 ? 1.75 : 2.9);
+    const heads = isos.map(iso => countryLines(d, iso, nameW(iso), fs, spec.min));
+    if (heads.some(q => q.lines.length > 1)) l1 = 2;
+    const turned = heads.some(q => q.up) ? upNames(isos.map((iso, i) => ({iso, q: heads[i], c: colX[iso] + colW[iso] / 2})), bodyW) : null;
+    const h1 = Math.max(fs.h * (l1 === 1 ? 1.75 : 2.9), turned ? turned.h : 0);
     let l2 = 1, upright = false, longest = 0, subFs = fs.sub, room = 0;
     const subNames = subW >= fs.sub * 1.1;
     if (spec.across) {
@@ -212,7 +236,7 @@
     const xs = {}; let ax = 0;
     ['era', 'per', 'epo', 'stg', 'ma', 'apm', 'mfs'].forEach(key => { xs[key] = ax; ax += c[key]; });
     const yu = ma => (ma - young) * k;
-    return {young, old, isos, headH, h1, h2, l1, upright, subNames, subFs, across: spec.across ? {room, up: longest} : null, axisW, subW, colX, colW, bodyW, plotH, k, xs, menuW, menu, nameW,
+    return {young, old, isos, headH, h1, h2, l1, turned, min: spec.min, upright, subNames, subFs, across: spec.across ? {room, up: longest} : null, axisW, subW, colX, colW, bodyW, plotH, k, xs, menuW, menu, nameW,
       y: ma => (Math.min(old, Math.max(young, ma)) - young) * k, yu,
       subs: iso => shown[iso], shows: (iso, sub) => pos[iso] != null && pos[iso][sub] != null,
       X: (iso, sub, xx) => colX[iso] + (pos[iso][sub] != null ? pos[iso][sub] : sub - 1) * subW + xx * subW,
@@ -305,7 +329,7 @@
       let lab = '';
       if (rank === 'stage') {
         if (h >= fs.s + 1.5) {
-          const sz = Math.max(fs.s * 0.82, Math.min(fs.s, fs.s * (w - 5) / tw(name, fs.s)));
+          const sz = Math.max(fs.s * 0.82, spec.min || 0, Math.min(fs.s, fs.s * (w - 5) / tw(name, fs.s)));
           lab = T(x + 3, y1 + h / 2 + sz * 0.35, f(sz), fit(name, sz, w - 5), ` fill="${TEXT}"`);
         }
       } else {
@@ -366,7 +390,7 @@
       used.push(yy);
       const tx = xf + c.mfs * 0.2, tw0 = tw(m.code, fs.s, isOn);
       out.push(`<g data-k="M${m.code}" style="cursor:pointer">${R(xf, yy - fs.s * 0.62, c.mfs, fs.s * 1.24, ' fill="#FFFFFF" fill-opacity="0"')}${tick}` +
-        T(tx, yy + fs.s * 0.35, fs.s, m.code, ` fill="${isOn ? col : '#8C90A0'}"${isOn ? ' font-weight="bold"' : ''}`) +
+        T(tx, yy + fs.s * 0.35, fs.s, m.code, ` fill="${isOn ? col : CODE}"${isOn ? ' font-weight="bold"' : ''}`) +
         (isOn ? Ln(tx, yy + fs.s * 0.62, tx + tw0, yy + fs.s * 0.62, ` stroke="${col}" stroke-width="${sw.thin}"`) : '') + '</g>');
     });
     // column rules and frame
@@ -383,14 +407,15 @@
     g.isos.forEach(iso => {
       const x = g.colX[iso], w = g.colW[iso], c = d.country[iso], cx = x + w / 2;
       const menu = clickable && g.menu(iso), nw = menu ? g.nameW(iso) : w, ncx = x + nw / 2;
-      const {lines, size} = countryLines(d, iso, nw, fs);
+      const {lines, size, up} = countryLines(d, iso, nw, fs, g.min), tn = g.turned;
       let s = '';
       // no area name below: the country name takes the full height of the heading
-      const one = whole(d, iso), ch = one ? g.headH : g.h1;
-      const y0 = ch / 2 - (lines.length - 1) * size * 0.55 + size * 0.36;
-      const at = lines.length === 1 ? middles(x, x + nw, opts.vw) : [menu ? ncx : cx];
-      lines.forEach((l, i) => at.forEach(xm => { s += T(xm, y0 + i * size * 1.1, f(size), l, ` text-anchor="middle" font-weight="bold" fill="${NAVY}"`); }));
-      out.push(`<g data-k="c${iso}"${clickable ? ' style="cursor:pointer"' : ''}><title>${esc(cname(d, iso))}</title>${R(x, 0, nw, ch, ' fill="#FFFFFF" class="hc"')}${s}</g>`);
+      const one = whole(d, iso), ch = one && !tn ? g.headH : g.h1;
+      const y0 = (tn ? ch - tn.lead - lines.length * size * 1.1 : ch / 2 - (lines.length - 1) * size * 0.55 + size * 0.36) + (tn ? size * 0.8 : 0), y1 = ch - 3 - (tn ? tn.lead : 0);
+      const at = tn ? [tn.at[iso]] : lines.length === 1 ? middles(x, x + nw, opts.vw) : [menu ? ncx : cx];
+      if (up) s = `<text transform="translate(${f(at[0] + size * 0.35)} ${f(y1)}) rotate(-90)" font-size="${f(size)}" font-weight="bold" fill="${NAVY}">${tx(lines[0])}</text>`;
+      else lines.forEach((l, i) => at.forEach(xm => { s += T(xm, y0 + i * size * 1.1, f(size), l, ` text-anchor="middle" font-weight="bold" fill="${NAVY}"`); }));
+      out.push(`<g data-k="c${iso}"${clickable ? ' style="cursor:pointer"' : ''}><title>${esc(cname(d, iso))}</title>${tn ? '' : R(x, 0, nw, ch, ' fill="#FFFFFF" class="hc"')}${s}${tn && tn.lead ? Ln(at[0], y1 + 1.5, cx, ch, ` stroke="${LINE}" stroke-width="${sw.unit}"`) : ''}</g>`);
       if (menu) {
         // a small menu button: which areas of the country to show (filled when only some are shown)
         const some = g.subs(iso).length < subsOf(d, iso).length, bx = x + w - g.menuW, a = fs.h * 0.3, my = g.h1 / 2;
@@ -398,6 +423,7 @@
           (some ? `<circle cx="${f(bx + g.menuW / 2)}" cy="${f(my)}" r="${f(fs.h * 0.62)}" fill="${ORANGE}"/>` : '') +
           `<path d="M${f(bx + g.menuW / 2 - a)} ${f(my - a * 0.45)}l${f(a)} ${f(a)}l${f(a)} ${f(-a)}" fill="none" stroke="${NAVY}" stroke-width="${f(sw.frame)}" stroke-linecap="round" stroke-linejoin="round"/></g>`);
       }
+      if (tn && one) out.push(Ln(x, g.h1, x + w, g.h1, ` stroke="${LINE}" stroke-width="${sw.thin}"`));
       if (one) return;
       g.subs(iso).forEach((sb, si) => {
         const sx = g.X(iso, sb.sub_order, 0), lab = subLabel(d, iso, sb), sel = opts.selSub === iso + '|' + sb.sub_order;
@@ -421,7 +447,7 @@
       });
       out.push(Ln(x, g.h1, x + w, g.h1, ` stroke="${LINE}" stroke-width="${sw.thin}"`));
     });
-    g.isos.forEach((iso, i) => { if (i) out.push(Ln(g.colX[iso], 0, g.colX[iso], g.headH, ` stroke="${NAVY}" stroke-width="${sw.frame}"`)); });
+    g.isos.forEach((iso, i) => { if (i) out.push(Ln(g.colX[iso], g.turned && g.turned.lead ? g.h1 : 0, g.colX[iso], g.headH, ` stroke="${NAVY}" stroke-width="${sw.frame}"`)); });
     out.push(Ln(0, g.headH - sw.frame / 2, g.bodyW, g.headH - sw.frame / 2, ` stroke="${NAVY}" stroke-width="${sw.frame}"`));
     return out.join('');
   }
@@ -486,7 +512,7 @@
     opts = opts || {};
     const lith = opts.lith === 'pattern' ? 'pattern' : 'flat', on = opts.mfsOn || new Set();
     const fs = spec.fs, sw = spec.sw, back = [], fills = [], strokes = [], deco = [], over = [], labels = [], mem = [], mline = [], mlabels = [], defs = [];
-    const seen = {lith: new Set(), mfs: new Set(), unc: false, uq: false, apx: false, occ: false, occq: false, nocov: false, zig: false, pinch: false, curve: false, nc: false, mem: false, undated: false, bare: false, mix: new Set()};
+    const seen = {lith: new Set(), mfs: new Set(), unc: false, uq: false, apx: false, occ: false, occq: false, nocov: false, zig: false, pinch: false, curve: false, nc: false, mem: false, undated: false, bare: false, mix: new Set(), names: {all: 0, whole: 0, mem: false}};   // names: units (and members) drawn, and those with their whole name
     const fillOf = code => !code ? BARE : lith === 'pattern' ? `url(#${idp}p-${code})` : (d.lith[code].flat_colour || d.lith[code].colour);
     // the second rock is striped across the main one; one tile for each pair of rocks in view
     const fillFor = o => {
@@ -542,7 +568,7 @@
             seen.nc = true;
             const fx0 = g.X(iso, free[0].sub_order, 0), fx1 = g.X(iso, free[free.length - 1].sub_order, 1);
             const nm = h.status === 'unnamed' ? _('No named unit', 'لا وحدة مسماة') : _('Not compiled', 'لم يُجمع');
-            if (tw(nm, fs.s) <= fx1 - fx0 - 4) middles(fx0, fx1, opts.vw).forEach(x => labels.push(T(x, ly, fs.s, nm, ' text-anchor="middle" fill="#9A9DAA"')));
+            if (tw(nm, fs.s) <= fx1 - fx0 - 4) middles(fx0, fx1, opts.vw).forEach(x => labels.push(T(x, ly, fs.s, nm, ` text-anchor="middle" fill="${CODE}"`)));
           }
         }
       });
@@ -646,6 +672,7 @@
       const lenses = order.filter(o => o.draw_order > 0);
       Object.entries(groups).forEach(([fid, ps]) => {
         if (hidden.has(+fid)) return;
+        seen.names.all++;
         const u = d.unit[fid];
         const rects = ps.map(o => ({x0: g.X(iso, o.sub_order, Math.max(o.x_tl, o.x_bl)), x1: g.X(iso, o.sub_order, Math.min(o.x_tr, o.x_br)),
           y0: g.yu(Math.max(o.top_left_ma, o.top_right_ma)), y1: g.yu(Math.min(o.base_left_ma, o.base_right_ma)), o}));
@@ -659,17 +686,19 @@
         const cands = [];
         merged.forEach(r => {
           let {x0, x1} = r;
-          const y0 = Math.max(0, r.y0), y1 = Math.min(g.plotH, r.y1);
+          let y0 = Math.max(0, r.y0), y1 = Math.min(g.plotH, r.y1);
           if (y1 - y0 < 1) return;
-          // keep clear of lenses drawn over this unit
+          // keep clear of lenses drawn over this unit: beside them, or above or below one that crosses it from side to side
           if (ps[0].draw_order === 0) lenses.forEach(l => {
             if (l.formation_id === +fid) return;
+            if (g.X(iso, l.sub_order, Math.max(l.x_tr, l.x_br)) <= x0 + 0.01) return;   // the unit begins where the lens ends
             const lx0 = g.X(iso, l.sub_order, Math.min(l.x_tl, l.x_bl)), lx1 = g.X(iso, l.sub_order, Math.max(l.x_tr, l.x_br) + 0.25);
             const ly0 = g.yu(Math.min(l.top_left_ma, l.top_right_ma)), ly1 = g.yu(Math.max(l.base_left_ma, l.base_right_ma));
             if (lx1 <= x0 || lx0 >= x1 || ly1 <= y0 || ly0 >= y1) return;
-            if (lx0 - x0 >= x1 - lx1) x1 = Math.min(x1, lx0); else x0 = Math.max(x0, lx1);
+            if (Math.max(lx0 - x0, x1 - lx1) <= 2) { if (ly0 - y0 >= y1 - ly1) y1 = ly0; else y0 = ly1; }
+            else if (lx0 - x0 >= x1 - lx1) x1 = Math.min(x1, lx0); else x0 = Math.max(x0, lx1);
           });
-          if (x1 - x0 > 2) cands.push({x0, x1, y0, y1});
+          if (x1 - x0 > 2 && y1 - y0 >= 1) cands.push({x0, x1, y0, y1});
         });
         if (!cands.length) return;
         const best = cands.sort((a, b) => (b.x1 - b.x0) * (b.y1 - b.y0) - (a.x1 - a.x0) * (a.y1 - a.y0))[0];
@@ -683,8 +712,9 @@
           if (opts.tbg) fills.push({z, s: boxed(mx, my, tw0, fs.l * 1.2, w, h, op)});
           labels.push(T(mx, my + fs.l * 0.36, fs.l, t, ` text-anchor="middle" fill="${TEXT}" pointer-events="none"${op}`));
         });
-        if (h >= fs.l * 1.15 && nw <= w - 4) level(name, nw);
+        if (h >= fs.l * 1.15 && nw <= w - 4) { seen.names.whole++; level(name, nw); }
         else if (w >= fs.l * 1.15 && nw <= h - 4) {
+          seen.names.whole++;
           each((mx, my) => {
           if (opts.tbg) fills.push({z, s: boxed(mx, my, fs.l * 1.2 - 2 * PADX, nw + 2 * PADX, w, h, op)});
           labels.push(`<text transform="translate(${f(mx + fs.l * 0.36)} ${f(my)}) rotate(-90)" text-anchor="middle" font-size="${f(fs.l)}" fill="${TEXT}" pointer-events="none"${op}>${tx(name)}</text>`);
@@ -695,22 +725,25 @@
         }
       });
       // member names in the middle of their slice, where they fit
-      const ms0 = fs.s * 0.92;
+      const ms0 = Math.max(fs.s * 0.92, spec.min || 0), named = new Set();
+      if (slices.length) { seen.names.mem = true; seen.names.all += new Set(slices.map(q => q.id)).size; }
       slices.forEach(sl => {
         const top = Math.max(0, sl.y0), bot = Math.min(g.plotH, sl.y1);
         const nm = tw(sl.name, ms0), at = ` text-anchor="middle" fill="${TEXT}" class="ml" pointer-events="none"${sl.op}`, H = bot - top;
         const each = fn => middles(sl.lx, sl.lx + sl.lw, opts.vw).forEach(x => middles(top, bot, opts.vh).forEach(y => fn(x, y)));
         if (H >= ms0 * 1.3 && (nm <= sl.lw - 4 || (nm > H - 4 && sl.lw >= ms0 * 3))) {
           const t = fit(sl.name, ms0, sl.lw - 4), nt = t && opts.tbg ? tw(t, ms0) : 0;
+          if (t === sl.name) named.add(sl.id);
           if (t) each((x, y) => {
             if (opts.tbg) mem.push(boxed(x, y, nt, ms0 * 1.2, sl.lw, H, sl.op));
             mlabels.push(T(x, y + ms0 * 0.35, ms0, t, at));
           });
-        } else if (sl.lw >= ms0 * 1.2 && nm <= H - 4) each((x, y) => {
+        } else if (sl.lw >= ms0 * 1.2 && nm <= H - 4) { named.add(sl.id); each((x, y) => {
           if (opts.tbg) mem.push(boxed(x, y, ms0 * 1.2 - 2 * PADX, nm + 2 * PADX, sl.lw, H, sl.op));
           mlabels.push(`<text transform="translate(${f(x + ms0 * 0.35)} ${f(y)}) rotate(-90)" font-size="${f(ms0)}"${at}>${tx(sl.name)}</text>`);
-        });
+        }); }
       });
+      seen.names.whole += named.size;
       // MFS identified in this country, at the right edge of its column, for the lines that are on
       const occ = {};
       d.mfs_occurrences.filter(m => m.country_iso3 === iso && m.status !== 'absent' && on.has(m.mfs_code)).forEach(m => { occ[m.mfs_code] = occ[m.mfs_code] === 'present' ? 'present' : m.status; });
@@ -791,13 +824,17 @@
       T(swW + fs.l * 0.6, swH * 0.5 + fs.s * 0.36, fs.s, fit(it.t, fs.s, colW - swW - fs.l), ` fill="${NAVY}"`) + '</g>').join('');
     const legH = Math.ceil(items.length / ncol) * rowH;
     const srcY = legTop + legH + fs.s * 1.6;
+    // small boxes have no room for a name: the figure says how many
+    const nn = b.seen.names, bare = nn.all - nn.whole;
+    const few = !bare ? '' : I.ar ? ` ${bare} من ${nn.all} ${nn.mem ? 'وحدة وعضوًا' : 'وحدة'} هنا بلا اسم أو باسم مقتطع لضيق المكان؛ والموقع يذكر أسماءها كلها.`
+      : ` ${bare} of the ${nn.all} ${nn.mem ? 'units and members' : 'units'} here have no name or a cut one, for lack of room; the site names them all.`;
     const more = g.isos.some(iso => (d.occ[iso] || []).some(o => g.shows(iso, o.sub_order) && o.source !== 'Sharland2001'));
     const src = wrap(I.ar ? 'المصدر: \u2066Sharland\u00A0et\u00A0al.\u00A0(2001)\u2069، \u2066Arabian\u00A0Plate\u00A0Sequence\u00A0Stratigraphy\u2069، \u2066GeoArabia\u00A0Special\u00A0Publication\u00A02\u2069' +
       (more ? '؛ وللوحدات التي لا ترد فيه، الأعمال المذكورة مع كل وحدة في الموقع' : '') +
-      '. الأعمار بملايين السنين (م.س) على المقياس الزمني لـ \u2066Gradstein\u00A0and\u00A0Ogg\u00A0(1996)\u2069. مناطق الأعمدة الفرعية والتماسات الجانبية تقريبية. إعداد علوم الأرض العربية.'
+      '. الأعمار بملايين السنين (م.س) على المقياس الزمني لـ \u2066Gradstein\u00A0and\u00A0Ogg\u00A0(1996)\u2069. مناطق الأعمدة الفرعية والتماسات الجانبية تقريبية.' + few + ' إعداد علوم الأرض العربية.'
       : 'Source: Sharland et al. (2001), Arabian Plate Sequence Stratigraphy, GeoArabia Special Publication 2' +
       (more ? '; for units not in it, the works listed with each unit on the site' : '') +
-      '. Ages in Ma on the Gradstein and Ogg (1996) time scale. Sub-column areas and lateral contacts are approximate. Compiled by Geoscience Arabia.', fs.s, W - 2 * m, 6);
+      '. Ages in Ma on the Gradstein and Ogg (1996) time scale. Sub-column areas and lateral contacts are approximate.' + few + ' Compiled by Geoscience Arabia.', fs.s, W - 2 * m, 6);
     const H = Math.max(opts.minH || 0, srcY + src.length * fs.s * 1.3 + m * 0.6 + (opts.id ? fs.s * 1.5 : 0));
     const idLine = opts.id ? T(m, H - m * 0.7, fs.s, _('PDF ID: ', 'رقم الملف: ') + opts.id, ' fill="#5A5F74"') : '';
     const ls = logoH / 547;

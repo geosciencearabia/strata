@@ -403,7 +403,7 @@ id,country_iso3,name,rank,region,base_ma,top_ma,lith_primary,lith_secondary,age_
 402,SAU,Thalbah Group,Group,NW Arabian Shield,605.0,575.0,CGL,SST,approximate,AP1,17,AlHusseini2015,sedimentary,O,
 403,SAU,Siq Sandstone,Formation,North Arabia,545.0,520.0,SST,CGL,approximate,AP1,69,AlHusseini2011,sedimentary,OS,
 404,SAU,Burj Formation,Formation,North Arabia,520.0,515.0,DOL,LST,approximate,AP2,535,AlHusseini2000,sedimentary,S,Known in Saudi Arabia from the subsurface of the northwest and the Khursaniyah-81 well
-405,SAU,Zarqa Formation,Formation,North and Central Arabia,446.0,445.0,DMT,SST,approximate,AP2,"233, 236",Senalp2001,sedimentary,OS,
+405,SAU,Zarqa Formation,Formation,North and Central Arabia,446.0,445.0,DMT,SST,approximate,AP2,"233, 236",Senalp2001,sedimentary,OS,"Its source, read again, gives the late Ashgill (445 to 443 Ma) with the base at 445 Ma; the box stays at 446 to 445 Ma until the age review"
 406,SAU,Dibsiyah Formation,Formation,Southwest (Wajid outcrop),518.0,470.0,SST,CGL,published,AP2,67,Knox2007,sedimentary,O,
 407,SAU,Sanamah Formation,Formation,Southwest (Wajid outcrop),445.0,443.0,SST,CGL,approximate,AP3,49,AlAjmi2015,sedimentary,O,"Al-Ajmi et al. (2015) give Hirnantian, the last part of the Ordovician; the scale of this chart has no such stage, so only the last 2 Myr of the period are used"
 408,SAU,Khusayyayn Formation,Formation,Southwest (Wajid outcrop),417.0,391.0,SST,CGL,published,AP3,"49, 64",AlAjmi2015,sedimentary,O,
@@ -411,8 +411,8 @@ id,country_iso3,name,rank,region,base_ma,top_ma,lith_primary,lith_secondary,age_
 410,SAU,Sallah Formation,Formation,Central Arabia outcrop,117.48,114.84,SH,SST,published,AP8,Sallah Fm,MEGL,sedimentary,O,
 411,SAU,Huraysan Formation,Formation,Central Arabia outcrop,113.96,105.55,SST,SH,published,AP8,Huraysan Fm,MEGL,sedimentary,O,
 412,SAU,Majma Formation,Formation,Central Arabia outcrop,102.89,97.82,SST,SH,published,AP8,Majma Fm,MEGL,sedimentary,O,
-413,SAU,Qibah Formation,Formation,Central Arabia outcrop,97.82,95.66,SH,LST,published,AP8,Qibah Fm,MEGL,sedimentary,O,
-414,SAU,Malihah Formation,Formation,Central Arabia outcrop,95.66,94.31,SH,SST,published,AP8,Malihah Fm,MEGL,sedimentary,O,
+413,SAU,Qibah Formation,Formation,Central Arabia outcrop,97.82,95.66,SH,LST,published,AP8,Qiba Fm,MEGL,sedimentary,O,
+414,SAU,Malihah Formation,Formation,Central Arabia outcrop,95.66,94.31,SH,SST,published,AP8,Maliha Fm,MEGL,sedimentary,O,
 415,SAU,Usfan Formation,Formation,SW Red Sea,71.3,37.0,SST,LST,published,AP10,"56, 65",HughesJohnson2005,sedimentary,OS,
 416,SAU,Matiyah Formation,Formation,SW Red Sea,33.7,32.0,SLT,SST,approximate,AP11,67,HughesJohnson2005,sedimentary,S,
 417,SAU,Hofuf Formation,Formation,Eastern Province,10.79,1.39,SST,MRL,published,AP11,Hofuf Fm,MEGL,sedimentary,O,
@@ -454,7 +454,7 @@ id,country_iso3,name,rank,region,base_ma,top_ma,lith_primary,lith_secondary,age_
 453,ARE,Ghail Formation,Formation,Musandam outcrop,241.7,227.4,DOL,LST,published,AP6,152,Searle2014,sedimentary,O,
 454,ARE,Milaha Formation,Formation,Musandam outcrop,213.3,210.5,LST,DOL,approximate,AP6,127,Maurer2009,sedimentary,O,
 455,ARE,Ghalilah Formation,Formation,Musandam outcrop,210.5,190.0,SST,LST,approximate,AP6,127,Maurer2009,sedimentary,O,
-456,ARE,Juweiza Formation,Formation,Dubai and north,74.96,72.52,SH,CGL,published,AP9,Juweiza Fm,MEGL,sedimentary,S,
+456,ARE,Juweiza Formation,Formation,Dubai and north,74.96,72.52,SH,CGL,published,AP9,Juwaiza Fm,MEGL,sedimentary,S,
 457,ARE,Qahlah Formation,Formation,East UAE,71.3,69.0,CGL,SST,approximate,AP9,"387, 392, 395",Noweir1998,sedimentary,O,
 458,ARE,Muthaymimah Formation,Formation,East UAE,65.0,54.8,LST,MRL,published,AP10,121,Searle2009,sedimentary,O,
 459,ARE,Pabdeh Formation,Formation,Dubai and north,65.0,33.7,MRL,SH,published,AP10,"141, 152, 161",Searle2014,sedimentary,S,

@@ -165,10 +165,10 @@
     });
   }
   /* How two units that follow each other meet: the contact drawn between them; else interfingering or gradational where that
-     is drawn at their sides; else conformable where the book gives both and they meet without a gap. Nothing is said of the
-     others, nor of two units that share much of their age. a is the younger piece, b the older one. */
+     is drawn at their sides. Nothing is said of the others: that two units meet in age does not show how they meet.
+     a is the younger piece, b the older one. */
   function meeting(d, a, b, gap) {
-    const F = [a.formation_id, b.formation_id], u = d.unit[F[0]], v = d.unit[F[1]], book = x => x && x.source === d.meta.source;
+    const F = [a.formation_id, b.formation_id], u = d.unit[F[0]], v = d.unit[F[1]];
     const over = Math.min(u.base_ma, v.base_ma) - Math.max(u.top_ma, v.top_ma);
     const same = over > NEAR && over >= LITTLE * Math.min(u.base_ma - u.top_ma, v.base_ma - v.top_ma);
     const own = [(d.contactOf[a.id] || {}).base, (d.contactOf[b.id] || {}).top].find(c => {
@@ -184,7 +184,7 @@
         if (n && n.formation_id === g && n.sub_order === p.sub_order && (c.type === 'zigzag' || c.type === 'curved')) return c.type;
       }
     }
-    return book(u) && book(v) && !same ? 'straight' : null;
+    return null;
   }
   /* The upper (side 'top') or lower ('base') neighbours of a unit in the area of its piece o, from the left of the area to
      the right: [{q, rel, gap, h}] with the neighbour's piece, how they meet, the gap between them in Myr (0 where they
@@ -203,8 +203,10 @@
       const y = up ? n : me, z = up ? me : n;
       let gap = z.t - y.b > NEAR ? z.t - y.b : 0, h = null;
       if (gap) h = C.find(k => Math.abs(k.top_ma - y.b) <= NEAR && Math.abs(k.base_ma - z.t) <= NEAR) || null;
+      // no break between them in the work read; conformable only where that work says so
+      const told = h && h.status === 'no break' && /\bconformabl/.test(h.note || '') ? 'conformable' : null;
       if (h && h.status === 'no break') { gap = 0; h = null; }
-      let rel = meeting(d, y.last, z.first, gap);
+      let rel = meeting(d, y.last, z.first, gap) || told;
       // a named unconformity that falls inside the gap
       if (gap && !rel && C.some(k => k.kind === 'unconformity' && k.top_ma >= y.b - NEAR && k.base_ma <= z.t + NEAR)) rel = 'unconformity';
       if (!out.some(e => e.q && e.q.formation_id === n.f && e.rel === rel && Math.abs(e.gap - gap) < 0.05)) out.push({q: up ? n.last : n.first, rel, gap, h});

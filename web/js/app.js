@@ -809,7 +809,8 @@
     $('#pbody').innerHTML = P();
     if (panel === 'legend') legendList();
   }
-  const area = iso => I.tr('area', (D.colLoc[iso] || {}).area_name || '');
+  // the area a country stands for; left out where its columns cover more of the country than the name says
+  const area = iso => { const l = D.colLoc[iso]; return l && l.area_name && l.area_shown !== false ? I.tr('area', l.area_name) : ''; };
 
   function pCountries() {
     const multi = inOrder(state.isos).filter(iso => C.subsOf(D, iso).length > 1);
@@ -1048,6 +1049,8 @@
     hl = null; G = null; saveDisp(); draw(false);
   }
   /* search: formations and their members by name */
+  // an apostrophe in a name counts for nothing, whichever sign is used or none: Shu’aiba, Shu'aiba, Shuaiba
+  const noApos = t => String(t == null ? '' : t).replace(/['’‘ʼʾʿ`´]/g, '');
   const norm = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, ' ');
   // Arabic names are searched too (with their English names) when Arabic is on
   const normA = t => I.fold(t).replace(/[^\u0621-\u064Aa-z0-9 ]/gi, ' ');
@@ -1058,15 +1061,16 @@
   }
   function searchList(q) {
     const ar = I.ar, raw = q;
-    q = norm(q).trim();
+    q = norm(noApos(q)).trim();
     const qa = ar ? normA(raw).trim() : '';
     const res = $('#sres'), note = $('#snote');
     if (!res) return;
     if ((ar ? Math.max(q.length, qa.length) : q.length) < 2) { res.innerHTML = ''; note.textContent = _('Type at least two letters.', 'اكتب حرفين على الأقل.'); return; }
     const drawn = new Set(D.unit_occurrences.map(o => o.formation_id)), hits = [];
     // a name matches by its English form, and when Arabic is on by its Arabic form as well
-    const hit = (en, grp) => (q.length >= 2 && norm(en).includes(q)) || (ar && qa.length >= 2 && normA(I.tr(grp, en)).includes(qa));
-    const first = (en, grp) => (q.length >= 2 && norm(en).startsWith(q)) || (ar && qa.length >= 2 && normA(I.tr(grp, en).replace(/^(تكوين|مجموعة|سلسلة) /, '')).startsWith(qa));
+    const has = (en, f) => q.length >= 2 && (norm(noApos(en))[f](q) || norm(en)[f](q));
+    const hit = (en, grp) => has(en, 'includes') || (ar && qa.length >= 2 && normA(I.tr(grp, en)).includes(qa));
+    const first = (en, grp) => has(en, 'startsWith') || (ar && qa.length >= 2 && normA(I.tr(grp, en).replace(/^(تكوين|مجموعة|سلسلة) /, '')).startsWith(qa));
     D.formations.forEach(u => {
       const m = hit(u.name, 'unit') ? null : (u.members || []).find(x => hit(x, 'member'));
       if (hit(u.name, 'unit') || m) hits.push({u, m, s: first(u.name, 'unit') ? 0 : m ? 2 : 1});
@@ -1089,15 +1093,22 @@
     hl = o.id;
     if (phone()) openPanel(null);
     draw(true);
-    const pad = Math.max((base - top) * 0.8, 0.5);
-    fitInterval(Math.max(state.young, top - pad), Math.min(state.old, base + pad), false, iso);
-    // centre it in the part of the chart that the side panel leaves open
+    const pad = Math.max((base - top) * 0.8, 0.5), w0 = state.w;
     const pw = !phone() && panel ? $('#panel').offsetWidth : 0;
-    if (I.ar) {
-      // right to left: the panel is on the left and the columns are drawn mirrored
-      const xs = gridOff() + G.bodyW - G.X(iso, o.sub_order, 0.5);
-      vp.scrollLeft = Math.max(0, xs - pw - (vp.clientWidth - G.axisW - pw) / 2);
-    } else vp.scrollLeft = Math.max(0, G.X(iso, o.sub_order, 0.5) - (vp.clientWidth - G.axisW - pw) / 2);
+    // placed again when scroll bars came with the new size, so that the resize that follows finds nothing to do
+    for (let n = 0; n < 3; n++) {
+      const size = [vp.clientWidth, vp.clientHeight];
+      state.w = w0;
+      fitInterval(Math.max(state.young, top - pad), Math.min(state.old, base + pad), false, iso);
+      // centre it in the part of the chart that the side panel leaves open
+      if (I.ar) {
+        // right to left: the panel is on the left and the columns are drawn mirrored
+        const xs = gridOff() + G.bodyW - G.X(iso, o.sub_order, 0.5);
+        vp.scrollLeft = Math.max(0, xs - pw - (vp.clientWidth - G.axisW - pw) / 2);
+      } else vp.scrollLeft = Math.max(0, G.X(iso, o.sub_order, 0.5) - (vp.clientWidth - G.axisW - pw) / 2);
+      if (vp.clientWidth === size[0] && vp.clientHeight === size[1]) break;
+    }
+    drawnAt = [vp.clientWidth, vp.clientHeight]; fitAt = kFit(); save();
     requestAnimationFrame(() => {
       const el = $(`#body [data-o="${o.id}"]`);
       if (!el) return;
@@ -1629,14 +1640,14 @@
   /* upper and lower contacts: what lies directly above or below a unit in its area, read from the order of the units there
      (StratSource.neighbours). Where an edge meets several units side by side, all are named, from left to right (mirrored in
      Arabic). The popup, the card, the members and the review report all take their words from contactText. */
-  const REL0 = {unconformity: ['unconformable', 'غير متوافق'], zigzag: ['interfingering', 'متداخل'], curved: ['gradational', 'متدرج']};
-  const relName = t => REL0[t] ? _(REL0[t][0], REL0[t][1]) : _('conformable', 'متوافق');
+  const REL0 = {unconformity: ['unconformable', 'غير متوافق'], zigzag: ['interfingering', 'متداخل'], curved: ['gradational', 'متدرج'], conformable: ['conformable', 'متوافق']};
+  const relName = t => REL0[t] ? _(REL0[t][0], REL0[t][1]) : '';
   const contactText = (o, side) => !o ? '' : [...new Set(StratSource.neighbours(D, o, side).map(n => {
     if (!n.q) return _('Younger record not compiled yet', 'لم يُجمع السجل الأحدث بعد');
     const u = D.unit[n.q.formation_id], y = fmt(Math.round(n.gap * 100) / 100), w = [uname(u)];
     if (n.gap && n.h && n.h.kind === 'unconformity') w.push(_(`unconformable (hiatus ${y} Myr)`, `غير متوافق (فجوة ترسيبية ${y} مليون سنة)`));
     else {
-      if (n.rel) w.push(relName(n.rel));
+      if (relName(n.rel)) w.push(relName(n.rel));
       if (n.gap) w.push(_(`gap in the compiled record (${y} Myr)`, `فجوة في السجل المجموع (${y} مليون سنة)`));
     }
     return w.join(_(', ', '، '));
@@ -1786,9 +1797,9 @@
         add: {kind: 'Megasequence', id: a.code}});
     }
     if (t === 'c' || t === 'n') {
-      const c = D.country[id], loc = D.colLoc[id];
+      const c = D.country[id];
       if (!c) return '';
-      return card({title: cn(id), sub: c.covered_by_source === 'no' ? _('Not covered by the source', 'لا يغطيه المصدر') : C.whole(D, id) ? '' : (loc ? I.tr('area', loc.area_name) : '') + apx,
+      return card({title: cn(id), sub: c.covered_by_source === 'no' ? _('Not covered by the source', 'لا يغطيه المصدر') : area(id) ? area(id) + apx : '',
         rows: row(_('Click', 'انقر'), C.subsOf(D, id).length > 1 ? _('For the map and the areas to show', 'لعرض الخريطة والمناطق المعروضة') : _('For the map', 'لعرض الخريطة'))});
     }
     if (t === 'r') {
@@ -2248,7 +2259,6 @@
         [_('Lithology', 'الصخارية'), u => !u.lith_primary ? NOROCK() : lname(u.lith_primary) + (u.lith_secondary ? _(', ', '، ') + lname(u.lith_secondary) : ''), 0, u => lc(u.lith_primary)],
         [_('Setting', 'الموضع'), u => settingName(u)], [_('Sources differ in', 'تختلف المصادر في'), u => difName(u.differs.join(';'))],
         ['MFS', u => u.mfs.join(', ')], [_('Members', 'الأعضاء'), u => I.list(u.members.map(x => I.tr('member', x)))], [_('Age basis', 'أساس العمر'), ageBasis], [_('Region', 'المنطقة'), u => I.tr('region', u.region)],
-        [_('Rock type', 'نوع الصخور'), u => (u.rock_type || 'sedimentary') === 'sedimentary' ? _('sedimentary', 'رسوبية') : u.rock_type],
         [_('Source', 'المصدر'), u => srcShort(u.source)], [_('Pages', 'الصفحات'), u => String(u.source_pages || '').split(';').join(', ')]].concat(I.ar ? [['الاسم بالإنجليزية', u => u.name]] : []),
       rows: () => D.formations, go: u => u.id},
     unit_sources: {label: _('What each source says', 'ما يذكره كل مصدر'), file: 'unit_sources.csv', group: 'units', icon: 'book-open',
@@ -2282,7 +2292,7 @@
         [_('Starts', 'البداية'), t => I.tr('start', t.start_age_text)], [_('Initiated by', 'بدأ بـ'), t => I.tr('event', t.initiating_event)], [_('Page', 'الصفحة'), t => t.source_page]],
       rows: () => D.tms, country: () => true},
     columns: {label: _('Column areas', 'مناطق الأعمدة'), file: 'column_locations.csv', group: 'places', icon: 'map-pin',
-      cols: [[_('Order', 'الترتيب'), c => c.column_order, 1], [_('Country', 'الدولة'), c => cn(c.iso3)], [_('Area', 'المنطقة'), c => c.area_name ? I.tr('area', c.area_name) : ''], [_('Basis', 'الأساس'), c => I.tr('basis', c.basis)],
+      cols: [[_('Order', 'الترتيب'), c => c.column_order, 1], [_('Country', 'الدولة'), c => cn(c.iso3)], [_('Area', 'المنطقة'), c => area(c.iso3)], [_('Basis', 'الأساس'), c => c.area_shown === false ? '' : I.tr('basis', c.basis)],
         [_('Approximate', 'تقريبي'), c => yesno(String(c.approximate) === 'true')], [_('Covered by source', 'يغطيه المصدر'), c => yesno(D.country[c.iso3].covered_by_source !== 'no')]],
       rows: () => D.column_locations.slice().sort((a, b) => a.column_order - b.column_order), country: (c, iso) => c.iso3 === iso},
     subcols: {label: _('Sub-columns', 'الأعمدة الفرعية'), file: 'sub_columns.csv', group: 'places', icon: 'columns-3',
@@ -2370,9 +2380,9 @@
   }
   function currentRows() {
     const t = TABS[ds.tab];
-    const q = ds.q.trim().toLowerCase();
+    const q = ds.q.trim().toLowerCase(), q0 = noApos(q);
     let rows = t.rows().filter(r => !ds.iso || (t.country ? t.country(r, ds.iso) : r.country_iso3 === ds.iso));
-    if (q) rows = rows.filter(r => t.cols.some(c => String(c[1](r) == null ? '' : c[1](r)).toLowerCase().includes(q)));
+    if (q) rows = rows.filter(r => t.cols.some(c => { const v = String(c[1](r) == null ? '' : c[1](r)).toLowerCase(); return v.includes(q) || (q0 && noApos(v).includes(q0)); }));
     if (ds.sort != null && t.cols[ds.sort]) {
       const f = t.cols[ds.sort][1], num = t.cols[ds.sort][2];
       rows = rows.slice().sort((a, b) => num ? (f(a) - f(b)) * ds.dir : String(f(a)).localeCompare(String(f(b)), I.ar ? 'ar' : undefined) * ds.dir);
@@ -2408,7 +2418,10 @@
   $('#bibnote').addEventListener('click', e => { if (e.target.closest('[data-again]')) openBib(); });
   function renderBib() {
     const B = D.bibliography.slice().sort((a, b) => a.reference.localeCompare(b.reference, 'en', {sensitivity: 'base'}));
-    const li = b => `<li id="ref${b.id}">${esc(b.reference)}${b.doi ? ` <a href="${esc(doiUrl(b.doi))}" target="_blank" rel="noopener">doi:${esc(b.doi)}</a>` : ''}</li>`;
+    // a paper that the book lists twice: each of its two rows names the other
+    const twin = b => B.find(x => x !== b && (x.id === b.same_work_as || x.same_work_as === b.id));
+    const same = b => { const t = twin(b); return t ? ` <a href="#ref${t.id}" data-twin="ref${t.id}">${esc(_('Same work as', 'العمل نفسه:') + ' ' + t.short_citation)}</a>` : ''; };
+    const li = b => `<li id="ref${b.id}">${esc(b.reference)}${b.doi ? ` <a href="${esc(doiUrl(b.doi))}" target="_blank" rel="noopener">doi:${esc(b.doi)}</a>` : ''}${same(b)}</li>`;
     $('#bib-cited').innerHTML = B.filter(b => b.list === 'cited' || b.list === 'source').map(li).join('');
     $('#bib-added').innerHTML = B.filter(b => b.list === 'added').map(li).join('');
     $('#bib-other').innerHTML = B.filter(b => b.list === 'other relevant').map(li).join('');
@@ -2416,6 +2429,7 @@
     $('#bibnote').textContent = I.ar ? `${B.length.toLocaleString("en")} عملًا: ${(B.length - nAdd).toLocaleString("en")} كما وردت في Sharland et al. (2001)، و${nAdd} أضيفت لوحدات لا ترد فيه وللمقارنة بين المصادر ولأعمار الأعضاء المبدئية. تربط ${D.formation_citations.length.toLocaleString("en")} صلة ${new Set(D.formation_citations.map(c => c.formation_id)).size} وحدة بالأعمال المذكورة لها. ${B.filter(b => b.doi).length} عملًا مرتبطة بمعرّف DOI الخاص بها.` :
       `${B.length.toLocaleString("en")} works: ${(B.length - nAdd).toLocaleString("en")} as listed in Sharland et al. (2001) and ${nAdd} added for units it does not give, to compare sources and for the draft member ages. ${D.formation_citations.length.toLocaleString("en")} links tie ${new Set(D.formation_citations.map(c => c.formation_id)).size} units to the works cited for them. ${B.filter(b => b.doi).length} works are linked to their DOI.`;
   }
+  $('#bibliography').addEventListener('click', e => { const a = e.target.closest('[data-twin]'); if (!a) return; e.preventDefault(); const el = $('#' + a.dataset.twin); el.closest('details').open = true; el.scrollIntoView({block: 'center'}); });
   // the Bibliography link opens the folded section, then moves to it
   $$('.tobib').forEach(a => a.addEventListener('click', e => { e.preventDefault(); const b = $('#bibliography'); b.open = true; requestAnimationFrame(() => b.scrollIntoView({behavior: 'smooth'})); }));
 
